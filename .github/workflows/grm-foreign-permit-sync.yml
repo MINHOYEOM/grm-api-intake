@@ -14,6 +14,9 @@ on:
       - 'web/migrations/246_foreign_permit_store.sql'
       - 'web/migrations/rollback/246_foreign_permit_store_down.sql'
       - 'tests/sql/foreign_permit_*.sql'
+      - 'web/migrations/250_foreign_member_read.sql'
+      - 'web/migrations/rollback/250_foreign_member_read_down.sql'
+      - 'tests/sql/foreign_member_read.sql'
       - '.github/workflows/grm-foreign-permit-sync.yml'
   workflow_dispatch:
     inputs:
@@ -41,6 +44,8 @@ jobs:
           sudo systemctl start postgresql
           sudo -u postgres createdb foreign_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_test -f tests/sql/foreign_permit_store.sql
+          sudo -u postgres createdb foreign_read_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_read_test -f tests/sql/foreign_member_read.sql
 
   survey:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'survey'

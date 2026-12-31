@@ -1088,13 +1088,21 @@ globalThis.document = {getElementById: () => ({getAttribute: k => k})};
 globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc: (fn, a) => { calls.push(fn);
   if (MODE === 'before' && /^foreign_/.test(fn)) return Promise.resolve({error: {message: 'no'}});
   if (MODE === 'hang' && fn === 'foreign_counts_for_entp') return new Promise(() => {});
+  if (MODE === 'late' && fn === 'foreign_counts_for_entp') return new Promise(ok => setTimeout(() => ok({data: FN[fn](a)}), 200));
   return FN[fn] && MODE !== 'fail:' + fn ? Promise.resolve({data: JSON.parse(JSON.stringify(FN[fn](a)))}) : Promise.resolve({error: {message: 'no'}}); }})};
 %s
 %s
 (async () => {
   const co = MODE === 'abroad' ? {id: 'US:H', country: 'US', name: 'H'} : {id: '가상제약', name: '가상제약(주)'};
-  const s = await GRM_MEMBER_DATA.load(co).catch(e => null), f = s && s.foreign;
-  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), recall_from: f && f.recall_from, checks: f && f.checks, titles: s && s.signals.map(x => x.title), url: s && (s.signals.filter(x => x.id === 'ia')[0] || {}).url, failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
+  if (MODE === 'none') Object.assign(FN, {foreign_counts_for_entp: () => ({us: {}, eu: {}, made: {}}), foreign_signals_for_entp: () => ({total: 0, items: []})});
+  const s = await GRM_MEMBER_DATA.load(co).catch(e => null), f = s && s.foreign, at = () => (s && s.missing || []).map(x => [x.key, x.at]);
+  const steps = [at()];
+  if (MODE === 'late') {
+    await new Promise(ok => { s.told = ok; });
+    steps.push(at(), !!s.foreign);                       // 왔다고 적기만 한다. 보던 자료는 그대로다
+    const t = await GRM_MEMBER_DATA.load(co); steps.push((t.missing || []).length, t.foreign.products.length);
+  }
+  console.log(JSON.stringify({steps, calls: calls.filter(c => /foreign|sites/.test(c)), recall_from: f && f.recall_from, checks: f && f.checks, titles: s && s.signals.map(x => x.title), url: s && (s.signals.filter(x => x.id === 'ia')[0] || {}).url, failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
     signals: s && s.signals.map(x => [x.id, x.hits.map(h => h.seq), !!x.fda]), lost: s && s.lost, stale: s && s.sources.filter(x => x.stale).length, act: f && f.products[1] && f.products[1].actives}));
   process.exit(0);
 })();
@@ -1152,13 +1160,68 @@ class ForeignProductTest(unittest.TestCase):
     def test_a_failure_leaves_the_current_screen(self):
         for mode in ("fail:foreign_counts_for_entp", "fail:foreign_items_for_entp", "fail:foreign_made_items", "short"):
             o = self._run(mode)
-            self.assertEqual((o["n"], o["failed"]), (None, False), mode)
-        self.assertEqual(self._run("hang", DATA.replace("EXTRA_MS = 6000", "EXTRA_MS = 50"))["n"], None)
+            self.assertEqual((o["n"], o["failed"], o["steps"]), (None, False, [[["foreign", "fail"]]]), mode)
+        o = self._run("hang", DATA.replace("EXTRA_MS = 6000", "EXTRA_MS = 50"))
+        self.assertEqual((o["n"], o["steps"]), (None, [[["foreign", "wait"]]]))
         o = self._run("fail:foreign_signals_for_entp")                   # 제품은 보이고 시그널은 확인하지 못한 자료로 적는다
         self.assertEqual((o["n"], o["signals"], o["stale"]), (620, [], 1))
 
+    def test_late_data_waits_until_the_member_asks(self):
+        o = self._run("late", DATA.replace("EXTRA_MS = 6000", "EXTRA_MS = 50"))
+        self.assertEqual(o["steps"], [[["foreign", "wait"]], [["foreign", "new"]], False, 0, 620])
+
+    def test_no_function_is_declared_twice(self):
+        # 같은 이름을 두 번 쓰면 뒤의 것이 말없이 이긴다(늦게 온 자료의 알림이 그렇게 사라졌었다)
+        for name, js in (("화면", UI), ("자료", DATA)):
+            names = re.findall(r"^  function (\w+)\(", js, re.M)
+            self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [], name)
+
+    def test_none_is_not_a_failure(self):
+        o = self._run("none")
+        self.assertEqual((o["n"], o["steps"]), (None, [[]]))
+        self.assertEqual(self._run("fail:member_firm_search")["steps"], [[]])         # 품목이 있는 회사는 제조소를 보이지 않는다
+        got = _pure("""const go = (total, e) => (P.widen({ sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total }, e).missing || []).map(x => x.key);
+          console.log(JSON.stringify([go(0, { missed: { sites: true, foreign: true } }), go(3, { missed: { sites: true } }), go(0, { sites: null, foreign: null }), go(3, { foreign: { lists: [], signals: null } })]));""")
+        self.assertEqual(got, [["foreign", "sites"], [], [], ["fda"]])               # 시그널만 받지 못한 회사도 '없음'이 아니다
+
+    def test_missing_late_and_none_read_differently(self):
+        """(가) 실패 (나) 늦음, 뒤늦게 옴 (다) 없음 — 화면의 글을 실제 함수로 그려 견준다."""
+        cut = lambda a, b: UI[UI.index(a):UI.index(b, UI.index(a))]
+        code = cut("  function gaps(", "  function fold(") + cut("  function home()", "  // 묶음 한 건") + cut("  function since()", "  var open = {};")
+        got = _pure("""
+          const flat = c => c == null || c === false ? "" : Array.isArray(c) ? c.map(flat).filter(Boolean).join(" | ") : typeof c === "object" ? c.text : String(c);
+          const el = (t, a, ...c) => ({ text: a && a["class"] === "mc-off" ? "" : c.map(flat).filter(Boolean).join(" "), style: {} }), ko = el, ic = () => null;
+          const button = (cls, text) => { const o = { style: {}, get text() { return this.style.visibility === "hidden" ? "" : "[" + text + "]"; } }; return o; };
+          const link = (cls, v, id, t) => ({ text: flat(t) }), sec = (t, b) => ({ text: "## " + flat(t) + " " + flat(b) });
+          const EN = false, T = (k, e) => k, N = String, cnt = String, tx = (o, k) => o[k], stamp = String, D = { local: () => true }, company = { id: "k", name: "예시" }, cname = c => c.name;
+          const KIND = { cases: "동일 성분 회수", fda: "FDA", regs: "고시" }, SORTS = [], FEW = 5, LAND = { KR: "한국", US: "미국", EU: "EU" }, STATUS = {}, on = "home", MADE = "", lost = null, bell = null, NOLIC = "";
+          const sortName = k => k, ownT = () => "회수·처분", groups = () => ({ rest: [] }), sets = () => ({}), here = () => ({ f: "" }), staleBox = () => null, drawMail = () => {}, plain = () => null, base = () => null, madeSec = () => null, consigned = () => null, open = {}, hasMade = () => false, maker = () => false;
+          const farAll = () => state.foreign ? state.foreign.products : [], listed = k => farAll().filter(p => p.country === k && p.status === "active" && !p.unmarked), lands = () => ["US", "EU"].filter(k => farAll().some(p => p.country === k));
+          let out, state; const put = l => { out = flat(l); }, view = null, document = null, live = {};
+          """ + code + """
+          const draw = (more, products) => { state = Object.assign({ company, products: products || [{ status: "active" }], total: 1, sources: [{ name: "식약처", ok_at: "2026" }], covered: { own: 1, inspection: 1, term: 1, regs: 1, cases: 1 }, lost: {}, changes: [], signals: [] }, more); home(); return out; };
+          const at = a => ({ missing: [{ key: "foreign", name: "미국·EU 품목과 FDA 자료", at: a }] });
+          const label = P.widen({ sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 }, { foreign: { lists: [{ country: "US", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", unmarked: true, products: [] }] }], signals: { items: [] } } }).foreign;
+          console.log(JSON.stringify([draw(at("fail")), draw(at("wait")), draw(at("new")), draw({}), draw({ foreign: label }, [{ status: "expired" }]), draw({}, [{ status: "expired" }])]));""")
+        fail, wait, new, none, label, ended = got
+        self.assertEqual(len({fail, wait, new, none}), 4)
+        what = "미국·EU 품목과 FDA 자료"
+        self.assertIn(what + " 조회 실패 [다시 불러오기]", fail)
+        self.assertIn("조회 실패 " + what, fail)                                       # 조회 범위에도
+        self.assertIn(what + " 조회 중", wait)
+        self.assertNotIn("조회 실패", wait)
+        self.assertIn(what + " 조회 완료 [보기]", new)
+        for text in (fail, wait, new):
+            self.assertIn("## 조회한 자료에 해당 사항 없음", text)
+        self.assertIn("## 해당 사항 없음", none)
+        self.assertNotIn(what, none)
+        self.assertIn("미국 라벨 품목 1개", label)                                      # 원 포장 표시 없는 라벨뿐인 회사
+        for text in (label, ended):
+            self.assertNotIn("0개", text)
+
     def test_a_manufacturer_without_licences(self):
         self.assertTrue(self._run("maker")["sites"])
+        self.assertEqual(self._run("fail:member_firm_sites")["steps"], [[]])
         self.assertNotIn("member_firm_sites", self._run("on")["calls"])
         self.assertFalse(self._run("fail:member_firm_sites")["failed"])
 

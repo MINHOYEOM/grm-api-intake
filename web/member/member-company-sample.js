@@ -3,7 +3,7 @@
    · 예시제약: 제품 500개 넘는 회사. 예시바이오: 시그널이 없는 회사. 예시원료: 허가 제품이 없는 회사.
    · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 불러옴").
    주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five·off 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건·허가 목록에서 찾지 못한 제품을 본다.
-   ?mc=world·many·fail·late2·us·api·cmo 는 해외 허가 제품이 있는 회사, 제품 수백 개, 해외 자료 실패, 해외 자료 늦음, 미국 회사만 등록, 원료 제조사, 위탁제조사(246·247·250 의 모양). */
+   ?mc=world·many·fail·behind·miss·label·us·api·cmo 는 해외 허가 제품이 있는 회사, 제품 수백 개, 해외 자료 실패, 해외 자료 늦음, 해외 자료만 못 받음, 원 포장 표시 없는 라벨뿐, 미국 회사만 등록, 원료 제조사, 위탁제조사(246·247·250 의 모양). */
 (function (root) {
   "use strict";
   var loc = root.location || { hostname: "", search: "" };
@@ -296,7 +296,9 @@
     },
     searchForeign: function (q) { var P = root.GRM_MEMBER_PURE, k = P.companyKey(q); return reply(FIRMS.filter(function (f) { return P.companyKey(f.name).indexOf(k) >= 0 || f.entp_keys.length && k.indexOf("예시") === 0; }), mode === "fail"); },
     extras: function (c) {
-      if (mode === "late2") return new Promise(function (ok) { setTimeout(ok, 9000, { sites: null, foreign: world(c) }); });
+      if (mode === "behind") return new Promise(function (ok) { setTimeout(ok, 9000, { sites: null, foreign: world(c) }); });
+      if (mode === "miss") return reply({ sites: null, foreign: null, missed: { foreign: true, sites: true } });
+      if (mode === "label") return reply({ sites: null, foreign: { lists: [{ country: "US", holder: "YESI PHARM CO LTD", own: true, status: "active", as_of: day(-1), items: usList().filter(function (x) { return x.unmarked; }) }], made: { rx: [], otc: [] }, signals: { total: 0, items: [] } } });
       if (!WORLD || mode === "fail") return reply(null, mode === "fail");
       return (c.permits === false && !c.country ? this.getSites(c) : reply(null)).then(function (s) {
         if (s && mode === "cmo") {

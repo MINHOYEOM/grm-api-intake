@@ -20,7 +20,8 @@
          위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      searchForeign(q)             [{id "US:<holder_key>", country, name, n_permits, n_other, n_unmarked, n_discontinued, n_tentative, entp_keys[], reps[]}] (249 foreign_firm_find)
                                   foreignPick 이 참인 방식에서만 해외 회사를 찾고 등록한다
-     extras(company)              {sites: getSites 의 답|null, foreign|null} — 있으면 보이는 것. 실패하거나 늦으면 없는 것으로 치고 지금 화면을 그대로 보인다
+     extras(company)              {sites: getSites 의 답|null, foreign|null, missed {sites, foreign}} — 있으면 보이는 것. null 은 없는 것, missed 는 받지 못한 것이다(화면에 '조회 실패').
+                                  늦으면 화면을 먼저 보이고 '조회 중'으로 적는다. 뒤에 온 것은 회원이 '보기'를 누르거나 화면을 옮길 때 더한다
        foreign {lists:[{country US·EU, holder(해외 회사를 등록했을 때만), own, status active·discontinued·tentative, as_of, items:[249 foreign_items_for_entp 의 줄]}],
                 made:{rx:[], otc:[]}(246 foreign_made_items 의 줄. 라벨에 제조소로 적힌 미국 제품), signals: {total, recall_from, items}|null(확인하지 못함)}
          서버가 confirmed·auto 로 이은 회사만 준다. 국내·미국·EU 의 수는 단위가 달라 더하지 않는다. made 는 전부가 아니라 개수를 적지 않는다.
@@ -78,7 +79,7 @@
    local 이 true 인 GRM_MEMBER_SOURCE(member-company-local.js)는 회사 등록·확인함을 브라우저에만 두고 getAlerts·saveAlerts 를 갖추지 않는다. */
 (function (root) {
   "use strict";
-  var TIMEOUT_MS = 30000, EXTRA_MS = 6000;   // EXTRA_MS = 해외 제품·제조소를 기다리는 동안. 넘으면 지금 화면을 먼저 보인다
+  var TIMEOUT_MS = 30000, EXTRA_MS = 6000;   // EXTRA_MS = 해외 제품·제조소를 기다리는 동안. 넘으면 화면을 먼저 보이고 조회 중으로 적는다
   var STALE_MS = 36 * 3600 * 1000;   // 허가 자료는 하루 한 번 받는다 — 예약이 늦는 날을 멈춤으로 보지 않게 여유를 둔다
 
   function clean(s) { return String(s == null ? "" : s).replace(/[\s\u3000]+/g, " ").trim(); }
@@ -504,11 +505,34 @@
   function fdaChecks(c) {
     return c && typeof c === "object" ? Object.keys(FDAKIND).map(function (k) { var x = c[k] || {}; return { kind: k, at: clean(x.at), late: !!clean(x.at) && x.late !== false, none: !clean(x.at) }; }) : null;
   }
-  // 불러온 화면 자료에 더한다. 없거나 비었으면 state 를 건드리지 않는다 — 화면이 지금 모습 그대로다.
+  // 받지 못한 자료 [{key, name, name_en, at}] — at: fail 조회 실패, wait 조회 중, done 뒤늦게 왔고 더할 것이 없음, new 뒤늦게 왔고 '보기'를 기다림.
+  var PART = { foreign: ["미국·EU 품목과 FDA 자료", "US and EU products and FDA data"], sites: ["제조소와 GMP 적합판정서", "Sites and GMP certificates"], fda: ["FDA 회수·실사 자료", "FDA recall and inspection data"] };
+  function part(k, at) { return { key: k, name: PART[k][0], name_en: PART[k][1], at: at }; }
+  function bare(f) { return !(f.lists || []).some(function (l) { return (l.items || []).length; }) && !((f.made || {}).rx || []).length && !((f.made || {}).otc || []).length && !((f.signals || {}).items || []).length; }
+  function seated(state, s) { return !!s && !state.total && !!((s.sites || []).length || s.maker || (s.certs || {}).listed); }
+  // 제조소는 국내 허가 품목이 없는 회사에만 보인다. 품목이 있으면 받지 못했어도 빠진 것이 없다.
+  function lacks(state, e) {
+    var m = e && e.missed || {}, f = e && e.foreign, out = [];
+    if (m.foreign) out.push(part("foreign", "fail")); else if (f && bare(f) && !f.signals) out.push(part("fda", "fail"));
+    if (m.sites && !state.total) out.push(part("sites", "fail"));
+    return out;
+  }
+  // 늦게 온 답 — 보던 화면의 자료는 바꾸지 않고, 왔다는 것만 적어 둔다. 더하는 일은 settle 이 한다.
+  function arrive(state, e) {
+    var bad = lacks(state, e), has = { foreign: !!(e && e.foreign) && !bare(e.foreign), sites: seated(state, e && e.sites) };
+    state.missing = state.missing.map(function (x) {
+      var b = bad.filter(function (y) { return y.key === x.key || y.key === "fda" && x.key === "foreign"; })[0];
+      return b || part(x.key, has[x.key] ? "new" : "done");
+    });
+    state.arrived = { e: e };
+  }
+  function settle(state) { var a = state.arrived; if (!a) return state; state.arrived = null; return widen(state, a.e); }
+  // 불러온 화면 자료에 더한다. 자료가 없으면 화면은 그대로이고, 받지 못한 것은 missing 에 적는다.
   function widen(state, e) {
     var s = e && e.sites, f = e && e.foreign, by = {}, list = [];
-    if (s && !state.total && ((s.sites || []).length || s.maker || (s.certs || {}).listed)) state.sites = s;
-    if (!f) return state;
+    state.missing = lacks(state, e);
+    if (seated(state, s)) state.sites = s;
+    if (!f || bare(f)) return state;
     (f.lists || []).forEach(function (l) { (l.items || []).forEach(function (x) {
       var p = overseas(x, l), old = by[p.seq];
       if (!p.name) return;
@@ -519,7 +543,6 @@
       by[p.seq] = p; list.push(p);
     }); });
     var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];
-    if (!list.length && !(made.rx || []).length && !(made.otc || []).length && !got.length) return state;
     state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), lost: {} };
     // 시그널만 받지 못했으면 없는 것처럼 두지 않고 확인하지 못한 자료로 적는다
     state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, kinds: [] });
@@ -611,9 +634,9 @@
     dropLocal: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.dropLocal(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
     load: function (company) {
-      if (cache.id === company.id) return cache.p;
+      if (cache.id === company.id) return cache.p.then(settle);
       var S = root.GRM_MEMBER_SOURCE, abroad = !!company.country;
-      var extra = S.extras ? guard(function () { return S.extras(company); }).catch(function () { return null; }) : Promise.resolve(null);
+      var extra = S.extras ? guard(function () { return S.extras(company); }).catch(function () { return { missed: { foreign: true, sites: true } }; }) : Promise.resolve(null);
       var p = guard(function () {
         // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
         return Promise.all([S.listProducts(company), S.listSignals(company), null]);
@@ -646,11 +669,11 @@
         });
         recount(state);
         if (abroad) return extra.then(function (e) { if (!e || !e.foreign) throw new Error("member: foreign"); return widen(state, e); });
-        // 늦으면 지금 화면을 먼저 보이고, 뒤에 온 것은 다음 화면부터 보인다(보던 화면을 밀지 않는다)
+        // 늦으면 화면을 먼저 보이고 '조회 중'으로 적는다. 뒤에 온 것은 보던 화면을 밀지 않게 알리기만 한다(state.told)
         if (!S.extras) return state;
         var done = false, clock;
-        return Promise.race([extra.then(function (e) { clearTimeout(clock); if (!done) { done = true; widen(state, e); } else if (cache.p === p) cache = { id: company.id, p: Promise.resolve(widen(state, e)) }; return state; }),
-          new Promise(function (ok) { clock = setTimeout(function () { done = true; ok(state); }, EXTRA_MS); })]);
+        return Promise.race([extra.then(function (e) { clearTimeout(clock); if (!done) { done = true; widen(state, e); } else { arrive(state, e); if (state.told) state.told(); } return state; }),
+          new Promise(function (ok) { clock = setTimeout(function () { done = true; state.missing = [part("foreign", "wait")].concat(state.total ? [] : [part("sites", "wait")]); ok(state); }, EXTRA_MS); })]);
       });
       cache = { id: company.id, p: p };
       p.catch(function () { if (cache.p === p) cache = {}; });
@@ -692,6 +715,7 @@
       }, function (e) { bell = null; throw e; });
     },
     clear: function () { cache = {}; bell = null; },
+    again: function () { cache = {}; },   // 받지 못한 자료가 있을 때 처음부터 다시 받는다
     // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
     byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }

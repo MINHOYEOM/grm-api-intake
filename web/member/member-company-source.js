@@ -118,14 +118,15 @@
       });
     },
     searchForeign: function (q) { return call("foreign_firm_find", { p_query: q, p_limit: 20 }).then(function (r) { return ((r && r.items) || []).map(overseas); }); },
-    // 있으면 보이는 것 {sites, foreign}. 함수가 없거나 실패한 쪽은 null 이고, 그때 화면은 지금 모습 그대로다.
+    // 있으면 보이는 것 {sites, foreign, missed}. null 은 자료가 없는 것이고, 받지 못한 쪽은 missed 에 적는다 — 화면이 '없음'으로 읽히지 않게 가른다.
     extras: function (c) {
-      var skip = function () { return null; };
+      var missed = {}, miss = function (k) { return function () { missed[k] = true; return null; }; };
       var sites = abroad(c.id) ? null : call("member_firm_search", { p_query: c.name, p_limit: 20 }).then(function (r) {
         var row = ((r && r.items) || []).filter(function (x) { return x.entp_key === c.id; })[0];
-        return row && row.permits === false && typeof row.certs === "number" ? call("member_firm_sites", { p_entp_key: c.id }) : null;
-      }).catch(skip);
-      return Promise.all([sites, foreign(c).catch(skip)]).then(function (r) { return { sites: r[0], foreign: r[1] }; });
+        // 찾은 20줄 안에 그 회사가 없으면 제조소가 있는지 알 수 없다 — 없다고 치지 않고 바로 읽는다
+        return !row || row.permits === false && typeof row.certs === "number" ? call("member_firm_sites", { p_entp_key: c.id }) : null;
+      }).catch(miss("sites"));
+      return Promise.all([sites, foreign(c).catch(miss("foreign"))]).then(function (r) { return { sites: r[0], foreign: r[1], missed: missed }; });
     },
     getRegistration: registration,
     // 새 회사를 먼저 담고 앞 회사를 뺀다 — 중간에 끊겨도 등록이 사라지지 않는다.

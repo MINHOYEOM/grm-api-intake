@@ -80,6 +80,7 @@ a.mc-fi[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}
 .mc-warn li,div.mc-warn{display:flex;flex-wrap:wrap;gap:2px 20px}.mc-warn li+li{margin-top:8px}
 .mc-warn b{font-weight:600}.mc-warn span{color:#63584f}
 .mc-warn .mc-lnk{padding:4px 0;margin:-4px 0;min-height:26px}
+@media(max-width:640px){.mc-warn .mc-part{flex-direction:column}.mc-warn .mc-part .mc-lnk{margin:0;align-self:flex-start;height:30px;line-height:22px}.mc-warn .mc-part b{line-height:24px}}
 .mc-sec{margin-top:76px}
 section:empty{display:none}
 /* 시그널 한 줄 */

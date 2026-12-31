@@ -1,37 +1,40 @@
-/* 첫 화면의 회원 기능 배너(partials/member_banner.html) — 로그인한 브라우저에서만 일한다.
-   등록 여부는 마이페이지와 같은 코드(GRM_MEMBER_DATA.registration)로 읽는다. 여기서 따로 판정하지 않는다.
-   새 소식 수는 적지 않는다 — 마지막으로 본 때의 기록이 없어 셀 수 없다. '소식 보기'로만 잇는다.
-   로그인하지 않은 방문자는 회원 파일을 받지 않는다. 브라우저에 두는 것은 카드를 보였는지뿐이고 회사 이름은 두지 않는다. */
+/* 첫 화면의 회원 구역(partials/member_banner.html) — 로그인한 브라우저에서만 일한다.
+   등록한 회사와 보일 줄은 마이페이지와 같은 코드(GRM_MEMBER_DATA)로 읽는다. 품목 목록은 부르지 않는다.
+   보일 것이 없거나 읽지 못하면 구역을 보이지 않는다. 등록하지 않은 것으로도, 해당 없음으로도 말하지 않는다.
+   로그인하지 않은 방문자는 회원 파일을 받지 않는다. 브라우저에 두는 것은 지난번 줄 수뿐이고 회사 이름은 두지 않는다. */
 (function () {
   "use strict";
   var box = document.getElementById("grm-mb"), AUTH = "grm-public-auth-v1", SEEN = "grm-mc-home", started = false, turn = 0;
   if (!box) return;
-  var line = box.querySelector(".mb-line"), name = line.querySelector("b"), go = line.querySelector("a"), ME = go.getAttribute("href");
-
+  var EN = document.documentElement.lang === "en", name = box.querySelector(".mb-h b"), list = box.querySelector(".mb-m ul");
+  function T(k, e) { return EN ? e : k; }
   function store(v) { try { if (v) localStorage.setItem(SEEN, v); else localStorage.removeItem(SEEN); } catch (e) { /* 저장을 막은 브라우저 */ } }
   function signedIn() { try { return !!localStorage.getItem(AUTH); } catch (e) { return false; } }
-  function lined() { return box.classList.contains("is-line"); }
-  function row(text, ko, link, href) {
-    name.textContent = text;
-    if (ko) name.setAttribute("lang", "ko"); else name.removeAttribute("lang");
-    go.textContent = go.getAttribute("data-" + link); go.setAttribute("href", href);
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) { n.textContent = text; if (EN && /[가-힣]/.test(text)) n.setAttribute("lang", "ko"); }
+    return n;
   }
-  // 이미 잡은 자리의 크기는 바꾸지 않는다. 한 줄 자리였으면 다른 상태도 한 줄로 보이고, 카드는 다음 방문부터다.
-  function guest() {
-    store("");
-    if (lined()) { row(name.getAttribute("data-text"), false, "how", go.getAttribute("data-intro")); box.className = "mb is-line"; } else box.className = "mb";
+  function empty() { name.textContent = list.textContent = ""; }
+  function guest() { store(""); empty(); box.className = "mb is-guest"; }
+  function none(keep) { if (!keep) store("0"); empty(); box.className = "mb is-none"; }
+  function left(n) { return n === 0 ? T("오늘", "today") : T(n + "일 남음", n + (n === 1 ? " day left" : " days left")); }
+  function begins(n) { return T(n + "일 후 처분 시작", "In " + n + (n === 1 ? " day" : " days")); }
+  function member(c, rows) {
+    empty();
+    name.textContent = c.name.replace(/\s*(\(주\)|주식회사)\s*/g, " ").trim();
+    if (EN) name.setAttribute("lang", "ko");
+    rows.forEach(function (r) {
+      var li = el("li"), sub = el("div");
+      li.appendChild(el("b", "", T(r.title, r.title_en || r.title)));
+      sub.appendChild(el("span", "", (r.due ? T("기한", "Deadline") : T(r.kind, r.kind_en || r.kind)) + " " + r.date));
+      if (r.days != null) sub.appendChild(el("span", r.due && r.days <= 7 ? "mb-hot" : "", r.due ? left(r.days) : begins(r.days)));
+      else if (T(r.why, r.why_en)) sub.appendChild(el("span", "", T(r.why, r.why_en)));
+      li.appendChild(sub); list.appendChild(li);
+    });
+    store(String(rows.length)); box.className = "mb is-member";
   }
-  function unregistered() {
-    store("card");
-    if (lined()) { row(name.getAttribute("data-text"), false, "add", ME); box.className = "mb is-line"; } else box.className = "mb is-member";
-  }
-  function registered(c) {
-    store("");
-    row(c.name.replace(/\s*(\(주\)|주식회사)\s*/g, " ").trim(), true, "see", ME);
-    box.className = "mb is-line";
-  }
-  // 등록 여부를 읽지 못했으면 등록하지 않은 것으로 말하지 않는다.
-  function unknown() { row("", false, "me", ME); box.className = "mb is-line"; }
 
   function load(files, done, fail) {
     var left = files.length;
@@ -49,18 +52,21 @@
     started = true;
     load((box.getAttribute("data-files") || "").split(" ").filter(Boolean), function () {
       var D = window.GRM_MEMBER_DATA, who;
-      if (!D) { unknown(); return; }
+      if (!D) { none(true); return; }
       D.onSession(function (u) {
-        var id = u ? u.id : null, mine;
+        var id = u ? u.id : null, mine, c;
         if (id === who) return;   // 토큰만 새로 받은 때
         who = id; mine = ++turn;
         if (!u) { guest(); return; }
         D.registration().then(function (r) {
+          c = r && r.company;
+          return c && mine === turn ? D.soon(c) : null;
+        }).then(function (rows) {
           if (mine !== turn) return;
-          if (r && r.company) registered(r.company); else unregistered();
-        }, function () { if (mine === turn) unknown(); });
+          if (!c) guest(); else if (rows.length) member(c, rows); else none();
+        }).catch(function () { if (mine === turn) none(true); });
       });
-    }, unknown);
+    }, function () { none(true); });
   }
   if (signedIn()) start();
   else {

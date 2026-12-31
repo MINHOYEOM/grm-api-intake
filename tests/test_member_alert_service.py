@@ -429,7 +429,7 @@ class MailItems(unittest.TestCase):
         items = ma.mail_items(left, m["signals"])
         self.assertEqual(len(items), 7)
         mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=items, today="2027-06-29")
-        self.assertEqual(mail["subject"], "새 규제 소식 7건: 가상정 0 회수")
+        self.assertEqual(mail["subject"], "신규 규제 정보 7건: 가상정 0 회수")
         for i in range(5):
             self.assertIn(f"가상정 {i} 회수", mail["html"])
         self.assertNotIn("가상정 5 회수", mail["html"])
@@ -437,7 +437,7 @@ class MailItems(unittest.TestCase):
         self.assertIn("회수 · 식약처 · 2027-06-20", mail["text"])
         self.assertEqual(mail["html"].count("href="), 2)        # 마이페이지·끄기 뿐, 주소에 소식을 넣지 않는다
         en = mc.build(ma.tally(left), lang="en", site_base_url="https://x.test", items=items, today="2027-06-29")
-        self.assertEqual(en["subject"], "7 new regulatory updates: Recall of Examplet 0")
+        self.assertEqual(en["subject"], "7 new regulatory items: Recall of Examplet 0")
         self.assertNotRegex(en["html"], "[가-힣]")
         self.assertIn("2 more on My page.", en["html"])
 
@@ -468,13 +468,13 @@ class MailItems(unittest.TestCase):
         self.assertRegex(mail["text"], r"기한 2027-0\d-\d\d, \d일 남음")
         one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
                        items=[{"kind": "new", "title": "가", "title_en": "A", "label": "", "org": "", "date": "", "due": ""}])
-        self.assertEqual(one["subject"], "1 new regulatory update: A")
+        self.assertEqual(one["subject"], "1 new regulatory item: A")
 
     def test_long_title_is_shortened_only_in_the_subject(self):
         t = "가" * 90
         mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test",
                         items=[{"kind": "new", "title": t, "label": "", "org": "", "date": "", "due": ""}])
-        self.assertEqual(mail["subject"], "새 규제 소식 1건: " + "가" * 59 + "…")
+        self.assertEqual(mail["subject"], "신규 규제 정보 1건: " + "가" * 59 + "…")
         self.assertIn(t, mail["html"])
 
     def test_old_function_without_titles_still_sends_counts(self):
@@ -484,7 +484,7 @@ class MailItems(unittest.TestCase):
         left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
         self.assertEqual(ma.mail_items(left, m["signals"]), [])
         mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=[])
-        self.assertEqual(mail["subject"], "새 규제 소식 1건")
+        self.assertEqual(mail["subject"], "신규 규제 정보 1건")
 
     def test_no_new_news_no_mail(self):
         st, ml = FakeStore([member(_sig(0))]), FakeMailer()          # seen 에 든 소식뿐
@@ -523,17 +523,17 @@ class MailItems(unittest.TestCase):
 
 
 class ProductLine(unittest.TestCase):
-    """12-30 소식 줄 제목 아래 '해당 제품: 이름 외 N개' — 정확히 이은 제품이 있을 때만."""
+    """12-30 규제 정보 줄 제목 아래 '해당 제품: 이름 외 N개' — 정확히 이은 제품이 있을 때만."""
 
     def item(self, **kw):
         return dict({"kind": "new", "title": "회수 공고", "label": "회수", "org": "식약처", "date": "2027-06-20", "due": ""}, **kw)
 
     def test_one_name_and_the_rest_as_a_number(self):
         ko = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정 5밀리그램", products=3)])
-        self.assertIn("해당 제품: 예시정 5밀리그램 외 2개", ko["html"])
-        self.assertIn("  해당 제품: 예시정 5밀리그램 외 2개", ko["text"])
+        self.assertIn("해당 품목: 예시정 5밀리그램 외 2개", ko["html"])
+        self.assertIn("  해당 품목: 예시정 5밀리그램 외 2개", ko["text"])
         one = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정", products=1)])
-        self.assertIn("해당 제품: 예시정<", one["html"])
+        self.assertIn("해당 품목: 예시정<", one["html"])
         en = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
                       items=[self.item(title_en="Recall", product="예시정", product_en="Examplet", products=2)])
         self.assertIn("Products: Examplet and 1 more", en["html"])
@@ -543,7 +543,7 @@ class ProductLine(unittest.TestCase):
     def test_no_line_without_a_linked_product(self):
         for kw in ({}, {"product": "", "products": 2}, {"product": "예시정", "products": 0}):
             mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(**kw)])
-            self.assertNotIn("해당 제품", mail["html"] + mail["text"], kw)
+            self.assertNotIn("해당 품목", mail["html"] + mail["text"], kw)
 
     def test_service_passes_the_product_of_the_signal(self):
         m = member(_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), seen=[], signals=[_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), _sig(1)])
@@ -582,8 +582,8 @@ class IngredientRuleProducts(unittest.TestCase):
         st, ml = FakeStore([self.mem(s)]), FakeMailer()
         ma.run(st, ml, send=True, now=NOW)
         self.assertEqual(len(ml.sent), 1)
-        self.assertIn("해당 원료를 쓰는 제품: 가상겔 외 2개", ml.sent[0][1]["html"])
-        self.assertNotIn("해당 제품:", ml.sent[0][1]["html"])
+        self.assertIn("해당 원료 함유 품목: 가상겔 외 2개", ml.sent[0][1]["html"])
+        self.assertNotIn("해당 품목:", ml.sent[0][1]["html"])
         one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
                        items=[{"kind": "new", "title": "x", "title_en": "x", "product": "가상겔", "products": 1, "uses": True}])
         self.assertIn("Uses this ingredient: 가상겔", one["html"])
@@ -592,7 +592,7 @@ class IngredientRuleProducts(unittest.TestCase):
         s = self.sig(match={"actives": ["가상성분"]}, products={"name": "가상정", "n": 1})
         st, ml = FakeStore([self.mem(s)]), FakeMailer()
         ma.run(st, ml, send=True, now=NOW)
-        self.assertIn("해당 제품: 가상정", ml.sent[0][1]["html"])
+        self.assertIn("해당 품목: 가상정", ml.sent[0][1]["html"])
 
     def test_no_product_no_mail(self):
         for m in (self.RULE, {"actives": ["가상성분"]}, {"excipients": ["정제수"]}):
@@ -667,7 +667,7 @@ class EnglishTitle(unittest.TestCase):
 
     def test_kind_is_the_title_and_the_korean_title_follows(self):
         en = self.mail()
-        self.assertEqual(en["subject"], "1 new regulatory update: Small-pack supply")
+        self.assertEqual(en["subject"], "1 new regulatory item: Small-pack supply")
         self.assertRegex(en["html"], r'font-weight:600;margin-top:6px">Small-pack supply</div><div lang="ko"[^>]*>2026년도 소량포장단위 공급 대상 품목 공고</div>')
         self.assertIn("- New · MFDS · 2027-06-20\n  Small-pack supply\n  2026년도 소량포장단위 공급 대상 품목 공고\n", en["text"])
         self.assertEqual(en["html"].count("Small-pack supply"), 2)      # <title> 과 제목 — 꼬리표에 되풀이하지 않는다

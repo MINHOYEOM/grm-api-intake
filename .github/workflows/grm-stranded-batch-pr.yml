@@ -168,10 +168,22 @@ jobs:
               const allRuns = await github.paginate(github.rest.checks.listForRef, {
                 owner, repo, ref: pr.head.sha, per_page: 100,
               });
-              // 같은 이름의 검사가 다시 돌았으면 최신 것(id 최대)만 본다 — automerge_gate.py latest_checks 와 같은 규칙.
+              // 같은 워크플로의 같은 이름 검사가 다시 돌았으면 최신 것(id 최대)만 본다 — automerge_gate.py latest_checks 와
+              // 같은 규칙. 다른 워크플로의 같은 이름(`sql` 등)은 따로 센다. 워크플로를 모르면 check suite 로 가른다.
+              const workflowOf = new Map();
+              try {
+                const wfRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+                  owner, repo, head_sha: pr.head.sha, per_page: 100,
+                });
+                for (const w of wfRuns) workflowOf.set(w.check_suite_id, w.path);
+              } catch (error) {
+                console.log(`#${pr.number} 워크플로 목록을 읽지 못해 check suite 별로 판정한다: ${error.message}`);
+              }
               const latest = new Map();
               for (const c of allRuns) {
-                if (!latest.has(c.name) || c.id > latest.get(c.name).id) latest.set(c.name, c);
+                const suite = c.check_suite && c.check_suite.id;
+                const key = `${workflowOf.get(suite) || `suite ${suite}`}\n${c.name}`;
+                if (!latest.has(key) || c.id > latest.get(key).id) latest.set(key, c);
               }
               const checkRuns = [...latest.values()];
               const failedRuns = checkRuns.filter((c) =>
@@ -200,15 +212,15 @@ jobs:
               const pendingRuns = checkRuns.filter((c) => c.status !== 'completed');
               const notPassed = checkRuns.filter((c) =>
                 c.status === 'completed' && !['success', 'skipped'].includes(c.conclusion));
-              const testRun = latest.get(REQUIRED_CHECK);
+              const testRuns = checkRuns.filter((c) => c.name === REQUIRED_CHECK);
               const holds = [];
               if (pendingRuns.length > 0) holds.push(`검사 진행 중: ${pendingRuns.map((c) => c.name).join(', ')}`);
               if (notPassed.length > 0) {
                 holds.push(`결론이 success 아님: ${notPassed.map((c) => `${c.name}=${c.conclusion}`).join(', ')}`);
               }
-              if (!testRun) {
+              if (testRuns.length === 0) {
                 holds.push(`필수 검사 '${REQUIRED_CHECK}' 가 없음`);
-              } else if (testRun.status === 'completed' && testRun.conclusion === 'skipped') {
+              } else if (testRuns.some((c) => c.status === 'completed' && c.conclusion === 'skipped')) {
                 holds.push(`필수 검사 '${REQUIRED_CHECK}' 가 skipped`);
               }
               if (!mergeableTrue) holds.push('mergeable 미확정');

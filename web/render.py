@@ -185,7 +185,7 @@ import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
-import member_intro  # noqa: E402  [회원 기능 알리기 2026-12-30] 첫 화면 배너·기능 소개 화면의 문구
+import member_intro  # noqa: E402  [회원 기능 알리기 2026-12-30] 첫 화면 배너·푸터 링크의 문구
 import monthly_topics_page  # noqa: E402  [월간 주제 모음 2026-12-11] 영어 전용 월간 주제 모음
 import doc_gist  # noqa: E402  [구글 품질 2단계 2026-11-20] 국문 짧은 문서 첫머리 'GRM 요지'
 
@@ -9090,6 +9090,14 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
 )
 
 
+def company_redirects(me_built: bool) -> "list[tuple[str, str]]":
+    """[2027-01-01] 회사 등록 소개 화면(/company/)은 등록 화면(/me/)으로 합쳤다. 정확 일치만, 슬래시 없는 주소도 따로 적는다.
+
+    회원 기능 스위치와 무관하게 넘긴다(꺼도 /me/ 는 관심 목록으로 남는다). /me/ 가 없는 빌드에는 없는 화면을 가리키지 않게 내지 않는다.
+    """
+    return [(f"{p}/company{tail}", f"{p}/me/") for p in ("", "/en") for tail in ("", "/", "/index.html")] if me_built else []
+
+
 #: [12-16] 정해진 문단(CLAUSE_BOILERPLATE)을 빼자 지적이 남지 않아 페이지가 서지 않는 조항 — 한때 라이브였던
 #: 주소라 404 대신 조항 색인으로 잇는다. **그 조항 페이지가 서지 않을 때만** 규칙을 낸다(clause_retired_redirects)
 #: — 나중에 실제 인용이 쌓여 페이지가 다시 서면 _redirects 가 정적 파일을 가리지 않게.
@@ -9410,8 +9418,6 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         f"- [주간 퀴즈]({base_url}/quiz/): 그 주 규제 소식 기반 학습 퀴즈",
         f"- [소개]({base_url}/about/): 서비스를 만든 이유와 만드는 방식, 연락처",
     ]
-    if member_intro.ROUTE in _ep:
-        lines.append(f"- [회사 등록 기능]({base_url}/company/): 회사를 등록하면 식약처 허가 제품별 회수·처분·기한·원료 규제")
     lines += _llms_english_section(base_url, en_paths or set())
     return "\n".join(lines) + "\n"
 
@@ -9463,8 +9469,6 @@ LLMS_EN_ROWS: tuple[tuple[str, str, str], ...] = (
     ("guide/", "Guide", "How to use the service, and frequently asked questions"),
     ("quiz/", "Weekly quiz", "Learning quiz based on that week's regulatory news"),
     ("about/", "About", "Why the service exists, how it is made, and how to get in touch"),
-    ("company/", "Company registration",
-     "Add a company to list its Korean-licensed products with recalls, actions, inspections, deadlines and ingredient rules"),
     ("privacy/", "Privacy Policy", "What information we collect, why, and how long we keep it"),
     ("terms/", "Terms of Service", "Terms for using the service"),
 )
@@ -10424,7 +10428,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["member_assets"] = [
         (n, hashlib.sha1((MEMBER_DIR / n).read_bytes()).hexdigest()[:8]) for n in member_files]
     env.globals["nav_me_label"] = "마이페이지" if member_files else ""
-    # [회원 기능 알리기 2026-12-30] 배너·소개 화면·푸터 링크가 모두 이 값을 본다 — 꺼진 빌드에는 셋 다 없다.
+    # [회원 기능 알리기 2026-12-30] 배너와 푸터 링크가 모두 이 값을 본다 — 꺼진 빌드에는 둘 다 없다.
     env.globals["member_intro"] = member_intro.view(lang) if member_files else None
     env.globals["member_home_js"] = (member_intro.HOME_JS, hashlib.sha1(
         (MEMBER_DIR / member_intro.HOME_JS).read_bytes()).hexdigest()[:8]) if member_files else None
@@ -10614,8 +10618,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_paths = en_tree_paths(catalogs, guide_en=guide_md_en, quiz_en=quiz_bank,
                              about_en=about_md_en,
                              reactions_enabled=env.globals["reactions_enabled"])
-    if member_files:
-        en_paths.add(member_intro.ROUTE)
     library_updates = load_library_updates(catalogs)
     # [다국어 2026-09-05] 영어 카탈로그·변경 이력 뷰는 **여기서 함께** 만든다. 자료실
     # 허브(트리 끝)뿐 아니라 아카이브·브리프 상세(트리 앞쪽)도 이 값을 쓰기 때문이다 —
@@ -11633,19 +11635,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         )
     if news_data:
         facet_paths.append((news_page.ROUTE, ""))
-
-    # [회원 기능 소개 2026-12-30] /company/ — 회원 기능이 켜진 빌드에서만, 두 언어 모두.
-    for _pg, _em, _lg in ((page, emit, DEFAULT_LANG), (en_page, en_emit, "en")) if member_files else ():
-        _mi = member_intro.view(_lg)
-        _em("company.html", _pg(member_intro.ROUTE),
-            page_title=_mi["page_title"],
-            nav_active="company",
-            description=_mi["description"],
-            json_ld=_pg(member_intro.ROUTE).breadcrumb_json_ld(
-                [((tr if _lg == DEFAULT_LANG else en_tr)("홈"), "/"), (_mi["nav"], "")]),
-        )
-    if member_files:
-        facet_paths.append((member_intro.ROUTE, ""))
 
     # [검색 유입] 문서 단위 페이지 — 실사 보고서 1건 = 1페이지(임계 3 + 소스 소거 면제).
     # 모음 페이지는 축마다 최근 6건만 싣기 때문에 나머지 본문은 여전히 정적으로 존재하지
@@ -13202,6 +13191,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # _redirects — 별칭 병합으로 잃은 옛 업체 페이지 주소(정본이 있는 것만)·없앤 화면의 301.
     _write(out_dir / "_redirects",
            build_redirects_txt(firm_alias_redirects + list(RETIRED_PAGE_REDIRECTS)
+                               + company_redirects("me/index.html" in written)
                                + build_glossary_merge_redirects(
                                    load_glossary_merged(),
                                    {t["id"] for t in (glossary_terms or [])})

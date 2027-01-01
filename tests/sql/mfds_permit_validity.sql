@@ -98,7 +98,7 @@ declare
   arr text := '(select array_agg(s) from big_seqs)';
   now_r text := t.src('public.member_signal_renewals(text[])', 'p_seqs', arr);
   old_r text := replace(replace(now_r, 'from public.mfds_permit_validity v', 'from public.mfds_permit_validity_current() v'),
-                        $q$and v.last_seen_on = (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')$q$, '');
+                        $q$and v.last_seen_on >= (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')$q$, '');
   now_d text := rtrim(btrim(t.src('public.mfds_permit_item_detail(text)', 'p_item_seq', quote_literal('700000300'))), ';');
   t0 timestamptz; ms numeric; n integer;
 begin
@@ -114,4 +114,13 @@ begin
   if ms > 500 then raise exception '실패: 기한 줄 %ms', ms; end if;
 end $$;
 select t.ok(public.mfds_permit_item_detail('700000300') -> 'validity' ->> 'renew_due' is not null, '운영 크기에서 상세의 기한');
+-- 판 도중: 다음 판이 600품목 중 300품목만 넣고 아직 닫지 않았다 — 기한 줄·품목 상세가 그대로
+create temp table mid_before as select oid, obj -> 'match' -> 'seqs' as seqs from public.member_signal_renewals((select array_agg(s) from big_seqs));
+select t.ok(public.mfds_permit_validity_upsert((select jsonb_agg(jsonb_build_object('item_seq', v.item_seq, 'valid_until', v.valid_until, 'renew_due', v.renew_due, 'content_sha', v.content_sha))
+                                                  from public.mfds_permit_validity v where v.item_seq between '700000001' and '700000300'), t.day(2)::date) ->> 'same' = '300', '판 도중 넣기');
+select t.ok((select count(*) from mid_before) > 100
+            and not exists (select oid, seqs from mid_before except select oid, obj -> 'match' -> 'seqs' from public.member_signal_renewals((select array_agg(s) from big_seqs)))
+            and not exists (select oid, obj -> 'match' -> 'seqs' from public.member_signal_renewals((select array_agg(s) from big_seqs)) except select oid, seqs from mid_before)
+            and public.mfds_permit_item_detail('700000100') -> 'validity' is not null and public.mfds_permit_item_detail('700000500') -> 'validity' is not null,
+            '판 도중(일부만 오늘 날짜)에도 줄이 그대로');
 \echo '245 확인 끝'

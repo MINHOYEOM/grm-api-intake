@@ -319,7 +319,7 @@ def _page_body(document_id: str) -> str:
         log("WARN", f"법령정보 공개 화면 읽기 실패 doc={document_id}: {type(e).__name__}")
         return ""
     text = ma.html_text(html)
-    return text if "조회 실패" not in html[:2000] and re.search(r"\[시행\s", text) else ""
+    return text if "조회 실패" not in html and re.search(r"\[시행\s", text) else ""
 
 
 def _to_item(

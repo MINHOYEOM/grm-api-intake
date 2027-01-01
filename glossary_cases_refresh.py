@@ -20,6 +20,8 @@ source 까지 이어붙인 문자열에 매치해, 이 스크립트가 세는 N 
 
 **불가침 계약**:
   · `q`(검색어)는 **절대 바꾸지 않는다** — 사람이 실제 지적 문장을 읽고 판정한 값이다.
+  · `alts`(함께 찾는 표기)도 사람이 정한 값이다. 국문을 다듬으며 괄호 속 영문이 빠진 글을 `q` 하나로는
+    놓치는 용어에만 있다. 그 항목은 `findings_search_ranked(p_alts)` 로 세고, 링크의 `&alt=` 로 같은 검색을 연다.
   · `excluded` 배열도 건드리지 않는다 — 링크를 안 다는 이유가 이미 데이터에 적혀 있다.
   · 기본 경로에서 이 스크립트가 고치는 건 `items[].findings` / `items[].documents` / 최상위 `measured_on`
     뿐이다. 그 외 키(`schema`·`source`·`note`·`curated_on`·`corpus_note`·항목별 `note`)는
@@ -66,6 +68,7 @@ from grm_cli import normalize_supabase_url as _normalize_supabase_url
 SCHEMA_VERSION = "grm-glossary-cases/v1"
 REPORT_SCHEMA_VERSION = "grm-glossary-cases-refresh-report/v1"
 RPC_NAME = "findings_search"
+RANKED_RPC_NAME = "findings_search_ranked"   # alts 가 있는 항목 — 화면(findings.js caseAlts)이 부르는 것과 같은 함수
 
 #: 괄호·슬래시로 시작하는 부수 표기를 떼는 자리 — "Batch (or Lot)"·"Drug Product /
 #: Medicinal Product"·"Quality Unit(s)" 처럼 **표제어에만** 붙는 꼬리다(지적 원문에는
@@ -108,7 +111,7 @@ STOPPED = "stopped_after_failures"
 DEFAULT_LARGE_CHANGE_PCT = 50.0
 DEFAULT_FAIL_ABORT_PCT = 20.0
 
-FetchFn = Callable[[str], "tuple[int | None, int | None, str]"]
+FetchFn = Callable[..., "tuple[int | None, int | None, str]"]   # fetch(q) · alts 가 있는 항목은 fetch(q, alts)
 
 
 # ---------------------------------------------------------------------------
@@ -121,6 +124,7 @@ def _post_findings_search(
     anon_key: str,
     q: str,
     *,
+    alts: "list[str] | None" = None,
     orig_lang: str = "",
     timeout: int = _HTTP_TIMEOUT_SECONDS,
 ) -> tuple[int, Any, str]:
@@ -134,7 +138,7 @@ def _post_findings_search(
     shape 에서 "". 키는 공개값(030 계약)이지만 그래도 에러 문자열에는 절대 넣지 않는다(레포
     관례 — findings_backlog_monitor/findings_translate 와 동형).
     """
-    url = f"{base_url}/rest/v1/rpc/{RPC_NAME}"
+    url = f"{base_url}/rest/v1/rpc/{RANKED_RPC_NAME if alts else RPC_NAME}"
     headers = {
         "apikey": anon_key,
         "Authorization": f"Bearer {anon_key}",
@@ -146,6 +150,8 @@ def _post_findings_search(
     # 세는 방식과 화면 링크(web/render.py case_href 의 `&text=1`)가 같은 모드여야 한다.
     body = {"p_q": q, "p_page": 1, "p_docs_per_page": 1,
             "p_orig_lang": orig_lang, "p_text_only": True}
+    if alts:
+        body["p_alts"] = list(alts)
     for attempt in range(1, _MAX_ATTEMPTS + 1):
         try:
             resp = requests.post(url, headers=headers, json=body, timeout=timeout)
@@ -178,13 +184,13 @@ def gentle(fetch: FetchFn, *, sleep: Callable[[float], None] = time.sleep) -> Fe
     """검색 사이에 쉬고, 잇달아 실패하면 더 부르지 않는 fetch. 부르지 않은 항목은 실패(STOPPED)로 세어 중단 게이트가 본다."""
     state = {"called": False, "bad": 0}
 
-    def call(q: str) -> tuple[int | None, int | None, str]:
+    def call(*args: Any) -> tuple[int | None, int | None, str]:
         if state["bad"] >= _STOP_AFTER_FAILURES:
             return None, None, STOPPED
         if state["called"]:
             sleep(_PAUSE_SECONDS)
         state["called"] = True
-        got = fetch(q)
+        got = fetch(*args)
         state["bad"] = state["bad"] + 1 if got[2] else 0
         return got
     return call
@@ -198,12 +204,12 @@ def _int(value: Any) -> int | None:
 
 
 def fetch_counts(
-    base_url: str, anon_key: str, q: str, *, orig_lang: str = "",
+    base_url: str, anon_key: str, q: str, alts: "list[str] | None" = None, *, orig_lang: str = "",
     timeout: int = _HTTP_TIMEOUT_SECONDS,
 ) -> tuple[int | None, int | None, str]:
     """findings_search(q) 호출 → (findings, documents, error). error 는 정상 시 ""."""
     _status, data, err = _post_findings_search(
-        base_url, anon_key, q, orig_lang=orig_lang, timeout=timeout)
+        base_url, anon_key, q, alts=alts, orig_lang=orig_lang, timeout=timeout)
     if err:
         return None, None, err
     if not isinstance(data, dict):
@@ -385,7 +391,7 @@ def run_refresh(
     for item in items:
         if not isinstance(item, dict) or not str(item.get("q") or "").strip():
             raise ValueError(f"malformed item (missing q): {item!r}")
-        findings, documents, error = fetch(item["q"])
+        findings, documents, error = fetch(item["q"], item["alts"]) if item.get("alts") else fetch(item["q"])
         results.append(
             evaluate_item(item, findings, documents, error, large_change_pct=large_change_pct)
         )
@@ -693,8 +699,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"glossary_cases_refresh: {exc}", file=sys.stderr)
         return 2
 
-    def _fetch(q: str) -> tuple[int | None, int | None, str]:
-        return fetch_counts(base_url, anon_key, q, orig_lang=args.orig_lang, timeout=args.timeout)
+    def _fetch(q: str, alts: "list[str] | None" = None) -> tuple[int | None, int | None, str]:
+        return fetch_counts(base_url, anon_key, q, alts, orig_lang=args.orig_lang, timeout=args.timeout)
 
     try:
         if args.orig_lang == "en":

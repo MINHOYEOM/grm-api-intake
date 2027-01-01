@@ -44,7 +44,7 @@ class _FakeResponse:
 def _outbox_item(i: int, *, finding_text_ko: str | None = None) -> dict:
     return {
         "finding_id": f"f-{i:03d}",
-        "finding_text": f"Observation number {i} was not documented.",
+        "finding_text": f"Observation number {i}: batch record.",
         "finding_text_ko": finding_text_ko or f"관찰사항 {i} 국문 번역.",
         "translation_method": "llm_assisted",
     }
@@ -54,7 +54,7 @@ def _live_text_for(finding_id_param: str) -> str:
     """Reconstruct the outbox finding_text for an "eq.f-00N" finding_id param,
     so a fake GET can return a row that byte-matches the outbox item."""
     i = int(finding_id_param.rsplit("-", 1)[1])
-    return f"Observation number {i} was not documented."
+    return f"Observation number {i}: batch record."
 
 
 def _fake_get_matching(url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
@@ -255,7 +255,7 @@ class MatchedZeroTest(unittest.TestCase):
         but the anomaly guard must still flag >1 matching live rows rather than
         over-write."""
         _write_outbox_file(self._tmp.name, "batch1.json", [_outbox_item(1)])
-        text = "Observation number 1 was not documented."
+        text = "Observation number 1: batch record."
 
         with _patch_get(
             return_value=_FakeResponse(200, [{"finding_text": text}, {"finding_text": text}])
@@ -708,18 +708,18 @@ class SupersededByNewerFileTest(unittest.TestCase):
         self.assertEqual(self.store["f-001"], "새 묶음 국문 1")
 
     def test_same_id_twice_in_one_file_with_different_content_is_error_and_unwritten(self) -> None:
-        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "첫째"), self._item(1, "둘째"), self._item(2, "정상")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "첫째"), self._item(1, "둘째"), self._item(2, "정상 2")])
         report = self._run()
         self.assertEqual(self.store["f-001"], "라이브 국문 1")
-        self.assertEqual(self.store["f-002"], "정상")
+        self.assertEqual(self.store["f-002"], "정상 2")
         self.assertEqual(report["items_errored"], 2)
         self.assertEqual(len(report["errors"]), 2)
         self.assertIn("more than once", report["errors"][0])
 
     def test_same_id_twice_with_identical_content_is_not_a_conflict(self) -> None:
-        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "같은 값"), self._item(1, "같은 값")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "같은 값 1"), self._item(1, "같은 값 1")])
         report = self._run()
-        self.assertEqual(self.store["f-001"], "같은 값")
+        self.assertEqual(self.store["f-001"], "같은 값 1")
         self.assertEqual(report["items_errored"], 0)
         self.assertEqual(report["items_succeeded"], 1)
         self.assertEqual(report["items_unchanged"], 1)
@@ -893,7 +893,7 @@ def _fake_batch_get(already_ko: set[str] | None = None):
         rows = []
         for fid in ids:
             i = int(fid.rsplit("-", 1)[1])
-            row = {"finding_id": fid, "finding_text": f"Observation number {i} was not documented."}
+            row = {"finding_id": fid, "finding_text": f"Observation number {i}: batch record."}
             if fid in already_ko:
                 row.update({"finding_text_ko": f"관찰사항 {i} 국문 번역.", "translation_method": "llm_assisted"})
             rows.append(row)
@@ -932,7 +932,7 @@ class BatchLookupAndBudget1126Test(unittest.TestCase):
 
         def _get(url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
             return _FakeResponse(200, [{"finding_id": "f-001",
-                                        "finding_text": "Observation number 1 was not documented."}])
+                                        "finding_text": "Observation number 1: batch record."}])
         with _patch_get(side_effect=_get), _patch_patch(
             return_value=_FakeResponse(200, [{"finding_id": "f-001"}])) as patch:
             report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY, batch_size=50)

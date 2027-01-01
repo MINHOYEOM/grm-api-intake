@@ -12826,7 +12826,8 @@ class WebGlossaryCaseLinkGuardTest(unittest.TestCase):
             # [#804] &text=1 — findings_search RPC 를 p_text_only=true 로 호출하게 한다.
             # 이 접미가 없으면 카드에 적힌 N(본문 일치 기준)과 눌렀을 때 나오는 결과(전체
             # 검색 기준)가 다시 어긋난다.
-            expected_href = f"findings/index.html?q={_expected_quote(it['q'], safe='')}&text=1"
+            expected_href = (f"findings/index.html?q={_expected_quote(it['q'], safe='')}&text=1"
+                             + "".join(f"&alt={_expected_quote(a, safe='')}" for a in it.get("alts", [])))
             self.assertTrue(
                 t["case_href"].startswith("findings/index.html?q="),
                 f"{tid} case_href 가 'findings/index.html?q=' 로 시작하지 않음: {t['case_href']!r}")

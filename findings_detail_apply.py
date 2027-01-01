@@ -33,6 +33,7 @@ from typing import Any, Callable
 
 from findings_translate_apply_service import _send_findings_request
 from grm_cli import normalize_supabase_url as _normalize_base_url
+import ko_source_check
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
 DEFAULT_OUTBOX_DIR = "translations/detail_outbox"
@@ -109,7 +110,7 @@ def _recheck_after_timeout(base: str, key: str, item: dict[str, Any], before: di
 
 def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _send_findings_request
                ) -> tuple[str, str]:
-    """(outcome, detail) — outcome ∈ succeeded·matched_zero·unchanged·ko_changed·errored."""
+    """(outcome, detail) — outcome ∈ succeeded·matched_zero·unchanged·ko_changed·ko_held·errored."""
     fid = str(item["finding_id"])
     _s, rows, err = send("get", base, key, params={"finding_id": f"eq.{fid}", "select": GET_SELECT})
     if err:
@@ -129,6 +130,11 @@ def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _sen
         if live_md5 != item["expected_detail_ko_md5"]:
             return "ko_changed", (f"{fid}: live detail_text_ko changed since the batch was prepared "
                                   f"(expected md5 {item['expected_detail_ko_md5']}, live {live_md5}) — not written")
+    # [원문 대조 · 2027-01-01] 용어·부정문·괄호 영어. 숫자는 판독본에 양식 번호가 섞여 findings_detail_qa 가 따로 본다.
+    found = ko_source_check.held(body["detail_text"], body["detail_text_ko"], numbers=False,
+                                 live_ko=str(live[0].get("detail_text_ko") or ""), ok=item.get(ko_source_check.OK_KEY))
+    if found:
+        return "ko_held", f"{fid}: {ko_source_check.HELD_REASON} {ko_source_check.reason_text(found)} — not written"
     _s, prows, perr = send("patch", base, key, params={"finding_id": f"eq.{fid}"}, json_body=body)
     if perr in TIMEOUT_ERRORS:
         saved, why = _recheck_after_timeout(base, key, item, live[0], body, send=send)
@@ -152,7 +158,7 @@ def run(paths: list[Path], base: str, key: str, *, dry_run: bool = False,
     items, errors = load_items(paths)
     report: dict[str, Any] = {"mode": "dry_run" if dry_run else "apply", "files": [p.name for p in paths],
                               "items_total": len(items), "invalid": 0, "succeeded": 0,
-                              "matched_zero": 0, "unchanged": 0, "ko_changed": 0, "errored": 0, "errors": errors}
+                              "matched_zero": 0, "unchanged": 0, "ko_changed": 0, "ko_held": 0, "errored": 0, "errors": errors}
     for item in items:
         why = validate_item(item)
         if why:
@@ -198,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     print(payload)
     if args.output:
         Path(args.output).write_text(payload + "\n", encoding="utf-8")
-    return 1 if (report["errored"] or report["invalid"] or report["ko_changed"]) else 0
+    return 1 if (report["errored"] or report["invalid"] or report["ko_changed"] or report.get("ko_held")) else 0
 
 
 if __name__ == "__main__":

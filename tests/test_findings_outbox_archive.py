@@ -31,6 +31,15 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(v, {"a.json": "keep:requested", "b.json": "keep:no_main_commit", "c.json": "keep:no_main_commit"})
 
 
+class PinnedTest(unittest.TestCase):
+    def test_files_the_tests_depend_on_stay_in_outbox(self):
+        files = {n: "m1" for n in oa.PINNED}
+        v = oa.decide(files, ["m1"], lambda c: True, set())
+        self.assertEqual(set(v.values()), {"keep:pinned_by_tests"})
+        for name in oa.PINNED:  # 이름이 틀리면 지키는 것이 없어진다
+            self.assertTrue((ROOT / "translations" / "outbox" / name).exists(), name)
+
+
 class FirstParentTest(unittest.TestCase):
     """머지로 들어온 파일의 '추가 커밋'은 머지 커밋이어야 한다 — 반영 체크는 거기에만 붙는다(11-14 정지 원인)."""
 

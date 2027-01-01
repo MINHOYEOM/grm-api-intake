@@ -43,7 +43,10 @@ PROXY_ENV = "MFDS_HTTP_PROXY"
 # 옛 이름(`_proxies_for`)도 유효한 배선이다. [2026-09-14] `kr_egress_get` 은 proxies_for 를
 # 안에서 부르고 홉 실패 시 직결로 폴백하는 상위 헬퍼라 역시 유효한 배선이다
 # (probe_mfds_egress 가 그리로 옮겨 갔다).
-PROXY_HELPER_RE = re.compile(r"\b(?:_?proxies_for|kr_egress_get)\s*\(")
+PROXY_HELPER_RE = re.compile(r"\b(?:_?proxies_for|kr_egress_get|kr_egress_request)\s*\(")
+# [2027-01] 서울 중계 통로 — 프록시를 넘기는 자리에는 이 셋도 같이 있어야 한다.
+RELAY_ENVS = ("GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}", "GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}",
+              "GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}")
 
 # grm_common 은 호스트 집합·프록시 헬퍼의 **정의처**다. seed 에 넣으면 이걸 import 하는
 # 모듈 전부가 전이로 걸려 집합이 저장소 전체가 되고, 그러면 아무것도 못 걸러낸다.
@@ -184,6 +187,19 @@ class MfdsEgressWiringTest(unittest.TestCase):
             offenders, [],
             f"MFDS 경로를 실행하면서 {PROXY_ENV} 를 넘기지 않는 워크플로가 있다 — "
             f"해외 러너에서 mfds.go.kr 은 connect timeout 난다: {offenders}")
+
+    def test_every_proxy_env_carries_the_relay_env(self) -> None:
+        """프록시 값을 넘기는 env 마다 중계 값도 넘긴다 — 프록시가 없어진 뒤 한 곳만 남는 일을 막는다."""
+        offenders, checked = [], 0
+        for path in _workflow_files():
+            with open(path, encoding="utf-8") as fh:
+                body = fh.read()
+            proxies = len(re.findall(rf"(?m)^ +{PROXY_ENV}: ", body))
+            checked += proxies
+            offenders += [f"{os.path.basename(path)}: {line.split(':')[0]}" for line in RELAY_ENVS
+                          if body.count(line) != proxies]
+        self.assertGreaterEqual(checked, 20)
+        self.assertEqual(offenders, [])
 
     def test_modules_holding_requests_directly_route_through_the_helper(self) -> None:
         """②층 — `requests` 를 직접 잡는 MFDS 경로 모듈은 `proxies_for` 를 거쳐야 한다.

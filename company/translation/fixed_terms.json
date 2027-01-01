@@ -1,0 +1,34 @@
+{
+ "schema": "grm-fixed-terms/v1",
+ "note": "PLAYBOOK.md 2절 '확정 용어'의 기계가 읽는 표. playbook 은 2절의 글 그대로(시험이 짝을 지킨다). en 이 원문에 있고 ko_bad 가 국문에 있거나 ko_need 가 없으면 걸린다. en_ok 가 원문에 있으면 보지 않는다. hold 가 false 면 표시만 한다. words 는 2절에 없는 낱말로 늘 표시만 한다.",
+ "terms": [
+  {"id": "component", "playbook": "component 원료", "en": "\\b(?:drug product |incoming |each )components?\\b|\\bcomponents?, (?:drug product )?containers", "ko_bad": "구성 ?성분|구성 ?요소", "hold": true},
+  {"id": "raw_material", "playbook": "raw material 은 FDA 원자재, 캐나다 원료", "en": "\\braw materials?\\b", "ko_need": "원자재|원료", "hold": true},
+  {"id": "equipment", "playbook": "equipment 설비(시험실 분석용은 기기)", "en": "\\bequipment\\b", "ko_bad": "(?<!보호)(?<!보호 )(?<!보호구·)장비", "hold": true},
+  {"id": "sample", "playbook": "sample 검체", "en": "\\bsamples?\\b", "ko_bad": "시료(?!채취)|샘플(?!링)", "hold": true},
+  {"id": "sampling", "playbook": "sampling 검체 채취", "en": "\\bsampling\\b", "ko_bad": "시료 ?채취|샘플링", "hold": true},
+  {"id": "identity", "playbook": "identity(품질 특성) 동일성", "en": "\\bidentity,? (?:strength|purity|quality)|\\b(?:safety|drug'?s?|product'?s?|claimed|their|its) identity,", "ko_bad": "확인(?:\\(identity\\))?(?:,|·| 및) ?(?:함량|역가|강도|순도|품질)|확인시험, ?(?:함량|역가|강도|순도)(?! ?시험)|정체성", "hold": true},
+  {"id": "labeling", "playbook": "labeling(자재) 표시자재", "en": "\\blabeling (?:materials?|issued|reconciliation|control)|packaging and labeling materials?", "ko_bad": "라벨링 (?:자재|물질|재료)|표시 ?재료", "hold": true},
+  {"id": "in_process", "playbook": "in-process material 공정 중 물질", "en": "\\bin-?process materials?\\b", "ko_bad": "공정 ?중간 ?물질|중간 ?공정 ?물질|공정 내 물질", "hold": true},
+  {"id": "laboratory_controls", "playbook": "laboratory controls 시험실 관리", "en": "\\blaboratory controls?\\b", "ko_bad": "실험실 (?:관리|통제)|시험실 통제", "hold": true},
+  {"id": "test_procedures", "playbook": "test procedures 시험 절차", "en": "\\btest procedures\\b", "ko_need": "시험 ?절차|시험 ?방법", "hold": true},
+  {"id": "written_procedures", "playbook": "written procedures 서면 절차", "en": "\\bwritten procedures?\\b", "ko_bad": "문서화(?:된|한)? 절차|문서 절차|성문 ?절차", "en_ok": "\\bdocument(?:ed|ing|ation) (?:of )?(?:the )?(?:[a-z]+ )?(?:procedure|process)", "hold": true},
+  {"id": "ensure", "playbook": "assure/ensure 보장(보증 아님, 품질보증은 그대로)", "en": "\\b(?:assur|ensur)(?:e|es|ed|ing)\\b", "ko_bad": "(?<!품질)(?<!품질 )(?<!무균성 )(?<!무균 )(?<!무균성을 )(?<!멸균 )보증(?=하|되|한|할|을 |이 )", "en_ok": "\\b(?:guarant|warrant|assurance)", "hold": true},
+  {"id": "corrective_action", "playbook": "corrective action 시정조치", "en": "\\bcorrective actions?\\b(?! and preventi)", "ko_need": "시정|개선 ?조치|CAPA", "hold": true},
+  {"id": "capa", "playbook": "CAPA 시정 및 예방조치(CAPA)", "en": "\\bcorrective actions? and preventi(?:ve|on) actions?\\b", "ko_need": "시정.{0,8}예방 ?조치|CAPA", "hold": true},
+  {"id": "objectionable", "playbook": "objectionable microorganisms 유해 미생물", "en": "\\bobjectionable (?:micro-?)?(?:organisms?|bes?)\\b", "ko_need": "유해 ?(?:한 ?)?(?:미생물|균)", "hold": true},
+  {"id": "api", "playbook": "API 원료의약품(API)", "en": "\\bAPIs?\\b", "ko_bad": "(?<![A-Za-z(/\\-])(?<![A-Za-z] )APIs?(?![A-Za-z)/\\-])(?! [A-Za-z])", "hold": true},
+  {"id": "expiration_date", "playbook": "expiration date 유효기간", "en": "\\b(?:expiration|expiry) dat(?:e|es|ing)\\b", "ko_bad": "유효 ?기한|만료일|유통 ?기한", "hold": true},
+  {"id": "critical_area", "playbook": "critical area 중요 구역", "en": "\\bcritical (?:areas?|zones?)\\b", "ko_need": "중요 ?(?:한 ?)?(?:구역|영역|공간)|핵심 ?구역", "hold": true},
+  {"id": "investigator", "playbook": "FDA investigator 실사관(조사관 아님)", "en": "\\binvestigators?\\b", "ko_bad": "조사관", "hold": true},
+  {"id": "inspection", "playbook": "inspection 실사", "en": "\\b(?:FDA|our|this|the|current|previous|during an?) inspection\\b", "ko_need": "실사|검사|점검", "hold": true},
+  {"id": "response", "playbook": "response 회신(답변 아님)", "en": "\\b(?:your|written|firm'?s) responses?\\b", "ko_bad": "답변", "en_ok": "\\b(?:answer|repl(?:y|ied|ies))", "hold": true},
+  {"id": "validation", "playbook": "validation 밸리데이션", "en": "\\b(?:process|method|cleaning) validation\\b", "ko_need": "밸리데이션", "hold": true},
+  {"id": "in_response_provide", "playbook": "In response to this letter, provide → 다음을 제출하라", "en": "\\bIn response to this letter,? (?:please )?provide\\b", "ko_need": "제출|제공|제시", "hold": true}
+ ],
+ "words": [
+  {"id": "grade", "en": "\\bGrade [A-D]\\b", "ko_bad": "[Gg]rade [A-D]\\b"},
+  {"id": "cleaning_place", "en": "\\bclean(?:ing|ed)\\b", "ko_bad": "(?:바닥|벽|천장)[을를의과와 ]{1,2}[^.]{0,8}세척"}
+ ],
+ "paren_english": ["identity", "strength", "quality", "purity", "potency", "batch", "batches", "component", "components", "deviation", "deviations", "discrepancy", "discrepancies", "unexplained discrepancy", "qualification", "validation", "process validation", "cleaning validation", "aseptic processing", "aseptic", "sterile", "sterility", "label", "labeling", "sampling", "sample", "samples", "investigation", "release", "complaint", "complaints", "specification", "specifications", "equipment", "expiration date", "environmental monitoring", "laboratory controls", "laboratory testing", "quality control unit", "quality unit", "written procedures", "acceptance criteria", "inspection", "response", "raw material", "raw materials", "contamination", "cleaning", "corrective action", "misbranding", "stability", "training", "visual inspection"]
+}

@@ -1,15 +1,20 @@
 """[적체 예방 2026-11-26] findings_translate_pick — 긴 행이 매일 밀려 영원히 안 뽑히는 일(11-25·26 미번역 319)을 막는다."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import os
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import findings_translate  # noqa: E402
 import findings_translate_pick as tp  # noqa: E402
 
 
@@ -96,6 +101,18 @@ class DailyInstructionTest(unittest.TestCase):
         self.assertIn("backlog_alert", text)
         self.assertIsNone(re.search(r"최신순 최대 100건을 골라", text), "옛 고르기 규칙이 남아 있다")
         self.assertIsNone(re.search(r"건수를 줄인다", text), "번역 세션이 긴 행을 건너뛰게 하는 문구가 남아 있다")
+
+
+class SchemaCarryTest(unittest.TestCase):
+    def test_pick_file_keeps_the_plan_schema_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            plan, out = Path(d, "plan.json"), Path(d, "pick.json")
+            plan.write_text(json.dumps({"schema_version": findings_translate.TRANSLATION_PLAN_SCHEMA_VERSION,
+                                        "items": [item("a", "2026-11-01", 10)]}), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tp.main([str(plan), "--output", str(out), "--held-list", str(Path(d, "none.json"))]), 0)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["schema_version"],
+                             findings_translate.TRANSLATION_PLAN_SCHEMA_VERSION)
 
 
 if __name__ == "__main__":

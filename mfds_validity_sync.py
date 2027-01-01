@@ -694,8 +694,9 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
                 if saved["n_failed"]:
                     out["error"] = f"저장 실패 {saved['n_failed']}줄"
                     return 2, out
+                # 255: 받은 품목코드를 함께 보낸다 — 그 밖의 줄만 빠진 것으로 적는다(같은 줄은 다시 쓰지 않는다)
                 out["finish"] = store.rpc("mfds_permit_validity_finish", {"p_today": today.isoformat(), "p_total": got["total"],
-                                                                         "p_distinct": len(vals)})
+                                                                         "p_distinct": len(vals), "p_seqs": sorted(r["item_seq"] for r in vals)})
             except Exception as e:  # noqa: BLE001
                 out["error"] = f"저장 실패: {mask_service_key(str(e))[:200]}"
                 return 2, out

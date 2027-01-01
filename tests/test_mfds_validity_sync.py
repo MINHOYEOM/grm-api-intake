@@ -191,7 +191,7 @@ class Run(unittest.TestCase):
                                 store=store, mode="full", apply=True)
         self.assertEqual(code, 0, out)
         self.assertEqual([c[0] for c in store.calls], ["mfds_permit_validity_upsert", "mfds_permit_validity_finish"])
-        self.assertEqual(store.calls[1][1], {"p_today": "2026-12-31", "p_total": 3, "p_distinct": 3})
+        self.assertEqual(store.calls[1][1], {"p_today": "2026-12-31", "p_total": 3, "p_distinct": 3, "p_seqs": ["200000001", "200000002", "200000003"]})
         self.assertEqual(out["rows"]["renew_due_text_only"], 1)
         self.assertEqual(out["rows"]["renew_due_past"], 1)
         self.assertNotIn("1234567890", json.dumps(store.calls, ensure_ascii=False))
@@ -383,6 +383,13 @@ class Contract(unittest.TestCase):
             self.assertIn(f"grant execute on function public.mfds_permit_validity_upsert(jsonb, date), public.mfds_permit_validity_finish(date, integer, integer) to service_role", self.SQL)
         for col in ("item_seq", "valid_until", "valid_until_raw", "renew_due", "renew_due_raw", "content_sha"):
             self.assertIn(col + " ", self.SQL)
+
+    def test_255_finish_takes_item_seqs(self):
+        sql = (ROOT / "web/migrations/255_mfds_permit_validity_no_rewrite.sql").read_text(encoding="utf-8")
+        self.assertIn("function public.mfds_permit_validity_finish(p_today date, p_total integer, p_distinct integer, p_seqs text[])", sql)
+        self.assertIn("drop function if exists public.mfds_permit_validity_finish(date, integer, integer);", sql)
+        self.assertIn("where v.content_sha <> excluded.content_sha or v.gone_on is not null;", sql)   # 같은 줄은 쓰지 않는다
+        self.assertIn('"p_seqs": sorted(r["item_seq"] for r in vals)', (ROOT / "mfds_validity_sync.py").read_text(encoding="utf-8"))
 
     def test_no_guessing_from_permit_date(self):
         code = re.sub(r"--[^\n]*", "", self.SQL)

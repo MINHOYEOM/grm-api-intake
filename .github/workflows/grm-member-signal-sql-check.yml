@@ -55,6 +55,9 @@ on:
       - 'web/migrations/245_mfds_permit_validity.sql'
       - 'web/migrations/rollback/245_mfds_permit_validity_down.sql'
       - 'tests/sql/mfds_permit_validity.sql'
+      - 'web/migrations/255_mfds_permit_validity_no_rewrite.sql'
+      - 'web/migrations/rollback/255_mfds_permit_validity_no_rewrite_down.sql'
+      - 'tests/sql/mfds_permit_validity_255.sql'
       - 'web/migrations/247_member_firm_makers.sql'
       - 'web/migrations/rollback/247_member_firm_makers_down.sql'
       - 'tests/sql/member_firm_makers.sql'
@@ -137,7 +140,7 @@ jobs:
           test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247|248) .* 적용 대기$' /tmp/order_pre245.txt)" = 3 && test "$(wc -l < /tmp/order_pre245.txt)" = 14
           # 245 품목허가 유효기간·갱신 신청 기한 — 244 까지 시험한 자리에 얹는다
           sudo -u postgres createdb member_validity_test
-          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity.sql
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity_255.sql   # 245 시험을 먼저 돌리고 255 를 얹는다
           # 247 허가 제품이 없는 제조사 — 245·230 위에 얹는다. 재적용 순서 확인도 이 DB 에서 한다
           sudo -u postgres createdb member_makers_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_makers_test -f tests/sql/member_firm_makers.sql

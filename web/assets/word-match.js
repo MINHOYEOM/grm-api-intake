@@ -116,6 +116,7 @@ window.GRM_WORDS = (function () {
           if (m && has(d, m[1].replace(/\./g, "-"))) best = m[1];
         }
       });
+      if (!best && d.w && d.w.split(" | ").some(function (a) { return norm(a) === nq; })) best = "=";   // 'TRS 1044' → 그 부속서 모두
       if (best === "=") add(d, "", "", 98);
       else if (best) add(d, best.replace(/\./g, "-"), best, 99);
     });

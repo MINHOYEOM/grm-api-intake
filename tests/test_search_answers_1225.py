@@ -229,6 +229,36 @@ class LookupColumns(unittest.TestCase):
         names = [n for d in lk["docs"] for n in set(d["m"].split(" | ")) - {d["t"].lower()}]   # 제목은 겹칠 수 있다(ICH Q10 · EU 1장)
         self.assertEqual(len(names), len(set(names)), "두 문서가 같은 이름을 쓴다")
 
+    LIBRARY = [("WHO", "TRS 1044 Annex 2"), ("WHO", "TRS 1044 Annex 10"), ("WHO", "TRS 1044 Annex 3"), ("WHO", "TRS 1010 Annex 1"), ("WHO", "Handbook"),
+               ("PICS", "PE 009-17 (Part II)"), ("PICS", "PE 009-18 (Part I)"), ("PICS", "PE 009-18 (Part II)"), ("PICS", "PE 009-18 (Annexes)"),
+               ("PICS", "PI 041-1"), ("PICS", "PI 006-3"), ("PICS", "PI 006-4")]
+
+    def test_library_rows_are_real(self):
+        """WHO·PIC/S 문서는 자료실의 실제 줄로 간다. 싣는 것은 번호·제목·주소뿐이다."""
+        import render
+        rows = {f"library/{s}/#lib-{i['id']}" for s in ("who", "pics")
+                for i in json.loads((ROOT / f"web/data/library/{s}.json").read_text(encoding="utf-8"))["items"]}
+        docs = render.lookup_library_docs(render.load_library())
+        self.assertLessEqual({d["p"] for d in docs}, rows)
+        self.assertGreater(len(docs), len(rows) * 0.9)   # 번호 꼴이 바뀌어 통째로 빠지는 것을 잡는다
+        self.assertEqual(set().union(*docs), {"p", "n", "t", "m", "c", "w"})
+
+    @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+    def test_numbers_find_the_library_document(self):
+        import render
+        cats = [{"slug": s, "items_by_id": {c: {"id": c, "code": c, "title": "t " + c, "title_en": "t " + c}
+                                            for k, c in self.LIBRARY if k == s.upper()}} for s in ("who", "pics", "ich")]
+        lk = render.build_lookup_index(None, [], [], [], "ko", library=cats)
+        trs = [f"WHO TRS 1044 Annex {n}" for n in (2, 3, 10)]
+        guide = ["PIC/S PE 009-18 (Part I)", "PIC/S PE 009-18 (Part II)"]
+        want = {"trs 1044 annex 2": trs[:1], "WHO TRS No. 1044, Annex 2": trs[:1], "trs 1044": trs, "trs 9999 annex 2": [], "annex 2": [], "pic/s": [],
+                "pic/s gmp guide part 2": guide[1:], "PE 009-18 part II": guide[1:], "PE 009-17 part 2": ["PIC/S PE 009-17 (Part II)"], "pic/s gmp guide": guide,
+                "PIC/S PI 041": ["PIC/S PI 041-1"], "pi 041-1": ["PIC/S PI 041-1"], "PI 006": ["PIC/S PI 006-4"], "PI 006-3": ["PIC/S PI 006-3"]}
+        code = LOAD + ("const lk=W.open(" + json.dumps(lk) + ",null,null).lk;process.stdout.write(JSON.stringify("
+                       + json.dumps(list(want)) + ".map(q=>W.read(lk,q).ranked.map(e=>e.item.n))))")
+        out = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
+        self.assertEqual(dict(zip(want, out)), want)
+
 
 if __name__ == "__main__":
     unittest.main()

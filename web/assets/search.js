@@ -204,12 +204,13 @@
   }
   var KIND_LABEL = { term: _t("용어"), firm: _t("업체"), clause: _t("조항"),
     doc: _t("조항 원문"), agency: _t("기관") };
+  function kindLabel(e) { return e.kind === "doc" && /^library\//.test(e.item.p) ? _t("가이던스") : KIND_LABEL[e.kind]; }
 
   function renderBest(e) {
     bestEl.textContent = "";
     if (!e) { bestEl.hidden = true; return; }
     var it = e.item;
-    bestEl.appendChild(el("span", "sr-kind", KIND_LABEL[e.kind]));
+    bestEl.appendChild(el("span", "sr-kind", kindLabel(e)));
     var a = el("a", "sr-best-t", it.n);
     a.href = entityHref(e);
     if (e.kind === "term" && it.s) a.appendChild(el("span", "", it.s));
@@ -246,7 +247,7 @@
       if (++shown > 10) return;
       var a = el("a", "", e.item.n);
       a.href = href;
-      a.appendChild(el("small", "", KIND_LABEL[e.kind]));
+      a.appendChild(el("small", "", kindLabel(e)));
       pillsEl.appendChild(a);
     });
     moreEl.hidden = !pillsEl.childNodes.length;

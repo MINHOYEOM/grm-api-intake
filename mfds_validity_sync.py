@@ -316,15 +316,34 @@ def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) ->
         return res
     text = resp.text or ""
     res["http"] = resp.status_code
-    why = auth_reason(text)
-    res["codes"] = sorted(set(_CODE_WORD.findall(text)) - _NOT_CODES)   # 오류 코드 낱말만(값 아님)
-    if why or resp.status_code in (401, 403):
-        res["error"] = why or f"HTTP {resp.status_code}"
-        res["auth"] = True
+
+    def codes(t: str) -> list[str]:
+        return sorted(set(_CODE_WORD.findall(t)) - _NOT_CODES)   # 오류 코드 낱말만
+
+    def refused(t: str) -> dict[str, Any]:
+        """오류 응답(HTTP 오류·header 없는 포털 오류 XML·읽지 못한 글): 이때만 본문 글자에서 코드·까닭을 찾는다."""
+        res["codes"] = codes(t)
+        why = auth_reason(t)
+        res["error"] = why or (f"HTTP {resp.status_code}" if resp.status_code >= 400 else res.get("error") or "응답을 읽지 못했다")
+        if why or resp.status_code in (401, 403):
+            res["auth"] = True
         return res
+
+    if resp.status_code >= 400:
+        return refused(text)
     try:
         data = _xml_to_dict(text) if text.lstrip().startswith("<") else resp.json()
         res["format"] = "xml" if text.lstrip().startswith("<") else "json"
+        root = data.get("response") if isinstance(data, dict) and isinstance(data.get("response"), dict) else data
+        header = root.get("header") if isinstance(root, dict) and isinstance(root.get("header"), dict) else None
+    except Exception as e:  # noqa: BLE001
+        res["error"] = hide(type(e).__name__ + ": " + str(e), key)[:160]
+        return refused(text)
+    if not header or str(header.get("resultCode") if header.get("resultCode") is not None else "").strip() == "":
+        return refused(text)                                          # 포털 오류(cmmMsgHeader) 꼴 — resultCode 가 없다
+    # 정상 꼴 응답: 코드·까닭은 header 의 resultCode·resultMsg 에서만(제품 글에 든 영문 낱말이 걸리지 않게)
+    res["codes"] = codes(f"{header.get('resultCode') or ''} {header.get('resultMsg') or ''}")
+    try:
         rows, total = parse_response(data)
     except AuthError as e:
         res["error"], res["auth"] = str(e), True
@@ -351,9 +370,14 @@ class Survey:
         self.years: dict[str, Counter[str]] = defaultdict(Counter)
         self.dropped: Counter[str] = Counter()
         self.seqs: set[str] = set()
+        self.page = 0
+        self.seq_shas: dict[str, set[str]] = defaultdict(set)      # 품목코드 → 줄 지문(앞 16자)
+        self.seq_rows: Counter[str] = Counter()
+        self.seq_pages: dict[str, set[int]] = defaultdict(set)
         self.mapped: list[tuple[str, str | None, str | None, bool, bool]] = []   # (코드, 만료일, 신청 기한, 만료 글자 있음, 기한 글자 있음)
 
     def add(self, items: list[dict[str, Any]]) -> None:
+        self.page += 1
         for it in items:
             self.rows += 1
             for k, v in it.items():
@@ -374,6 +398,10 @@ class Survey:
             seq = _text(it.get(seq_key))
             if seq and re.fullmatch(r"\d{6,12}", seq):
                 self.seqs.add(seq)
+                self.seq_rows[seq] += 1
+                self.seq_pages[seq].add(self.page)
+                self.seq_shas[seq].add(hashlib.sha256(json.dumps({k: x for k, x in it.items() if k not in NEVER_READ}, ensure_ascii=False,
+                                                                 sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16])
 
     def measure(self, permits: dict[str, tuple[bool, str]], today: date) -> dict[str, Any]:
         """정상 품목만. 회사 = 허가 자료의 업체 키. 숫자만."""
@@ -414,13 +442,22 @@ class Survey:
                                             "negative": sum(1 for g in gaps if g < 0)} if gaps else {"n": 0})
         return out
 
+    def dups(self) -> dict[str, int]:
+        """번호 중복(숫자만): 줄이 둘 이상인 번호, 남는 줄, 그 가운데 줄이 모두 같은 번호·다른 줄이 섞인 번호, 쪽을 건너간 번호."""
+        d = [s for s, n in self.seq_rows.items() if n > 1]
+        return {"item_seq": len(d), "extra_rows": sum(self.seq_rows[s] - 1 for s in d),
+                "same_rows": sum(1 for s in d if len(self.seq_shas[s]) == 1),
+                "different_rows": sum(1 for s in d if len(self.seq_shas[s]) > 1),
+                "across_pages": sum(1 for s in d if len(self.seq_pages[s]) > 1)}
+
     def report(self, permits: dict[str, Any] | None, today: date | None = None) -> dict[str, Any]:
         keys = {k: {"filled": self.filled[k], "fill_rate": round(self.filled[k] / self.rows, 4) if self.rows else 0,
                     "shape": dict(self.shapes[k]), **({"years": dict(sorted(self.years[k].items()))} if self.years[k] else {})}
                 for k in sorted(self.shapes)}
         out: dict[str, Any] = {"rows": self.rows, "keys": keys, "dropped_keys": sorted(self.dropped),
                                "fields": dict(FIELDS), "fields_missing": missing_fields(),
-                               "distinct_item_seq": len(self.seqs), "item_seq_key": FIELDS["item_seq"] or "ITEM_SEQ"}
+                               "distinct_item_seq": len(self.seqs), "item_seq_key": FIELDS["item_seq"] or "ITEM_SEQ",
+                               "dup": self.dups()}
         if permits is not None:
             act = {s for s, v in permits.items() if (v[0] if isinstance(v, tuple) else v)}
             out["permits"] = {"permit_items": len(permits), "in_permits": sum(1 for s in self.seqs if s in permits),
@@ -508,6 +545,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
     today = today or kst_today()
     survey = Survey()
     rows: dict[str, dict[str, Any]] = {}
+    shas: dict[str, set[str]] = defaultdict(set)      # 품목코드 → 저장 지문(content_sha)
     no_seq = 0
 
     def on_page(items: list[dict[str, Any]]) -> None:
@@ -519,6 +557,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
                 if r is None:
                     no_seq += 1
                 else:
+                    shas[r["item_seq"]].add(r["content_sha"])
                     # 한 품목에 줄이 여럿이면(갱신 뒤 새 줄) 신청 기한·만료일이 늦은 줄을 쓴다
                     old = rows.get(r["item_seq"])
                     if old is None or (r["renew_due"] or "", r["valid_until"] or "") > (old["renew_due"] or "", old["valid_until"] or ""):
@@ -545,10 +584,15 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
                        "renew_due_date": sum(1 for r in vals if r["renew_due"]),
                        "renew_due_text_only": sum(1 for r in vals if r["renew_due_raw"] and not r["renew_due"]),
                        "renew_due_past": sum(1 for r in vals if r["renew_due"] and r["renew_due"] < today.isoformat()),
-                       "renew_after_valid": sum(1 for r in vals if r["renew_due"] and r["valid_until"] and r["renew_due"] > r["valid_until"])}
+                       "renew_after_valid": sum(1 for r in vals if r["renew_due"] and r["valid_until"] and r["renew_due"] > r["valid_until"]),
+                       "conflicting_item_seq": sum(1 for x in shas.values() if len(x) > 1)}
         if args.apply:
             if args.max_pages:
                 out["error"] = "--max-pages 로 끊은 판은 저장하지 않는다"
+                return 2, out
+            if out["rows"]["conflicting_item_seq"]:
+                # 한 번호에 저장할 글이 다른 줄이 둘 이상 — 어느 줄이 맞는지 정하지 않았으니 아무것도 넣지 않는다(survey 의 dup 으로 본다)
+                out["error"] = f"한 품목코드에 다른 줄이 있다 {out['rows']['conflicting_item_seq']}개 — 넣기 전에 멈춤"
                 return 2, out
             saved = {"new": 0, "changed": 0, "same": 0, "n_failed": 0}
             try:

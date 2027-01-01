@@ -165,6 +165,37 @@ class Run(unittest.TestCase):
             code, out = self.go([page([item("200000001"), item("200000002")], 9)], store=store, mode="full", apply=True, max_pages=1)
             self.assertEqual((code, store.calls), (2, []))
 
+    def test_survey_measures_duplicate_numbers(self):
+        """번호 중복: 같은 줄 둘(쪽을 건너감)·다른 줄 둘(한 쪽 안) — 숫자만."""
+        it = lambda seq, **k: item(seq, ITEM_SEQ=seq, **k)   # noqa: E731 — 칸 이름을 정하기 전은 ITEM_SEQ 로 센다
+        pages = [page([it("200000001"), it("200000002")], 5), page([it("200000002", renew="20280331"), it("200000001")], 5),
+                 page([it("200000003")], 5)]
+        code, out = self.go(pages)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["survey"]["dup"], {"item_seq": 2, "extra_rows": 2, "same_rows": 1, "different_rows": 1, "across_pages": 2})
+        self.assertEqual(out["survey"]["distinct_item_seq"], 3)
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000002", renew="20280331"), item("200000001")], 4)])
+        self.assertEqual((out["survey"]["distinct_item_seq"], out["survey"]["dup"]["different_rows"], out["survey"]["dup"]["same_rows"]), (2, 1, 1))
+        self.assertNotIn("200000001", json.dumps(out["survey"]["dup"]))
+
+    def test_full_apply_stops_before_saving_when_one_number_has_different_rows(self):
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            store = FakeStore()
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000003"), item("200000001", renew="20280331")], 4)],
+                                store=store, mode="full", apply=True)
+            self.assertEqual((code, store.calls), (2, []))
+            self.assertIn("넣기 전에 멈춤", out["error"])
+            self.assertEqual(out["rows"]["conflicting_item_seq"], 1)
+            store = FakeStore()                                       # 같은 줄이 두 번이면 넣는다
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000003"), item("200000001")], 4)],
+                                store=store, mode="full", apply=True)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(store.calls[1][1]["p_distinct"], 3)
+            self.assertEqual(out["rows"]["conflicting_item_seq"], 0)
+            code, out = self.go([page([item("200000001"), item("200000001", renew="20280331")], 2)], store=FakeStore(), mode="full")
+            self.assertEqual((code, out["rows"]["conflicting_item_seq"]), (0, 1))   # 저장 없는 full 은 세기만
+
     def test_key_never_leaks_in_errors(self):
         def boom(url, **kw):
             raise RuntimeError(f"timeout {url}?serviceKey={kw['params']['serviceKey']}")
@@ -236,6 +267,33 @@ class KeyAndAuth(unittest.TestCase):
         code, out = v.run(args(), get_json=http_error, sleep=lambda s: None, today=TODAY)
         self.assertEqual((code, out["error"]), (2, "AuthError: 등록되지 않은 키"))
         self.assertEqual(out["key_secret"], "DATA_GO_KR_SERVICE_KEY_2")
+
+    def test_probe_codes_and_auth_come_from_header_or_error_only(self):
+        """정상 응답의 제품 글에 든 영문 낱말·'SERVICE ACCESS DENIED' 같은 글은 코드·거절로 읽지 않는다."""
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+
+        class R:
+            def __init__(self, text, status=200):
+                self.text, self.status_code = text, status
+
+            def json(self):
+                return json.loads(self.text)
+
+        normal = R(json.dumps(page([item("200000001", ITEM_ENG_NAME="ACETAMINOPHEN_TABLETS", NOTE="SERVICE ACCESS DENIED")], 1)))
+        xml_ok = R("<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header><body><items><item>"
+                   "<DMF_NO>1</DMF_NO><INGR_ENG>MAGNESIUM_STEARATE SERVICE_KEY_IS_NOT_REGISTERED_ERROR</INGR_ENG></item></items>"
+                   "<totalCount>1</totalCount></body></response>")
+        refused = R('{"header": {"resultCode": "30", "resultMsg": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}}')
+        http500 = R("<html>INTERNAL_SERVER_ERROR</html>", 500)
+        g = lambda ans: (lambda url, **kw: ans)   # noqa: E731
+        for ans in (normal, xml_ok):
+            r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(ans))
+            self.assertEqual((r["ok"], r["codes"], r.get("auth"), r.get("error")), (True, [], None, None), r)
+            self.assertNotIn("ACETAMINOPHEN", json.dumps(r)); self.assertNotIn("MAGNESIUM", json.dumps(r))
+        r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(refused))
+        self.assertEqual((r["ok"], r["auth"], r["codes"]), (False, True, ["SERVICE_KEY_IS_NOT_REGISTERED_ERROR"]))
+        r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(http500))
+        self.assertEqual((r["ok"], r["error"], r["codes"], r.get("auth")), (False, "HTTP 500", ["INTERNAL_SERVER_ERROR"], None))
 
     def test_probe_reports_names_numbers_and_dates_only(self):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"

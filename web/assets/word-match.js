@@ -429,20 +429,25 @@ window.GRM_WORDS = (function () {
   }
   // 이 말만 남겨서는 찾지 않는다: 'Kolmar Korea' 가 'Korea' 로 좁아져 엉뚱한 글 수백 건이 나왔다.
   var TOO_WIDE = /^(?:korea|japan|china|india|usa?|uk|germany|inc|ltd|co|corp|corporation|company|pharma?|pharmaceuticals?|한국|일본|중국|인도|미국|제약|주식회사)\.?,?$/i; /* i18n-ignore */
+  // 긴 말부터 사전에 있는 말을 고른다. 고른 말이 흔하고(WIDE_LEFT 초과) 겹치지 않는 드문 용어가 함께 있으면 그쪽이 찾는 대상이다.
+  var WIDE_LEFT = 200;
   function narrow(lk, q) {
-    var w = q.split(/\s+/);
+    var w = q.split(/\s+/), top = null;
     for (var len = w.length - 1; len >= 1; len--) {
       var got = null;
       for (var i = 0; i + len <= w.length; i++) {
         var sub = w.slice(i, i + len).join(" ");
-        if (compact(sub).length < 2 || TOO_WIDE.test(sub)) continue;
+        if (compact(sub).length < 2 || TOO_WIDE.test(sub) || (top && i < top.to && i + len > top.at)) continue;
         rankEntities({ terms: lk.terms }, sub).forEach(function (e) {
-          if (e.exact && (e.item.c || 0) < 1000 && (!got || (e.item.c || 0) > (got.e.item.c || 0))) got = { q: sub, e: e };
+          var c = e.item.c || 0;
+          if (!e.exact || c >= 1000 || (top && (!c || c > WIDE_LEFT))) return;
+          if (!got || (top ? c < got.e.item.c : c > (got.e.item.c || 0))) got = { q: sub, e: e, at: i, to: i + len };
         });
       }
-      if (got) return got;
+      if (got && (top || (got.e.item.c || 0) <= WIDE_LEFT)) return got;
+      if (got) { top = got; len++; }   // 같은 길이에도 드문 말이 있는지 한 번 더
     }
-    return null;
+    return top;
   }
 
   var FN = null, firmIdx = [];   // 업체 이름표(assets/firm-names.json). 없으면 종전처럼 lookup 의 업체만 본다.
@@ -538,7 +543,7 @@ window.GRM_WORDS = (function () {
     var seen = {};
     String(((SW || {}).drop || {})[k] || "").split("|").forEach(function (x) { if (x) seen[x] = 1; });   // 용어 이름에 함께 든 딴 물질·딴 시험
     alts = alts.map(function (x) { return String(x).toLowerCase().replace(/\s+/g, " ").trim(); }).filter(function (x) { return x && !seen[x] && (seen[x] = 1); });
-    return { w: w, a: alts.slice(0, 60), known: !!(syn || term) };
+    return { w: w, a: alts.slice(0, 60), known: !!(syn || term), term: !!term };
   }
   // 조항: '21 CFR 211.192' · '211.113(b)' · '별표 1 제3.2호' · 'C.02.015'(캐나다)
   // e = 조항 연결표(finding_clause)에 적힌 이름. 문서 칸의 표기(k)와 다를 때만 둔다.
@@ -910,6 +915,6 @@ window.GRM_WORDS = (function () {
 
   return { open: open, read: read, phrases: phrases, splitWords: splitWords, plain: plain, nearWords: nearWords, nearScore: nearScore, nearPick: nearPick, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
     compact: compact, bareFirm: bareFirm, spell: spell, koKey: koKey, enWords: enWords, KO_TAIL: KO_TAIL, IS_CHO: IS_CHO, HAN: HAN, TOO_WIDE: TOO_WIDE,
-    firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, altsOf: altsOf,
+    firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, termOf: termOf, altsOf: altsOf,
     clauseGroups: clauseGroups, buildPlan: buildPlan, fixLatin: fixLatin, knownWord: knownWord };
 })();

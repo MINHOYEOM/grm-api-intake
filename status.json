@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T12:57:22Z",
+ "generated_at": "2027-01-01T12:59:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 53140592759,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2027-01-01T12:47:33Z",
-    "updatedAt": "2027-01-01T12:51:46Z",
+    "updatedAt": "2027-01-01T12:58:35Z",
     "headBranch": "claude/validity-255-no-rewrite",
     "displayTitle": "255 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (초안·미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140592759"

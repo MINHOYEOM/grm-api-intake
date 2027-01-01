@@ -20,6 +20,6 @@ verify_jwt = false
 [functions.member-alert-off]
 verify_jwt = false
 
-# 국내 기관 중계(수집기 전용). 함수 안에서 service_role 을 직접 확인한다. 배포는 운영자가 따로 한다
+# 국내 기관 중계(수집기 전용). 서명은 게이트웨이가, 역할(service_role)은 함수가 확인하므로 verify_jwt 를 끄면 안 된다. 배포는 운영자가 따로 한다
 [functions.kr-egress]
-verify_jwt = false
+verify_jwt = true

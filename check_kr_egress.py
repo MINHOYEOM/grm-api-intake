@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import json
 import math
 import os
 import sys
@@ -28,6 +30,15 @@ REFUSED_TARGETS = {
     "IPv6 주소": "https://[::1]/",
     "http 가 아닌 주소": f"ftp://{ALLOWED[0]}/",
 }
+
+
+def forged_service_role() -> str:
+    """역할은 service_role 이지만 서명이 가짜인 열쇠. 게이트웨이 서명 확인(verify_jwt)이 꺼지면 통과해 버린다."""
+    def part(raw: bytes) -> str:
+        return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    head = part(b'{"alg":"HS256","typ":"JWT"}')
+    body = part(json.dumps({"role": "service_role", "iss": "supabase", "exp": int(time.time()) + 3600}).encode())
+    return f"{head}.{body}.{part(bytes(32))}"
 
 
 def check_auth(redirect_url: str = "") -> int:
@@ -60,6 +71,7 @@ def check_auth(redirect_url: str = "") -> int:
     call("인증 없음 거절", ping, None, refused)
     call("anon 열쇠 거절", ping, anon, refused, apikey=anon)
     call("틀린 열쇠 거절", ping, "wrong-key", refused)
+    call("서명을 꾸민 service_role 거절", ping, forged_service_role(), refused)
     call("서비스 열쇠 통과(서울 실행)", ping, key,
          lambda r, relayed, c: relayed and r.json().get("region") == gc.KR_RELAY_REGION)
     for name, target in REFUSED_TARGETS.items():

@@ -1,5 +1,5 @@
 // 국내 기관 중계 함수. 규칙은 logic.ts. 서울에서 나가야 하므로 부르는 쪽이 x-region: ap-northeast-2 를 붙인다.
-// 인증은 service_role(이미 GitHub 비밀값과 함수 환경에 함께 있는 값)만. 공개 anon 열쇠로는 못 쓴다.
+// 인증은 service_role 만. 게이트웨이가 서명을 확인하고(verify_jwt = true) 여기서는 역할을 본다. 공개 anon 열쇠로는 못 쓴다.
 import { handle } from "./logic.ts";
 
 function serviceKeys(): string[] {

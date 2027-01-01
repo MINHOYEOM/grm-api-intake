@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-31",
+ "measured_on": "2027-01-01",
  "window_days": 60,
  "totals": {
-  "items": 496
+  "items": 503
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "MFDS",
-   "c": 95
+   "c": 101
   },
   {
    "v": "Federal Register",
-   "c": 68
+   "c": 69
   },
   {
    "v": "ECA Academy",
@@ -48,6 +48,55 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-31",
+   "title": "Patient-Level Data for Drugs and Biological Products Submissions Containing Real-World Data and Real-World Evidence; Request for Information; Extension of Comment Period",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/31/2026-26620/patient-level-data-for-drugs-and-biological-products-submissions-containing-real-world-data-and"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "디지털융합의약품 임상시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16093"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "바이오의약품 원료물질 제조 및 품질 기준 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16092"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "유방암 치료제 임상시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16095"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "의약품의 유전독성 시험 및 결과 해석에 대한 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16091"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "전립선암 치료제 임상시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16096"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-31",
+   "title": "혈액암 치료제 임상시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16094"
+  },
   {
    "source": "Federal Register",
    "source_kind": "Proposed Rule",

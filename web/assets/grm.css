@@ -375,6 +375,7 @@ body.js-search .bar{display:flex}
 .card{background:var(--canvas);border:1px solid var(--line);border-radius:var(--rad);padding:28px 30px;margin-top:22px;
   scroll-margin-top:88px;transition:border-color var(--tr)}
 .card:hover{border-color:var(--line-2)}
+.lib-item{scroll-margin-top:88px}  /* 자료실 줄로 바로 오는 링크(#lib-…)가 상단 메뉴에 가리지 않게 */
 .card.evA{border-top:2px solid var(--coral)}
 .c-title{font-family:'Noto Serif KR','AppleMyungjo','Batang',Georgia,serif;font-size:25px;font-weight:500;letter-spacing:-.012em;line-height:1.32;color:var(--ink)}  /* P3-2 제목 단일 세리프(Noto Serif KR). P3-4 FOUT: 로드 전 한글이 시스템 세리프(AppleMyungjo/Batang)로 떠 swap 점프 완화(폴백만 추가, 로드 후엔 Noto Serif KR). */
 .c-title .pre{font-family:var(--sans);color:var(--muted);font-size:11.5px;font-weight:600;display:block;margin-bottom:9px;letter-spacing:0}  /* "[행정처분 · MFDS]" 한글 — sans·자간0·대문자없음(§4 교정, 상속 음수 자간 차단) */

@@ -369,7 +369,7 @@ class WriteFileTest(unittest.TestCase):
                 {
                     "finding_id": finding["finding_id"],
                     "finding_text": finding["finding_text"],
-                    "finding_text_ko": "개정된 번역문.",
+                    "finding_text_ko": "개정된 세척 밸리데이션 번역문.",
                     "translation_method": "manual",
                 }
             )
@@ -386,7 +386,7 @@ class WriteFileTest(unittest.TestCase):
         self.assertEqual(result["skipped_already_translated"], 0)
 
         rows = _findings_rows(self.db_path)
-        self.assertTrue(all(r["finding_text_ko"] == "개정된 번역문." for r in rows.values()))
+        self.assertTrue(all(r["finding_text_ko"] == "개정된 세척 밸리데이션 번역문." for r in rows.values()))
         self.assertTrue(all(r["translation_method"] == "manual" for r in rows.values()))
 
 
@@ -584,7 +584,7 @@ class OutboxOutputTest(unittest.TestCase):
             "category_label_ko": "문서관리",
             "published_date": "2026-07-05",
             "firm_name": "Firm 1",
-            "finding_text": "Observation number 1 was not documented.",
+            "finding_text": "Observation number 1: batch record.",
             "finding_text_ko": "관찰사항 1 국문 번역.",
             "translation_method": "llm_assisted",
         }
@@ -594,7 +594,7 @@ class OutboxOutputTest(unittest.TestCase):
         }
         live_row = {
             "finding_id": "f-001",
-            "finding_text": "Observation number 1 was not documented.",
+            "finding_text": "Observation number 1: batch record.",
             "finding_text_ko": "",
         }
         outbox_path = os.path.join(self._tmp.name, "outbox-supabase.json")
@@ -764,7 +764,7 @@ def _sb_item(i: int, *, date: str = "2026-07-05") -> dict:
         "category_label_ko": "문서관리",
         "published_date": date,
         "firm_name": f"Firm {i}",
-        "finding_text": f"Observation number {i} was not documented.",
+        "finding_text": f"Observation number {i}: batch record.",
         "finding_text_ko": "",
         "translation_method": "",
     }

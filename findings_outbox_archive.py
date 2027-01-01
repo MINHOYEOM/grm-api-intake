@@ -44,6 +44,10 @@ def added_commit(ref: str, path: str) -> str | None:
     return out.strip() or None
 
 
+# 시험이 outbox 경로로 읽거나 applied/ 에 두면 원문 검사에 걸리는 묶음 — 옮기면 그날 번역 PR 이 빨개진다(2027-01-01 PR #3019).
+PINNED = {"2026-12-29-a-ko-readability.json", "2026-12-29-m-mhra-summary.json"}
+
+
 def decide(files: dict[str, str | None], commits: list[str], apply_ok: Callable[[str], bool | None],
            keep: set[str]) -> dict[str, str]:
     """파일 → "archive" | "keep:<이유>". 순수 함수(입력: 파일별 추가 커밋, outbox 커밋 줄, 체크 조회)."""
@@ -57,6 +61,9 @@ def decide(files: dict[str, str | None], commits: list[str], apply_ok: Callable[
 
     out: dict[str, str] = {}
     for name, added in sorted(files.items()):
+        if name in PINNED:
+            out[name] = "keep:pinned_by_tests"
+            continue
         if name in keep:
             out[name] = "keep:requested"
             continue

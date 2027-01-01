@@ -176,6 +176,16 @@ return [box.kids.length,btn.kids[0].textContent,btn.kids[1].text,state.q,qInput.
         self.assertIn('if (deepLinkStatus !== "found") lookNear(initToken);', src)   # 주소로 바로 들어온 첫 화면
         self.assertIn("(none ? offerWords(token) : Promise.resolve())", src)         # 0건이면 권할 말부터
 
+    def test_narrow_prefers_the_rare_term(self):
+        """고른 말이 흔하면 겹치지 않는 드문 용어로. 드문 말이 사전에 없거나 사례가 없으면 종전대로."""
+        terms = [{"id": n, "n": n, "m": "", "c": c} for n, c in (("PUPSIT", 1), ("risk assessment", 588), ("risk", 50), ("new word", 0), ("smoke study", 120), ("cleanroom", 40), ("gowning", 300))]
+        lk = {"schema": "grm-lookup/v1", "lang": "en", "terms": terms, "firms": [], "clauses": []}
+        want = {"pupsit risk assessment": "pupsit", "gowning pupsit": "pupsit", "risk assessment report": "risk assessment", "new word risk assessment": "risk assessment", "cleanroom smoke study": "smoke study"}
+        code = LOAD + ("const lk=W.open(" + json.dumps(lk) + ",null,null).lk;process.stdout.write(JSON.stringify("
+                       + json.dumps(list(want)) + ".map(q=>(W.narrow(lk,q)||{q:''}).q)))")
+        out = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
+        self.assertEqual(dict(zip(want, out)), want)
+
     def test_fetch_search_uses_narrow_only_after_zero(self):
         src = JS.read_text(encoding="utf-8")
         self.assertIn('var fixed = !d.totals.findings && lk ? W.repair(lk, q) : "";', src)

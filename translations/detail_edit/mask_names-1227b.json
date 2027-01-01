@@ -768,18 +768,50 @@
   "finding_text_md5": "a2c5c95095665b8e298acb8a3dee3d7a",
   "old_detail_md5": "5e1b4e1e0aed0b96f2d16dfa8f4aaa97",
   "old_detail_ko_md5": "f7163e6586e32e20af857fda881ababe",
-  "new_detail_md5": "0ab118eb06b6d6680cdd018799941258",
-  "new_detail_ko_md5": "7bab7a1fcbd95264ebf3135181901d02",
+  "new_detail_md5": "f9139ac5459c16cebbb0ff3b997ae897",
+  "new_detail_ko_md5": "79126c21defec69e4024ebf1e6b56628",
   "spans": [
+   [
+    1597,
+    1613
+   ],
+   [
+    1619,
+    1632
+   ],
+   [
+    1649,
+    1672
+   ],
    [
     5932,
     5946
+   ],
+   [
+    8078,
+    8095
    ]
   ],
   "spans_ko": [
    [
+    829,
+    845
+   ],
+   [
+    851,
+    864
+   ],
+   [
+    881,
+    904
+   ],
+   [
     3758,
     3772
+   ],
+   [
+    5070,
+    5087
    ]
   ]
  },

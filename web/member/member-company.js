@@ -602,6 +602,12 @@
       out[k] = D.bundle(k === "own" ? g.own.filter(function (y) { return !y.visit; }) : k === "visit" ? g.own.filter(function (y) { return y.visit; }) : g[k]);
       out[k].forEach(function (b) { b.sort = k; });
     });
+    // 245 갱신 신청 기한 중 지난 날짜와 90일 넘게 남은 날짜는 각각 한 묶음으로 접는다 — 갈래 수·칸·차례에 넣지 않는다
+    var renew = function (b) { return b.g.kind_code === "renewal"; };
+    var past = function (b) { return renew(b) && !b.g.plan.next_due; }, later = function (b) { return renew(b) && b.g.plan.next_due && daysTo(b.g.plan.next_due) > SOON; };
+    out.renewPast = out.term.filter(past).sort(function (a, b) { return lastDue(a.g) < lastDue(b.g) ? 1 : -1; });   // 최근 날짜부터
+    out.renewLater = out.term.filter(later).sort(function (a, b) { return a.g.plan.next_due < b.g.plan.next_due ? -1 : 1; });   // 가까운 날짜부터
+    out.term = out.term.filter(function (b) { return !past(b) && !later(b); });
     return out;
   }
   // 전체 화면의 세 칸 — 90일 안의 기한과 처분, 최근 30일에 나온 것(회사 자신의 회수·처분·실사가 맨 위), 나머지. 한 줄은 한 칸에만 든다.
@@ -701,6 +707,7 @@
       if (f) part("f", T(sortName(f) + " " + N(s[f].length) + "건", sortName(f) + ": " + N(s[f].length)), s[f], lines, 40);
       else split(all).forEach(function (x) { part(x[0], x[1], x[2], lines, x[0] === "else" ? 10 : Math.min(12, x[2].filter(function (b) { return b.sort !== "limit"; }).length + REFS)); });
     }
+    if (!f || f === "term") out.push(renewFold("renew-later", s.renewLater, "다가오는 갱신 신청 기한 ", "upcoming renewal deadline"), renewFold("renew-past", s.renewPast, "지난 갱신 신청 기한 ", "past renewal deadline"));
     if (!f) {
       var term = sortName("term"), regs = sortName("regs");
       var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
@@ -721,6 +728,12 @@
       if (!D.local()) out.push(bell);
     }
     put(out);
+  }
+  // 245 갱신 신청 기한 묶음(90일 넘게 남은 것, 지난 것) — 접어서 한 줄(열면 날짜마다 한 줄과 품목 수)
+  function renewFold(k, l, ko, en) {
+    l = l || [];
+    var n = l.reduce(function (c, b) { return c + together(b).length; }, 0);
+    return l.length ? fold(k, EN ? cnt(l.length, en) : ko + N(l.length) + "건", T("품목 " + N(n) + "개", cnt(n, "product")), function () { return lines(l); }, "mc-seen") : null;
   }
   // FDA 자료를 맞춰 본 회사인가 — 미국 허가가 있거나, 허가가 없어도 FDA 시설번호로 이어졌다(251)
   function fdaOn() { return lands().indexOf("US") >= 0 || !!(state.foreign && state.foreign.linked); }
@@ -1040,6 +1053,8 @@
   function rankOf(x) { return { own: 0, fda: 0, term: 1, regs: 2, cases: 3, limit: 4 }[sortOf(x.sig)]; }
   // 다른 회사 사례는 서버가 12개월로 자른다(236) — 화면에서 다시 나누지 않는다.
   function recent(p) { return sigs(p); }
+  // 거르개와 그 순서는 여러 품목에 한꺼번에 걸린 공고(wide)를 빼고 정한다. 줄에는 모두 적는다.
+  function picked(p) { return sigs(p).filter(function (x) { return !x.sig.wide; }); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function ptable(list, withSig, mixed) {
     return table([T("제품명", "Product"), T("주성분", "Active ingredient")].concat(withSig ? [T("규제 정보", "Regulatory items")] : []), list.map(function (p) {
@@ -1060,8 +1075,8 @@
     q.value = filter.q;
     function draw(at) {
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), found = state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
-      var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return recent(p).length; }), rest = live2.filter(function (p) { return !recent(p).length; });
-      hot.sort(function (a, b) { return rankOf(recent(a)[0]) - rankOf(recent(b)[0]) || byName(a, b); });
+      var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return picked(p).length; }), rest = live2.filter(function (p) { return !picked(p).length; });
+      hot.sort(function (a, b) { return rankOf(picked(a)[0]) - rankOf(picked(b)[0]) || byName(a, b); });
       box.textContent = "";
       if (words.length || !found.length) live.textContent = found.length ? T("허가 품목 " + N(found.length) + "개", cnt(found.length, "product")) : state.total ? T("검색 결과 없음", "No results") : missing().length ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : NOLIC;
       if (!found.length) { add(box, el("p", { "class": "mc-empty" }, live.textContent)); return; }
@@ -1225,8 +1240,8 @@
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), on = function (k) { return !filter.land || filter.land === k; };
       var ours = !on("KR") ? [] : state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       var far = farAll().filter(function (p) { return on(p.country) && words.every(function (w) { return farHay(p).indexOf(w) >= 0; }); }).sort(byName);
-      var live2 = ours.filter(function (p) { return !D.ended(p); }), sell = far.filter(function (p) { return p.status === "active" && !p.unmarked; }), hot = live2.concat(sell).filter(function (p) { return recent(p).length; }), mixed = hot.some(function (p) { return p.country !== hot[0].country; });
-      hot.sort(function (a, b) { return rankOf(recent(a)[0]) - rankOf(recent(b)[0]) || byName(a, b); });
+      var live2 = ours.filter(function (p) { return !D.ended(p); }), sell = far.filter(function (p) { return p.status === "active" && !p.unmarked; }), hot = live2.concat(sell).filter(function (p) { return picked(p).length; }), mixed = hot.some(function (p) { return p.country !== hot[0].country; });
+      hot.sort(function (a, b) { return rankOf(picked(a)[0]) - rankOf(picked(b)[0]) || byName(a, b); });
       box.textContent = "";
       if (words.length) live.textContent = ours.length + far.length ? T("검색 결과 있음", "Products found") : T("검색 결과 없음", "No results");
       if (!ours.length && !far.length) add(box, el("p", { "class": "mc-empty" }, T("검색 결과 없음", "No results")));
@@ -1238,7 +1253,7 @@
       }
       // 두 나라 넘게 섞이면 수를 더하지 않는다
       part("a", mixed ? T("규제 정보가 있는 품목", "Products with regulatory items") : T("규제 정보가 있는 품목 " + N(hot.length) + "개", cnt(hot.length, "product") + " with regulatory items"), hot, function (l) { return ptable(l, true, true); });
-      var rest = function (l) { return l.filter(function (p) { return !recent(p).length; }); }, head2 = function (k, n) { return hot.length ? T("기타 " + LAND[k] + " 품목 " + N(n) + "개", "Other products, " + LAND[k] + ": " + N(n)) : T(LAND[k] + " 품목 " + N(n) + "개", LAND[k] + ": " + cnt(n, "product")); };
+      var rest = function (l) { return l.filter(function (p) { return !picked(p).length; }); }, head2 = function (k, n) { return hot.length ? T("기타 " + LAND[k] + " 품목 " + N(n) + "개", "Other products, " + LAND[k] + ": " + N(n)) : T(LAND[k] + " 품목 " + N(n) + "개", LAND[k] + ": " + cnt(n, "product")); };
       var kr = rest(live2), us = rest(sell.filter(function (p) { return p.country === "US"; })), eu = rest(sell.filter(function (p) { return p.country === "EU"; }));
       part("b", head2("KR", kr.length), kr, function (l) { return ptable(l, false); });
       part("u", head2("US", us.length), us, function (l) { return ftable("US", l); });

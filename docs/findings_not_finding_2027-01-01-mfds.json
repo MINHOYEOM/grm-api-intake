@@ -1,0 +1,15 @@
+{
+ "schema_version": "grm-findings-not-finding/v1",
+ "created": "2027-01-01",
+ "basis": "저장 원문과 공개 글 대조. 지적 문장이 조각만 남아 무엇을 지적했는지 알 수 없다.",
+ "items": [
+  {
+   "finding_id": "finding-059578f2d490b5e25ac228ca",
+   "expected_raw_signal_id": "rawsig-0d3f82caab812424ccd18b98",
+   "document_id": "gmpinspect-1OvxT5W4mTn",
+   "firm_name": "",
+   "reason": "no_readable_text",
+   "evidence": "명사 앞 꾸밈말 두 조각만 있고 서술이 없다. 같은 문서의 다른 지적 4건은 그대로 공개."
+  }
+ ]
+}

@@ -611,7 +611,7 @@ grm-api-intake/
 ├─ backfill_mfds_admin_name_hide.py # 위반 내용 자리에 처분 이름이 실린 행정처분 줄 숨기기(docs/specs/mfds_admin_name_hide_1229.json 만 · preview 기본 · 옳은 줄이 공개일 때만 · rollback)
 ├─ backfill_mfds_masked_restore.py # 가린 글이 섞여 숨긴 식약처 실사 줄은 그대로 두고 막대 밖에 보이는 지적만 새 줄로(docs/specs/mfds_masked_restore_1228.json 만 · preview 기본 · 숨긴 줄이 하나라도 공개면 멈춤 · rollback)
 ├─ backfill_mfds_row_split.py     # 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로(docs/specs/mfds_row_split_1228.json 만 · preview 기본 · 새 줄이 모두 공개된 뒤에만 옛 줄을 숨김 · rollback)
-├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · preview 기본 · rollback)
+├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · 공개 21일 안의 문서는 그 업체를 관심 업체로 등록한 회원이 없을 때만 넣음 · preview 기본 · rollback)
 ├─ backfill_deep_483_past_weeks.py  # 483 심층분석 과거주차(07-12~07-27, 69장) 소급 — 과거 델타 → fan-out 작업 생성 / 응답 병합(placeholder 표지 삽입 + 운영 병합 경로 호출)
 ├─ backfill_deep_original_truncation.py  # D5b(원문 병기 절단)로 병합 보류된 483 심층분석 소급 병합 — 운영 병합 경로(inject_slots) 그대로 호출
 ├─ backfill_gmp_detail_0626.py     # 표 기능 탄생(07-02) 이전 발행 GMP실사 카드의 지적 표 소급 병합(raw_signals rows → 발행 브리프 JSON·card_scaffold 변환 함수 재사용)

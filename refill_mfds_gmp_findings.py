@@ -15,7 +15,7 @@
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
 하나라도 어긋나면 그 문서는 쓰지 않고 사유를 적는다: 승인받은 묶음과 다름 · 이미 보이는 지적과 겹치는 새 줄 · 나오지 않는 옛 지적과 닮은 새 줄 · 뭉친 글에만 있는 내용이 남음 · 사람이 숨긴 뭉친 글 ·
-`docs/specs` 의 나누기·되살리기 표가 맡은 문서 · 관심 업체 알림 창 안의 문서(새 지적이 메일로 나간다).
+`docs/specs` 의 나누기·되살리기 표가 맡은 문서 · 관심 업체로 등록한 회원이 있고 알림 창 안인 문서(새 지적이 메일로 나간다).
 업체명·지적 글은 화면에 내지 않는다(문서 번호와 수만).
 
     python refill_mfds_gmp_findings.py --ids 1PoI0V7xIU6                      # 미리보기
@@ -45,6 +45,7 @@ import findings_extractors as fe
 import grm_findings as gf
 import raw_update
 import recollect_mfds_gmp_attachment as recollect
+import watchlist_notify_service as watchlist
 
 REASON = "mfds_gmp_refill_1228"
 ROLLBACK_REASON = "mfds_gmp_refill_1228_rollback"
@@ -179,11 +180,13 @@ def spec_documents() -> set[str]:
 
 
 def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[str, Any]], *, today: date,
-                  spec_ids: "set[str] | frozenset[str]" = frozenset(), fill: "bool | set[str]" = False) -> dict[str, Any]:
+                  spec_ids: "set[str] | frozenset[str]" = frozenset(), fill: "bool | set[str]" = False,
+                  watched: bool = True) -> dict[str, Any]:
     """저장된 문서·다시 읽은 원문·저장된 지적 → 할 일(순수). `why` 가 비어야 쓴다.
 
     raw = 순번을 적은 새 원문, insert = 넣을 지적, grown = 글만 바꿀 지적(번호 유지, `fill` 이 참이거나 그 번호가 든 집합일 때),
     text_kept = 새로 읽은 글이 다르지만 저장된 글을 둔 지적, hide = 숨길 뭉친 글.
+    watched = 이 업체를 관심 업체로 등록한 회원이 있는가(모르면 참). 참일 때만 알림 창 안의 문서를 막는다.
     """
     old_raw = recollect._payload(row.get("raw_json"))
     rows = [{k: v for k, v in r.items() if k != "ordinal"} for r in new_raw.get("gmp_deficiencies") or []]
@@ -294,7 +297,7 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     if str(row.get("document_id")) in spec_ids:
         why.append("나누기·되살리기 표가 맡은 문서")
     if insert:
-        why += split.window_reasons(row, today)
+        why += split.window_reasons(row, today) if watched else []
         why += sorted({e for f in insert for e in gf.validate_finding(f)})
         if {f["finding_id"] for f in insert} & {f["finding_id"] for f in live}:
             why.append("새 번호가 옛 번호와 겹침")
@@ -390,7 +393,8 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
         want = (expect or {}).get(doc) or {}
         plan = plan_document(row, fresh.get("raw_json") or recollect._payload(row.get("raw_json")),
                              store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids,
-                             fill=fill if expect is None else set(want.get("text") or ()))
+                             fill=fill if expect is None else set(want.get("text") or ()),
+                             watched=not split.window_reasons(row, today) or store.watched(row))
         item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept", "seed", "text_waiting")}, new=len(plan["insert"]),
                     grown=len(plan["grown"]), hide=len(plan["hide"]))
         live = store.findings(row["raw_signal_id"])
@@ -466,6 +470,15 @@ class Store(restore.Store):
     def replace_raw(self, row: dict[str, Any], raw: dict[str, Any]) -> None:
         if raw != recollect._payload(row.get("raw_json")):
             recollect._apply(self.base, self.key, row, raw)
+
+    def watched(self, row: dict[str, Any]) -> bool:
+        """이 업체를 관심 업체로 등록한 회원이 있는가 — 알림 메일(watchlist_notify_service)과 같은 짝짓기로 본다. 못 읽으면 참."""
+        people, err = watchlist.fetch_all_watchlist(self.base, self.key)
+        aliases, bad = watchlist.fetch_firm_aliases(self.base, self.key)
+        keys = {str(f.get("firm_key") or "") for f in self.findings(row["raw_signal_id"])}
+        if err or bad or not keys or "" in keys:
+            return True
+        return bool(watchlist.build_user_firm_matches(people, [{"firm_key": k} for k in keys], aliases))
 
     supersede = split.Store.supersede
 

@@ -806,7 +806,7 @@ grm-api-intake/
 ├─ kg_fda_std_clause.py               # FDA 483 지적을 FDA 표준 관찰문과 글자 대조해 조항에 연결(게이트·드라이런)
 ├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계. 483 조항은 표준 관찰문을 쓴 글만 분모로 본다
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
-├─ kg_fda_std_near.py                 # 표준 관찰문과 낱말 몇 개만 다른 483 지적을 같은 조항에 연결(겹침 0.90 이상·공식 인용 일치 98% 관문, basis fda_std_citation_near). 점검의 483 분모도 센다
+├─ kg_fda_std_near.py                 # 표준 관찰문과 낱말 몇 개만 다른 483 지적을 같은 조항에 연결(겹침 0.90 이상·원료의약품 글 제외·공식 인용 일치 98% 관문, basis fda_std_citation_near). 점검의 483 분모도 센다
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
 ├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
 ├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)

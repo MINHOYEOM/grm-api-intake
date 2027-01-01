@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T12:59:11Z",
+ "generated_at": "2027-01-01T13:01:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -263,11 +263,11 @@
    },
    {
     "databaseId": 53139913412,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2027-01-01T12:41:23Z",
-    "updatedAt": "2027-01-01T12:54:05Z",
+    "updatedAt": "2027-01-01T13:01:29Z",
     "headBranch": "claude/renew-past-fold",
     "displayTitle": "회원 화면: 지난·90일 넘게 남은 갱신 신청 기한은 각각 한 줄로 접는다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53139913412"
@@ -401,11 +401,11 @@
   "grm-newsletter-send.yml": [
    {
     "databaseId": 53141485320,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2027-01-01T12:55:53Z",
-    "updatedAt": "2027-01-01T12:55:53Z",
+    "updatedAt": "2027-01-01T13:01:17Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53141485320"
@@ -458,11 +458,11 @@
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53141147134,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-01T12:52:42Z",
-    "updatedAt": "2027-01-01T12:52:42Z",
+    "updatedAt": "2027-01-01T13:01:33Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 식약처 적용_A_국문만 (#3053)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53141147134"

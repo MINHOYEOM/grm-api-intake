@@ -1,4 +1,4 @@
-import { checkTarget, handle } from "./logic.ts";
+import { checkTarget, handle, isServiceRoleJwt } from "./logic.ts";
 
 const env = { keys: ["test-service-key"], region: "ap-northeast-2" };
 
@@ -85,4 +85,15 @@ Deno.test("원 서버 연결 실패 글에 주소가 없다", async () => {
     Promise.reject(new TypeError("error sending request for url (https://apis.data.go.kr/a?serviceKey=dummy)")));
   eq(res.headers.get("x-kr-relay-error"), "upstream_unreachable");
   eq((await res.text()).includes("dummy"), false);
+});
+
+Deno.test("예전 형식 열쇠는 service_role 이고 기한 안일 때만", () => {
+  const jwt = (claims: unknown, sig = "sig") => `e30.${btoa(JSON.stringify(claims)).replace(/=+$/, "")}.${sig}`;
+  eq(isServiceRoleJwt(jwt({ role: "service_role", exp: 2000 }), 1_000_000), true);
+  eq(isServiceRoleJwt(jwt({ role: "service_role", exp: 2000 }), 3_000_000), false);
+  eq(isServiceRoleJwt(jwt({ role: "service_role" }), 1_000_000), false);
+  eq(isServiceRoleJwt(jwt({ role: "anon", exp: 2000 }), 1_000_000), false);
+  eq(isServiceRoleJwt(jwt({ role: "authenticated", exp: 2000 }), 1_000_000), false);
+  eq(isServiceRoleJwt(jwt({ role: "service_role", exp: 2000 }, ""), 1_000_000), false);
+  for (const bad of ["", "a.b.c", "test", "sb_secret_x"]) eq(isServiceRoleJwt(bad), false);
 });

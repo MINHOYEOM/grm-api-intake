@@ -52,11 +52,24 @@ function relayError(code: string, status: number): Response {
 
 function authorized(req: Request, env: Env): boolean {
   const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  let ok = false;
+  let ok = isServiceRoleJwt(bearer);
   for (const key of env.keys) {
     if (key && timingSafeEqual(bearer, key)) ok = true;
   }
   return ok;
+}
+
+// 깃허브의 service_role 은 예전 형식(JWT)이고 함수 환경에는 새 형식 열쇠가 들어 있어 글자로는 비교할 수 없다.
+// 서명은 게이트웨이(config.toml verify_jwt = true)가 이미 확인했다. 그 설정을 끄면 이 검사는 뜻이 없다.
+export function isServiceRoleJwt(token: string, now = Date.now()): boolean {
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts[2]) return false;
+  try {
+    const claims = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return claims.role === "service_role" && Number(claims.exp) * 1000 > now;
+  } catch (_) {
+    return false;
+  }
 }
 
 function maskKeys(url: string): string {

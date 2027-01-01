@@ -700,6 +700,32 @@ window.GRM_WORDS = (function () {
     return best;
   }
 
+  // 찾아온 글에서 이어 보일 몇 건을 고른다(지적 문장 검색·통합 검색 공용). 첫 핵심 낱말(찾는 대상 — '공조기 필터 교체' 의 공조기)이
+  // 있는 글 → 낱말이 많이 모인 글 → 짧은 글 → 서버 순서. 같은 문장은 하나만, 긴 글(경고서한 전문)은 앞자리가 비었을 때만.
+  var NEAR_SHOW = 8, NEAR_LONG = 4;
+  function nearPick(rows, near, textOf) {
+    var head = new RegExp(near.core[0]), list = [], out = [];
+    rows.forEach(function (row) {
+      var text = textOf(row) || "", n = nearScore(text, near);
+      if (n) list.push({ row: row, pairs: letterPairs(text), head: head.test(text.toLowerCase()) ? 1 : 0, n: n, long: text.length > 400 ? 1 : 0, i: list.length });
+    });
+    list.sort(function (a, b) { return b.head - a.head || b.n - a.n || a.long - b.long || a.i - b.i; });
+    list.forEach(function (x) {
+      if (out.length < (x.long ? NEAR_LONG : NEAR_SHOW) && !out.some(function (y) { return sameText(x.pairs, y.pairs); })) out.push(x);
+    });
+    return out.map(function (x) { return x.row; });
+  }
+  function letterPairs(s) {
+    var t = s.replace(/[\s.,;:()\[\]'"“”‘’·\-]+/g, ""), m = Object.create(null);
+    for (var i = 0; i < t.length - 1; i++) { var g = t.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+    return { m: m, n: Math.max(0, t.length - 1) };
+  }
+  function sameText(a, b) {   // 두 글자 조각이 열에 여덟 넘게 겹치면 같은 문장의 다른 번역으로 본다
+    var both = 0;
+    for (var g in a.m) if (b.m[g]) both += Math.min(a.m[g], b.m[g]);
+    return a.n > 3 && b.n > 3 && 2 * both / (a.n + b.n) >= 0.8;
+  }
+
   function termNames(t) { return [t.n].concat(String(t.m || "").split(" | ")); }
   // 같은 뜻의 표기 — 용어는 동의어와 사례 검색어, 업체는 회사 꼴을 뺀 이름, 조항은 번호만.
   function altsOf(e, lk, q) {
@@ -874,7 +900,7 @@ window.GRM_WORDS = (function () {
     return next(0).catch(function () { return []; });
   }
 
-  return { open: open, read: read, phrases: phrases, splitWords: splitWords, nearWords: nearWords, nearScore: nearScore, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
+  return { open: open, read: read, phrases: phrases, splitWords: splitWords, nearWords: nearWords, nearScore: nearScore, nearPick: nearPick, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
     compact: compact, bareFirm: bareFirm, spell: spell, koKey: koKey, enWords: enWords, KO_TAIL: KO_TAIL, IS_CHO: IS_CHO, HAN: HAN, TOO_WIDE: TOO_WIDE,
     firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, altsOf: altsOf,
     clauseGroups: clauseGroups, buildPlan: buildPlan, fixLatin: fixLatin, knownWord: knownWord };

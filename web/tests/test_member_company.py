@@ -223,7 +223,7 @@ class SourceTextTest(unittest.TestCase):
     def test_what_stays_in_the_browser_is_a_time_only(self):
         # 방문 통계·오류 기록으로 나갈 길이 없고, 브라우저에 두는 것은 마지막으로 불러온 때뿐이다.
         self.assertEqual(set(re.findall(r"localStorage\.\w+\(([^)]*)\)", UI)), {'"grm-mc-at"', '"grm-mc-at", v'})
-        self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "", "s.loaded", '""']))
+        self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "", "s.loaded", '""', '""']))
         for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "location.search", "new Error"):
             self.assertNotIn(word, UI, word)
 
@@ -613,6 +613,24 @@ class StateTest(unittest.TestCase):
         got = _pure("""const a = (title, lines, x) => P.period(Object.assign({ own: true, kind_code: "action", title, lines: (lines || []).map(t => ({ text: t })) }, x));
           console.log(JSON.stringify([a("[행정처분] 가상 업무정지 1개월(2026.11.9.~2026.12.8.) — 예시제약"), a("x", ["제조업무정지(2026-11-18 ~ 2026-12-02)", "제조업무정지(2026. 12. 3. ~ 2027. 1. 2.)"]), a("[행정처분] 경고 — 예시제약"), a("업무정지(2026.11.9.~2026.12.8.)", [], { own: false })]));""")
         self.assertEqual(got, [{"from": "2026-11-09", "to": "2026-12-08"}, {"from": "2026-12-03", "to": "2027-01-02"}, None, None])
+
+    def test_an_action_with_several_or_shortened_periods(self):
+        got = _pure("""const a = (title, today) => P.period({ own: true, kind_code: "action", title, lines: [] }, today), many = "[행정처분] 제조업무정지(2026. 5. 4. ~ 2026. 6. 3.): 가상정\\n제조업무정지(2026. 9. 2. ~ 2026. 10. 1.): 예시정";
+          console.log(JSON.stringify([a(many, "2026-05-20"), a(many, "2026-07-01"), a(many, "2026-12-01"), a("업무정지 3일(2026. 11. 23. ~ 25.)"), a("업무정지(2026. 11. 23. ~ 12. 7.)"), a("업무정지(2026.11.9.~2026.12.8.)")]));""")
+        first, second = {"from": "2026-05-04", "to": "2026-06-03"}, {"from": "2026-09-02", "to": "2026-10-01"}
+        self.assertEqual(got, [first, second, second, {"from": "2026-11-23", "to": "2026-11-25"}, {"from": "2026-11-23", "to": "2026-12-07"}, {"from": "2026-11-09", "to": "2026-12-08"}])
+
+    def test_the_company_with_the_very_name_comes_first(self):
+        got = _pure("""const l = [{ name: "가상제약바이오" }, { name: "(주)가상제약", name_en: "Gasang Pharm. Co., Ltd." }, { name: "가상제약헬스" }], n = q => P.sameFirst(l, q).map(x => x.name);
+          console.log(JSON.stringify([n("가상제약"), n("gasang pharm"), n("가상")]));""")
+        kept = ["가상제약바이오", "(주)가상제약", "가상제약헬스"]
+        self.assertEqual(got, [["(주)가상제약", "가상제약바이오", "가상제약헬스"]] * 2 + [kept])
+
+    def test_removing_the_company_forgets_the_last_load(self):
+        self.assertIn('D.unregister().then(function () { company = null; state = null; mark("");', UI)
+
+    def test_a_maker_not_matched_to_fda_is_not_told_everything_was_checked(self):
+        self.assertIn('norecord(true) || norecord(false) : hasMade())', UI)
 
     def test_the_chosen_type_survives_back_and_reload(self):
         self.assertIn('if (at) return { v: "signals", f: at[1] };', UI)          # 주소에서 읽는다
@@ -1761,6 +1779,8 @@ class RegisterScreenTest(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout), [[[False, False, True], []], [[True, True, True], []]])
         # 스크립트가 표시를 걸기 전에 이미 떠 있던 띠도 가린다
         self.assertIn("[data-mc-reg] .grm-cta{display:none}", (M / "member-company.css").read_text(encoding="utf-8"))
+        # 휴대폰에서는 구르미가 회사 줄의 '선택' 단추를 덮는다 — 등록하는 동안 감춘다
+        self.assertIn("[data-mc-reg] :is(.grm-pet,.grm-pet-docks){display:none}", (M / "member-company.css").read_text(encoding="utf-8"))
 
 
 class RegisterMailOptInTest(unittest.TestCase):

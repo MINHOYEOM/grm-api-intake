@@ -410,7 +410,7 @@
       off = button("mc-lnk", T("등록 해제", "Remove"), function () {
         if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록 해제", "Remove " + cname(company)) : T(cname(company) + " 등록과 알림 메일 설정 해제", "Remove " + cname(company) + " and email alert settings"); return; }
         off.disabled = true;
-        D.unregister().then(function () { company = null; state = null; loadMail(); if (mine === turn) go("signals"); })
+        D.unregister().then(function () { company = null; state = null; mark(""); loadMail(); if (mine === turn) go("signals"); })
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제 실패. 다시 시도", "Could not remove. Try again"); });
       });
     }
@@ -617,7 +617,7 @@
   }
   // 다가오는 날짜 — 기한, 시행일, 처분 기간의 시작이나 끝. 지난 것은 null
   function near(b) {
-    var g = b.g, p = g.own ? D.period(g) : null, at, t;
+    var g = b.g, p = g.own ? D.period(g, today()) : null, at, t;
     if (p) { if (daysTo(p.to) < 0) return null; at = daysTo(p.from) > 0 ? p.from : p.to; t = at === p.from ? T(N(daysTo(at)) + "일 후 처분 시작", "Action starts in " + cntDay(daysTo(at))) : daysTo(at) === 0 ? T("오늘 처분 종료", "Action ends today") : T(N(daysTo(at)) + "일 후 처분 종료", "Action ends in " + cntDay(daysTo(at))); }
     else { at = g.stages ? g.plan.next_due : g.due && daysTo(g.due) >= 0 ? g.due : ""; if (!at) return null; t = left(at); }
     return { at: at, text: t, soon: daysTo(at) <= SOON, hot: !p && daysTo(at) <= HOT, period: p };
@@ -646,7 +646,7 @@
     else if (g.sites) sub.push(tx(g, "in_force_text"));
     else if (g.kind_code === "case") sub.push(caseCount(g));
     else if (g.visit) sub.push(visit(g));
-    if (g.own && (p = D.period(g))) sub.push(el("span", { "class": "mc-num" }, p.from + " ~ " + p.to));
+    if (g.own && (p = D.period(g, today()))) sub.push(el("span", { "class": "mc-num" }, p.from + " ~ " + p.to));
     if (g.whole.length && !told(g)) sub.push(reach(g));
     if (g.abroad) sub.push(abroadSub(g));
     if (!g.abroad && !b.many && (b.sort === "own" || b.sort === "cases") && !g.visit && tx(g, "summary")) why1 = kor(tx(g, "summary"));
@@ -706,7 +706,8 @@
       // EU 회사는 조회하는 규제 자료가 없고, 미국 회사는 확인 기록이 아직 없을 수 있다. 없다고 적지 않고 품목을 보인다.
       var land = company.country, mineL = land ? listed(land).slice().sort(byName) : [];
       if (land && !zero.length) out.push(any || !mineL.length ? null : sec(T(LAND[land] + " 품목 " + N(mineL.length) + "개", LAND[land] + ": " + cnt(mineL.length, "product")), [ftable(land, mineL.slice(0, 12)), mineL.length > 12 ? link("mc-more", "products", null, T(N(mineL.length - 12) + "개 더 보기", N(mineL.length - 12) + " more")) : null]));
-      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : zero.length && !zero.some(function (x) { return x[1]; }) ? T("규제 정보 조회 실패", "Regulatory items not loaded") : missing().length || lands().indexOf("US") >= 0 && (norecord(true) || norecord(false)) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
+      // 미국 라벨에 제조소로 적혔지만 FDA 회사와 이어지지 않은 곳은 FDA 자료를 맞춰 보지 못했다. 다 본 것처럼 적지 않는다.
+      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : zero.length && !zero.some(function (x) { return x[1]; }) ? T("규제 정보 조회 실패", "Regulatory items not loaded") : missing().length || (lands().indexOf("US") >= 0 ? norecord(true) || norecord(false) : hasMade()) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
         el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 등록 예정", N(x[2]) + " to be added")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("조회 실패", "Not loaded"))); }))));
       if (!state.total) out.push(consigned());
       if (!state.total && !lands().length) out.push(madeSec(6));

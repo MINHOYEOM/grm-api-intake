@@ -525,7 +525,7 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
 - **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 2026-12-28 호부터 보이고(`FROM_ISSUE`) 그 전 호는 그대로입니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
 - **이 실사 뒤**(`web/doc_aftermath.py`, 자료 `web/data/doc_aftermath.json`): 483 문서 페이지의 지적 뒤(2026-12-28, 머리의 바로가기가 잇는다)에 그 실사의 FDA 판정·수입경보 등재·경고서한을 날짜순으로 보입니다. 연결 조건은 위와 같고 211 연결표(`firm_event_wl_link`)가 이은 서한을 더합니다(이름으로만 이은 쌍은 업체 키가 같을 때만, 공개 지적이 있는 서한만). `grm-findings-docs.yml` 이 `doc_aftermath_refresh.py` 로 다시 만들고, 읽기 실패면 지난 파일, 20% 넘게 줄면 그대로 두고 알림, 20% 넘게 늘면 사람 검토.
-- **FDA의 회신 평가**(`web/wl_reply_eval.py`, 명단 `web/data/wl_reply_eval.json`): 경고서한 53통의 문서 화면에서 FDA 가 회사 회신을 평가한 글을 지적 목록에서 떼어 문서 끝에 묶음별로 모으고, 어느 편지에나 있는 안내는 접습니다(건수 표기 '지적 n건 · 회신 평가 m건', `#finding_id` 앵커 유지). 자료·검색·분류 집계는 그대로입니다. 본문이 바뀌거나 숨겨진 글은 평소처럼 지적으로 보이고 주간 갱신(`grm-findings-docs.yml`)이 이슈로 알립니다.
+- **FDA의 회신 평가**(`web/wl_reply_eval.py`, 명단 `web/data/wl_reply_eval.json`): 경고서한 54통의 문서 화면에서 FDA 가 회사 회신을 평가한 글을 지적 목록에서 떼어 문서 끝에 묶음별로 모으고, 어느 편지에나 있는 안내는 접습니다(건수 표기 '지적 n건 · 회신 평가 m건', `#finding_id` 앵커 유지). 자료·검색·분류 집계는 그대로입니다. 본문이 바뀌거나 숨겨진 글은 평소처럼 지적으로 보이고 주간 갱신(`grm-findings-docs.yml`)이 이슈로 알립니다.
 - **매주 절차**는 `company/situation-room/reply-cards.md`(반납 전 회신 칸 기자·교열)입니다. `grm-reply-prep` 이 이번 호의 그 뒤 자료와 경고서한 본문(`reply_letters.py`, 공개 지적을 anon 키로 직접 읽음. `findings_docs.json` 은 지적 3건 미만 문서를 싣지 않습니다)을 준비하고, 발행 조립(`grm-web-publish`)이 교열이 통과시킨 카드만 `reply_cards.json` 에 넣습니다. 빈 카드와 까닭은 발행 PR 본문과 이슈에 나옵니다. `본문 통과` 뒤에 본문 세 파일이 바뀐 호는 반납 도구(`reply_stage.py finish`)와 브릿지가 막습니다(`return_body_check.py`, 기준은 마지막 `본문 통과` 커밋). 다시 통과시키는 길은 `reply_stage.py recheck` 입니다.
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 
@@ -719,6 +719,8 @@ grm-api-intake/
 ├─ findings_store.py, findings_views.py
 ├─ findings_supabase.py, findings_supabase_append.py   # Postgres DDL/로드 · 직행 append
 ├─ findings_translate.py, findings_translate_apply_service.py  # 번역 export/apply · CI 반영
+├─ ko_source_check.py    # 영문 원문 대조(숫자·확정 용어·부정문·괄호 영어) — 일일 번역 보류·적용 직전·483 상세 적용이 함께 씀. 용어 표 company/translation/fixed_terms.json
+├─ ko_held_ledger.py     # 공개 전 검사에 걸려 미룬 국문 명단(translations/ko_held.json) — 3일 넘으면 백로그 모니터가 알림
 ├─ ko_wording_guard.py   # 식약처 국문 검사(요구 사라짐·문서에 대한 말) — 일일 번역 보류와 적용 직전이 함께 씀 + 국문 칸이 빈 국문 원문을 화면 자료에 쓰는 public_ko_text
 ├─ mfds_person_names.py  # 식약처 글의 개인 이름 — 행정처분은 ○○○ 로 가림(지적·브리프·심층 분석 입력), 실사·회수는 읽을 문서 건수만 알림
 ├─ findings_outbox_archive.py  # 반영 끝난 outbox 배치 → translations/applied/ (머지 커밋의 반영 체크로 판정)
@@ -752,7 +754,7 @@ grm-api-intake/
 ├─ library_brief_reconcile.py      # 발행 브리프 ↔ 자료실 카탈로그 대조(수록 대상 보드는 수집기×MFDS_TYPES 에서 유도)
 ├─ glossary_candidates.py         # [마케팅 2026-09-28] 주간 용어 추가 후보 — 최근 브리프의 괄호 병기 짝 중 사전에 없는 말(후보만, 정의는 세션이 공식 출처로)
 ├─ glossary_figs.py              # [용어 그림 2026-09-29] 일일 그림 배치 도구 — 후보 순서(queue, 카드 노출 순)·글자 실측(check, 헤드리스 Chrome+Pretendard: viewBox·겹침·상자)·검수 시트(sheet). 그릴지는 세션이 판정
-├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/excluded 무변형 · 0건은 종전 값 유지 · 20% 실패 시 중단)
+├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/alts/excluded 무변형 · alts 가 있는 항목은 findings_search_ranked 로 함께 찾는 표기까지 · 0건은 종전 값 유지 · 20% 실패 시 중단)
 ├─ findings_facets_refresh.py      # [검색 유입] 분류·국가·기관 모음 페이지 정본 재측정(findings_search RPC · anon=공개 RLS · 표본 미달 제외·모르는 기관 코드는 실패)
 ├─ findings_refresh_bundle.py      # [묶음 갱신 2026-12-28] 문서·집계·월간을 PR 하나로 낼 때의 판정(문지기 하나라도 걸리면 사람 검토)과 PR 본문. 네트워크·DB 없음 (grm-findings-refresh-bundle.yml)
 ├─ fda_citation_firms_refresh.py   # [지적 조항 × 업체 2026-11-10] 업체·조항 페이지 블록 정본 web/data/fda_citation_firms.json 재생성(fda_inspection_citations 133 · service_role 읽기 · 제조소(FEI+업체명) 단위 집계, 21 CFR 인용만 · 지적 본문·주소·inspection_id 없음 · 0행/형식/제조소 20% 급감 게이트 · 변경 없으면 exit 10)
@@ -958,6 +960,7 @@ grm-api-intake/
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
 │  ├─ detail_edit/                 # 이름만 가리기·상세 비우기 항목(글 번호·지문·위치만, 이름·원문 없음). 배치 적용 뒤 늘 다시 맞춘다
+│  ├─ ko_held.json                # 공개 전 검사에 걸려 미룬 국문 — finding_id·처음 미룬 날·규칙 이름
 │  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)

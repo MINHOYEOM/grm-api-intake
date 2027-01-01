@@ -3760,7 +3760,9 @@ def build_glossary_view(
             "case_q": case_q,
             "case_findings": case_findings,
             "case_count_label": f"{case_findings:,}" if case_findings else "",
+            # `alts` 가 있는 항목은 그 표기들도 함께 센 수다 — 링크에도 그대로 싣는다.
             "case_href": (f"findings/index.html?q={_url_quote(case_q, safe='')}&text=1"
+                          + "".join(f"&alt={_url_quote(a, safe='')}" for a in case.get("alts") or [])
                           if case_q else ""),
         }
 
@@ -3889,7 +3891,8 @@ def lookup_doc_aliases(source_key: str, key: str) -> list[str]:
         return []
     kind, n = m.group(1) or "", m.group(2)
     if source_key == "eu_gmp" and kind == "annex":
-        return [f"Annex {n}", f"EU GMP Annex {n}", f"EU Annex {n}", f"부속서 {n}", f"EU GMP 부속서 {n}", f"GMP Annex {n}"]
+        return [f"Annex {n}", f"EU GMP Annex {n}", f"EU Annex {n}", f"부속서 {n}", f"EU GMP 부속서 {n}", f"GMP Annex {n}",
+                f"EudraLex Volume 4 Annex {n}", f"EudraLex Vol 4 Annex {n}"]
     if source_key == "eu_gmp" and kind == "ch":
         return [f"Chapter {n}", f"EU GMP Chapter {n}", f"EU GMP Part 1 Chapter {n}", f"EU GMP {n}장"]
     if source_key == "cfr21" and not kind:
@@ -3902,6 +3905,48 @@ def lookup_doc_aliases(source_key: str, key: str) -> list[str]:
     return []
 
 
+def lookup_library_docs(catalogs: "list[dict[str, Any]] | None") -> list[dict[str, str]]:
+    """[2027-01-01] 번호로 찾는 WHO·PIC/S 자료실 문서 → 통합 검색의 문서(자료실의 그 줄로 간다). 번호·제목·주소만 싣는다.
+
+    판 번호를 뺀 이름('PI 006'·'PIC/S GMP Guide Part 2')은 현행판만, 'TRS 1044' 는 그 보고서의 부속서 모두가 받는다
+    (w = 여러 문서를 함께 가리키는 이름. 찾아가는 데만 쓰고 지적 문장을 찾는 말로는 보내지 않는다)."""
+    def spread(names: list[str]) -> list[str]:
+        return [f"{w}{x}" for x in names for w in (("PIC/S ", "PICS ") if x.startswith("GMP") else ("PIC/S ", "", "PICS "))]
+
+    pics_re = re.compile(r"(P[IE]) (\d{3})-(\d+)(?: \((\w+)(?: (I+))?\))?")
+    out, newest = [], {}
+    for v in catalogs or []:
+        if v.get("slug") not in ("who", "pics"):
+            continue
+        for it in v["items_by_id"].values():   # 같은 문서의 가장 높은 판만 현행으로 본다
+            if m := pics_re.fullmatch(it["code"]):
+                k = (m[1], m[2], m[4], m[5])
+                newest[k] = max(newest.get(k, 0), int(m[3]))
+        for it in v["items_by_id"].values():
+            code, wide = it["code"], []
+            if m := re.fullmatch(r"TRS (\d+) Annex (\d+)", code):
+                no, an = m.groups()
+                name, wide = f"WHO {code}", [f"{w}{t} {no}" for w in ("WHO ", "") for t in ("TRS", "TRS No.", "Technical Report Series")]
+                al = [f"{x} Annex {an}" for x in wide]
+            elif m := pics_re.fullmatch(code):
+                kind, no, ed, part, roman = m.groups()
+                now = int(ed) == newest[(kind, no, part, roman)] and not it.get("inactive")
+                tails = [""] if not part else ([f" Part {roman}", f" Part {len(roman)}"] if roman else [f" {part}"])
+                name = f"PIC/S {code}"
+                al = [f"{kind} {no}{e}{t}" for e in ([f"-{ed}", ""] if now else [f"-{ed}"]) for t in tails]
+                if part and now:
+                    al += [f"GMP {g}{t}" for g in ("Guide", "") for t in tails]
+                    if roman:   # 안내서 이름만 친 말은 본문 두 편으로
+                        wide = spread([f"{kind} {no}-{ed}", f"{kind} {no}", "GMP Guide", "GMP Guidelines"])
+                al = spread([x.replace("  ", " ").strip() for x in al])
+            else:
+                continue
+            out.append({"p": f"library/{v['slug']}/#lib-{it['id']}", "n": name, "t": it["title"],
+                        "m": " | ".join(dict.fromkeys([name, *al, it["title_en"]])).lower(), "c": "",
+                        **({"w": " | ".join(wide).lower()} if wide else {})})
+    return sorted(out, key=lambda d: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", d["n"])])
+
+
 def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        raw_terms: "list[dict[str, Any]] | None",
                        firm_pages: "list[dict[str, Any]] | None",
@@ -3910,7 +3955,8 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        firm_ko: "list[dict[str, Any]] | None" = None,
                        clause_docs: "dict[str, Any] | None" = None,
                        agencies: "list[dict[str, str]] | None" = None,
-                       aliases: "dict[str, Any] | None" = None) -> dict[str, Any]:
+                       aliases: "dict[str, Any] | None" = None,
+                       library: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
     is_ko = lang == DEFAULT_LANG
     raw_by_id = {t["id"]: t for t in (raw_terms or [])}
     terms: list[dict[str, Any]] = []
@@ -3958,6 +4004,8 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
                                       for _d, c in clause_text_page.pages(
                                           {"sources": [{**sv, "docs": [d]}]}))}
                        for sv in clause_docs["sources"] for d in sv["docs"]]
+    if lib := lookup_library_docs(library):
+        out["docs"] = out.get("docs", []) + lib
     if agencies:
         by_v = (aliases or {}).get("agencies") or {}
         out["agencies"] = [{"v": a["v"], "n": a["n"], "p": a["path"],
@@ -12719,7 +12767,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             firm_ko=_load_firm_names_ko(),
             clause_docs=clause_text_views.get(_lg),
             agencies=lookup_agencies(facets if _lg == DEFAULT_LANG else facets_en, _tr),
-            aliases=_load_search_aliases())
+            aliases=_load_search_aliases(),
+            library=catalogs if _lg == DEFAULT_LANG else en_catalogs)
         _lk_name = "lookup.json" if _lg == DEFAULT_LANG else f"lookup.{_lg}.json"
         _write_json(dist_assets / _lk_name, _lk)
         written.append(f"assets/{_lk_name}")

@@ -7576,9 +7576,9 @@ class WebFirmWatchlistTest(unittest.TestCase):
         self.assertIn('from("firm_watchlist").select("firm_key,firm_display,created_at")', self.reactions_js)
         # 015 미적용/비로그인 방어 — 오류처럼 보이지 않는 노트 폴백.
         self.assertIn("관심 업체 목록 준비 중입니다.", self.reactions_js)
-        self.assertIn("로그인하면 관심 업체를 모아볼 수 있습니다.", self.reactions_js)
+        self.assertIn("로그인 후 관심 업체를 조회할 수 있습니다.", self.reactions_js)
         # 빈 목록 안내 + 프로파일 링크 + 해제 버튼.
-        self.assertIn("아직 등록한 업체가 없습니다", self.reactions_js)
+        self.assertIn("등록한 업체 없음", self.reactions_js)
         self.assertIn("업체 프로파일에서 관심 업체로 등록하세요.", self.reactions_js)
         self.assertIn('findings/firm/index.html?key=" + encodeURIComponent(fw.firm_key)', self.reactions_js)
         self.assertIn('from("firm_watchlist").delete().match({ user_id: session.user.id, firm_key: fw.firm_key })', self.reactions_js)
@@ -7698,7 +7698,7 @@ class WebMePageTest(unittest.TestCase):
         """비로그인도 페이지가 깨지지 않아야 한다 — 정적 셸에 로그인 강제/차단 마크업이 없고,
         구름이 자리표시자는 세션과 무관하게 존재한다(growth.js 는 localStorage 만 읽는다)."""
         self.assertIn('id="grm-growth"', self.me)
-        self.assertIn("로그인하지 않아도 이 브라우저에 기록이 쌓여요", self.me)
+        self.assertIn("로그인 전 기록은 이 브라우저에 저장됩니다", self.me)
         # 게스트 카드는 런타임 주입이지만, 정적 셸이 로그인 없이는 못 보게 막지 않는다.
         self.assertNotIn("로그인이 필요합니다", self.me)
         self.assertNotIn("로그인 후 이용", self.me)
@@ -7709,8 +7709,8 @@ class WebMePageTest(unittest.TestCase):
         self.assertIn("function renderMeGuestHead(head)", self.reactions_js)
         fn = self.reactions_js[self.reactions_js.index("function renderMeGuestHead(head)"):]
         fn = fn[:fn.index("\n  }")]
-        self.assertIn("가입하고 시작하기", fn)
-        self.assertIn("계정이 있으면 로그인", fn)
+        self.assertIn('_t("회원가입")', fn)
+        self.assertIn("기존 계정 로그인", fn)
         self.assertIn('openLogin({ mode: "signup" })', fn)
         # 비로그인 분기가 빈 카드로 남지 않는다(13차 이전 동작 회귀 방지).
         head_fn = self.reactions_js[self.reactions_js.index("function renderMeHead(count)"):]
@@ -7722,8 +7722,8 @@ class WebMePageTest(unittest.TestCase):
         """같은 화면에 로그인 버튼이 여러 개 뜨지 않게, 스크랩 섹션의 비로그인 버튼은
         제거하고 상단 게스트 카드 하나로 모았다(문구 안내는 유지)."""
         self.assertNotIn('className = "grm-my-login"', self.reactions_js)
-        self.assertIn("로그인하면 스크랩한 카드를 이곳에 모아볼 수 있습니다.", self.reactions_js)
-        self.assertIn("로그인하면 관심 업체를 모아볼 수 있습니다.", self.reactions_js)
+        self.assertIn("로그인 후 스크랩한 카드를 조회할 수 있습니다.", self.reactions_js)
+        self.assertIn("로그인 후 관심 업체를 조회할 수 있습니다.", self.reactions_js)
 
     def test_growth_fallback_note_hidden_by_css_when_panel_renders(self):
         """growth.js 미로드·localStorage 차단 시 제목만 덩그러니 남지 않도록 정적 폴백
@@ -15361,7 +15361,7 @@ class WebQuizLearningLoopTest(unittest.TestCase):
 class WebLoginFrictionTest(unittest.TestCase):
     """가입 마찰 3종 개선의 정적 계약을 가드한다.
     ① openLogin({mode:"signup"}) 가입 직행(펫 CTA) — 로그인 화면 경유 1클릭 제거,
-       단 "계정이 있으면 로그인" 전환은 가입 화면에 상시.
+       단 "기존 계정 로그인" 전환은 가입 화면에 상시.
     ② 가입 진행 상태 sessionStorage 보존 → 팝업을 닫았다 열어도 코드 입력 단계로 복원
        (재전송 쿨다운 30초 유지·세션 정본 grm-public-auth-v1 불침범·비밀번호/토큰 미저장).
     ③ 미확인 계정 로그인 실패 분기 — Supabase 공식 코드 email_not_confirmed 기반
@@ -15377,7 +15377,7 @@ class WebLoginFrictionTest(unittest.TestCase):
         self.assertIn("window.GRM_AUTH.open = openLogin;", self.js)
         self.assertIn('setMode(o.mode === "signup" ? "signup" : "login");', self.js)
         # 가입 화면엔 로그인 전환이 항상 있다(막다른 길 0).
-        self.assertIn('addLink(_t("계정이 있으면 로그인"), "login")', self.js)
+        self.assertIn('addLink(_t("기존 계정 로그인"), "login")', self.js)
         # 펫 CTA(가입 의도 분명) → 가입 직행 + reactions.js 미로드 시 기존 헤더 위임 폴백.
         self.assertIn('window.GRM_AUTH.open({ mode: "signup" })', self.sync_js)
         self.assertIn('querySelector(".grm-auth .grm-acct-login")', self.sync_js)

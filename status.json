@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T15:08:24Z",
+ "generated_at": "2027-01-01T15:10:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 53155484378,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-01T15:00:21Z",
-    "updatedAt": "2027-01-01T15:00:43Z",
+    "updatedAt": "2027-01-01T15:09:33Z",
     "headBranch": "main",
     "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게) (#3068)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53155484378"
@@ -287,11 +287,11 @@
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 53156436613,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2027-01-01T15:08:18Z",
-    "updatedAt": "2027-01-01T15:08:18Z",
+    "updatedAt": "2027-01-01T15:08:31Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53156436613"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53156586794,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T15:09:35Z",
+    "updatedAt": "2027-01-01T15:10:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53156586794"
+   },
+   {
     "databaseId": 53155503078,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147368394"
-   },
-   {
-    "databaseId": 53144817503,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T13:25:44Z",
-    "updatedAt": "2027-01-01T13:31:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144817503"
    }
   ],
   "grm-findings-translate-apply.yml": [

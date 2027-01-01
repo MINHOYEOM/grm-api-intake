@@ -162,6 +162,7 @@ section:empty{display:none}
 .mc-find label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);padding-bottom:10px}
 .mc-inp{position:relative}
 [data-mc-reg] .grm-cta{display:none}
+@media(max-width:640px){[data-mc-reg] :is(.grm-pet,.grm-pet-docks){display:none}}
 .mc-base{font-size:14px;line-height:1.6;color:var(--muted);padding-top:10px}
 .mc-inp input{width:100%;box-sizing:border-box;min-height:56px;padding:12px 52px 12px 18px;border:1px solid #8E8375;border-radius:var(--rad-s);background:#fff;color:var(--ink);font:400 17px var(--sans);text-overflow:ellipsis}
 .mc-inp input::placeholder{color:var(--muted);opacity:1}

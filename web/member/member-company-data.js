@@ -352,14 +352,21 @@
     });
     return out;
   }
-  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 가장 늦게 끝나는 것. 없으면 null
-  function period(g) {
+  // 회사 찾기 — 찾은 말과 이름이 똑같은 회사를 맨 앞에 둔다. 나머지는 서버가 준 차례 그대로
+  function sameFirst(list, q) {
+    var k = companyKey(q), same = function (c) { return [c.name, c.name_en].some(function (n) { return n && companyKey(n) === k; }); };
+    return list.filter(same).concat(list.filter(function (c) { return !same(c); }));
+  }
+  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 지금 걸린 것이나 다음 것, 모두 지났으면 마지막 것. 없으면 null
+  function period(g, today) {
     if (g.brief) return { from: g.brief.from, to: g.brief.to };
     if (!g.own || g.kind_code !== "action") return null;
-    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), out = null, m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
-    var re = new RegExp(d + " ?~ ?" + d, "g"), on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
-    while ((m = re.exec(text))) if (!out || on(4) > out.to) out = { from: on(1), to: on(4) };
-    return out;
+    // 끝 날짜는 연도나 월을 줄여 적기도 한다: (2026. 11. 23. ~ 25.), (2026. 11. 23. ~ 12. 7.)
+    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), list = [], m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
+    var re = new RegExp(d + " ?~ ?(?:(?:(\\d{4})[.-] ?)?(\\d{1,2})[.-] ?)?(\\d{1,2})(?![\\d-])\\.?", "g"), ymd = function (y, mo, dd) { return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + dd).slice(-2); };
+    while ((m = re.exec(text))) { var p = { from: ymd(m[1], m[2], m[3]), to: ymd(m[4] || m[1], m[5] || m[2], m[6]) }; if (p.to >= p.from) list.push(p); }
+    list.sort(function (a, b) { return a.to < b.to ? -1 : a.to > b.to ? 1 : 0; });
+    return (today && list.filter(function (x) { return x.to >= today; })[0]) || list[list.length - 1] || null;
   }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 서버가 만든 제목과 자료 이름 가운데 화면 말과 다른 것만 바꾼다(238 이 만드는 세 제목). 식약처 원문 제목에는 손대지 않는다.
@@ -568,7 +575,7 @@
     bundle(items.filter(function (x) { return /^https:\/\//.test(x.url || "") && !x.ref && x.kind_code !== "limit"; }).map(function (x) {
       var v = signalView(x, []); v.brief = v.firmwide ? brief(x.title, company) : null; return v;
     })).forEach(function (b) {
-      var g = b.g, own = g.own && !g.visit, p = own ? period(g) : null, due = own ? "" : g.stages ? deadlines(g, today).next_due : g.due || "", at = p ? p.from : due, n = at ? days(at) : -1;
+      var g = b.g, own = g.own && !g.visit, p = own ? period(g, today) : null, due = own ? "" : g.stages ? deadlines(g, today).next_due : g.due || "", at = p ? p.from : due, n = at ? days(at) : -1;
       var r = { title: b.name || (g.brief ? g.brief.name : clean(headline(g))), title_en: g.title_en || g.kind_en || "", kind: g.doc, kind_en: g.doc_en, due: !own, date: at || "", days: n, why: "", why_en: "", alive: null };
       if (n >= 0 && n <= 90 && (own || g.dated || g.sites || (g.match || {}).seqs)) {
         if (!own && !g.dated && !g.sites) r.alive = g.match.seqs;
@@ -619,7 +626,7 @@
     },
     searchCompanies: function (q) {
       if (companyKey(q).length < 2) return Promise.resolve([]);
-      return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
+      return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); }).then(function (l) { return sameFirst(l, q); });
     },
     // 해외 회사를 찾고 등록할 수 있는 방식인가
     foreign: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.foreignPick); },
@@ -732,5 +739,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, sameFirst: sameFirst, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

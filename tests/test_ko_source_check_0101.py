@@ -82,6 +82,11 @@ class RuleTest(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn("term:" + rule, rules(en, ko))
 
+    def test_starting_raw_material_may_be_starting_material(self):
+        en = "retain samples of key starting raw material"
+        self.assertEqual(rules(en, "핵심 출발물질의 보관검체"), [])
+        self.assertIn("term:raw_material", rules(en + " and other raw materials", "핵심 출발물질과 그 밖의 물질의 보관검체"))
+
     def test_api_is_written_in_korean(self):
         en = "The API batches were not tested."
         self.assertEqual(rules(en, "API 배치를 시험하지 않았다."), ["term:api"])

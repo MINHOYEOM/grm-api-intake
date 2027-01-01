@@ -1,9 +1,9 @@
 {
  "schema": "grm-fixed-terms/v1",
- "note": "PLAYBOOK.md 2절 '확정 용어'의 기계가 읽는 표. playbook 은 2절의 글 그대로(시험이 짝을 지킨다). en 이 원문에 있고 ko_bad 가 국문에 있거나 ko_need 가 없으면 걸린다. en_ok 가 원문에 있으면 보지 않는다. hold 가 false 면 표시만 한다. words 는 2절에 없는 낱말로 늘 표시만 한다.",
+ "note": "PLAYBOOK.md 2절 '확정 용어'의 기계가 읽는 표. playbook 은 2절의 글 그대로(시험이 짝을 지킨다). en 이 원문에 있고 ko_bad 가 국문에 있거나 ko_need 가 없으면 걸린다. en_ok 가 원문에 있으면 보지 않는다. alt_ko 가 국문에 있으면 원문의 alt_en 자리만 빼고 본다. hold 가 false 면 표시만 한다. words 는 2절에 없는 낱말로 늘 표시만 한다.",
  "terms": [
   {"id": "component", "playbook": "component 원료", "en": "\\b(?:drug product |incoming |each )components?\\b|\\bcomponents?, (?:drug product )?containers", "ko_bad": "구성 ?성분|구성 ?요소", "hold": true},
-  {"id": "raw_material", "playbook": "raw material 은 FDA 원자재, 캐나다 원료", "en": "\\braw materials?\\b", "ko_need": "원자재|원료", "hold": true},
+  {"id": "raw_material", "playbook": "raw material 은 FDA 원자재, 캐나다 원료", "en": "\\braw materials?\\b", "ko_need": "원자재|원료", "alt_en": "\\b(?:starting \\(?raw\\)?|\\(?raw\\)? starting) materials?\\b", "alt_ko": "출발 ?물질", "hold": true},
   {"id": "equipment", "playbook": "equipment 설비(시험실 분석용은 기기)", "en": "\\bequipment\\b", "ko_bad": "(?<!보호)(?<!보호 )(?<!보호구·)장비", "hold": true},
   {"id": "sample", "playbook": "sample 검체", "en": "\\bsamples?\\b", "ko_bad": "시료(?!채취)|샘플(?!링)", "hold": true},
   {"id": "sampling", "playbook": "sampling 검체 채취", "en": "\\bsampling\\b", "ko_bad": "시료 ?채취|샘플링", "hold": true},

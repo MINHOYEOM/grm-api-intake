@@ -43,9 +43,9 @@ _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\
 def _table() -> dict[str, Any]:
     table = json.loads(TERMS_PATH.read_text(encoding="utf-8"))
     for t in table["terms"] + table["words"]:
-        for key in ("en", "ko_bad", "ko_need", "en_ok"):
+        for key in ("en", "ko_bad", "ko_need", "en_ok", "alt_en", "alt_ko"):
             if t.get(key):
-                t["_" + key] = re.compile(t[key], re.I if key.startswith("en") else 0)
+                t["_" + key] = re.compile(t[key], re.I if key.startswith(("en", "alt_en")) else 0)
     return table
 
 
@@ -153,7 +153,10 @@ def number_gaps(en: str, ko: str) -> tuple[list[str], list[str]]:
 def term_gaps(en: str, ko: str) -> list[dict[str, Any]]:
     out = []
     for t in _table()["terms"]:
-        if not t["_en"].search(en) or (t.get("_en_ok") and t["_en_ok"].search(en)):
+        scope = en      # 'starting raw material' 처럼 그 자리만 다른 말이 맞는 문맥
+        if t.get("_alt_ko") and t["_alt_ko"].search(ko):
+            scope = t["_alt_en"].sub(" ", en)
+        if not t["_en"].search(scope) or (t.get("_en_ok") and t["_en_ok"].search(en)):
             continue
         bad = t["_ko_bad"].search(ko) if t.get("_ko_bad") else None
         if bad or (t.get("_ko_need") and not t["_ko_need"].search(ko)):

@@ -108,6 +108,7 @@ select public.mfds_quasi_item_upsert(:'q_rows'::jsonb, current_date) ->> 'n_fail
        public.mfds_dmf_upsert(:'d_rows'::jsonb, current_date) ->> 'n_failed' as d_failed \gset
 update public.mfds_quasi_item set item_name = item_name || ' ', content_sha = repeat('d', 64) where item_seq = '900000002';
 update public.mfds_dmf set ingr_name = ingr_name || ' ' where dmf_no = 'DMF-9';
+update public.mfds_quasi_item set last_seen_on = current_date; update public.mfds_dmf set last_seen_on = current_date;   -- 판 전체를 오늘 본 것으로(앞 판보다 적다고 멈추지 않게)
 select (select count(*) from public.mfds_quasi_item where last_seen_on = current_date) as q_seen,
        (select count(*) from public.mfds_dmf where last_seen_on = current_date) as d_seen \gset
 select public.mfds_quasi_dmf_finish('quasi', current_date, :q_seen, :q_seen) ->> 'distinct' as q_fin,

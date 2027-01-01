@@ -462,16 +462,32 @@
    [
     1419,
     1435
+   ],
+   [
+    1731,
+    1740
+   ],
+   [
+    1756,
+    1766
    ]
   ],
-  "new_detail_md5": "a3814c7ca07a3380fe56014c9b92cafc",
+  "new_detail_md5": "0786cf992b4ee1938984a963cfc767e7",
   "spans_ko": [
    [
     948,
     964
+   ],
+   [
+    1210,
+    1219
+   ],
+   [
+    1235,
+    1245
    ]
   ],
-  "new_detail_ko_md5": "c0f914d40c65c5da359efe8e8e66c69a"
+  "new_detail_ko_md5": "8927bfb2ba3430a14336e9c849a93244"
  },
  {
   "op": "mask_names",

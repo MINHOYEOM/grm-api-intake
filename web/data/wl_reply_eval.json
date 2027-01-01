@@ -429,7 +429,7 @@
     {"finding_id":"finding-6673528e97876c3db328523f","group":"weak","pairs":["finding-3ad4dfe8098cc3ed0429b296"],"ko":{"sha":"3b23e86c93290f11","cuts":[[633,"reply"]]},"en":{"sha":"729c0c84a1ba9668","cuts":[[1151,"reply"]]}},
     {"finding_id":"finding-dd545dd24a96292c5dc63723","group":"weak","ko":{"sha":"d80f7b48dd3d0616","cuts":[[696,"reply"]]},"en":{"sha":"47eeea5d86cca8fa","cuts":[[1282,"reply"]]}},
     {"finding_id":"finding-5021ccbdc7bed855eda7db05","group":"weak","pairs":["finding-bd896dada9a1b3d9c1ccf1c7"],"ko":{"sha":"c9ee26046561959c","cuts":[[899,"reply"]]},"en":{"sha":"ac4a6cc6fbb2aa79","cuts":[[1636,"reply"]]}},
-    {"finding_id":"finding-ae13e4532f1f192fe0478fc6","group":"weak","ko":{"sha":"1df3cd797491410b","cuts":[[1188,"reply"],[1783,"common"],[1787,"mark"]]},"en":{"sha":"7e32191138c6b69f","cuts":[[2366,"reply"],[3604,"common"],[3608,"mark"]]}}
+    {"finding_id":"finding-ae13e4532f1f192fe0478fc6","group":"weak","ko":{"sha":"bf50d1820b216382","cuts":[[1188,"reply"],[1781,"common"]]},"en":{"sha":"d45b1088761b9a80","cuts":[[2366,"reply"],[3603,"common"]]}}
   ],
   "35d9a205d307": [
     {"finding_id":"finding-ea8acadc5d579654c0a5fe20","finding":true,"ko":{"sha":"61d43bd07669dd56","cuts":[[209,"body"],[217,"mark"],[256,"intro"],[322,"lead:weak"]]},"en":{"sha":"0180611081647417","cuts":[[354,"body"],[376,"mark"],[435,"intro"],[606,"lead:weak"]]}},

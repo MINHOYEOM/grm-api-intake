@@ -1,4 +1,4 @@
--- 255 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (2027-01-01, 미적용 — 1월 3일 전체 받기 뒤 적용)
+-- 256 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (2027-01-01, 미적용 — 1월 2일 19:07 첫 예약 받기 뒤, 받기 도구와 함께 적용)
 --
 -- 245 는 지문이 같아도 줄마다 본 날(last_seen_on)을 옮겨, 바뀐 것이 없는 날에도 6만여 줄을 모두 다시 썼다.
 -- ① 표에 gone_on(끝까지 받은 판에 없었던 날)을 더한다. 화면은 gone_on 이 빈 줄만 쓴다.
@@ -9,7 +9,7 @@
 --   245 의 세 칸 판 닫기는 지운다(옛 받기 도구는 판을 닫지 못하고 실패한다 — 확인 시각이 밀려 late 로 보인다).
 -- ④ 기한 줄·품목 상세: 판 날짜 대신 gone_on 이 빈 줄(끝까지 받은 판이 하나라도 있을 때). 두 함수는 그 자리만 바꾼다 —
 --   자리가 없거나 둘이면 멈추고 아무것도 바꾸지 않는다. 이미 들어 있으면 그대로 둔다.
--- 받기 도구 mfds_validity_sync.py 는 같은 PR 에서 p_seqs 를 보낸다. 되돌리기: rollback/255_mfds_permit_validity_no_rewrite_down.sql
+-- 받기 도구 mfds_validity_sync.py 는 같은 PR 에서 p_seqs 를 보낸다. 되돌리기: rollback/256_mfds_permit_validity_no_rewrite_down.sql
 
 begin;
 
@@ -125,12 +125,12 @@ begin
       continue;   -- 한 번 더 실행
     end if;
     if (length(d) - length(replace(d, cond_old, ''))) <> length(cond_old) then
-      raise exception '255: % 에서 판 날짜 견주기를 하나로 찾지 못했다', x.fn;
+      raise exception '256: % 에서 판 날짜 견주기를 하나로 찾지 못했다', x.fn;
     end if;
     d := replace(d, cond_old, cond_new);
     if x.detail then
       if (length(d) - length(replace(d, seen_old, ''))) <> length(seen_old) then
-        raise exception '255: % 에서 seen_on 을 하나로 찾지 못했다', x.fn;
+        raise exception '256: % 에서 seen_on 을 하나로 찾지 못했다', x.fn;
       end if;
       d := replace(d, seen_old, seen_new);
     end if;

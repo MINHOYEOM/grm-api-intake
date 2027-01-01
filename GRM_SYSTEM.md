@@ -887,7 +887,7 @@ grm-api-intake/
 │  ├─ migrations/249_foreign_member_read.sql # (미적용) 해외 허가 제품 화면이 읽는 회원용 함수 — 246 읽기 함수 4개를 회원에게 열고, 국내 회사별 개수·허가 목록·해외 시그널(회수는 번호로 이어진 제품, 483·경고서한은 이름이 완전히 같은 회사, 수입경보는 확인된 시설)을 더한다
 │  ├─ migrations/250_foreign_source_checks.sql # (미적용) 249 의 해외 시그널 답에 자료별 확인 시각(checked)을 더한다 — FDA 483·경고서한·회수는 수집 끝에 record_fda_checks.py 가 목록을 끝까지 읽고 저장까지 된 때만 적고, 수입경보는 매일 스냅샷 날짜를 쓴다
 │  ├─ migrations/251_member_firm_fda.sql # (미적용) 국내 회사 ↔ FDA 시설번호(FEI) 표 member_firm_fda(공식 문서에 FEI 와 주소가 함께 적힌 것만 사람이 넣는다)와, 해외 허가가 없는 제조사에도 FEI 로 483·경고서한·수입경보를 잇는 foreign_signals_for_entp. 249·250 을 다시 적용하면 251 도 이어서 실행한다
-│  ├─ migrations/255_mfds_permit_validity_no_rewrite.sql # (미적용, 1월 3일 전체 받기 뒤) 245 유효기간 표에 gone_on — 넣기는 새 줄·바뀐 줄만 쓰고, 판 닫기(p_seqs)가 받지 않은 줄에만 gone_on 을 적는다. 기한 줄·품목 상세는 gone_on 이 빈 줄. 시험 tests/sql/mfds_permit_validity_255.sql(245 시험 위, WAL 비교). 되돌리기 rollback/255_…
+│  ├─ migrations/256_mfds_permit_validity_no_rewrite.sql # (미적용, 1월 2일 첫 예약 받기 뒤 받기 도구와 함께) 245 유효기간 표에 gone_on — 넣기는 새 줄·바뀐 줄만 쓰고, 판 닫기(p_seqs)가 받지 않은 줄에만 gone_on 을 적는다. 기한 줄·품목 상세는 gone_on 이 빈 줄. 시험 tests/sql/mfds_permit_validity_256.sql(245 시험 위, WAL 비교). 되돌리기 rollback/256_…
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다

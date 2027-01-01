@@ -384,8 +384,8 @@ class Contract(unittest.TestCase):
         for col in ("item_seq", "valid_until", "valid_until_raw", "renew_due", "renew_due_raw", "content_sha"):
             self.assertIn(col + " ", self.SQL)
 
-    def test_255_finish_takes_item_seqs(self):
-        sql = (ROOT / "web/migrations/255_mfds_permit_validity_no_rewrite.sql").read_text(encoding="utf-8")
+    def test_256_finish_takes_item_seqs(self):
+        sql = (ROOT / "web/migrations/256_mfds_permit_validity_no_rewrite.sql").read_text(encoding="utf-8")
         self.assertIn("function public.mfds_permit_validity_finish(p_today date, p_total integer, p_distinct integer, p_seqs text[])", sql)
         self.assertIn("drop function if exists public.mfds_permit_validity_finish(date, integer, integer);", sql)
         self.assertIn("where v.content_sha <> excluded.content_sha or v.gone_on is not null;", sql)   # 같은 줄은 쓰지 않는다

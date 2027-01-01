@@ -551,6 +551,16 @@ def http_get_json(
     raise RuntimeError(f"HTTP GET final failure: {masked_url} ({mask_service_key(str(last_err))})")
 
 
+def describe_non_xml(content: bytes) -> str:
+    """XML 이 아닌 응답이 무엇이었는지 한 줄로 — 쪽 제목만 싣고 이용자 ID·인증키는 지운다."""
+    page = content.decode("utf-8", errors="replace")
+    kind = "HTML 쪽" if re.search(r"(?i)<!doctype html|<html", page) else "XML 아님"
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
+    title = " ".join(m.group(1).split()) if m else ""
+    title = re.sub(r"(?i)\b(oc|servicekey)=[^&\s]+", r"\1=***", title)[:60]
+    return f"{kind} {len(content)}바이트" + (f" 제목={title!r}" if title else "")
+
+
 def http_get_xml(
     url: str,
     *,
@@ -608,7 +618,8 @@ def http_get_xml(
             try:
                 return ET.fromstring(content)
             except ET.ParseError as e:
-                raise RuntimeError(f"XML parse failed: {masked_url} - {mask_service_key(str(e))}") from e
+                raise RuntimeError(f"XML parse failed: {masked_url} - {mask_service_key(str(e))} "
+                                   f"[{describe_non_xml(content)}]") from e
         except HTTPClientError:
             raise
         except requests.RequestException as e:

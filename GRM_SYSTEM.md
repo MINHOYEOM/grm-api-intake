@@ -779,6 +779,7 @@ grm-api-intake/
 ├─ gsc_index_sample.py          # [성장·유입] 구글 색인 표본 점검(주 1회, grm-gsc-index-sample.yml) — 문서 페이지를 render.is_thin_doc_page 로 얇음/두꺼움으로 나눠 주차 고정 표본을 URL Inspection API 로 확인. 용어사전(glossary, sitemap 기준 결정론 표본)·핵심 페이지(core, 고정 목록) 버킷을 함께 본다. Job Summary·아티팩트만, DB 쓰기 없음
 ├─ requirements-embed.txt          # S2 전용 의존성(sentence-transformers/torch) -- requirements.txt 와 분리
 ├─ backfill_mfds_gmp_assessment.py     # 저장 텍스트로 식약처 GMP 실사 첨부 지적 재판정
+├─ recollect_mfds_law_body.py         # 본문 없는 식약처 행정규칙·법령 행을 법령정보센터 공개 화면에서 다시 채움(dry 기본, 워크플로 grm-mfds-recollect-law-body)
 ├─ recollect_mfds_gmp_attachment.py    # 식약처 GMP 실사 기존 행의 첨부 본문 재수집 CLI(국내 IP PC 전용, dry 기본, --ids)
 ├─ recollect_mfds_admin_violation.py  # 식약처 행정처분 기존 행의 위반내용을 처분 번호로 공고에서 재채움(dry 기본, --ids, 쓰기는 R4 apply_updates)
 ├─ backfill_raw_signals_from_notion.py # Notion에만 남은 수집 행의 Supabase 사본 보충

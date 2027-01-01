@@ -222,10 +222,12 @@ class Runner(unittest.TestCase):
             mock.patch("kg_link_new.write_term_edges", return_value=0),
             mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr,
             mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("", {})) as sc,
+            mock.patch("kg_link_new.kg_fda_std_near.run", return_value="") as near,
         ):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(kg_link_new.main([]), 0)
         sc.assert_called_once()
+        near.assert_called_once()
         db.assert_called_once()
         lt.assert_called_once()
         gmp.assert_called_once_with(env["SUPABASE_URL"], env["SUPABASE_SERVICE_ROLE_KEY"])
@@ -389,6 +391,7 @@ class Gaps1215(unittest.TestCase):
         with mock.patch.dict("os.environ", self.ENV, clear=True), \
              mock.patch.multiple("kg_link_new", **base), \
              mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("", {})), \
+             mock.patch("kg_link_new.kg_fda_std_near.run", return_value=""), \
              mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr, \
              redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
             rc = kg_link_new.main(argv)

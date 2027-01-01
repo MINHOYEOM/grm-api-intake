@@ -145,6 +145,7 @@ class DailyStep(unittest.TestCase):
                 mock.patch.object(kg_link_new, "write_term_edges", return_value=0), \
                 mock.patch.object(kg_link_new.kg_product, "link_recent", return_value=(0, 0)), \
                 mock.patch.object(kg_link_new, "link_similar", return_value=None), \
+                mock.patch.object(kg_link_new.kg_fda_std_near, "run", return_value="") as self.near, \
                 mock.patch.object(sc.requests, "post", side_effect=post), \
                 redirect_stdout(out), redirect_stderr(err):
             rc = kg_link_new.main(argv)
@@ -178,6 +179,7 @@ class DailyStep(unittest.TestCase):
         rc, out, _ = self._run(post, ["--days", "3", "--skip-std-clause"])
         self.assertEqual(rc, 0)
         self.assertNotIn("표준 관찰문", out)
+        self.near.assert_not_called()
 
     def test_std_dry_run_sends_apply_false(self):
         seen = []
@@ -188,6 +190,7 @@ class DailyStep(unittest.TestCase):
         rc, _, _ = self._run(post, ["--days", "3", "--std-clause-dry-run"])
         self.assertEqual(rc, 0)
         self.assertEqual(set(seen), {False})
+        self.assertIs(self.near.call_args.kwargs["apply"], False)
 
     def test_workflow_unchanged_args_still_valid(self):
         # 기본 인자만으로 새 단계가 돈다 — 워크플로 수정 없이 매일 적용된다.

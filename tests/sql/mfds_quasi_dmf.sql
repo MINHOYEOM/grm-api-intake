@@ -1,12 +1,12 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB 에서만 실행한다. 222(허가 자료) 위에 251(의약외품·DMF 저장층)을 얹는다. 업체·제품·원료는 지어낸 것이다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 222(허가 자료) 위에 252(의약외품·DMF 저장층)을 얹는다. 업체·제품·원료는 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
   if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
 end $$;
 grant usage on schema public to anon, authenticated, service_role;
--- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 251 이 스스로 거두는지 본다
+-- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 252 이 스스로 거두는지 본다
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 \ir ../../web/migrations/222_mfds_permit_store.sql
@@ -34,9 +34,9 @@ create function t.d(p_no text, p_applicant text, p_ingr text, p_reg text) return
     from (select jsonb_build_object('applicant_raw', p_applicant, 'ingr_name', p_ingr, 'maker_name', 'Fictional Plant', 'maker_country', '인도',
                                     'reg_date', p_reg, 'reg_date_raw', replace(p_reg, '-', '')) as c) x $$;
 
-\ir ../../web/migrations/251_mfds_quasi_dmf.sql
+\ir ../../web/migrations/252_mfds_quasi_dmf.sql
 
--- 의약품 허가 표는 그대로다(251 은 새 표·새 함수만. 목록 함수가 없는 이 DB 에서 ⑤ 는 건너뛴다)
+-- 의약품 허가 표는 그대로다(252 은 새 표·새 함수만. 목록 함수가 없는 이 DB 에서 ⑤ 는 건너뛴다)
 select t.ok(not exists (select 1 from public.mfds_permit_item), '의약품 표에 섞지 않는다');
 
 -- 판을 닫기 전에는 화면이 쓰지 않는다(빈 목록 = 지금 화면 그대로)
@@ -116,7 +116,7 @@ select public.mfds_quasi_dmf_finish('quasi', current_date, :q_seen, :q_seen) ->>
 select length(public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활'))::text) > 0 and length(public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활'))::text) > 0 as s_read \gset
 rollback;
 select t.ok(:'q_failed' = '0' and :'d_failed' = '0' and :'q_fin' = :'q_seen' and :'d_fin' = :'d_seen' and :'s_read', '저장 계정으로 넣기·고치기·판 닫기·읽기');
--- 251 표의 색인·제약이 부르는 함수는 모두 저장 계정이 실행할 수 있다(지금은 열 색인·정규식 검사뿐이라 부르는 함수가 없다. 뒤에 함수 색인을 더해도 걸리게)
+-- 252 표의 색인·제약이 부르는 함수는 모두 저장 계정이 실행할 수 있다(지금은 열 색인·정규식 검사뿐이라 부르는 함수가 없다. 뒤에 함수 색인을 더해도 걸리게)
 select t.ok(not exists (select 1 from pg_depend d
   join pg_class c on d.classid = 'pg_class'::regclass and c.oid = d.objid
   join pg_index i on i.indexrelid = c.oid
@@ -127,10 +127,10 @@ select t.ok(not exists (select 1 from pg_depend d
     and not has_function_privilege('service_role', d.refobjid, 'execute')), '색인·제약이 부르는 함수는 저장 계정이 실행할 수 있다');
 
 -- 두 번 올려도 같다, 되돌리면 표·함수·판 상태가 사라진다
-\ir ../../web/migrations/251_mfds_quasi_dmf.sql
+\ir ../../web/migrations/252_mfds_quasi_dmf.sql
 select t.ok((select count(*) from public.mfds_quasi_item) = 4 and (select count(*) from public.mfds_dmf) = 4, '두 번 올려도 자료가 남는다');
-\ir ../../web/migrations/rollback/251_mfds_quasi_dmf_down.sql
+\ir ../../web/migrations/rollback/252_mfds_quasi_dmf_down.sql
 select t.ok(to_regclass('public.mfds_quasi_item') is null and to_regclass('public.mfds_dmf') is null
             and to_regprocedure('public.mfds_quasi_items_for_firm(text, text, integer, integer)') is null
             and not exists (select 1 from public.mfds_permit_sync_state where job in ('quasi', 'dmf')), '되돌리기');
-\echo '251 확인 끝'
+\echo '252 확인 끝'

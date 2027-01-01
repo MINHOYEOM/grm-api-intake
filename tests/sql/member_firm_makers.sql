@@ -95,6 +95,14 @@ select t.ok((select count(*) from t.mail) = 1, '메일 입력에 줄이 있다')
 select t.ok(not has_function_privilege('anon', f, 'execute') and has_function_privilege('authenticated', f, 'execute'), '권한 ' || f) from unnest(array['public.member_firm_search(text, integer)', 'public.member_firm_sites(text)']) f;
 select t.ok(not has_table_privilege(r, 'public.member_firm_extra', 'select'), '권한 표') from unnest(array['anon', 'authenticated']) r;
 select t.ok((select count(*) from pg_indexes where indexname in ('mfds_gmp_cert_live_idx', 'mfds_permit_item_consign_gin')) = 2, '색인');
+-- 색인이 부르는 함수를 저장 계정이 실행하지 못하면 새 품목·바뀐 품목을 저장할 수 없다
+begin;
+set local role service_role;
+update public.mfds_permit_item set cnsgn_manuf = coalesce(cnsgn_manuf, '') || '(주)시험제조';
+rollback;
+select t.ok(not exists (select 1 from pg_index i join pg_class c on c.oid = i.indrelid and c.relnamespace = 'public'::regnamespace
+  join pg_depend d on d.classid = 'pg_class'::regclass and d.objid = i.indexrelid and d.refclassid = 'pg_proc'::regclass
+  where not has_function_privilege('service_role', d.refobjid, 'execute')), '색인이 부르는 함수는 저장 계정이 실행할 수 있다');
 
 -- 두 번 올리기, 244 만 다시 올렸을 때, 되돌리기
 \ir ../../web/migrations/247_member_firm_makers.sql

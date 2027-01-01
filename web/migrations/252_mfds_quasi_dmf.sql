@@ -1,4 +1,4 @@
--- 251 의약외품 허가 품목과 원료의약품 등록(DMF) 저장층 + 원료의약품 등록번호 정리 함수 (2026-12-31, 초안·미적용, 대표 승인 뒤)
+-- 252 의약외품 허가 품목과 원료의약품 등록(DMF) 저장층 + 원료의약품 등록번호 정리 함수 (2026-12-31, 초안·미적용, 대표 승인 뒤)
 --
 -- 원천: 공공데이터포털 15095679 '의약외품 제품 허가 정보'(QdrgPrdtPrmsnInfoService03) · 15057075 '원료의약품등록(DMF) 현황'(MdcDmfInfoService02).
 --   받기 도구는 키가 통한 뒤 칸 이름을 survey 로 정하고 만든다. 이 migration 은 칸 이름과 상관없는 저장·읽기만 둔다.
@@ -20,7 +20,7 @@
 --   248 의 원료 처분 판정을 이 함수로 바꾼다. 같은 246건을 견주면 제목 기준 판정이 달라지는 것은 0건(원료 판정 5건 그대로, HP 번호는 본문에만 있다).
 --   DMF 의 번호 칸 꼴은 survey 뒤에 본다. 그때 dmf 표의 번호도 이 함수로 견준다(가지번호까지 같을 때만 잇는다).
 -- 사업자번호 칸은 표에 없다. 받기 도구도 읽지 않는다.
--- 되돌리기: rollback/251_mfds_quasi_dmf_down.sql
+-- 되돌리기: rollback/252_mfds_quasi_dmf_down.sql
 
 begin;
 
@@ -320,7 +320,7 @@ declare
   d text;
 begin
   if to_regprocedure('public.member_signal_list_for(uuid, text)') is null then
-    raise notice '251: 회원 목록 함수가 없어 원료 처분 판정은 고치지 않는다';
+    raise notice '252: 회원 목록 함수가 없어 원료 처분 판정은 고치지 않는다';
     return;
   end if;
   d := pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure);
@@ -328,7 +328,7 @@ begin
     return;   -- 한 번 더 실행
   end if;
   if (length(d) - length(replace(d, old, ''))) <> length(old) then
-    raise exception '251: 248 의 원료 처분 판정 자리를 하나로 찾지 못했다(248 을 먼저 올린다)';
+    raise exception '252: 248 의 원료 처분 판정 자리를 하나로 찾지 못했다(248 을 먼저 올린다)';
   end if;
   execute replace(d, old, new);
 end;

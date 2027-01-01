@@ -388,7 +388,8 @@ class Contract(unittest.TestCase):
         sql = (ROOT / "web/migrations/256_mfds_permit_validity_no_rewrite.sql").read_text(encoding="utf-8")
         self.assertIn("function public.mfds_permit_validity_finish(p_today date, p_total integer, p_distinct integer, p_seqs text[])", sql)
         self.assertIn("drop function if exists public.mfds_permit_validity_finish(date, integer, integer);", sql)
-        self.assertIn("where v.content_sha <> excluded.content_sha or v.gone_on is not null;", sql)   # 같은 줄은 쓰지 않는다
+        self.assertIn("where v.item_seq = x.item_seq and (v.content_sha <> x.content_sha or v.gone_on is not null);", sql)   # 같은 줄은 쓰지 않는다
+        self.assertNotIn("do update set", sql.split("function public.mfds_permit_validity_upsert", 1)[1].split("$$;", 1)[0])   # 잠금도 남기지 않는다
         self.assertIn('"p_seqs": sorted(r["item_seq"] for r in vals)', (ROOT / "mfds_validity_sync.py").read_text(encoding="utf-8"))
 
     def test_no_guessing_from_permit_date(self):

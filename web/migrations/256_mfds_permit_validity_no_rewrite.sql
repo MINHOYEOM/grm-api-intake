@@ -3,7 +3,7 @@
 -- 245 는 지문이 같아도 줄마다 본 날(last_seen_on)을 옮겨, 바뀐 것이 없는 날에도 6만여 줄을 모두 다시 썼다.
 -- ① 표에 gone_on(끝까지 받은 판에 없었던 날)을 더한다. 화면은 gone_on 이 빈 줄만 쓴다.
 --   지금 판(full_on)보다 앞서 본 줄은 이미 빠진 줄이라 gone_on = full_on 으로 적는다. 나머지는 비운다.
--- ② 넣기: 새 줄과 지문이 바뀐 줄만 쓴다(last_seen_on = 마지막으로 쓴 날). 빠졌다 돌아온 줄은 gone_on 을 비운다. 같은 줄은 쓰지 않는다.
+-- ② 넣기: 새 줄과 지문이 바뀐 줄만 쓴다(넣기와 고치기를 나눠, 같은 줄은 잠그지도 않는다)(last_seen_on = 마지막으로 쓴 날). 빠졌다 돌아온 줄은 gone_on 을 비운다. 같은 줄은 쓰지 않는다.
 -- ③ 판 닫기 mfds_permit_validity_finish(p_today, p_total, p_distinct, p_seqs): 받은 품목코드를 한 번에 받아,
 --   그 밖의 줄에만 gone_on 을 적는다. gone_on 이 빈 줄 수가 받은 수와 다르거나 앞 판의 90% 아래면 멈추고 아무것도 적지 않는다.
 --   245 의 세 칸 판 닫기는 지운다(옛 받기 도구는 판을 닫지 못하고 실패한다 — 확인 시각이 밀려 late 로 보인다).
@@ -44,14 +44,17 @@ begin
          count(*) filter (where v.content_sha = x.content_sha), count(*) filter (where v.content_sha = x.content_sha and v.gone_on is not null)
     into n_new, n_changed, n_same, n_back
     from _v x left join public.mfds_permit_validity v using (item_seq);
-  insert into public.mfds_permit_validity as v (item_seq, valid_until, valid_until_raw, renew_due, renew_due_raw, first_seen_on, last_seen_on, content_sha)
-  select item_seq, valid_until, valid_until_raw, renew_due, renew_due_raw, p_today, p_today, content_sha from _v
-  on conflict (item_seq) do update set
-    valid_until = excluded.valid_until, valid_until_raw = excluded.valid_until_raw,
-    renew_due = excluded.renew_due, renew_due_raw = excluded.renew_due_raw,
-    last_seen_on = greatest(v.last_seen_on, excluded.last_seen_on), content_sha = excluded.content_sha, gone_on = null,
-    updated_at = case when v.content_sha = excluded.content_sha then v.updated_at else now() end
-  where v.content_sha <> excluded.content_sha or v.gone_on is not null;   -- 같은 줄은 쓰지 않는다
+  -- 같은 줄은 건드리지 않는다. on conflict ... do update where 는 조건이 거짓이어도 줄마다 잠금을 WAL 에 남긴다(6만 줄 3.3MB) — 넣기와 고치기를 나눈다
+  update public.mfds_permit_validity v set
+    valid_until = x.valid_until, valid_until_raw = x.valid_until_raw, renew_due = x.renew_due, renew_due_raw = x.renew_due_raw,
+    last_seen_on = greatest(v.last_seen_on, p_today), content_sha = x.content_sha, gone_on = null,
+    updated_at = case when v.content_sha = x.content_sha then v.updated_at else now() end
+    from _v x
+   where v.item_seq = x.item_seq and (v.content_sha <> x.content_sha or v.gone_on is not null);
+  insert into public.mfds_permit_validity (item_seq, valid_until, valid_until_raw, renew_due, renew_due_raw, first_seen_on, last_seen_on, content_sha)
+  select x.item_seq, x.valid_until, x.valid_until_raw, x.renew_due, x.renew_due_raw, p_today, p_today, x.content_sha
+    from _v x where not exists (select 1 from public.mfds_permit_validity v where v.item_seq = x.item_seq)
+  on conflict (item_seq) do nothing;
   return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'back', n_back, 'n_failed', jsonb_array_length(bad), 'failed', bad);
 end;
 $$;

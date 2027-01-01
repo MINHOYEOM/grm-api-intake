@@ -87,6 +87,10 @@ PUBLIC_RPCS = {
     # 219 same-plant records from other agencies, called with the visitor key. Security definer, so its
     # documents repeat the findings_public_read policy; the link table itself stays closed.
     "public.firm_site_records(text[])",
+    # 231 site search by word groups, called with the visitor key. Security definer, so it repeats the
+    # findings_public_read policy; the clause link table and the answer cache stay closed.
+    "public.search_term_rows(jsonb, text)",
+    "public.firm_hc_sites(text[])",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.
@@ -119,8 +123,22 @@ AUTHENTICATED_RPCS = {
     # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
     "public.member_signal_list(text)",
     "public.mfds_name_key(text)",
+    # 227 member firm search: 222 firm search plus firms named in MFDS recalls/actions with no permit. Public source, read only.
+    "public.member_firm_search(text, integer)",
+    "public.member_firm_sites(text)",
     # Member alert mail status: the caller's own rows only (auth.uid()), read only. Definer to join signal titles.
     "public.member_alert_status()",
+    # 249 foreign permit screens (members only, public source, read only): firm search, permits, made-by-label products,
+    # counts and signals. Only auto/confirmed links leave the functions; candidates and evidence notes do not.
+    "public.foreign_firm_search(text, integer)",
+    "public.foreign_permit_items(text, text, integer, integer, text)",
+    "public.foreign_made_items(text, text, integer, integer)",
+    "public.foreign_firms_for_entp(text)",
+    "public.foreign_firm_find(text, integer)",
+    "public.foreign_counts_for_entp(text)",
+    "public.foreign_items_for_entp(text, text, text, integer, integer, text)",
+    "public.foreign_signals_for_entp(text, integer, integer)",
+    "public.foreign_signals_for_firm(text, text, integer, integer)",
 }
 
 # Existing gaps from both migration histories. Full signatures and migration names

@@ -1,0 +1,10 @@
+[
+ {
+  "finding_id": "finding-798cc07d5b97d5c4cc2f4c83",
+  "finding_text_md5": "05ce38dd84c08b2ee0aa1bc3c189ca88",
+  "published_date": "2024-01-17",
+  "detail_text": "Specifically, A) The ceiling and floors in the compounding room are not constructed of readily cleanable materials. The floor in the room is carpeted and the ceiling is constructed of a textured popcorn coated drywall. B) On 08/29/2016, black and brown stains were observed on the. ceiling in the compounding room directly above the work bench and API storage cabinet. Additionally, scattered stains were observed on the carpet in the compounding room.",
+  "detail_text_ko": "구체적으로, A) 조제실의 천장과 바닥은 쉽게 청소할 수 있는 재질로 시공되지 않았다. 실내 바닥에는 융단이 깔려 있고 천장은 알갱이 형태의 질감 있는 코팅을 한 석고보드로 시공되어 있다. B) 08/29/2016에 조제실의 작업대와 API 보관장 바로 위 천장에서 검은색 및 갈색 얼룩이 관찰되었다. 또한 조제실 융단 곳곳에 얼룩이 관찰되었다.",
+  "expected_detail_ko_md5": "ee5b9b7e9f4c0d292b2887fb9b0a3999"
+ }
+]

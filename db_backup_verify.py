@@ -49,7 +49,7 @@ def tables_from_schema(schema_sql: str) -> list[str]:
 
 def first_columns(schema_sql: str) -> dict[str, str]:
     """표마다 첫 칸 이름. 행 수를 물을 때 `select=*` 대신 쓴다 — 서비스 키가 일부 칸만 읽을 수 있는 표
-    (221 member_note·member_answer)는 `*` 가 거부되고, 줄 내용을 받아 올 까닭도 없다."""
+    (221 member_note)는 `*` 가 거부되고, 줄 내용을 받아 올 까닭도 없다."""
     out: dict[str, str] = {}
     lines = schema_sql.splitlines()
     for line, following in zip(lines, lines[1:]):

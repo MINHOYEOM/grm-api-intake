@@ -42,8 +42,25 @@ ROWS = [
     ("c192", "FDA", "2026-10-13", "불일치를 조사하지 않았다.", "Discrepancies were not investigated.", ["21 CFR 211.192"]),
 ]
 REST = r"""
+  if (u.endsWith('/rpc/findings_search_ranked') && sc.near) {
+    const b = JSON.parse(o.body); calls.push('이어 찾음 ' + b.p_groups.length + ' ' + b.p_q);
+    if (sc.near === 'down') return resp(500, {});
+    return resp(200, { totals: {}, documents: sc.near.map(r => ({ document_id: 'd-' + r[0], source: 'FDA 483', firm_name: '업체 ' + r[0], published_date: '2026-01-01', evidence_url: 'https://e.example/' + r[0],
+      findings: [{ finding_id: r[0], finding_text_ko: r[1], finding_text: 'x' }] })) });
+  }
   if (u.endsWith('search-words.json')) return sc.words === 'html' ? Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse('<!doctype html>') })
     : sc.words ? resp(200, sc.words) : resp(404, {});
+  if (u.endsWith('/rpc/search_term_rows')) {
+    const b = JSON.parse(o.body);
+    if (!sc.rpc) return resp(404, {});
+    if (sc.down) return resp(500, {});
+    const F = r => ({ finding_id: r[0], source: r[1] === 'MFDS' ? 'MFDS' : 'FDA 483', document_type: r[1] === 'MFDS' ? 'gmp-inspection' : 'fda-483', agency: r[1], published_date: r[2],
+      firm_name: '업체 ' + r[0], firm_key: r[0], finding_text_ko: r[3], finding_text: r[4], document_id: r[0], evidence_url: 'https://e.example/' + r[0] });
+    const m = (x, t) => x && new RegExp(x, 'i').test(t);
+    const out = sc.rows.filter(r => b.p_groups.every(g => m(g.ko, r[3]) || m(g.en, r[4]) || (r[1] === 'MFDS' && m(g.ko, r[4])) || (g.k || []).some(k => r[5].includes(k) || (r[6] || []).includes(k))))
+      .map(F).sort((a, b) => a.published_date < b.published_date ? 1 : -1);
+    return resp(200, { n: sc.rpc === 'wide' ? 5000 : out.length, first: out.slice(0, 60), list: out.map(x => [x.finding_id, x.source, x.document_type, x.agency, x.published_date, x.firm_name, x.firm_key]) });
+  }
   if (u.includes('/rest/v1/findings?')) {
     if (sc.down) return resp(503, {});
     const p = new URL(u).searchParams, all = sc.rows.map(r => ({ finding_id: r[0], source: r[1] === 'MFDS' ? 'MFDS' : 'FDA 483', document_type: r[1] === 'MFDS' ? 'gmp-inspection' : 'fda-483',
@@ -66,13 +83,21 @@ REST = r"""
 
 @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
 class TermSearchTests(unittest.TestCase):
-    def go(self, q: str, **extra) -> dict:
+    RPC = None   # 231 search_term_rows 가 없을 때(404) — 종전 방식
+
+    def go(self, q: str, pick=(), **extra) -> dict:
         h = H.replace("  return resp(404, {});\n}", REST, 1)
+        h = h.replace("fetch(u, o) {", "fetch(u, o) {\n  if (/rpc.findings_search/.test(u)) calls.push('그때 보인 글 ' + snap().hits);", 1)
         h = h.replace("hits: $('sr-hits')", "texts: $('sr-hits').children.filter(c => c.className === 'sr-hit').map(c => c.textContent), hits: $('sr-hits')", 1)
+        h = h.replace("const calls = [];", "const calls = [], area = new E('div'); ids['sr-more'] = new E('div'); area.appendChild(ids['sr-more']);", 1)
+        h = h.replace("return { best:", "return { near: area.children.filter(c => c !== ids['sr-more']).map(c => c.children.map(x => x.children.map(y => y.textContent))), best:", 1)
+        for old, new in pick:
+            self.assertIn(old, h)
+            h = h.replace(old, new, 1)
         lang = extra.pop("lang", "ko")
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "words": WORDS, "rows": ROWS, "i18n": i18n, "certMs": 50,
-              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, **extra}
+              "rpc": self.RPC, "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, **extra}
         with tempfile.TemporaryDirectory() as td:
             sp = Path(td) / "sc.json"
             sp.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
@@ -101,7 +126,38 @@ class TermSearchTests(unittest.TestCase):
     def test_never_ends_at_zero_when_a_word_is_known(self) -> None:
         r = self.go("장갑 냉장고")["end"]
         self.assertEqual(r["head"], "지적 문장 2건")
-        self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["note"])
+        self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["fix"])
+
+    # ── 비슷한 지적: 찾은 글이 적을 때 목록 아래에 이어 보인다 ──
+    NEAR = [["glove", "작업자의 장갑이 찢어져 있었다."], ["far", "벽을 청소했다."], ["tape", "설비가 손상되어 교체했다."], ["swap", "장갑을 교체하지 않았다."]]
+
+    def test_few_results_are_followed_by_near_findings(self) -> None:
+        r = self.go("장갑 손상 교체", near=self.NEAR)
+        self.assertEqual([c for c in r["calls"] if c.startswith("이어 찾음")], ["이어 찾음 3 장갑 손상 교체"])   # 한 번만
+        (head,), rows = r["end"]["near"][0]
+        self.assertEqual(head, "비슷한 지적")
+        self.assertEqual([x.split(".")[0] for x in rows], ["장갑을 교체하지 않았다", "설비가 손상되어 교체했다"])   # 위에 나온 글·무관한 글은 빠지고, 장갑이 있는 글이 먼저
+        self.assertIn("업체 swap · 2026-01-01", rows[0])
+        alone = self.go("장갑 손상 교체", near=[])["end"]
+        self.assertEqual((alone["head"], alone["hits"], alone["fix"]), (r["end"]["head"], r["end"]["hits"], r["end"]["fix"]))   # 위 목록은 그대로
+
+    def test_near_findings_stay_out_when_not_needed(self) -> None:
+        many = [("g%02d" % i, "FDA", "2026-01-%02d" % (i + 1), "찢어진 장갑을 교체하지 않았다.", "Torn gloves.", []) for i in range(12)]
+        for q, kw in (("장갑", {}), ("장갑 손상 교체", {"rows": many}), ("식약처 장갑 손상 교체", {})):
+            r = self.go(q, near=self.NEAR, **kw)
+            self.assertEqual((r["end"]["near"], [c for c in r["calls"] if c.startswith("이어")]), ([], []), q)
+
+    def test_near_findings_failing_or_empty_leave_no_box(self) -> None:
+        for near in ("down", [["far", "벽을 청소했다."]]):
+            r = self.go("장갑 손상 교체", near=near)
+            self.assertEqual(r["end"]["near"], [])
+            self.assertGreater(r["end"]["hits"], 0)
+            self.assertNotIn("불러오지", r["end"]["note"])
+
+    def test_near_findings_hide_under_a_filter(self) -> None:
+        r = self.go("장갑 손상 교체", near=self.NEAR, pick=[("location: { search: '?q=' + encodeURIComponent(sc.q)", "location: { search: '?agency=FDA&q=' + encodeURIComponent(sc.q)")])
+        self.assertEqual(r["end"]["near"], [])
+        self.assertGreater(r["end"]["hits"], 0)
 
     def test_agency_word_and_clause(self) -> None:
         self.assertEqual(self.head("식약처 안정성시험"), "지적 문장 1건")
@@ -112,7 +168,7 @@ class TermSearchTests(unittest.TestCase):
             self.assertEqual(self.head(q), "지적 문장 1건", q)
         r = self.go("21 CFR 211.192(a)")["end"]   # 항이 없는 조 — 조 번호로 찾고 그렇게 적는다
         self.assertEqual(r["head"], "지적 문장 1건")
-        self.assertIn("‘211.192’(으)로 찾았습니다.", r["note"])
+        self.assertIn("‘211.192’(으)로 찾았습니다.", r["fix"])
         # 별표 1 은 별표 1의2·별표 12 가 아니다. 붙여 써도 같다.
         rows = [["a%d" % i, "MFDS", "2026-01-0%d" % i, t, t, []] for i, t in enumerate(
             ("[별표 1] 6.4 세척", "(별표 1 제2.1호)", "[별표1] 7.1 시험", "[별표 1의2] 8.1", "[별표 12] 3"), 1)]
@@ -190,6 +246,69 @@ class TermSearchTests(unittest.TestCase):
         self.assertEqual(self.head("침강", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
         self.assertNotIn("1건", self.head("지연", rows=rows))
 
+    def test_english_words_with_two_meanings(self) -> None:
+        # worn(입은)·tears(눈물)·fabricate(만들다)·account(고려)·yield(내다)·not enabled(권한이 없는)
+        rows = [("wear", "FDA", "2026-01-01", "보호 장갑을 필요한 대로 착용하지 않았다.", "Protective gloves are not worn as necessary.", []),
+                ("out", "FDA", "2026-01-02", "작업 장갑이 닳아 있었다.", "Gloves were stained, worn out, and in use.", []),
+                ("eye", "FDA", "2026-01-03", "설비가 점안제에 쓰였다.", "Equipment used to produce artificial tears.", []),
+                ("dent", "FDA", "2026-01-03", "설비가 긁혀 있었다.", "Equipment had visible damage.", []),
+                ("make", "FDA", "2026-01-04", "기록에 제조소가 없다.", "Records of sites used to fabricate, package or test drugs.", []),
+                ("fake", "FDA", "2026-01-04", "기록을 꾸며 냈다.", "Logbook records were falsified.", []),
+                ("acct", "FDA", "2026-01-05", "공유한 자료를 고려하지 않았다.", "Shared data were not taken into account.", []),
+                ("id", "FDA", "2026-01-05", "분석자가 같은 이름으로 들어갔다.", "Analysts shared user accounts.", []),
+                ("give", "FDA", "2026-01-06", "기록상 균일한 의약품을 만들지 못한다.", "Records do not show the process will consistently yield drugs.", []),
+                ("pct", "FDA", "2026-01-06", "기록에 생산량이 없다.", "Records lack the actual yield.", [])]
+        for q in ("장갑 손상", "glove damage", "설비 손상", "기록 조작", "계정 공유", "기록 수율"):
+            self.assertEqual(self.head(q, rows=rows), "지적 문장 1건", q)
+        self.assertEqual(self.head("worn gloves", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
+
+
+@unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+class OneCallTests(TermSearchTests):
+    """위 시험을 search_term_rows 가 있는 서버에서 그대로 돌린다 — 어느 쪽이든 답이 같아야 한다."""
+    RPC = True
+
+    def asked(self, q: str, **extra) -> tuple[bool, bool]:
+        calls = self.go(q, **extra)["calls"]
+        return "search_term_rows" in calls, any("/rest/v1/findings?" in c for c in calls)
+
+    def test_one_call_and_nothing_else(self) -> None:
+        self.assertEqual(self.asked("안정성시험"), (True, False))
+        self.assertEqual(self.asked("장갑 손상"), (True, False))
+        self.assertEqual(self.asked("안정성시험", rpc=None), (True, True))   # 아직 없으면 종전대로
+
+    def test_agency_stays_as_before(self) -> None:
+        self.assertEqual(self.asked("식약처 안정성시험"), (False, True))
+
+    def test_canada_and_annex_use_the_link_table_too(self) -> None:
+        """글에 번호가 없어도 이어진 글이 나온다 — 조항 카드의 건수와 같은 연결표를 본다(12-30)."""
+        rule = "의약품 등의 안전에 관한 규칙 별표"
+        rows = [("ca", "HC", "2026-10-02", "품질부서의 권한이 부족했다.", "The quality control department lacked authority.", [], ["Canada C.02.015"]),
+                ("kr", "MFDS", "2026-10-01", "", "확인시험을 할 것", [], [rule + "1 제7.1호"]),
+                ("un", "MFDS", "2026-09-30", "", "용기별로 시험할 것", [], ["[규칙 미상] 별표1 제7.1호"]),
+                ("tx", "MFDS", "2026-09-29", "", "[별표 1] 7.1 시험을 할 것", [], []),
+                ("no", "MFDS", "2026-09-28", "", "[별표 1의2] 7.1 · [별표 17] 1 · [별표 1] 7.11 · [별표 1] 17.1", [], []),
+                ("b2", "MFDS", "2026-09-27", "", "청소할 것", [], [rule + "1의2 제11.1호"])]
+        for q, n in (("C.02.015", 1), ("canada c.02.015", 1), ("별표 1 7.1", 3), ("별표1 제7.1호", 3), ("별표 1의2 제11.1호", 1)):
+            self.assertEqual(self.asked(q, rows=rows), (True, False), q)
+            self.assertEqual(self.head(q, rows=rows), f"지적 문장 {n}건", q)
+
+    def test_clause_uses_the_link_table(self) -> None:
+        rows = ROWS + [("linked", "FDA", "2026-10-01", "원인을 찾지 않았다.", "The root cause was not found.", [], ["21 CFR 211.192"])]
+        r = self.go("211.192", rows=rows)["end"]
+        self.assertEqual(r["head"], "지적 문장 2건")   # 글에 번호가 없어도 이어진 글이 나온다
+        self.assertEqual(self.head("211.192", rows=rows, rpc=None), "지적 문장 1건")
+
+    def test_too_wide_goes_to_the_server_count(self) -> None:
+        self.assertTrue(any(c.startswith("findings_search") for c in self.go("안정성시험", rpc="wide")["calls"]))
+
+    def test_too_wide_shows_the_first_page_while_counting(self) -> None:
+        """건수를 묻는 동안 이미 받은 글을 보이고, 그 글을 지웠다 다시 그리지 않는다."""
+        rows = [(f"w{i}", "FDA", f"2026-10-0{i}", "안정성시험을 하지 않았다.", "No stability testing.", [], []) for i in range(1, 6)]
+        at = lambda r: [c for c in r["calls"] if c.startswith("그때 보인 글 ")][:1]   # 건수를 처음 물을 때
+        self.assertEqual(at(self.go("안정성시험", rows=rows, rpc="wide")), ["그때 보인 글 5"])
+        self.assertEqual(at(self.go("안정성시험", rows=rows[:2], rpc="wide")), ["그때 보인 글 0"])   # 한 화면이 안 되면 기다린다
+
 
 class SynonymFileTests(unittest.TestCase):
     def test_shape(self) -> None:
@@ -205,7 +324,7 @@ class WordEdgeTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
     def test_name_does_not_match_across_two_words(self) -> None:
         """'more than minimally' 속 'hanmi' 처럼 낱말 둘에 걸친 것은 맞은 것이 아니다."""
-        src = SEARCH_JS.read_text(encoding="utf-8")
+        src = (ROOT / "web" / "assets" / "word-match.js").read_text(encoding="utf-8")
         i = src.index("  function insideWord(")
         fn = src[i:src.index("\n  }", i) + 4]
         js = ("function compact(s){return String(s).toLowerCase().replace(/[^a-z0-9가-힣]/g,'');}" + fn +

@@ -10,7 +10,7 @@ name: GRM Findings Doc Pages Refresh
 #
 # ★anon 키를 쓴다(service-role 금지) — RLS 가 공개 집합을 정의한다. service-role 로 뽑으면
 #   비공개 행이 **실명 업체 페이지로 공개**된다(다른 갱신기보다 사고의 무게가 크다).
-#   예외 하나: '이 실사 뒤'(doc_aftermath_refresh.py) 스텝만 service-role 이다 — 그 스텝은 anon 으로 만든 문서 정본의
+#   예외 둘: '이 실사 뒤'(doc_aftermath_refresh.py)와 지적 차례(web/finding_order.py) 스텝만 service-role 이다 — 앞의 것은 anon 으로 만든 문서 정본의
 #   공개 483 에만 쓰고, 서한은 공개 지적이 있는 것만 싣는다. 키는 그 스텝의 env 에만 둔다.
 
 on:
@@ -74,6 +74,10 @@ jobs:
       DETAIL_EN_PATH: web/data/findings_detail_en.json
       # [12-25] EU·MHRA 부적합 문서에 기관이 적은 결함 개수(findings_ncr_documents RPC 213 · anon). 실패하면 지난 파일 유지.
       NCR_NOTES_PATH: web/data/ncr_doc_notes.json
+      # [원문 번호 2026-12-29] 지적의 원문 차례·번호(findings 표 · anon). 실패하면 지난 파일 유지.
+      FINDING_ORDER_PATH: web/data/finding_order.json
+      # [12-30] 조항 화면의 고른 사례 — 구절이 그대로면 지문만 새로 적어 같은 PR 에 넣는다(findings_quote_audit.py --restamp-picks).
+      CASE_PICKS_PATH: web/data/clause_case_picks.json
       # [12-22] findings_docs.json 에서 파생되는 커밋 정본(clause_eu_findings.py). 정본만 바꾸고 이걸 안 다시 만들면
       # tests/test_clause_eu_findings.py 신선도 검사가 PR 을 빨갛게 한다(#2337 이 그렇게 12-16 이후 멈췄다).
       EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
@@ -138,7 +142,18 @@ jobs:
       - name: Regenerate files derived from document data
         run: python -X utf8 clause_eu_findings.py
 
-      # [이 실사 뒤 2026-12-25] 방금 만든 문서 정본의 공개 483 에만 쓴다. ★이 스텝만 service-role 이다 — 서한 본문
+      # [원문 번호 2026-12-29] 새 경고서한과 양식이 여럿인 483 의 지적 차례 — 저장된 원문(raw_signals)이 anon 에 열려 있지 않아
+      # service-role 로 읽는다. 공개 문서 정본에 있는 지적의 차례·번호만 적는다. 실패하면 지난 파일을 두고 갱신은 계속한다.
+      - name: Fill original order of new findings (service-role, public rows only)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if ! python -X utf8 web/finding_order.py; then
+            echo "새 문서의 지적 차례를 채우지 못했습니다(번호 없이 보입니다). 다음 갱신이 다시 채웁니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # [이 실사 뒤 2026-12-25] 방금 만든 문서 정본의 공개 483 에만 쓴다. ★service-role 이다 — 서한 본문
       # (raw_signals)과 211 연결표가 anon 에 열려 있지 않다. 비공개 행은 스크립트가 두 번 거른다(공개 483 · 공개 서한).
       # 종료 코드: 0 기록 · 10 변경 없음 · 3 읽기 실패(지난 파일 그대로) · 4 20% 이상 감소·검사 위반(그대로 · 이슈로 알림).
       # 이 칸 때문에 문서 페이지 갱신 전체를 멈추지 않는다 — 예상 밖 종료도 지난 파일을 두고 알린다.
@@ -174,7 +189,7 @@ jobs:
         run: |
           set -euo pipefail
           python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
-            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" || status=$?
+            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" --restamp-picks || status=$?
           cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
@@ -192,7 +207,7 @@ jobs:
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -232,7 +247,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")

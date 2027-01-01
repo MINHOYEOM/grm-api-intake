@@ -889,8 +889,8 @@
    "signal_label": "High",
    "type_tag": "483",
    "headline_target": "Janssen Biologics B.V.",
-   "title_issue": "부적합 조사 착수 기한 관련 지적",
-   "summary": "FDA가 바이오의약품 제조소 Janssen Biologics B.V.에 Form 483을 발행했다. 관찰 1은 부적합 조사를 발견·확인 후 [가림] 이내에 착수하도록 정한 절차서 SOP-21679를 다뤘다.",
+   "title_issue": "부적합 조사 착수 기한, 약 73%만 지킴",
+   "summary": "FDA가 바이오의약품 제조소 Janssen Biologics B.V.에 Form 483(관찰사항 1건)을 발행했다. 부적합을 발견·확인한 뒤 [가림] 이내에 조사를 시작하도록 정한 자체 절차를 2024년 7월~2026년 5월 기록에서 약 73%만 지켰다고 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -916,10 +916,13 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "관찰 1: 절차서 SOP-21679(버전 14)는 부적합 조사를 발견·확인 후 [가림] 이내에 착수하도록 요구함"
+    "관찰 1: 절차서 SOP-21679(버전 14)는 부적합 조사를 발견·확인 후 [가림] 이내에 착수하도록 요구함",
+    "관찰 1: 2024년 7월~2026년 5월 부적합 기록 검토 결과 약 73%의 사례에서만 이 기한을 지켰고, FDA는 자체 절차를 체계적으로 지키지 못한 것으로 적음"
    ],
    "implication": "",
-   "checks": [],
+   "checks": [
+    "부적합 조사를 정한 기한 안에 시작한 비율을 주기적으로 확인하는가? (관찰 1)"
+   ],
    "source_body_captured": true,
    "merged_count": 1,
    "merged_items": [],
@@ -933,15 +936,50 @@
     }
    },
    "en": {
-    "title_issue": "Nonconformance investigation initiation timing",
-    "summary": "FDA issued a Form 483 to biologics manufacturer Janssen Biologics B.V. Observation 1 concerns procedure SOP-21679, which requires nonconformance investigations to be initiated within [redacted] of detection or identification.",
+    "title_issue": "Investigations started on time in only ~73%",
+    "summary": "FDA issued a Form 483 with one observation to biologics manufacturer Janssen Biologics B.V., finding that the firm initiated nonconformance investigations within its own required time frame in only approximately 73% of cases from July 2024 to May 2026.",
     "implication": "",
     "key_facts": [
-     "Observation 1: procedure SOP-21679 (Version 14) requires investigations into nonconformances to be initiated within [redacted] of detection or identification"
+     "Observation 1: procedure SOP-21679 (Version 14) requires investigations into nonconformances to be initiated within [redacted] of detection or identification",
+     "Observation 1: records from July 2024 to May 2026 showed the requirement was met in only approximately 73% of cases, which FDA described as a systemic failure to comply with the firm's own procedure"
     ],
-    "checks": []
+    "checks": [
+     "Do you periodically check how many nonconformance investigations start within the required time? (Observation 1)"
+    ],
+    "hook_line": "Nonconformance investigations started on time in only about 73% of cases"
    },
-   "card_weight": "standard"
+   "card_weight": "standard",
+   "deterministic_detail": {
+    "type": "fda_483_observations",
+    "observations": [
+     {
+      "number": "1",
+      "deficiency": "Your firm's procedure [redacted]-SOP-21679, Version14, The Non-Conformance Process at Leiden JBV requires that investigations into nonconformances be initiated within [redacted] of detection/identification. However, a review of nonconformance records during the period July 2024 to May 2026 revealed that your firm met this requirement in only approximately 73% of cases, indicating a systemic failure to comply with your own established procedure.",
+      "detail": "",
+      "deficiency_ko": "회사의 절차 [가림]-SOP-21679, Version14 'Leiden JBV 부적합 처리 절차'는 부적합을 발견·확인한 뒤 [가림] 안에 조사를 시작하도록 요구한다. 그러나 2024년 7월부터 2026년 5월까지의 부적합 기록을 검토한 결과 회사는 약 73%의 사례에서만 이 요건을 지켰으며, 이는 스스로 정한 절차를 체계적으로 준수하지 못했음을 보여 준다.",
+      "detail_ko": ""
+     }
+    ]
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "observation",
+      "n": 1
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "observation",
+      "orig": "Your firm's procedure [redacted]-SOP-21679, Version14, The Non-Conformance Process at Leiden JBV requires that investigations into nonconformances be initiated within [redacted] of detection/identification. However, a review of nonconformance records during the period July 2024 to May 2026 revealed that your firm met this requirement in only approximately 73% of cases, indicating a systemic failure to comply with your own established procedure.",
+      "text": "회사의 절차 [가림]-SOP-21679, Version14 'Leiden JBV 부적합 처리 절차'는 부적합을 발견·확인한 뒤 [가림] 안에 조사를 시작하도록 요구한다. 그러나 2024년 7월부터 2026년 5월까지의 부적합 기록을 검토한 결과 회사는 약 73%의 사례에서만 이 요건을 지켰으며, 이는 스스로 정한 절차를 체계적으로 준수하지 못했음을 보여 준다."
+     }
+    ],
+    "actions": []
+   },
+   "hook_line": "부적합 조사 착수 기한을 약 73%의 사례에서만 지킴"
   },
   {
    "id": "fda483-197115",
@@ -3549,7 +3587,7 @@
       "risk": "해당 로트는 정제 제조에 쓰였고, 데이터는 규격에 적합한 것으로 검토·승인됐다 (관찰 12)."
      }
     ],
-    "inspectional_significance": "관찰된 무균 충전·앰풀 충전과 정제·바이알 제조는 미국 시장용 배치였다 (관찰 1). 2023-01-06 날짜의 차이 평가는 소프트웨어 관리의 차이를 확인했으나 개선 활동은 확인되지 않았다 (관찰 9). 시장 불만 MC-B-26-011은 2026-06-02 시료 접수 때 예비 조사를 시작하지 않았고, 실사관이 묻고 나서야 조사가 시작됐다 (관찰 10). 데이터 검토자가 방법이 요구하는 스펙트럼 구간을 확인할 수 없었는데도 데이터는 규격에 적합한 것으로 승인됐다 (관찰 12).",
+    "inspectional_significance": "관찰된 바이알·앰풀 무균 충전은 미국 시장용 배치였다 (관찰 1). 잔류물이 관찰된 장비는 미국 시장용 정제 제조에 쓰였다 (관찰 4). 2023-01-06 날짜의 차이 평가는 소프트웨어 관리의 차이를 확인했으나 개선 활동은 확인되지 않았다 (관찰 9). 시장 불만 MC-B-26-011은 2026-06-02 시료 접수 때 예비 조사를 시작하지 않았고, 실사관이 묻고 나서야 조사가 시작됐다 (관찰 10). 데이터 검토자가 방법이 요구하는 스펙트럼 구간을 확인할 수 없었는데도 데이터는 규격에 적합한 것으로 승인됐다 (관찰 12).",
     "required_remediation": {
      "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
      "items": []
@@ -3765,7 +3803,7 @@
       "observation": "충전 위치 근처 침강판에서 CFU가 나온 사건(일탈 540656)을 침강판을 떨어뜨렸다는 이유로 무효로 판정했으나, 근본 원인 분석은 작업자가 판 가까이에서 빠르게 움직여 기류를 교란했다고 적었고 새 정보가 나온 뒤에도 조사 평가를 하지 않았다 (관찰 1)."
      },
      {
-      "observation": "소독제 효능 연구에서 시설 분리 균주 Acinetobacter lwoffii와 Staphylococcus epidermidis가 일부 표면에서 소독제에 내성을 보였고, 이 두 균이 무균 구역에서 가장 많이 회수되는 분리균으로 계속 기록됐다 (관찰 2).",
+      "observation": "소독제 효능 연구에서 시설 분리 균주 Acinetobacter lwoffii와 Staphylococcus epidermidis가 일부 표면에서 소독제에 내성을 보였다. 내부 메모는 2018년과 2019년 무균 구역에서 가장 많이 나온 분리균을 S. epidermidis와 Acinetobacter 속(spp)으로 적었다 (관찰 2).",
       "citation": "21 CFR 211.42(c)(10)(v)"
      }
     ],
@@ -5849,7 +5887,7 @@
    "type_tag": "483",
    "headline_target": "Ultragenyx Pharmaceutical Inc.",
    "title_issue": "마스터 제조기록서 오류·천장 잔류물",
-   "summary": "FDA가 원료의약품 제조소 Ultragenyx Pharmaceutical Inc.에 Form 483(관찰사항 4건)을 발행했다. 마스터 제조기록서 검토 미흡과 제조 공간 청소 미흡 등을 지적했다.",
+   "summary": "FDA가 원료의약품 제조소 Ultragenyx Pharmaceutical Inc.에 Form 483(관찰사항 5건)을 발행했다. 마스터 제조기록서 검토 미흡과 제조 공간 청소 미흡 등을 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -5887,7 +5925,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 4,
+    "count": 5,
     "observations": [
      {
       "number": "1",
@@ -5912,10 +5950,17 @@
      },
      {
       "number": "4",
-      "deficiency": "is not representative of and manufacturing processe or products.",
-      "detail": "Your for bioburden follows which states to However, your operational procedure titled states to OBSERAVTION 5 Written production and process control procedures are not followed in the execution of production and process control functions. Specifically, on April 7, 2026, during the a manufacturing operator The manufacturing operator proceeded to conduct the desniteinstructions providedin n controlled/classified areas. sole \\A 9 uf yi",
-      "deficiency_ko": "[가림]은 [가림] 및 제조 공정 또는 제품을 대표하지 않는다.",
-      "detail_ko": "회사의 생물부하 [가림]은 [가림]를 따르며 이 문서는 [가림]라고 정한다. 그러나 회사의 운영 절차 [가림]은 [가림]라고 정한다. 같은 블록에 다음 관찰 5의 표제가 이어 붙어 있다. 관찰 5. 서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다. 구체적으로, 2026-04-07 [가림] 중 제조 작업자가 [가림]. 제조 작업자는 [가림] 지시가 있었는데도 통제·분류 구역에서 [가림] 작업을 진행했다."
+      "deficiency": "[illegible] is not representative of [illegible] and manufacturing processes or [illegible] products.",
+      "detail": "Your [illegible] for bioburden follows [illegible] which states to [illegible]. However, your operational procedure [illegible] titled [illegible] states to [illegible].",
+      "deficiency_ko": "(판독 불가)이 (판독 불가) 및 제조 공정 또는 (판독 불가) 제품을 대표하지 않는다.",
+      "detail_ko": "회사의 생물부하 (판독 불가)은 (판독 불가)를 따르며 이 문서는 (판독 불가)라고 정한다. 그러나 회사의 운영 절차 (판독 불가)은 (판독 불가)라고 정한다."
+     },
+     {
+      "number": "5",
+      "deficiency": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+      "detail": "Specifically, on April 7, 2026, during the [illegible] a manufacturing operator [illegible]. The manufacturing operator proceeded to conduct the [illegible] despite instructions provided in [illegible] controlled/classified areas.",
+      "deficiency_ko": "서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다.",
+      "detail_ko": "구체적으로, 2026-04-07 (판독 불가) 중 제조 작업자가 (판독 불가). 제조 작업자는 (판독 불가)에 적힌 지시가 있었는데도 (판독 불가)을 진행했다. 통제·분류 구역에 관한 지시로, 일부는 읽을 수 없다."
      }
     ]
    },
@@ -5963,7 +6008,7 @@
    "hook_line": "청소 완료 상태로 제조 준비된 방 천장에서 미확인 잔류물 발견",
    "en": {
     "title_issue": "Master batch record errors, ceiling residue",
-    "summary": "FDA issued a Form 483 with 4 observations to drug substance manufacturer Ultragenyx Pharmaceutical Inc., citing inadequate review of master batch records and inadequate cleaning of manufacturing spaces.",
+    "summary": "FDA issued a Form 483 with 5 observations to drug substance manufacturer Ultragenyx Pharmaceutical Inc., citing inadequate review of master batch records and inadequate cleaning of manufacturing spaces.",
     "implication": "Deviation QE-006853 became a major deviation because it was considered a repeat deviation (Observation 1). Its corrective and preventive actions did not prevent later documentation errors in batch records (Observation 1). A master batch record was not aligned with the Manufacturing Process Control Document under change control QE-007097 (Observation 1). Some areas of the residue had a grainy texture (Observation 3).",
     "key_facts": [
      "Observation 1: master batch records are not adequately reviewed before approval, and operators identify errors while using them",
@@ -5982,7 +6027,7 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 4
+      "n": 5
      }
     ],
     "items": [
@@ -6007,8 +6052,14 @@
      {
       "no": "4",
       "sev": "observation",
-      "orig": "is not representative of and manufacturing processe or products.",
-      "text": "[가림]은 [가림] 및 제조 공정 또는 제품을 대표하지 않는다."
+      "orig": "[illegible] is not representative of [illegible] and manufacturing processes or [illegible] products.",
+      "text": "(판독 불가)이 (판독 불가) 및 제조 공정 또는 (판독 불가) 제품을 대표하지 않는다."
+     },
+     {
+      "no": "5",
+      "sev": "observation",
+      "orig": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+      "text": "서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다."
      }
     ],
     "actions": []
@@ -6679,7 +6730,8 @@
    "key_facts": [
     "위반 1: 무균 완제의약품 조제용 비무균 원료의약품의 출하 규격과 시험성적서(COA)에 엔도톡신 규격이 없음",
     "위반 2: 원료의약품 제조 단계에 쓰는 [가림] 물 시스템을 엔도톡신에 대해 평가하지 않음",
-    "당국 조치: 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "회사는 엔도톡신 시험을 고객 요청이 있을 때만 한다고 답했다(위반 1). 회사는 물 시스템의 주 분배 배출구에서만 총세균수·곰팡이·효모·대장균군 등을 시험했다고 답했다(위반 2). FDA는 엔도톡신 시험을 주 분배 배출구로 한정하고 미생물 관리 없이 출하한 제품의 위험평가가 없어 회신이 미흡하다고 판단했다(위반 2). FDA는 2026-08-27 [가림] 사용 뒤 환자 최소 30명의 중대한 이상반응 보고를 알게 됐다. 수입 기록에서 이 회사 제품이 서로 다른 용도로 신고된 건이 여러 건 확인됐다.",
    "checks": [
@@ -6710,7 +6762,7 @@
       "citation": "section 501(a)(2)(B) of the Federal Food, Drug, and Cosmetic Act (FD&C Act)",
       "original": "1. Failure to establish appropriate specifications for API, in accordance with accepted standards and consistent with the manufacturing process. Your response to our request for records or other information pursuant to section 704(a)(4) indicates that you manufactured and distributed (b)(4) , a non-sterile API, intended for use by U.S. compounding pharmacies in the preparation of sterile finished dosage forms. You failed to adequately test your API for bacterial endotoxins. In response to our request for additional information, you stated that endotoxin testing is performed only upon customer request. Furthermore, your certificate of analysis and release specifications for your (b)(4) API do not include a specification for bacterial endotoxins, despite it being intended for use in the manufacture of sterile finished dosage forms.",
       "description": "1. 허용되는 기준에 따라 제조 공정에 맞는 원료의약품(API) 규격을 수립하지 않았다. 연방식품의약품화장품법(FD&C Act) 704(a)(4)조에 따른 기록 또는 기타 정보 요청에 대한 회사의 응답은, 회사가 비멸균 원료의약품 [가림]을 제조·유통했고 이것이 미국 조제약국에서 멸균 완제 제형을 조제하는 데 쓰도록 의도된 것임을 나타낸다. 회사는 원료의약품의 세균 엔도톡신을 적절히 시험하지 않았다. 추가 정보 요청에 회사는 엔도톡신 시험을 고객이 요청할 때만 수행한다고 답했다. 또한 [가림] 원료의약품의 시험성적서(COA)와 출하 규격에는, 멸균 완제 제형 제조에 쓰이도록 의도된 것인데도 세균 엔도톡신 규격이 없다.",
-      "risk": "엔도톡신 규격 없이 출하된 원료의약품이 미국 조제약국에서 멸균 제형 조제에 쓰인다 (위반 1)."
+      "risk": "엔도톡신 규격 없이 출하된 이 원료의약품은 미국 조제약국에서 멸균 제형을 조제하는 데 쓸 목적의 원료다 (위반 1)."
      },
      {
       "citation": "section 501(a)(2)(B) of the Federal Food, Drug, and Cosmetic Act (FD&C Act)",
@@ -6759,7 +6811,8 @@
     "key_facts": [
      "Violation 1: the release specifications and certificate of analysis for a non-sterile API intended for sterile finished dosage forms do not include a bacterial endotoxin specification",
      "Violation 2: the [redacted] water system used in API manufacturing steps has not been evaluated for bacterial endotoxins",
-     "Agency action: written response required within 15 business days of receipt; engagement of a CGMP consultant recommended"
+     "Agency action: written response required within 15 business days of receipt",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Do release specifications for materials used in sterile products include endotoxin? (Violation 1)",
@@ -6843,13 +6896,25 @@
    ],
    "deterministic_detail": {
     "type": "wl_violations",
-    "count": 1,
+    "count": 3,
     "violations": [
      {
       "number": "1",
       "statement": "Your firm failed to demonstrate that your manufacturing process can reproducibly manufacture an API meeting its predetermined quality attributes.",
       "citation": "",
       "statement_ko": "회사는 제조 공정이 미리 정한 품질 특성을 충족하는 원료의약품(API)을 재현성 있게 제조할 수 있음을 입증하지 못했다."
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to validate or verify the suitability of analytical methods.",
+      "citation": "",
+      "statement_ko": "회사는 분석법의 적합성을 밸리데이션하거나 검증하지 않았다."
+     },
+     {
+      "number": "3",
+      "statement": "Your firm failed to ensure that all specifications, sampling plans, test procedures are scientifically sound and appropriate to ensure that your raw materials conform to established standards of quality or purity.",
+      "citation": "",
+      "statement_ko": "회사는 모든 규격, 샘플링 계획, 시험 절차가 원료가 확립된 품질·순도 기준에 맞음을 보증하도록 과학적으로 타당하고 적절한지 확인하지 않았다."
      }
     ]
    },
@@ -6920,7 +6985,7 @@
     "counts": [
      {
       "sev": "violation",
-      "n": 1
+      "n": 3
      }
     ],
     "items": [
@@ -6929,6 +6994,18 @@
       "sev": "violation",
       "orig": "Your firm failed to demonstrate that your manufacturing process can reproducibly manufacture an API meeting its predetermined quality attributes.",
       "text": "회사는 제조 공정이 미리 정한 품질 특성을 충족하는 원료의약품(API)을 재현성 있게 제조할 수 있음을 입증하지 못했다."
+     },
+     {
+      "no": "2",
+      "sev": "violation",
+      "orig": "Your firm failed to validate or verify the suitability of analytical methods.",
+      "text": "회사는 분석법의 적합성을 밸리데이션하거나 검증하지 않았다."
+     },
+     {
+      "no": "3",
+      "sev": "violation",
+      "orig": "Your firm failed to ensure that all specifications, sampling plans, test procedures are scientifically sound and appropriate to ensure that your raw materials conform to established standards of quality or purity.",
+      "text": "회사는 모든 규격, 샘플링 계획, 시험 절차가 원료가 확립된 품질·순도 기준에 맞음을 보증하도록 과학적으로 타당하고 적절한지 확인하지 않았다."
      }
     ],
     "actions": []
@@ -6974,7 +7051,8 @@
    "key_facts": [
     "위반 1: 균열·부식·녹이 있고 제대로 세척할 수 없는 [가림] 탱크를 정비 기록과 외부 업체 보고서가 수리 불가로 보고 교체를 권고했는데도 계속 사용(21 CFR 211.63)",
     "위반 2: 한 배치에 불만 네 건이 접수됐으나 시정조치를 모니터링 강화로 한정하고, 절차서가 정한 세 번째 불만 때의 조사 확대를 하지 않음(21 CFR 211.192)",
-    "당국 조치: 수령 후 15영업일 안에 회신 요구, 자격 있는 컨설턴트의 6대 시스템 감사 권고"
+    "당국 조치: 수령 후 15영업일 안에 회신 요구",
+    "FDA 권고: 자격 있는 컨설턴트의 6대 시스템 감사"
    ],
    "implication": "회사는 [가림] 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 회신했다(위반 1). FDA는 결함의 심각성에 비춰 교체 일정을 받아들일 수 없다고 판단했다(위반 1). FDA는 회사의 제품 위험평가가 주로 [가림] 미검출에 기대고 있어 불충분하다고 봤다(위반 1). 회사는 배관 내 제품 축적이 원인에 기여했을 수 있다고 기록하고도 더 조사하지 않았다(위반 2). 회사는 2026년 불만을 소급 검토해 품질 영향이 없다고 회신했다(위반 2). FDA는 그 검토가 문서 결함의 영향 확인에 그치고 2026년 접수분으로 한정돼 불충분하다고 판단했다(위반 2).",
    "checks": [
@@ -7021,7 +7099,7 @@
       "설비·시설에 대한 일상적이고 빈틈없는 운영 관리 감독을 이행하는 시정 및 예방조치(CAPA) 계획 — 자격을 갖춘 독립 컨설턴트의 감독을 포함한다 (위반 1)",
       "일탈·불일치·불만·기준일탈(OOS) 결과·실패를 조사하는 전체 시스템에 대한 포괄적 독립 평가와 이 시스템을 개선하는 상세 실행 계획 (위반 2)",
       "시정 및 예방조치(CAPA) 프로그램에 대한 독립 평가와 개선 계획 보고서 (위반 2)",
-      "전체 불만 시스템에 대한 포괄적 독립 검토 — 조사 시작일부터 최근 3년간 모든 불만의 사후 검토를 포함한다 (위반 2)"
+      "전체 불만 시스템에 대한 포괄적 독립 검토 — 실사 시작일 기준 최근 3년간 모든 불만의 사후 검토를 포함한다 (위반 2)"
      ]
     },
     "administrative_risks": "FDA는 미해결 위반이 다른 연방 기관의 계약 수주를 막을 수 있다고 적었다. FDA는 위반을 해소하지 않으면 수출 증명서 발급을 보류할 수 있다고 적었다. FDA는 위반이 완전히 해소되고 CGMP 준수를 확인할 때까지 이 회사를 의약품 제조업체로 적은 신규 신청서나 보충신청서의 승인을 보류할 수 있다고 적었다. FDA는 시정조치 이행을 확인하기 위해 재실사할 수 있다고 적었다."
@@ -7046,7 +7124,8 @@
     "key_facts": [
      "Violation 1: [redacted] tanks with cracks, corrosion and rust that could not be properly cleaned remained in operation despite maintenance records and contractor reports identifying them as nonrepairable and recommending replacement (21 CFR 211.63)",
      "Violation 2: four complaints for a single batch led only to increased monitoring, and the investigation was not escalated upon the third complaint as the procedure requires (21 CFR 211.192)",
-     "Agency action: response required within 15 business days of receipt; a six-system audit by a qualified consultant recommended"
+     "Agency action: response required within 15 business days of receipt",
+     "FDA recommendation: a six-system audit by a qualified consultant"
     ],
     "checks": [
      "Does the quality unit decide whether equipment recommended for replacement must be taken out of use? (Violation 1)",
@@ -7767,7 +7846,7 @@
     "type": "gmp_deficiencies",
     "count": 6,
     "severity_summary": {
-     "기타": 4
+     "기타": 6
     },
     "rows": [
      {
@@ -7800,14 +7879,14 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제4.2호",
       "summary": "품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제6.3호",
       "summary": "미생물한도시험 적합성 평가의 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8139,7 +8218,7 @@
     "type": "gmp_deficiencies",
     "count": 8,
     "severity_summary": {
-     "기타": 3
+     "기타": 8
     },
     "rows": [
      {
@@ -8151,21 +8230,21 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제6.1호 가목",
       "summary": "GMP 문서의 배포, 회수, 폐기 등의 관리 사항에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제6.1호",
       "summary": "제조(소분) 및 수입 의약품이 명확히 구분 관리됨의 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제15호",
       "summary": "회수방법의 완건성 및 적합성을 확인 하는 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8179,7 +8258,7 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제8.1호 가목",
       "summary": "중요공정을 수행한 작업원의 성명, 작업 시간에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8193,7 +8272,7 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제11.1호 나목",
       "summary": "기준일탈 조사에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8876,8 +8955,8 @@
    "signal_label": "High",
    "type_tag": "행정처분",
    "headline_target": "(주)성원제약",
-   "title_issue": "시험성적서 거짓 작성 제조업무정지",
-   "summary": "식약처가 (주)성원제약에 해당 품목 제조업무정지를 처분했다. 시험성적서를 거짓 작성했다.",
+   "title_issue": "정제수·완제품 시험검사 미실시 제조업무정지",
+   "summary": "식약처가 (주)성원제약에 해당 품목 제조업무정지를 처분했다. 정제수(원료)와 완제품의 시험검사를 하지 않았다.",
    "facts": [
     {
      "label": "발행일",
@@ -8898,30 +8977,30 @@
    ],
    "quotes": [
     {
-     "original": "시험성적서 거짓 작성",
+     "original": "정제수(원료) 및 완제품의 시험검사 미실시",
      "translation": null
     }
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "위반: 시험성적서 거짓 작성",
+    "위반: 정제수(원료) 및 완제품의 시험검사 미실시",
     "처분: 덴트릭스마우스스프레이플러스알파(세틸피리디늄염화물)·덴트릭스가글액플러스·뉴키토플러스원치약 제조업무정지 3개월(2026-12-21~2027-03-20), 아딘폴거품세정액 제조업무정지 8개월 22일(2026-12-21~2027-09-11)",
     "근거: 약사법 제37조제1항, 제38조, 의약품 등의 안전에 관한 규칙 제43조제1항, 제48조"
    ],
    "implication": "",
    "checks": [
-    "시험성적서의 결과를 시험 원자료와 대조한 뒤 승인하는가?",
+    "원료로 쓰는 정제수와 완제품의 시험검사를 빠짐없이 하는가?",
     "시험성적서에 적힌 시험을 실제로 수행한 기록이 남아 있는가?"
    ],
    "deep_analysis": {
     "key_violations": [
      {
       "citation": "「약사법」제37조제1항",
-      "original": "시험성적서 거짓 작성",
-      "description": "시험성적서를 거짓으로 작성했다 (위반 1)."
+      "original": "정제수(원료) 및 완제품의 시험검사 미실시",
+      "description": "정제수(원료)와 완제품의 시험검사를 하지 않았다 (위반 1)."
      }
     ],
-    "disposition_basis": "처분은 품목별 제조업무정지다. 덴트릭스마우스스프레이플러스알파(세틸피리디늄염화물)·덴트릭스가글액플러스·뉴키토플러스원치약(수출명: Newchito Plus One Toothpaste)은 3개월(2026-12-21~2027-03-20)이다. 아딘폴거품세정액은 8개월 22일(2026-12-21~2027-09-11)이다. 처분 사유는 시험성적서 거짓 작성이다 (위반 1).",
+    "disposition_basis": "처분은 품목별 제조업무정지다. 덴트릭스마우스스프레이플러스알파(세틸피리디늄염화물)·덴트릭스가글액플러스·뉴키토플러스원치약(수출명: Newchito Plus One Toothpaste)은 3개월(2026-12-21~2027-03-20)이다. 아딘폴거품세정액은 8개월 22일(2026-12-21~2027-09-11)이다. 처분 사유는 정제수(원료) 및 완제품의 시험검사 미실시다 (위반 1).",
     "required_remediation": {
      "deadline": "제조업무정지 기간은 3개월 품목이 2026-12-21~2027-03-20, 8개월 22일 품목이 2026-12-21~2027-09-11이다.",
      "items": [
@@ -8943,21 +9022,21 @@
      "official": "pending"
     }
    },
-   "hook_line": "시험성적서 거짓 작성, 한 품목은 제조업무정지 8개월 22일",
+   "hook_line": "정제수·완제품 시험검사 미실시, 한 품목은 제조업무정지 8개월 22일",
    "en": {
-    "title_issue": "Falsified test certificates, manufacturing halt",
-    "summary": "MFDS suspended a manufacturer's manufacturing operations for four products after it falsified test certificates.",
+    "title_issue": "Water and products untested, manufacturing halt",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for four products for not testing purified water (raw material) and finished products.",
     "implication": "",
     "key_facts": [
-     "Violation: falsified test certificates",
+     "Violation: purified water (raw material) and finished products were not tested",
      "Sanction: 3-month manufacturing suspension for three oral care products including a cetylpyridinium chloride mouth spray (2026-12-21 to 2027-03-20); 8 months and 22 days for a foam cleanser product (2026-12-21 to 2027-09-11)",
      "Basis: Pharmaceutical Affairs Act Articles 37(1) and 38; Rules on the Safety of Pharmaceuticals Articles 43(1) and 48"
     ],
     "checks": [
-     "Do you compare test certificate results with raw test data before approval?",
+     "Are purified water used as a raw material and finished products always tested?",
      "Are there records showing each test on the certificate was actually performed?"
     ],
-    "hook_line": "Test certificates falsified; one product suspended for 8 months and 22 days"
+    "hook_line": "Purified water and finished products not tested; one product suspended for 8 months and 22 days"
    },
    "card_weight": "standard"
   },
@@ -9295,8 +9374,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Teva Canada Ltd.",
-   "title_issue": "용출 기준일탈 회수",
-   "summary": "TEVA-5 ASA 400 mg 정제가 용출 기준일탈(OOS)로 Health Canada에서 회수됐다.",
+   "title_issue": "용출 기준일탈 우려 회수",
+   "summary": "TEVA-5 ASA 400 mg 정제가 용출 기준일탈(OOS) 우려로 Health Canada에서 회수됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -9331,7 +9410,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 제품 품질 — 용출 기준일탈(OOS)",
+    "사유: 제품 품질 — 대상 로트의 용출이 기준을 벗어날 수 있음",
     "제품·범위: TEVA-5 ASA 400 mg 정제",
     "등급: Type II"
    ],
@@ -9355,18 +9434,18 @@
      "official": "pending"
     }
    },
-   "hook_line": "400 mg 정제 용출 기준일탈로 Type II 회수",
+   "hook_line": "400 mg 정제 용출 기준일탈 우려로 Type II 회수",
    "en": {
-    "title_issue": "Recall for dissolution OOS",
-    "summary": "TEVA-5 ASA 400 mg tablets were recalled in Canada for out-of-specification dissolution results.",
+    "title_issue": "Recall for possible dissolution OOS",
+    "summary": "TEVA-5 ASA 400 mg tablets were recalled in Canada because dissolution may be out of specification in the affected lots.",
     "implication": "",
     "key_facts": [
-     "Reason: product quality — out of specification (dissolution)",
+     "Reason: product quality — dissolution may be out of specification",
      "Product and scope: TEVA-5 ASA 400 mg tablets",
      "Class: Type II"
     ],
     "checks": [],
-    "hook_line": "400 mg tablets recalled for out-of-specification dissolution, Type II"
+    "hook_line": "400 mg tablets recalled as dissolution may be out of specification, Type II"
    },
    "card_weight": "standard"
   },

@@ -96,6 +96,18 @@ class SameQueueFunctionTest(unittest.TestCase):
         self.assertEqual((counts["stale"], counts["junk_only_skipped"]), (len(queue), stats["junk_only_skipped"]))
         self.assertEqual((counts["stale"], counts["junk_only_skipped"]), (1, 1))
 
+    def test_accepted_rows_leave_stale_and_are_reported_apart(self):
+        import findings_detail_export as fde
+        raw = self.OLD + " " + self.OLD
+        findings = [{"finding_id": "f1", "raw_signal_id": "r1", "published_date": "2025-11-05",
+                     "finding_text": self.TEXT, "detail_text": self.OLD}]
+        raws = [{"raw_signal_id": "r1", "raw_json": {"fda_483_observations": [
+            {"number": "1", "deficiency": self.TEXT, "detail": raw}]}}]
+        marks = {"f1": (fde._md5(raw), fde._md5(self.OLD))}
+        report, history = m.run(findings, raws, [], date(2026, 12, 31), marks)
+        self.assertEqual((report["stale"], report["accepted"], history[-1]["stale"]), (0, 1, 0))
+        self.assertEqual(m.run(findings, raws, [], date(2026, 12, 31))[0]["stale"], 1)
+
 
 class ExportArtifactTest(unittest.TestCase):
     """감시가 stale 원문 묶음을 로컬 폴더에 쓴다(`--export-dir`, 워크플로는 쓰지 않는다).

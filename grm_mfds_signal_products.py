@@ -25,7 +25,7 @@ import unicodedata
 from dataclasses import dataclass, field, replace
 from typing import Any, Iterable
 
-RULE_VERSION = "mfds-signal-products/v2"
+RULE_VERSION = "mfds-signal-products/v3"
 
 SCOPE_ITEMS = "items"          # 이름이 나온 품목
 SCOPE_FORM = "dosage_form"     # 그 제형 전체
@@ -48,13 +48,15 @@ _CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 _QUOTES = "‘’'“”\"`´"
 _OPEN, _CLOSE = "([{<", ")]}>"
 
-_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：])")
-_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
+_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：]|"
+                        r"\(\s*(?:대상|해당)\s*원료의약품\s*\)|(?<!\()(?:해당|대상)\s*원료의약품\s*[:：])")
+# '해당 원료의약품 제조업무정지 …: 이름(제…호)' 도 이름이 적힌 품목 처분이다(v3)
+_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목|(?:해당|대상)\s*원료의약품).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
                              r"과징금[^:：\n]{0,60}(?:부과|처분)[^:：\n]{0,10}[:：]")
 # 콜론 없이 바로 번호 목록이 이어지는 꼴: '해당품목 판매업무정지 3개월(기간)\n\n 1. …'
-_SANCTION_NUMBERED = re.compile(r"해당\s*품목[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
+_SANCTION_NUMBERED = re.compile(r"해당\s*(?:품목|원료의약품)[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
 # 이름이 앞에 오는 꼴: 'A(제…호) 및 B(제…호)에 대하여 해당품목 …'
-_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*품목")
+_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*(?:품목|원료의약품)")
 _BLOCK_END = re.compile(r"\n\s*(?:[○ㅇ￮※<]|-\s|\*\s*(?!\())|[○￮※]|$")
 _FINE = re.compile(r"과징금\s*산정\)\s*([^=\n]+?)\s*=")
 _META = re.compile(r"[(\[<]\s*(?:허가번호|허가일자|등록번호|원료의약품\s*등록|제\s*\d{5,})")
@@ -64,6 +66,7 @@ _CONSIGNOR_TAG = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\(\s*제조번호[^)]*\))?\s*\[\s*위탁자\s*[:：]\s*([^\]\n]+)\]")
 _CONSIGNOR_FROM = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\([^)]*\))?\s*(?:을|를)?\s*([^\s,]{2,30}?)(?:으로부터|로부터)\s*(?:제조를?\s*)?위탁\s*받아")
+_QUOTED = re.compile(r"[‘'“]([^‘’'“”\n]{2,80})[’'”‘]")     # 닫는 따옴표를 잘못 쓴 원문이 있다
 _FORM_NAME = (
     re.compile(r"해당\s*제형\s*\(([^()\n]+)\)"),
     re.compile(r"(?:\(\s*대상\s*제형\s*\)|해당\s*제형\s*[:：])\s*([^\n]+)"),
@@ -187,6 +190,8 @@ def _clean_name(raw: str) -> tuple[str, str]:
     """이름 한 조각 → (제품 이름, 허가일자)."""
     m = _META.search(raw)
     name, tail = (raw[:m.start()], raw[m.start():]) if m else (raw, "")
+    # '의약품 ‘가나정’에 대하여', '의약품(한약재) ‘가나녹용’' — 따옴표 앞의 갈래 말은 이름이 아니다
+    name = re.sub(rf"^\s*(?:의약품|의약외품)(?:\s*\([^()]*\))?(?:\s*수입\s*품목)?\s*(?=[{re.escape(_QUOTES)}])", "", name)
     name = re.sub(rf"^[\s\-*·:：{re.escape(_QUOTES)}]+|[\s.\-*{re.escape(_QUOTES)}]+$", "", name)
     more = _MORE.search(name)
     if more:
@@ -223,7 +228,7 @@ def scopes_of(disposition: str, body: str = "") -> list[str]:
         out.append(SCOPE_FIRM)
     if re.search(r"해당\s*제형|대상\s*제형", d):
         out.append(SCOPE_FORM)
-    if re.search(r"(?:해당|대상)\s*\*?\s*품목", d):
+    if re.search(r"(?:해당|대상)\s*\*?\s*(?:품목|원료의약품)", d):
         out.append(SCOPE_ITEMS)
     return out or [SCOPE_OTHER]
 
@@ -270,6 +275,20 @@ def consignors_of(body: str) -> list[Mention]:
             if _looks_like_product(name) and mention not in out:
                 out.append(mention)
     return out
+
+
+def quoted_names(body: str) -> list[dict[str, str]]:
+    """처분 사유에 따옴표로 적힌 이름들. 위탁사가 함께 적혔으면 firm 도 낸다(240).
+
+    기준서 제목처럼 제품이 아닌 것도 섞인다. 허가 제품 이름과 전체가 같은지는 받는 쪽(mfds_signal_stop_replace)이 본다.
+    """
+    firms = {m.text: m.firm for m in consignors_of(body)}
+    out: dict[str, dict[str, str]] = {}
+    for m in _QUOTED.finditer(body or ""):
+        name, _ = _clean_name(m.group(1))
+        if _looks_like_product(name) and "문서번호" not in name:
+            out[name] = {"name": name, **({"firm": firms[name]} if name in firms else {})}
+    return list(out.values())
 
 
 def _text(raw: dict[str, Any], key: str) -> str:

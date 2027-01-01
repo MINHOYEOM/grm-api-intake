@@ -2,6 +2,20 @@
   "schema_version": "grm-library-updates/v1",
   "entries": [
     {
+      "date": "2026-12-29",
+      "sources": {
+        "mfds": {
+          "new_ids": [
+            "data0013-33737"
+          ],
+          "changed_ids": [],
+          "removed_ids": [],
+          "total_count": 207,
+          "truncated": false
+        }
+      }
+    },
+    {
       "date": "2026-12-27",
       "sources": {
         "mfds": {

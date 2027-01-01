@@ -4,9 +4,66 @@ on:
     paths:
       - 'web/migrations/221_member_items.sql'
       - 'web/migrations/222_mfds_permit_store.sql'
+      - 'web/migrations/223_mfds_signal_product.sql'
       - 'web/migrations/224_member_signal_list.sql'
+      - 'web/migrations/227_member_signal_own_recalls.sql'
+      - 'web/migrations/rollback/227_member_signal_own_recalls_down.sql'
+      - 'tests/sql/member_signal_own_recalls.sql'
       - 'web/migrations/rollback/224_member_signal_list_down.sql'
+      - 'web/migrations/225_member_alert.sql'
+      - 'web/migrations/rollback/221_member_items_down.sql'
+      - 'web/migrations/rollback/222_mfds_permit_store_down.sql'
+      - 'web/migrations/rollback/223_mfds_signal_product_down.sql'
+      - 'web/migrations/rollback/225_member_alert_down.sql'
+      - 'tests/sql/member_stack_up_down.sql'
       - 'tests/sql/member_signal_list.sql'
+      - 'web/migrations/230_member_signal_pub_cache.sql'
+      - 'web/migrations/rollback/230_member_signal_pub_cache_down.sql'
+      - 'tests/sql/member_signal_pub_cache.sql'
+      - 'tests/sql/member_signal_pub_cache_cold.sql'
+      - 'web/migrations/233_mfds_ko_original_text.sql'
+      - 'web/migrations/rollback/233_mfds_ko_original_text_down.sql'
+      - 'tests/sql/mfds_ko_original_text.sql'
+      - 'web/migrations/236_member_signal_other_firm_cases.sql'
+      - 'web/migrations/rollback/236_member_signal_other_firm_cases_down.sql'
+      - 'tests/sql/member_signal_cases.sql'
+      - 'web/migrations/237_member_signal_auto.sql'
+      - 'web/migrations/rollback/237_member_signal_auto_down.sql'
+      - 'tests/sql/member_signal_auto.sql'
+      - 'web/migrations/235_member_alert_mail_items.sql'
+      - 'web/migrations/238_member_signal_consign_cert_reexam.sql'
+      - 'web/migrations/rollback/238_member_signal_consign_cert_reexam_down.sql'
+      - 'tests/sql/member_signal_consign_cert_reexam.sql'
+      - 'web/migrations/239_member_signal_ema_nitrosamine.sql'
+      - 'web/migrations/rollback/239_member_signal_ema_nitrosamine_down.sql'
+      - 'tests/sql/member_signal_ema_nitrosamine.sql'
+      - 'web/migrations/240_member_signal_consign_names.sql'
+      - 'web/migrations/rollback/240_member_signal_consign_names_down.sql'
+      - 'tests/sql/member_signal_consign_names.sql'
+      - 'web/migrations/241_member_signal_kp_monograph.sql'
+      - 'web/migrations/rollback/241_member_signal_kp_monograph_down.sql'
+      - 'tests/sql/member_signal_kp_monograph.sql'
+      - 'web/migrations/242_member_signal_ema_signal.sql'
+      - 'web/migrations/rollback/242_member_signal_ema_signal_down.sql'
+      - 'tests/sql/member_signal_ema_signal.sql'
+      - 'web/migrations/243_member_signal_mhra.sql'
+      - 'web/migrations/rollback/243_member_signal_mhra_down.sql'
+      - 'tests/sql/member_signal_mhra.sql'
+      - 'web/migrations/244_member_signal_gmp_notice.sql'
+      - 'web/migrations/rollback/244_member_signal_gmp_notice_down.sql'
+      - 'tests/sql/member_signal_gmp_notice.sql'
+      - 'web/migrations/245_mfds_permit_validity.sql'
+      - 'web/migrations/rollback/245_mfds_permit_validity_down.sql'
+      - 'tests/sql/mfds_permit_validity.sql'
+      - 'web/migrations/247_member_firm_makers.sql'
+      - 'web/migrations/rollback/247_member_firm_makers_down.sql'
+      - 'tests/sql/member_firm_makers.sql'
+      - 'web/migrations/248_member_signal_own_unplaced.sql'
+      - 'web/migrations/rollback/248_member_signal_own_unplaced_down.sql'
+      - 'tests/sql/member_signal_own_unplaced.sql'
+      - 'web/migrations/checks/member_signal_order.sql'
+      - 'tests/sql/check_member_todos.py'
+      - 'member_alert_service.py'
       - 'mfds_reeval.py'
       - 'web/data/mfds_reevaluation_notices.json'
       - 'web/data/mfds_member_signal_ingredients.json'
@@ -16,7 +73,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -26,3 +83,98 @@ jobs:
           sudo systemctl start postgresql
           sudo -u postgres createdb member_signal_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_test -f tests/sql/member_signal_list.sql
+          # 227 직접 해당하는 회수·처분 — 빈 DB 하나 더
+          sudo -u postgres createdb member_signal_own_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_own_test -f tests/sql/member_signal_own_recalls.sql
+          # 운영 켜기 순서표 그대로 221→222→223→224→227→225 올리고 거꾸로 내리기, 두 번 — 빈 DB 하나 더
+          sudo -u postgres createdb member_stack_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_stack_test -f tests/sql/member_stack_up_down.sql
+          # 233 국문 칸이 빈 식약처 공개 글(업체 이력·회원 시그널) — 앞뒤·되돌리기, 빈 DB 하나 더
+          sudo -u postgres createdb mfds_ko_original_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_ko_original_test -f tests/sql/mfds_ko_original_text.sql
+          # 236 다른 회사 사례 + 마약류·임상시험 회사 단위 — 앞뒤·되돌리기, 빈 DB 하나 더
+          sudo -u postgres createdb member_cases_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_cases_test -f tests/sql/member_signal_cases.sql
+          # 237 규제 글을 제품에 저절로 잇는 시그널 — 빈 DB 하나 더
+          sudo -u postgres createdb member_auto_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_auto_test -f tests/sql/member_signal_auto.sql
+          # 238 위탁 제조소 처분·적합판정서 만료 예정·재심사 종료 — 빈 DB 하나 더. 메일 입력은 발송 작업의 규칙으로도 본다
+          sudo -u postgres createdb member_consign_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_consign_test -f tests/sql/member_signal_consign_cert_reexam.sql
+          sudo -u postgres psql -X -At -d member_consign_test -c 'select j from t.mail' > /tmp/mail.json
+          pip install -q requests
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail.json
+          # 239 EMA 니트로사민 허용량 표 — 238 시험이 끝난 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
+          sudo -u postgres createdb member_ema_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_ema_test -f tests/sql/member_signal_ema_nitrosamine.sql
+          sudo -u postgres psql -X -At -d member_ema_test -c 'select j from t.mail' > /tmp/mail_ema.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_ema.json --no-ema
+          # 240 처분문에 이름이 적힌 위탁 제품 — 238·239 시험이 끝난 자리에 얹는다
+          sudo -u postgres createdb member_consign_names_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_consign_names_test -f tests/sql/member_signal_consign_names.sql
+          # 241 약전 고시에서 시험이 달라진 원료 각조 — 240 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
+          sudo -u postgres createdb member_kp_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_kp_test -f tests/sql/member_signal_kp_monograph.sql
+          sudo -u postgres psql -X -At -d member_kp_test -c 'select j from t.mail' > /tmp/mail_kp.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_kp.json --no-kp
+          # 242 EMA 안전성 신호 권고 — 239 시험이 끝난 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
+          sudo -u postgres createdb member_ema_signal_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_ema_signal_test -f tests/sql/member_signal_ema_signal.sql
+          sudo -u postgres psql -X -At -d member_ema_signal_test -c 'select j from t.mail' > /tmp/mail_ema_signal.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_ema_signal.json --no-ema-signal
+          # 243 영국 MHRA 안전성 안내 — 242 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
+          sudo -u postgres createdb member_mhra_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_mhra_test -f tests/sql/member_signal_mhra.sql
+          sudo -u postgres psql -X -At -d member_mhra_test -c 'select j from t.mail' > /tmp/mail_mhra.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_mhra.json --no-mhra
+          # 244 적합판정서에 잇는 GMP 고시 — 243 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
+          sudo -u postgres createdb member_gmp_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql
+          sudo -u postgres psql -X -At -d member_gmp_test -c 'select j from t.mail' > /tmp/mail_gmp.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_gmp.json --no-gmp-notice
+          # 245 를 아직 올리지 않은 자리(244 까지): 245·247·248 줄만 '적용 대기', 나머지는 모두 '맞음' — 운영에 245 가 늦게 올라가도 확인문이 틀리지 않는다
+          sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_gmp_test -f web/migrations/checks/member_signal_order.sql > /tmp/order_pre245.txt; cat /tmp/order_pre245.txt
+          test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247|248) .* 적용 대기$' /tmp/order_pre245.txt)" = 3 && test "$(wc -l < /tmp/order_pre245.txt)" = 14
+          # 245 품목허가 유효기간·갱신 신청 기한 — 244 까지 시험한 자리에 얹는다
+          sudo -u postgres createdb member_validity_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity.sql
+          # 247 허가 제품이 없는 제조사 — 245·230 위에 얹는다. 재적용 순서 확인도 이 DB 에서 한다
+          sudo -u postgres createdb member_makers_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_makers_test -f tests/sql/member_firm_makers.sql
+          sudo -u postgres psql -X -At -d member_makers_test -c 'select j from t.mail' > /tmp/mail_makers.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_makers.json --no-gmp-notice
+          # 248 제품에 잇지 못한 회사 자신의 회수·처분 — 245·247 이 없는 자리에 먼저 얹고, 나중에 올린 뒤도 본다. 알림 메일에 새 소식으로 나간다
+          sudo -u postgres createdb member_unplaced_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/member_signal_own_unplaced.sql
+          sudo -u postgres psql -X -At -d member_unplaced_test -c 'select j from t.mail' > /tmp/mail_unplaced.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_unplaced.json --own-unplaced
+          # 재적용 순서 확인문: 모두 올린 자리는 모두 '맞음', 239 만 다시 올리면 '겹침', 236 만 다시 올리면 '빠짐'
+          order() { sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_makers_test -f web/migrations/checks/member_signal_order.sql; }
+          again() { sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -f "$1"; }
+          sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -c 'create table public.findings_supersessions (raw_signal_id text primary key, superseded_by jsonb not null)'
+          again web/migrations/248_member_signal_own_unplaced.sql
+          order > /tmp/order.txt; cat /tmp/order.txt
+          test "$(grep -c ' 맞음$' /tmp/order.txt)" = 14 && test "$(wc -l < /tmp/order.txt)" = 14
+          again web/migrations/239_member_signal_ema_nitrosamine.sql
+          order > /tmp/order.txt; grep -qx '239 member_signal_list_for 겹침' /tmp/order.txt
+          again web/migrations/236_member_signal_other_firm_cases.sql
+          order > /tmp/order.txt; cat /tmp/order.txt; test "$(grep -c ' 빠짐$' /tmp/order.txt)" = 11
+          # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
+          sudo -u postgres createdb member_pub_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql
+          cold() {
+            sudo systemctl restart postgresql
+            sync; echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null
+            sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -v label="$1" -v q="$2" -v max_read="$3" \
+              -f tests/sql/member_signal_pub_cache_cold.sql
+          }
+          # 상한 1,500쪽(디스크+캐시, 12-29 운영 기준). _222 는 고치기 전 본문(견주기만)
+          cold "222 permit search (before)" "select public.mfds_permit_firm_search_222('제약', 20)" 0
+          cold "230 permit search" "select public.mfds_permit_firm_search('제약', 20)" 1500
+          cold "227 member firm search (before)" "select public.member_firm_search_227('제약', 20)" 0
+          cold "230 member firm search" "select public.member_firm_search('제약', 20)" 1500
+          cold "222 firm items (before)" "select public.mfds_permit_items_for_firm_222('큰제약', null, 200, 0)" 0
+          cold "230 firm items" "select public.mfds_permit_items_for_firm('큰제약', null, 200, 0)" 1500
+          cold "item detail" "select public.mfds_permit_item_detail('450000001')" 1500
+          cold "list 5 firms" "select public.member_signal_list_for('00000000-0000-0000-0000-0000000000c1')" 0
+          cold "list preview big firm" "select public.member_signal_list_for(null, '큰제약')" 0

@@ -335,48 +335,55 @@ security definer
 set search_path = public
 set statement_timeout = '5s'
 as $$
+  -- 순서: 맞는 업체 키 → 키마다 품목 수만 세어 순위 → 상위 lim 곳에만 이름·번호·대표 제품을 만든다.
+  -- (넓은 말 '제약'·두 글자는 키가 수천 곳이다. 키마다 대표 제품을 고르는 일을 상위만 하도록 — 12-29 시험 6.4초 → 고침)
   with q as (
     select public.mfds_entp_key(p_query) as k,
            lower(regexp_replace(coalesce(p_query, ''), '\s+', '', 'g')) as e,
            least(greatest(coalesce(p_limit, 20), 1), 50) as lim
   ), hits as (
-    select i.entp_key, i.entp_no, i.entp_name, i.entp_eng_name, i.item_name, (i.cancel_name = '정상') as act
+    select distinct i.entp_key
       from public.mfds_permit_item i, q
      where (q.k ~ '^[0-9]+$' and i.entp_no = q.k)
         or (q.k !~ '^[0-9]+$' and char_length(q.k) >= 2
             and (strpos(i.entp_key, q.k) > 0
                  or strpos(lower(regexp_replace(coalesce(i.entp_eng_name, ''), '\s+', '', 'g')), q.e) > 0))
   ), keys as (
-    select distinct entp_key from hits
-  ), allrows as (
+    select entp_key from hits
+  ), rank as (
     -- 허가번호로 찾았어도 그 회사(업체 키)의 다른 번호까지 한 줄로 묶는다
-    select i.entp_key, i.entp_no, i.entp_name, i.entp_eng_name, i.item_name, (i.cancel_name = '정상') as act
+    select i.entp_key, count(*) filter (where i.cancel_name = '정상')::integer as active, count(*)::integer as total
       from public.mfds_permit_item i join keys using (entp_key)
+     group by i.entp_key
+  ), top as (
+    select * from rank order by active desc, total desc, entp_key limit (select lim from q)
   ), nums as (
-    select entp_key, entp_no, mode() within group (order by entp_name) as entp_name,
-           max(entp_eng_name) as entp_eng_name,
-           count(*) filter (where act) as active, count(*) as total
-      from allrows group by entp_key, entp_no
-  ), samples as (
-    select entp_key, (array_agg(item_name order by act desc, item_name))[1:3] as sample_items
-      from allrows group by entp_key
+    select i.entp_key, i.entp_no, mode() within group (order by i.entp_name) as entp_name,
+           max(i.entp_eng_name) as entp_eng_name,
+           count(*) filter (where i.cancel_name = '정상') as active, count(*) as total
+      from public.mfds_permit_item i join top t using (entp_key)
+     group by i.entp_key, i.entp_no
   ), firms as (
-    select entp_key,
-           (array_agg(entp_name order by active desc, total desc))[1] as entp_name,
-           max(entp_eng_name) as entp_eng_name,
-           sum(active)::integer as active, sum(total)::integer as total,
-           (select to_jsonb(s.sample_items) from samples s where s.entp_key = nums.entp_key) as sample_items,
-           jsonb_agg(jsonb_build_object('entp_no', entp_no, 'entp_name', entp_name,
-                                        'active', active, 'total', total)
-                     order by active desc, total desc) as numbers
-      from nums group by entp_key
+    select t.entp_key,
+           (select (array_agg(n.entp_name order by n.active desc, n.total desc))[1] from nums n where n.entp_key = t.entp_key) as entp_name,
+           (select max(n.entp_eng_name) from nums n where n.entp_key = t.entp_key) as entp_eng_name,
+           t.active, t.total,
+           (select to_jsonb(array_agg(x.item_name order by x.act desc, x.item_name))
+              from (select i.item_name, (i.cancel_name = '정상') as act
+                      from public.mfds_permit_item i
+                     where i.entp_key = t.entp_key
+                     order by (i.cancel_name = '정상') desc, i.item_name
+                     limit 3) x) as sample_items,
+           (select jsonb_agg(jsonb_build_object('entp_no', n.entp_no, 'entp_name', n.entp_name,
+                                                'active', n.active, 'total', n.total)
+                             order by n.active desc, n.total desc)
+              from nums n where n.entp_key = t.entp_key) as numbers
+      from top t
   )
   select jsonb_build_object(
     'query', p_query,
-    'items', coalesce((select jsonb_agg(to_jsonb(f) order by f.active desc, f.total desc, f.entp_key)
-                         from (select * from firms order by active desc, total desc, entp_key
-                                limit (select lim from q)) f), '[]'::jsonb),
-    'more', (select count(*) from firms) > (select lim from q));
+    'items', coalesce((select jsonb_agg(to_jsonb(f) order by f.active desc, f.total desc, f.entp_key) from firms f), '[]'::jsonb),
+    'more', (select count(*) from rank) > (select lim from q));
 $$;
 
 -- ---------------------------------------------------------------------------

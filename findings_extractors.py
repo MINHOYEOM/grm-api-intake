@@ -13,7 +13,9 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import mfds_person_names
 import ncr_deficiencies
+import source_text_policy
 from wl_body_text import main_body
 from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
@@ -880,6 +882,8 @@ def _from_eu_gmp_ncr(
     PDF(pdf_archived_url), 부재 시 EudraGMDP 검색 페이지 폴백. `grm_classify_483_scope` 우회는
     자동(트리거가 source='FDA 483'/'FDA Warning Letter' 만 분기 → EU NCR 은 scope_status 기본 'ok').
     """
+    if source_text_policy.is_withheld_source(raw_signal.get("source")):
+        return []                       # MHRA 행은 `_from_mhra_gmp_ncr` 만 — 공개 글을 요약으로 만든다(2026-12-29)
     nature = _compact(raw.get("ncr_nature"))
     if not nature:
         return []
@@ -937,19 +941,27 @@ def _from_mhra_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "mhra_detail_url", "mhra_search_url",
         fallback=MHRA_GMP_NCR_SEARCH_URL)
-    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
-    if split:
-        return split
-    return [gf.finding_from_raw_signal(
+    # [2026-12-29 · MHRA 이용 조건] 공개 글에는 MHRA 위반내용 원문을 싣지 않는다(source_text_policy.py). 그래서
+    # 결함별로 나누지 않고(나눈 조각이 원문 문장이다) 문서당 한 건만 만든다. 분류와 finding_id 는 원문으로
+    # 정해 종전 행과 같게 둔다(id 는 본문 해시 — 바뀌면 같은 문서가 두 행이 된다). 공개 글만 요약으로 바꾼다.
+    f = gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
+        category_code=gf.classify_finding_category(finding_text),   # 종전 EU 추출기 경로와 같은 분류
         ordinal=1,
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "EN"),
         confidence=0.9,
         review_status="accepted",
-    )]
+    )
+    facts = {"issue_date": str(raw.get("issue_date") or row.get("published_date") or ""),
+             "country": str(raw.get("country") or ""), "action": action}
+    did = str(raw.get("report_no") or row.get("document_id") or raw_signal.get("document_id") or "")
+    f["finding_text"] = source_text_policy.public_text(did, "en", **facts)
+    f["finding_text_ko"] = source_text_policy.public_text(did, "ko", **facts)
+    f["translation_method"] = "manual"
+    return [f]
 
 
 def _from_hc_inspection(
@@ -971,14 +983,15 @@ def _from_hc_inspection(
          오염된다(WL 정형문이 분류를 뒤집던 것과 같은 계열 -- _legacy_cap_for_classify 참조).
     조항 자체는 raw_json 에 그대로 남으므로 잃지 않는다. 캐나다 조항(C.02.xxx)을 taxonomy 로
     옮기는 조항맵은 도입하지 않기로 판정됐다(최빈 C.02.015 한 조항에 품질부서/불만조사/시험실이
-    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다).
+    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다). 예외는 하나다: 글이 "기록 유지관리가
+    미흡하다"뿐이라 무엇의 기록인지 알 수 없을 때 분류기가 조항을 참고한다(그래서 regulation 을 넘긴다).
 
     review_status 는 넘기지 않는다 = 기본값 accepted. 공식 API 에서 조항 태그까지 붙어 오는
     구조화된 관찰이라 483 과 성격이 같고, needs_review 로 만들면 영구 적체한다 --
     findings_review_promote_service._TARGET_SOURCES 는 FDA WL/483/MFDS 뿐이라 이 소스는
     자동승격 대상이 아니다.
     """
-    observations = _dicts(raw.get("hc_inspection_observations"))
+    observations = _hc_observations(raw)
     if not observations:
         return []
 
@@ -988,10 +1001,7 @@ def _from_hc_inspection(
     evidence_url = _evidence_url(
         raw_signal, raw, "report_card_url", "url", fallback=HC_INSPECTION_SEARCH_URL)
     out: list[dict[str, Any]] = []
-    for index, observation in enumerate(observations, start=1):
-        summary = _hc_observation_summary(observation)
-        if not summary:
-            continue
+    for ordinal, summary, regulation in observations:
         # ★"No deficiencies were recorded." 는 지적이 아니라 '지적 없음' 표기다(12-15 실측 151건이
         #   공개 지적으로 올라가 있었다). 문장 전체가 그 표기일 때만 건너뛴다. 실사 기록(raw_json·
         #   observation_count)은 그대로 남는다 — 지우는 게 아니라 지적으로 만들지 않을 뿐이다.
@@ -1000,13 +1010,39 @@ def _from_hc_inspection(
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=summary,
-            ordinal=_positive_int(observation.get("no"), default=index),
+            ordinal=ordinal,
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "EN"),
             confidence=0.9,
+            regulation=regulation,
         ))
     return out
+
+
+def _hc_observations(raw: dict[str, Any]) -> list[tuple[int, str, str]]:
+    """관찰별 (번호, 요약, 조항). 요약이 빈 관찰은 뺀다."""
+    out: list[tuple[int, str, str]] = []
+    for index, observation in enumerate(_dicts(raw.get("hc_inspection_observations")), start=1):
+        summary = _hc_observation_summary(observation)
+        if summary:
+            out.append((_positive_int(observation.get("no"), default=index), summary,
+                        _compact(observation.get("regulation"))))
+    return out
+
+
+def hc_regulations_by_finding_id(raw_signal: dict[str, Any]) -> dict[str, str]:
+    """캐나다 실사 raw_signals 한 행 → {finding_id: 원문 조항}. 저장된 지적을 다시 분류할 때 쓴다."""
+    raw = raw_signal.get("raw_json")
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return {}
+    if not isinstance(raw, dict):
+        return {}
+    return {gf.finding_id_for(raw_signal.get("raw_signal_id"), ordinal, summary): regulation
+            for ordinal, summary, regulation in _hc_observations(raw) if regulation}
 
 
 def _hc_observation_summary(observation: dict[str, Any]) -> str:
@@ -1186,6 +1222,11 @@ def _from_mfds_gmp_table(
     return out
 
 
+# collect_mfds_admin_action._body 가 위반내용 뒤에 붙이는 줄의 이름.
+_ADMIN_BODY_LABEL_RE = re.compile(
+    r"(?:처분명|적용법령|최종처분일자|공개종료일자|업체주소|업체번호|사업자등록번호|품목기준코드)\s*:")
+
+
 def _from_mfds_admin_action(
     raw_signal: dict[str, Any],
     raw: dict[str, Any],
@@ -1198,6 +1239,7 @@ def _from_mfds_admin_action(
     # 의 IntakeItem.type_or_class="admin-action" 이 row_json 에 "type_or_class" 로 실리지만,
     # raw 필드 자체(ADM_DISPS_SEQ + EXPOSE_CONT/admin_body_full)가 이 소스의 더 안정적인
     # 지문이다 -- collect_mfds_admin_action.py _document_id/_body 와 동일 필드).
+    raw = mfds_person_names.mask_admin_raw(raw)      # 글을 내기 직전 — 원자료는 그대로
     adm_seq = _compact(raw.get("ADM_DISPS_SEQ"))
     expose_cont = _compact(raw.get("EXPOSE_CONT"))
     admin_body_full_raw = str(raw.get("admin_body_full") or "")
@@ -1208,8 +1250,10 @@ def _from_mfds_admin_action(
     # 첫 줄만 취할 때는 개행이 살아있는 원본에서 잘라야 한다 -- _compact() 는 개행도
     # 공백 하나로 접어버려 "첫 줄" 경계 자체가 사라진다(admin_body_full 은 위반상세/
     # 처분명/적용법령이 개행으로 구분된 다단락 텍스트, collect_mfds_admin_action._body).
+    # [2026-12-29] 위반내용이 비면 첫 줄이 '처분명: …'이다. 처분 이름은 지적이 아니므로 내지 않는다 — 위반내용이
+    # 채워지면(raw_update·recollect_mfds_admin_violation) 그때 지적이 나온다.
     finding_text = expose_cont or _compact(admin_body_full_raw.split("\n", 1)[0])
-    if not finding_text:
+    if not finding_text or (not expose_cont and _ADMIN_BODY_LABEL_RE.match(finding_text)):
         return []
 
     bef_apply_law = _compact(raw.get("BEF_APPLY_LAW"))
@@ -1731,7 +1775,10 @@ _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
 # [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
-_WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
+# [2026-12-31] 회신 평가 목록의 항목은 'Regarding your …'·'Your responses …'·'In response to …' 로 시작한다. 앞이 닫는 따옴표·대괄호·각주
+# 번호·표의 날짜로 끝나면 앞 항목에 통째로 붙었다(저장 서한 1,446통 중 6통).
+_WL_NUMBERED_NEXT_HEAD_RE = re.compile(
+    r"(?:Procedures\s+to\s+ensure|Regarding\s+(?:your|our|the)|Your|You\s+have|In\s+(?:your\s+)?response)\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
 # 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
 # 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
@@ -1793,11 +1840,18 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
     return [] if _wl_numbers_all_quoted(text, anchors) else anchors
 
 
+# [2026-12-29] 'OOS No. 14. The scope …'·'FD&C Red No. 3. We recommend …'·'SOP …, Rev. 00. However …' 의 수는 앞말에 딸린 번호다.
+# 항목 번호로 읽어 그 자리에서 글이 끊겼다(저장 서한 1,446통 중 3통).
+_WL_REFERENCE_NUMBER_PREV_RE = re.compile(r"\b(?:Nos?|Rev)\. $")
+
+
 def _wl_numbered_candidates(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     last_number = 0
     for match in _WL_NUMBERED_ITEM_RE.finditer(text):
         start = match.start()
+        if _WL_REFERENCE_NUMBER_PREV_RE.search(text[max(0, start - 6):start]):
+            continue
         number = int(match.group(1))
         if start == 0 or text[max(0, start - 2):start] in _WL_NUMBERED_BOUNDARY_OK:
             anchors.append((start, match.end()))
@@ -2043,6 +2097,17 @@ def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
     return anchors if len(anchors) >= 2 else []
 
 
+# [2026-12-29] 번호가 1 부터 다시 시작하는 서한은 그 앞에 다음 목록의 제목이나 공장 이름이 마침표 없이 온다('… download ). Ultra Seal
+# Corporation 1. Your firm …'). 앞 지적의 끝에 붙어 있었다(저장 서한 중 2통 3건). 문장이 끝난 뒤 첫 글자가 대문자인 낱말만 이어질 때만 뗀다.
+_WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
+# 번호가 이어지는 중간에도 절 제목이 낀다("2. … should be included. Finished Drug Product CGMP Violations 3. Your firm …"). 회사·제품 이름과
+# 헷갈리지 않게 Violations·Deviations 로 끝나는 제목만 뗀다. "III. Conclusion" 은 맺음말을 자른 뒤 절 번호만 남는다.
+_WL_MID_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){1,8}(?:Violations|Deviations) $")
+# [2026-12-31] 조제업체 서한의 절은 글자로 센다("… comprehensive evaluation. E. Conclusion"). 문장이 끝난 자리(각주 번호 뒤 포함)에서만
+# 떼므로 "hepatitis E." 는 그대로다.
+_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?:(?<=[.?!)] )(?:[IVX]{1,5}|[A-H])|(?<=[.?!] \d )[A-H])\.\s*$")
+
+
 def _split_wl_violation_blocks(text: str) -> list[str]:
     """(우선순위 degrade) 번호 리스트 -> 섹션 헤딩 -> [] (호출부가 통짜 1건으로 되돌린다).
 
@@ -2056,7 +2121,13 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     blocks = []
     for index, (_label_start, content_start) in enumerate(anchors):
         end = anchors[index + 1][0] if index + 1 < len(anchors) else len(text)
-        blocks.append(text[content_start:end])
+        block = text[content_start:end]
+        if re.match(r"1\. ", text[end:]):
+            block = _WL_NEXT_LIST_TITLE_RE.sub("", block)
+        if re.match(r"\d{1,2}\. ", text[end:]):
+            block = _WL_MID_LIST_TITLE_RE.sub("", block)
+        block = _WL_TRAILING_SECTION_NUMBER_RE.sub("", block)
+        blocks.append(block)
     return blocks
 
 

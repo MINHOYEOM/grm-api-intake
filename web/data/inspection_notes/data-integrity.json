@@ -62,7 +62,7 @@
           "source": "FDA Warning Letter",
           "firm": "Guangxi Yulin Pharmaceutical Group Co. Ltd.",
           "date": "2025-10-21",
-          "quote_ko": "예를 들어 귀사의 자외선-가시선(UV-vis) 및 적외선(IR) 분광 장비에는 감사추적(audit-trail) 기능이 없었고, 분석자들이 데이터, 파일 및 폴더를 변경하고 삭제할 수 있었다.",
+          "quote_ko": "예를 들어 귀사의 자외선-가시선(UV-vis) 및 적외선(IR) 분광 기기에는 감사추적(audit-trail) 기능이 없었고, 분석자들이 데이터, 파일 및 폴더를 변경하고 삭제할 수 있었다.",
           "quote_en": "For example, your ultraviolet-visible (UV-vis) and infrared (IR) spectroscopy equipment was found to lack audit-trail functionality, and your analysts were able to alter and delete data, files, and folders."
         },
         {

@@ -1778,7 +1778,7 @@ class WebFindingsRenderTest(unittest.TestCase):
             i = src.index("var " + const + " = ")
             parts.append(src[i:src.index(";", i) + 1])
         # [12-03] snippetFor 는 강조와 같은 일치 규칙(_hlFind: 함께 찾은 표기·약어 낱말 경계)을 쓴다.
-        parts.append("var HL_EXTRA = [];")
+        parts.append("var HL_EXTRA = [], HL_RX = [];")   # HL_RX: 나눠 찾은 낱말(232) — 여기서는 없는 검색
         parts.append(js_function_body(src, "function _hlFind("))
         parts.append(js_function_body(src, "function snippetFor("))
 
@@ -2025,8 +2025,10 @@ class WebFindingsRenderTest(unittest.TestCase):
                            '<script src="http', "<canvas"):
             self.assertNotIn(forbidden, findings_html_src, forbidden)
             self.assertNotIn(forbidden, js_src, forbidden)
-        # findings.html 은 여전히 findings.js 하나만 <script> 로 참조한다(신규 태그 無).
-        self.assertEqual(findings_html_src.count("<script"), 1)
+        # findings.html 의 <script> 는 두 검색 공용 word-match.js 와 findings.js, 이 순서로 둘뿐이다.
+        self.assertEqual(re.findall(r'<script src="\{\{ asset_root \}\}assets/([a-z-]+\.js)', findings_html_src),
+                         ["word-match.js", "findings.js"])
+        self.assertEqual(findings_html_src.count("<script"), 2)
 
     def test_ai_disclosure_mentions_translation(self):
         # AI 고지 문단에 국문 해석=AI 번역·법적 판단은 원문 기준이라는 문장이 추가됐는지.
@@ -2815,11 +2817,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         self.assertIn("font-family:var(--serif)", self.html[self.html.index(".fnd-doc-firm{"):self.html.index(".fnd-doc-firm{") + 100])
 
     def test_findings_html_script_style_unchanged_scope(self):
-        """findings.html 은 여전히 findings.js 하나만 <script> 로 참조하고, 문서 카드
+        """findings.html 은 word-match.js·findings.js 둘만 <script> 로 참조하고, 문서 카드
         CSS 는 이 페이지 자체 <style> 블록에만 존재한다(grm.css 파일 자체는 건드리지
         않는다 — 별도 grm.css byte-verbatim 테스트가 이를 전역으로 보증)."""
         findings_html_src = (WEB_DIR / "templates" / "findings.html").read_text(encoding="utf-8")
-        self.assertEqual(findings_html_src.count("<script"), 1)
+        self.assertEqual(findings_html_src.count("<script"), 2)
         self.assertIn(".fnd-doc{", findings_html_src)
         self.assertIn(".fnd-doc-toggle{", findings_html_src)
 
@@ -3172,14 +3174,12 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_deeplink_s1_hidepager_contracts_unchanged_by_025(self):
         """[§7 회귀] 025 이후 서버 canonical search 전환도 PR-0 딥링크(exitDeepLinkMode
-        4회 호출 — SELECT_FACETS 공유 핸들러·국가(056)·정렬·검색어)·S1 토글(exitSimilarMode
-        3회 호출 — SELECT_FACETS·국가(056)·정렬)·hidePager(pnav 포함 은닉) 계약을
-        훼손하지 않았는지 재확인한다(056 이 국가 셀렉트를 추가하며 3→4/2→3 로 갱신 —
-        그 외 수치는 기존과 동일, 회귀 0)."""
+        4회 호출 — SELECT_FACETS 공유 핸들러·국가(056)·정렬·검색어)·hidePager(pnav 포함 은닉)
+        계약을 훼손하지 않았는지 재확인한다. 유사 문구 검색 모드는 없어졌다 — 호출이 남으면 안 된다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
         self.assertEqual(wire_fn.count("exitDeepLinkMode();"), 4)
-        self.assertEqual(wire_fn.count("exitSimilarMode();"), 3)
+        self.assertNotIn("SimilarMode", js_src)
         hidepager_fn = js_src[js_src.index("function hidePager() {"):]
         hidepager_fn = hidepager_fn[:hidepager_fn.index("\n  }\n") + 4]
         self.assertIn("if (pagerTopEl) pagerTopEl.hidden = true;", hidepager_fn)
@@ -3434,90 +3434,20 @@ class WebFindingsRenderTest(unittest.TestCase):
         deeplink_block = js_src[js_src.index("function isValidFindingId(id) {"):js_src.index("function render() {")]
         self.assertNotIn("innerHTML", deeplink_block)
 
-    # ── FIND-1 S1: 유사 문구 검색(렉시컬, 018_findings_similar_lexical.sql RPC) ─────────
-    def test_similar_toggle_label_is_honest_lexical_not_semantic(self):
-        """[정직 표기] UI 명칭은 반드시 "유사 문구 검색"이어야 하고, "의미검색"/"시맨틱"
-        표현은 findings.js 어디에도 있으면 안 된다 — trigram+FTS 렉시컬이지 의미 매칭이
-        아니다(018 마이그레이션 주석과 동일 원칙)."""
+    # ── 비슷한 지적: 검색은 한 번 — 결과가 적을 때만 목록 아래에 이어 보인다 ─────────────
+    #    (동작 시험은 tests/test_search_words_shared_1230.py)
+    def test_one_search_no_separate_toggle(self):
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn('btn.textContent = _t("유사 문구 검색");', js_src)
-        self.assertNotIn("의미검색", js_src)
-        self.assertNotIn("시맨틱", js_src)
-
-    def test_similar_toggle_injected_next_to_search_input_no_template_change(self):
-        """[템플릿 최소 변경] 토글은 findings.html 에 자리가 없고(§ 템플릿 무변경),
-        findings.js 가 #fnd-q(검색창) 옆에 런타임 DOM 삽입한다(PR-0 딥링크 배너와
-        동일 관례)."""
         tmpl_src = (WEB_DIR / "templates" / "findings.html").read_text(encoding="utf-8")
-        self.assertNotIn("fnd-similar", tmpl_src)
-        self.assertNotIn("유사 문구 검색", tmpl_src)
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function buildSimilarToggle() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('qInput.parentNode.insertBefore(btn, countEl || null);', fn)
-        self.assertIn('btn.id = "fnd-similar-toggle";', fn)
-        # wire() 가 초기화 시점에 1회 호출한다.
-        wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
-        self.assertIn("buildSimilarToggle();", wire_fn)
+        for gone in ("fnd-similar-toggle", "유사 문구 검색", "의미검색", "시맨틱"):
+            self.assertNotIn(gone, js_src)
+            self.assertNotIn(gone, tmpl_src)
+        self.assertIn('_t("비슷한 지적")', js_src)
+        self.assertIn(".fnd-near{", tmpl_src)
 
-    def test_similar_rpc_call_contract(self):
-        """[RPC 계약] POST {url}/rest/v1/rpc/findings_similar, body={p_query,p_limit}."""
+    def test_original_toggle_needs_both_texts(self):
+        """원문 접기는 두 본문이 다 있을 때만 생긴다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function fetchSimilarItems(q, limit) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('"/rest/v1/rpc/findings_similar"', fn)
-        self.assertIn('method: "POST"', fn)
-        self.assertIn('JSON.stringify({ p_query: q, p_limit: limit })', fn)
-        self.assertIn("apikey: key", fn)
-        self.assertIn('Authorization: "Bearer " + key', fn)
-
-    def test_similar_min_query_length_and_default_limit(self):
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn("var SIMILAR_MIN_QUERY_LEN = 2;", js_src)
-        self.assertIn("var SIMILAR_LIMIT = 20;", js_src)
-        fn = js_src[js_src.index("function runSimilarSearch() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (q.length < SIMILAR_MIN_QUERY_LEN) {", fn)
-        self.assertIn("fetchSimilarItems(q, SIMILAR_LIMIT)", fn)
-
-    def test_similar_silent_fallback_on_failure_and_empty_items(self):
-        """[§5 폴백, 중요] RPC 실패(404 미적용 포함)·빈 items 배열 둘 다 조용히
-        goToPage(1)(기존 키워드 검색, 토글 OFF 상태와 동일 동작)로 귀결돼야 한다 —
-        throw 재발생·console.error·사용자 노출 에러 상태가 없어야 한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function runSimilarSearch() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertNotIn("console.error", fn)
-        self.assertNotIn("showState(\"error\")", fn)
-        empty_branch = fn[fn.index("if (!items.length) {"):]
-        empty_branch = empty_branch[:empty_branch.index("}") + 1]
-        self.assertIn("goToPage(1);", empty_branch)
-        catch_branch = fn[fn.index(".catch(function () {"):]
-        catch_branch = catch_branch[:catch_branch.index("});") + 3]
-        self.assertIn("goToPage(1);", catch_branch)
-        self.assertNotIn("throw", catch_branch)
-
-    def test_similar_reuses_buildcard_no_new_renderer(self):
-        """[§2] 기존 buildCard(row, query) 렌더러를 그대로 재사용해야 한다(신규
-        렌더러 금지) — 문서 그룹핑 없이 finding 단위 카드 목록(서버 정렬 순서 유지,
-        재정렬 없음)."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('buildCard(row, "")', fn)
-        self.assertNotIn("groupByDocument", fn)
-        self.assertNotIn(".sort(", fn)  # 서버 정렬 순서 그대로 — 클라이언트 재정렬 금지
-        self.assertIn("hidePager();", fn)  # 대시보드/페이저와 무관(딥링크 단독렌더와 동형)
-
-    def test_similar_text_field_mapped_without_breaking_original_toggle(self):
-        """[매핑] RPC 의 text(원문/국문 구분 없는 단일 텍스트)는 finding_text_ko 에만
-        채우고 finding_text 는 비운다 — appendOrigAndNote() 가 row.finding_text 없으면
-        조용히 no-op 이라("원문 보기" 접기가 나타나지 않음) 카드가 깨지지 않는다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function mapSimilarItemToRow(item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("finding_text_ko: item.text || \"\",", fn)
-        self.assertIn('finding_text: "",', fn)
         orig_fn = js_src[js_src.index("function appendOrigAndNote(extra, row, query) {"):]
         orig_fn = orig_fn[:orig_fn.index("\n  }\n") + 4]
         # [다국어 3단계] 가드는 `_altText()` 로 옮겼다 — 두 본문이 다 있을 때만 접기를
@@ -3527,104 +3457,35 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_hide_pager_also_hides_sticky_mininav(self):
         """[단독 렌더 모드 공통] hidePager() 는 상/하단 페이저 + sticky 미니 내비
-        (#fnd-pnav, PR#231) 셋을 함께 숨겨야 한다 — pnav 를 빼먹으면 딥링크(PR-0)·
-        유사검색(S1)처럼 페이지 개념이 없는 단독 렌더 모드에서 sticky 툴바에 ‹ ›
-        화살표만 남는다(프리뷰 실측 발견 결함). 두 모드가 공유하는 단일 진입점이라
-        여기서 한 번만 막는다."""
+        (#fnd-pnav, PR#231) 셋을 함께 숨겨야 한다 — pnav 를 빼먹으면 딥링크(PR-0)처럼
+        페이지 개념이 없는 단독 렌더 모드에서 sticky 툴바에 ‹ › 화살표만 남는다(프리뷰
+        실측 발견 결함)."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         fn = js_src[js_src.index("function hidePager() {"):]
         fn = fn[:fn.index("\n  }\n") + 4]
         self.assertIn("if (pagerTopEl) pagerTopEl.hidden = true;", fn)
         self.assertIn("if (pagerBottomEl) pagerBottomEl.hidden = true;", fn)
         self.assertIn("if (pnavEl) pnavEl.hidden = true;", fn)
-        # 두 단독 렌더 모드가 실제로 이 진입점을 쓰는지(계약의 반대편).
-        for mode_fn in ("function renderDeepLinkDoc() {", "function renderSimilarResults(items) {"):
-            body = js_src[js_src.index(mode_fn):]
-            body = body[:body.index("\n  }\n") + 4]
-            self.assertIn("hidePager();", body)
+        # 단독 렌더 모드가 실제로 이 진입점을 쓰는지(계약의 반대편).
+        body = js_src[js_src.index("function renderDeepLinkDoc() {"):]
+        body = body[:body.index("\n  }\n") + 4]
+        self.assertIn("hidePager();", body)
 
-    def test_similar_adapter_keeps_trust_badges(self):
-        """[신뢰도 배지 M13] 어댑터가 evidence_level/review_status 를 넘겨야 유사검색
-        결과에서도 Evidence 등급·"검토 필요" 경계가 목록 모드와 동일하게 보인다 —
-        누락 시 buildCard() 의 두 배지 분기가 조용히 죽는다(컨트롤타워 검수 발견 결함).
-        018 RPC 도 이 두 필드를 반환한다(tests/test_findings_similar_lexical.py 가 고정)."""
+    def test_cards_draw_trust_badges(self):
+        """[신뢰도 배지 M13] buildCard() 가 Evidence 등급·"검토 필요" 경계를 그린다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function mapSimilarItemToRow(item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('evidence_level: item.evidence_level || "",', fn)
-        self.assertIn('review_status: item.review_status || "",', fn)
-        # buildCard() 가 실제로 이 두 필드로 배지를 그리는지(계약의 반대편) 확인.
         card_fn = js_src[js_src.index("  function buildCard(row, query, inDoc) {"):]
         card_fn = card_fn[:card_fn.index("\n  }\n") + 4]
         self.assertIn("EVIDENCE_LABEL[row.evidence_level]", card_fn)
         self.assertIn('if (row.review_status === "needs_review") {', card_fn)
 
-    def test_similar_dup_badge_only_when_dup_findings_gt_1(self):
-        """[중복 배지] dup_findings>1 인 카드에만 "동일 문구 N개 문서"(N=dup_documents)
-        배지를 부착한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function appendSimilarDupBadge(card, item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (!item || !(Number(item.dup_findings) > 1)) return;", fn)
-        self.assertIn(
-            'badge.textContent = _t("동일 문구 {n}개 문서", { n: item.dup_documents || 0 });', fn)
-
     def test_similar_deeplink_landing_reuses_pr0_param(self):
-        """[딥링크 연계 §4] 각 결과 카드는 PR-0 딥링크(/findings/?finding_id=<id>)로
+        """[딥링크 연계 §4] '유사 사례' 항목은 PR-0 딥링크(/findings/?finding_id=<id>)로
         해당 문서에 도달할 수 있어야 한다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         fn = js_src[js_src.index("function similarItemDeepLinkUrl(id) {"):]
         fn = fn[:fn.index("\n  }\n") + 4]
         self.assertIn("location.pathname + \"?\" + DEEP_LINK_PARAM + \"=\" + encodeURIComponent(id)", fn)
-        link_fn = js_src[js_src.index("function appendSimilarDeepLink(card, findingId) {"):]
-        link_fn = link_fn[:link_fn.index("\n  }\n") + 4]
-        self.assertIn("similarItemDeepLinkUrl(findingId)", link_fn)
-        render_fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
-        render_fn = render_fn[:render_fn.index("\n  }\n") + 4]
-        self.assertIn("appendSimilarDeepLink(built.card, item.finding_id);", render_fn)
-
-    def test_similar_toggle_off_by_default_normal_path_unaffected(self):
-        """[§7 회귀 0] similarMode 는 기본 false — 토글을 누르지 않으면 기존
-        /findings/ 동작(목록·페이지네이션·대시보드·필터·딥링크)이 완전히 동일해야
-        한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn("var similarMode = false;", js_src)
-        qinput_fn = js_src[js_src.index("if (qInput) {\n      qInput.addEventListener(\"input\""):]
-        qinput_fn = qinput_fn[:qinput_fn.index("\n    }\n") + 6]
-        self.assertIn("if (similarMode) { runSimilarSearch(); return; }", qinput_fn)
-        self.assertIn("goToPage(1);", qinput_fn)
-
-    def test_similar_mode_exits_on_filter_sort_page_interaction(self):
-        """[§6 모드 이탈] 필터·정렬·페이지 조작 시 exitSimilarMode() 가 호출돼 유사검색
-        모드를 끄고 목록 모드로 복귀해야 한다 — exitDeepLinkMode() 와 동일한 진입점
-        전부에 나란히 배선된다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
-        self.assertEqual(wire_fn.count("exitSimilarMode();"), 3,
-                          "셀렉트·국가(056)·정렬 3개 핸들러 모두 exitSimilarMode() 호출해야 함")
-        for fn_name in ("function clearActiveFilter(key) {", "function clearAllFilters() {",
-                         "function toggleCategoryFilter(code) {", "function toggleMonthFilter(month) {",
-                         "function toggleFirmFilter(name) {", "function goToPageFromPager(n) {"):
-            fn = js_src[js_src.index(fn_name):]
-            fn = fn[:fn.index("\n  }\n") + 4]
-            self.assertIn("exitSimilarMode();", fn, f"{fn_name} 이 exitSimilarMode() 를 호출하지 않음")
-
-    def test_similar_mode_is_noop_when_already_off(self):
-        """exitSimilarMode() 는 similarMode 가 이미 false 면 즉시 return — 일반 모드에서
-        필터 조작 시 부작용이 전혀 없어야 한다(exitDeepLinkMode() 와 동형 관례)."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function exitSimilarMode() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (!similarMode) return;", fn)
-
-    def test_similar_toggle_click_exits_deeplink_mode(self):
-        """[§7] 딥링크 모드 진입 시 유사검색 모드는 꺼진 상태여야 자연스럽다 — 반대
-        방향으로, 토글 클릭은 exitDeepLinkMode() 를 호출해 딥링크 모드를 정리한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function buildSimilarToggle() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("exitDeepLinkMode();", fn)
-        self.assertIn("setSimilarMode(!similarMode);", fn)
 
     def test_similar_pr0_deeplink_contract_untouched(self):
         """[§7 불가침] PR-0 딥링크 계약(syncStateToUrl 의 finding_id 보존·
@@ -3637,12 +3498,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         exit_fn = exit_fn[:exit_fn.index("\n  }\n") + 4]
         self.assertIn("if (!deepLinkParam) return;", exit_fn)
 
-    def test_similar_no_innerhtml_data_injection(self):
-        """S1 신규 함수들도 기존 XSS 계약(innerHTML 데이터 삽입 금지)을 따른다 —
-        전부 createElement/textContent 로만 DOM 을 구성한다."""
+    def test_near_no_innerhtml_data_injection(self):
+        """이어 보이는 칸도 기존 XSS 계약(innerHTML 데이터 삽입 금지)을 따른다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        similar_block = js_src[js_src.index("function mapSimilarItemToRow(item) {"):js_src.index("function render() {")]
-        self.assertNotIn("innerHTML", similar_block)
+        near_block = js_src[js_src.index("function clearNear() {"):js_src.index("function goToPage(n) {")]
+        self.assertNotIn("innerHTML", near_block)
 
     # ── FIND-1 "이 지적과 유사한 사례"(렉시컬, 021_findings_similar_to.sql RPC) ──────────
     # A/B 평가(2026-07-15, 021 마이그레이션 주석)로 임베딩(S2)이 S1 렉시컬을 못 이겨
@@ -3917,13 +3777,12 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_similar_to_reused_across_all_buildcard_render_paths(self):
         """[§4/§5 자연스러운 확산, 신규 렌더러 금지] buildCard() 를 재사용하는 모든 경로
-        (일반 문서 카드·PR-0 딥링크 문서 카드·S1 유사검색 결과)에 신규 렌더러 없이 버튼이
-        자동으로 함께 나타난다 — renderSimilarResults()/buildDocCard() 자체는 무변경이라야
-        한다(둘 다 buildCard(row, ...) 를 그대로 호출)."""
+        (일반 문서 카드·PR-0 딥링크 문서 카드·아래에 이어 보이는 비슷한 지적)에 신규 렌더러 없이
+        버튼이 자동으로 함께 나타난다 — renderNear() 도 buildDocCard() 를 그대로 쓴다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        render_fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
+        render_fn = js_src[js_src.index("function renderNear(rows, near, q) {"):]
         render_fn = render_fn[:render_fn.index("\n  }\n") + 4]
-        self.assertIn('buildCard(row, "")', render_fn)
+        self.assertIn("buildDocCard(d, q.toLowerCase())", render_fn)
         doc_fn = js_src[js_src.index("function buildDocCard(rows, query) {"):]
         doc_fn = doc_fn[:doc_fn.index("\n  }\n") + 4]
         self.assertEqual(doc_fn.count("buildCard(row, query, true)"), 2)
@@ -4022,14 +3881,6 @@ class WebFindingsInspectorNamesTest(unittest.TestCase):
         self.assertIn('var inspectorSpan = el("span", "fnd-doc-count");', fn)
         # 지적 건수 span 과 동일 클래스를 공유한다(신규 클래스 미도입 확인).
         self.assertEqual(fn.count('"fnd-doc-count"'), 2)
-
-    def test_similar_search_mapping_forwards_inspector_names_defensively(self):
-        """[RPC 매핑부] findings_similar 경로(mapSimilarItemToRow)도 동일한 방어 규칙으로
-        inspector_names 를 정제해 전달한다 — evidence_level/review_status 와 동일한
-        위치·관례(이 경로가 그리는 buildCard() 관측 카드 자체는 이 필드를 화면에 쓰지
-        않지만, 계약 전달은 다른 서지 필드와 동형으로 유지한다)."""
-        fn = self._fn("function mapSimilarItemToRow(item)", end_marker="\n  }\n")
-        self.assertIn("inspector_names: sanitizeInspectorNames(item.inspector_names),", fn)
 
     def test_inspector_names_never_used_for_aggregation_or_click_filter(self):
         """범위 제한 가드 — 실사관 이름을 집계·프로필 페이지·클릭 필터로 확장하지
@@ -11413,9 +11264,12 @@ class WebFirmPageTest(unittest.TestCase):
         #   머리글의 단정과 자기 화면이 어긋나 있었다.
         #   지키려던 뜻은 "날짜의 정체를 말한다"이지 "그 문장이 있다"가 아니었으므로,
         #   행 라벨이 실제로 붙어 있는지로 잰다 — 화면이 스스로 말하는 편이 더 정확하다.
-        self.assertIn("행마다 날짜의 종류", html)
-        for label in ("공개", "실사"):
-            self.assertIn(label, html, f"타임라인 행이 날짜 종류('{label}')를 적지 않는다")
+        #   [2026-12-29] 머리글의 안내 문장은 뺐다. 문서 줄마다 날짜 바로 옆의 종류를 정본과 대조한다.
+        for key in list(self.expected)[:200]:
+            page = (self.root / render._firm_slug(key) / "index.html").read_text(encoding="utf-8")
+            got = re.findall(r'<span class="ff-doc-when"><span class="ff-doc-dt">([^<]+)</span> ([^<]+)</span>', page)
+            want = [(d["published_date"], "실사" if d["agency"] == "HC" else "공개") for d in self.expected[key]]
+            self.assertEqual(sorted(got), sorted(want), f"{key}: 문서 줄의 날짜 종류")
         self.assertIn("그 시점의 기록입니다", html)  # 후속 시정 고지(11-15 한 줄로)
         self.assertIn(self.data.get("measured_on", ""), html)
 
@@ -11455,7 +11309,7 @@ class WebFirmPageTest(unittest.TestCase):
             html = (self.root / slug / "index.html").read_text(encoding="utf-8")
             rows = html.count('class="ff-doc-row"')
             want = len(self.expected[slug_by_key[slug]])
-            head = re.search(r"규제기관이 공개한 문서 <b>([\d,]+)건</b>", html)
+            head = re.search(r'<p class="ff-lede">공개 문서 <b>([\d,]+)건</b>', html)
             got_head = int(head.group(1).replace(",", "")) if head else -1
             if rows != want or got_head != want:
                 bad.append((slug, want, rows, got_head))
@@ -11868,8 +11722,10 @@ class WebFindingsDocPageTest(unittest.TestCase):
         # [회신 평가 2026-12-27] 명단(wl_reply_eval.json)의 문서는 FDA 의 회신 평가가 문서 끝 칸에 있다. 표본에
         # 들어오는지에 기대지 않고 명단 문서 전부를 국·영 화면에서 같은 엄격함(전체 일치)으로 본다.
         import test_wl_reply_eval as reply_page
+        import finding_order
         import wl_reply_eval
         docs = [dict(d) for d in self.data["documents"]]
+        finding_order.attach({"documents": docs})
         wl_reply_eval.attach({"documents": docs})
         listed = {d["slug"]: d for d in docs if "reply_eval" in d}
         self.assertGreater(len(listed), 0)
@@ -11879,9 +11735,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             reply_page.check_page(self, en.read_bytes().decode("utf-8"), doc, "en")
 
         checked = split_checked = 0
+        by_slug = {d["slug"]: d for d in docs}
         for doc in self._sample_docs(8):
             if doc["slug"] in listed:
                 continue                                     # 위에서 전체 일치로 확인했다
+            doc = by_slug[doc["slug"]]                       # [원문 번호 2026-12-29] 화면은 원문 차례다
+            doc["findings"] = finding_order.in_order(doc, doc["findings"])
             page = self._page(doc["slug"])
             articles = re.findall(r'<article class="fd-item" id="([^"]+)">(.*?)</article>', page, re.S)
             self.assertEqual([a[0] for a in articles], [f["finding_id"] for f in doc["findings"]],
@@ -12257,10 +12116,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
         ★[B2 2026-08-27] 종전에는 `"{업체} 지적사항"` 이 제목에 그대로 들어있는지로 쟀다.
         그건 **그때의 배치**(업체 바로 뒤가 문서종류 자리)에 묶인 표현이라, 날짜를
         "지적사항" 앞으로 옮기자 지키던 뜻은 멀쩡한데 검사만 깨졌다. 그래서 뜻을 직접
-        잰다 — **업체명과 "지적사항" 사이에 날짜 말고는 아무것도 없다.** 이 형태는 옛
-        배치에서도 참이라(그때는 사이가 빈 문자열) 배치를 또 바꿔도 살아남고, 문서종류를
-        슬쩍 끼워 넣는 변경은 그대로 잡는다.
+        잰다 — 업체명과 "지적사항" 사이에 무엇이 있는지.
+
+        [2026-12-29] 문서 id 접두가 종류를 말해 주므로(gmpinspect-·admin-) 이제 그 종류를 적는다.
+        사이에는 **그 접두에 맞는 종류와 날짜만** 있어야 한다 — 다른 말이나 틀린 종류는 그대로 잡는다.
         """
+        kinds = {"gmpinspect": "식약처 GMP 실사", "admin": "식약처 행정처분", "recall": "식약처 회수"}
         checked = 0
         for doc in self.data["documents"]:
             if (doc.get("source") or "").upper() != (doc.get("agency") or "").upper():
@@ -12274,10 +12135,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             firm = render.title_firm_name(doc["firm_name"])
             self.assertIn(firm, title, doc["slug"])
             between = title.split(firm, 1)[1].split(" 지적사항", 1)[0].strip()
+            kind = kinds[doc["document_id"].split("-", 1)[0]]
             self.assertRegex(
-                between, r"^(\(\d{4}-\d{2}-\d{2}\))?$",
-                f'업체명과 "지적사항" 사이에 문서종류가 끼어들었다: '
-                f'{doc["slug"]} — {between!r}')
+                between, rf"^{kind} \(\d{{4}}-\d{{2}}-\d{{2}}\)$",
+                f'제목의 문서종류가 문서 id 와 다르다: {doc["slug"]} — {between!r}')
+            h1 = re.search(r'<h1 class="fd-h1">(.*?)</h1>', html, re.S).group(1)
+            self.assertTrue(h1.endswith(f"&mdash; {kind} 지적사항"), h1)
         self.assertGreater(checked, 0, "기관 코드가 source 인 문서가 없다(배선 확인)")
 
     def test_real_document_types_are_kept(self):
@@ -13536,9 +13399,12 @@ class WebSiteQa1224Test(unittest.TestCase):
         self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
         self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
         for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
-                        ("findings_facet", "fx"), ("findings_doc_list", "dl"),
-                        ("findings_firm_page", "ff")):
+                        ("findings_facet", "fx"), ("findings_doc_list", "dl")):
             self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        # 업체 화면은 국문에 영문 줄이 없어 제목이 바로 온다 — 길 안내·수입경보 상자 아래 간격을 둘 다 지킨다.
+        firm_page = read("templates/findings_firm_page.html")
+        self.assertIn(".ff-crumb + .kick,.ff-crumb + .ff-h1{margin-top:18px}", firm_page)
+        self.assertIn(".ff-ia + .kick,.ff-ia + .ff-h1{margin-top:34px}", firm_page)
         # [내용부터 2026-12-28 · 대표 승인] 지적 문서 화면은 제목 위 영문 줄을 뺐다 — 다시 생기면 위 규칙도 함께 필요하다.
         self.assertNotIn('class="kick"', read("templates/findings_doc.html"))
         base = read("templates/base.html")
@@ -18948,7 +18814,7 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         # 본문 전용 모드는 종전 검색으로 가지만, 어느 RPC 호출이든 같은 상태값을 보내야 한다.
         fn = js_function_body(self.js, "function fetchSearch(page)")
         self.assertIn("state.text_only", fn)
-        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts)"):
+        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts, split, over)"):
             self.assertIn("p_text_only: !!state.text_only,", js_function_body(self.js, name), name)
 
     def test_release_link_drops_only_the_text_param(self):
@@ -19151,7 +19017,7 @@ class WebBriefDocLinkTest(unittest.TestCase):
     @staticmethod
     def _brief(pub="2026-07-27"):
         # 실 문서(findings_docs.json) evidence_url 을 그대로 쓴다 — fda483-192438(영문·
-        # 8건)·gmpinspect-1Pxznco5TX7(식약처 원문 한국어·5건, 영어 문서 페이지 없음).
+        # 8건)·gmpinspect-1Pxznco5TX7(식약처 원문 한국어·10건, 영어 문서 페이지 없음).
         def _card(cid, order, official_url, headline):
             return {
                 "id": cid, "render_order": order, "group": "국내",
@@ -19217,7 +19083,7 @@ class WebBriefDocLinkTest(unittest.TestCase):
                 "이 문서의 지적 8건 전체 보기", ko)
             self.assertIn(
                 '<a class="c-doclink" href="../../findings/doc/gmpinspect-1Pxznco5TX7/">'
-                "이 문서의 지적 5건 전체 보기", ko)
+                "이 문서의 지적 10건 전체 보기", ko)
             self.assertEqual(ko.count('<a class="c-doclink"'), 2)
             # 영어 — 원문이 영어인 문서만 링크(en_paths 게이트). 식약처 문서(원문 한국어)는
             # 영어 문서 페이지가 없으므로 영어 카드에서도 무링크.
@@ -19306,16 +19172,25 @@ class WebEnFirmPageTest(unittest.TestCase):
             self.assertIn(core, en_name, f"{slug}: 두 트리가 다른 업체를 가리킨다")
 
     def test_counts_are_recomputed_from_the_english_document_set(self):
-        """머리 숫자와 실제로 실린 문서 수가 같아야 한다(한 페이지 안의 두 숫자)."""
+        """머리의 문서·지적 수가 실제로 실린 문서 줄, 그 문서들의 지적 수 합과 같아야 한다."""
+        in_doc = {d["slug"]: len(d["findings"]) for d in render.load_findings_docs()["documents"]}
         checked = 0
         for slug in sorted(self.en_slugs):
             en = (self.en_dir / slug / "index.html").read_text(encoding="utf-8")
-            rows = en.count('class="ff-doc-row"')
-            m = re.search(r"<b>([\d,]+) documents?</b>", en)
-            if not m:
-                continue
-            self.assertEqual(int(m.group(1).replace(",", "")), rows,
+            rows = en.split('class="ff-doc-row"')[1:]
+            m = re.search(r'<p class="ff-lede">Documents <b>([\d,]+)</b> · Findings <b>([\d,]+)</b></p>', en)
+            self.assertIsNotNone(m, f"{slug}: 머리 숫자가 없다")
+            self.assertEqual(int(m.group(1).replace(",", "")), len(rows),
                              f"{slug}: 머리 숫자와 문서 목록이 어긋난다")
+            # 문서 페이지가 있는 줄은 정본의 지적 수, 없는 줄은 그 줄에 적힌 지적 수로 더한다.
+            total = 0
+            for row in rows:
+                link = re.search(r'<a class="ff-doc" href="[^"]*/([^"/]+)/"', row)
+                n = re.search(r'class="ff-doc-n">([\d,]+) finding', row)
+                total += (in_doc[link.group(1)] if link
+                          else int(n.group(1).replace(",", "")) if n else 0)
+            self.assertEqual(int(m.group(2).replace(",", "")), total,
+                             f"{slug}: 머리 지적 수와 실린 문서의 지적 수가 어긋난다")
             # ★그리고 실린 문서가 **영어판에 실재**해야 한다. 머리와 목록이 함께
             #   한국어 집합이면 둘끼리는 맞으므로 위 검사만으로는 안 잡힌다 —
             #   그때 목록의 링크는 영어판에 없는 문서를 가리킨다.

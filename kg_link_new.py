@@ -36,8 +36,10 @@ import requests
 
 import kg_edges
 import kg_fda_std_clause
+import kg_fda_std_near
 import kg_hc_clause
 import kg_product
+import ko_wording_guard
 from grm_cli import BulkWriteRun, normalize_supabase_url, resolve_supabase_service_credentials
 
 ROOT = Path(__file__).resolve().parent
@@ -219,20 +221,28 @@ TEXT_WINDOW_DAYS = 45
 
 
 def fetch_recent_texts(base: str, key: str, since_iso: str, timeout: float = 120.0) -> list[dict[str, str]]:
-    """창 안에 들어온, 한국어 본문이 있는 지적 [{finding_id, ingested_at, text_ko, text_orig(영문 원문)}]."""
+    """창 안에 들어온, 한국어로 읽을 글이 있는 지적 [{finding_id, ingested_at, text_ko, text_orig(원문)}].
+
+    식약처 글은 원문이 국문이라 finding_text_ko 가 비어도 공개된다(finding_language='KO'). 그때는 원문을 읽는다 —
+    국문 칸은 매일 조금씩 채워지므로 기다리면 그동안 용어로 찾을 수 없다(2026-12-30 공개 글 480건).
+    """
     rows: list[dict[str, str]] = []
     offset = 0
     while True:
         resp = _call(lambda: requests.get(
             f"{base}/rest/v1/findings", headers=_headers(key, Range=f"{offset}-{offset + PAGE - 1}"), timeout=timeout,
-            params={"select": "finding_id,ingested_at,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
-                    "finding_text_ko": "neq.", "order": "finding_id.asc"}))
+            params={"select": "finding_id,ingested_at,finding_language,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
+                    "or": "(finding_text_ko.neq.,finding_language.eq.KO)", "order": "finding_id.asc"}))
         if resp.status_code not in (200, 206):
             raise RuntimeError(f"findings HTTP {resp.status_code}")
         page = resp.json()
-        rows.extend({"finding_id": r["finding_id"], "ingested_at": r.get("ingested_at") or "",
-                     "text_ko": r["finding_text_ko"],
-                     "text_orig": r.get("finding_text") or ""} for r in page)
+        for r in page:
+            orig = r.get("finding_text") or ""
+            text = r.get("finding_text_ko") or (
+                orig if r.get("finding_language") == "KO" and ko_wording_guard.is_korean_source(orig) else "")
+            if text:
+                rows.append({"finding_id": r["finding_id"], "ingested_at": r.get("ingested_at") or "",
+                             "text_ko": text, "text_orig": orig})
         if len(page) < PAGE:
             return rows
         offset += PAGE
@@ -472,6 +482,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[kg-link] 483 표준 관찰문 조항 실패: {exc}", file=sys.stderr)
             except RuntimeError as exc:  # 부가 단계 — RPC 오류는 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] 483 표준 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
+            try:  # 글자가 똑같은 것을 먼저 잇고, 낱말 몇 개만 다른 것을 잇는다
+                print("[kg-link] 483 가까운 관찰문 조항: "
+                      + kg_fda_std_near.run(base, key, since, apply=not a.std_clause_dry_run, bulk=bulk))
+            except kg_fda_std_clause.GateFailed as exc:
+                std_failed = True
+                print(f"[kg-link] 483 가까운 관찰문 조항 실패: {exc}", file=sys.stderr)
+            except RuntimeError as exc:
+                print(f"[kg-link] 483 가까운 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
         if os.environ.get("GRM_KG_HC_CLAUSE") == "1":  # 기본 꺼짐 — 캐나다 C.02.xxx 조항 연결(원문 regulation 필드)
             try:
                 st, n_hc = kg_hc_clause.link_recent(base, key, since, bulk=bulk)

@@ -112,6 +112,7 @@ class ViewTest(unittest.TestCase):
         self.b = _d("B", "beta", [_f("b1", ko="비슷한 본문", orig="Similar body")])
         self.b2 = _d("B2", "beta", [_f("b2")])
         self.c = _d("C", "gamma", [_f("c1", orig="한글 원문")])      # 영어판에서 빠진다
+        self.a["finding_order"] = {"a2": [4, 4]}                   # 원문 번호를 아는 지적은 하나
         self.a2 = _d("A2", "alpha", [_f("a3")])
         self.by_id = {d["document_id"]: d for d in (self.a, self.b, self.b2, self.c, self.a2)}
         self.entries = [["a2", "B", "b1", 0.7], ["a1", "B2", "b2", 0.6], ["a1", "C", "c1", 0.5],
@@ -119,7 +120,7 @@ class ViewTest(unittest.TestCase):
 
     def test_doc_view_filters(self):
         rows = render.doc_similar_view(self.a, self.entries, self.by_id, "ko", None)
-        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 2), ("C", 1)])
+        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 4), ("C", None)])
         self.assertEqual(rows[0]["excerpt"], "비슷한 본문")
         en = render.doc_similar_view(self.a, self.entries, self.by_id, "en", None)
         self.assertEqual([r["slug"] for r in en], ["B"])
@@ -266,6 +267,31 @@ class KgClauseEdgesTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_other_findings_round_trip(self):
+        """자기 페이지가 없는 공개 문서의 지적 — 조항이 있는 것만, 원문은 자르지 않고 싣는다."""
+        raw = [{"document_id": "S1", "source": "FDA 483", "published_date": "2026-01-02", "findings": [
+                    {"finding_id": "s1", "finding_text_ko": "국문", "finding_text": "Original. " * 300, "cfr_refs": []},
+                    {"finding_id": "s2", "finding_text_ko": "국문", "finding_text": "No clause."}]},
+               {"document_id": "S2", "source": "MFDS", "published_date": "2026-01-03", "findings": [
+                    {"finding_id": "s3", "finding_text_ko": "", "finding_text": "기록을 남길 것", "finding_language": "KO"},
+                    {"finding_id": "s4", "finding_text_ko": "", "finding_text": "Not translated."}]}]
+        others = refresh.other_finding_rows(raw)
+        self.assertEqual([r["finding_id"] for r in others], ["s1", "s2", "s3"])     # 국문 본문이 없는 지적은 없다
+        rule = "의약품 등의 안전에 관한 규칙 별표1 제7.1호"
+        edges = [("f1", "21 CFR 211.42", ""), ("s1", "21 CFR 211.42", "21 CFR 211.42(c)"), ("s3", rule, rule)]
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_cl_"))
+        try:
+            path = tmp / "c.json"
+            self.assertEqual(refresh.write_clauses(path, [_d("D1", "x", [_f("f1")])], edges, "2026-12-30", others), 1)
+            self.assertEqual(render.load_findings_clauses(path), {"D1": [["f1", "21 CFR 211.42", ""]]})
+            got = render.load_other_clause_findings(path)
+            self.assertEqual([(r["finding_id"], r["clauses"]) for r in got],
+                             [("s1", [["21 CFR 211.42", "21 CFR 211.42(c)"]]), ("s3", [[rule, rule]])])
+            self.assertEqual(got[0]["text_orig"], ("Original. " * 300).strip())
+            self.assertNotIn("text_orig", got[1])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_fetch_rejects_bad_rows(self):
         with self.assertRaises(RuntimeError):
             refresh.fetch_clause_edges("u", "k", ["f1"], post=lambda chunk: {"x": 1}, pacing=0)
@@ -379,9 +405,13 @@ class RenderedPagesTest(unittest.TestCase):
             self.skipTest("findings_detail_en.json 미존재")
         partial = render.load_partial_detail_ids()
         seen = 0
+        orders = render.finding_order.load()
         for d in self.data["documents"]:
             if d.get("source") != "FDA 483" or not render.doc_is_english(d):
                 continue
+            # [원문 번호 2026-12-29] 화면은 원문 차례다 — 상세도 같은 순서로 짝지어야 한다.
+            d = {**d, "finding_order": orders.get(d["document_id"])}
+            d["findings"] = render.finding_order.in_order(d, d["findings"])
             en = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
             ko = self.out / "findings" / "doc" / d["slug"] / "index.html"
             if not en.is_file():

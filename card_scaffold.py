@@ -50,6 +50,7 @@ from typing import Any
 from grm_findings import evidence_url_quality_error
 from inspection_card import MFDS_SEV
 from law_links import public_law_links
+import mfds_person_names
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
 
@@ -938,6 +939,8 @@ def _detail_fda_483_observations(row: dict[str, Any], raw: dict[str, Any]) -> di
     # `pdf-ok-ocr` 이 아닌 기존 카드는 키 미추가 → 골든 바이트 불변(additive).
     if str(raw.get("fda483_text_status") or "").split(":", 1)[0] == "pdf-ok-ocr":
         detail["text_source"] = "ocr"
+    if raw.get("fda_483_page_seam"):
+        detail["page_seam"] = True      # 조립기가 다시 뽑지 않고 이 글을 그대로 쓰게 하는 표지 — 발행본에서는 뺀다
     # [실사관 표기 2026-07-30] 서명블록에서 뽑은 실사관 이름(`raw.fda483_inspectors` —
     # collect_fda_483._extract_483_inspectors 산출, ENABLE_FDA_483_OBSERVATIONS/DEEP 과
     # 독립인 순수 결정론 층). 이 함수는 raw 값을 있는 그대로 옮기기만 한다 — 방어적 정제
@@ -1994,6 +1997,9 @@ def build_card_scaffold(row: dict[str, Any], raw: dict[str, Any] | None,
     assemble_brief_skeleton() 참조.
     """
     kind = resolve_kind(row)
+    if kind == "admin-action":
+        # 인용·작성기 입력·심층 분석 전문이 모두 이 raw 에서 나온다 — 개인 이름을 여기 한 곳에서 가린다.
+        raw = mfds_person_names.mask_admin_raw(raw)
     evidence = determine_evidence(kind, row, raw)
     language = _language(row, kind)
     section = resolve_section(kind, row)

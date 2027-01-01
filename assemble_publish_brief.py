@@ -39,6 +39,7 @@ import inject_slots
 import card_weight
 import firm_groups
 import inspection_card
+import source_text_policy
 from grm_taxonomy import is_out_of_scope_483
 
 # [2026-12-22] 카드 틀 점검기는 **경고만** — 불러오기에 실패해도 조립은 계속하고 경고 한 줄을 남긴다.
@@ -808,6 +809,8 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
     #   접기 판정이 "결정론 상세도 심층분석도 없음"이므로, 원문 재추출로 관찰이 되살아나는
     #   카드를 접은 **뒤에** 주입하면 그 카드는 이미 사라진 뒤다 — 실제로 관찰이 있는 483 이
     #   "스캔·비공개" 목록으로 접혀 나갔다(전수 점검 실측 2건).
+    if not deep_deltas:
+        _refresh_483_observations({"cards": adopted_cards}, {}, report)   # 다시 뽑을 원문이 없어도 표지는 뗀다
     if deep_deltas:
         # ★ 번역(observations_ko) 병합 **전에** 483 관찰을 원문에서 재추출한다 — 순서 불가침.
         #   병합이 number 를 키로 쓰므로, 스캐폴드의 관찰 번호가 틀린 채로 병합하면 번역이
@@ -977,6 +980,12 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
     if not _pub or _pub >= _MASKED_MARK_GATE_FROM:
         report.errors.extend(lint_masked_marks_in_body(out.get("cards") or []))
 
+    # [2026-12-29 · MHRA 이용 조건] MHRA 비준수 카드의 원문 인용·위반내용·조치·제한사항(영문·번역)은 공개 브리프에
+    # 싣지 않는다 — 요약·핵심 사실·공식 링크만 남는다(source_text_policy.py). 위 검사가 끝난 뒤에 걷는다.
+    _n_withheld = sum(source_text_policy.strip_withheld_card(c) for c in out.get("cards") or [])
+    if _n_withheld:
+        report.warnings.append(f"MHRA 비준수 카드 원문 칸 {_n_withheld}곳을 걷음(이용 조건 — source_text_policy)")
+
     # [2026-12-22] 카드 유형별 고정 틀·문장 점검 — **경고만**(발행을 막지 않는다).
     # 사실 칸 표지·앞면 한 줄·점검 질문형·출처 번호·해석 맺음·상투어·삼단 나열·같은 문서 중복(brief_card_lint).
     # 점검기가 예외를 내거나 불러오지 못해도 조립은 계속하고, 조용히 삼키지 않고 경고 한 줄을 남긴다.
@@ -1052,11 +1061,14 @@ def _refresh_483_observations(out: dict[str, Any], deep_deltas: dict[str, Any],
 
     for card in out.get("cards", []):
         dd = card.get("deterministic_detail")
+        page_seam = bool(isinstance(dd, dict) and dd.pop("page_seam", False))   # 발행본에는 싣지 않는다
         if isinstance(dd, dict):
             if dd.get("type") != "fda_483_observations":
                 continue                  # 다른 결정론 블록 보유 — 덮어쓰지 않는다
         elif not str(card.get("id", "")).startswith("fda483-"):
             continue                      # 블록 없음 + 483 아님 — 대상 아님
+        if page_seam and dd.get("observations"):
+            continue                      # 저장된 글이 곧 공개 지적의 글 — 업체 정보 없이 다시 뽑으면 둘이 갈라진다
         payload = deep_deltas.get(card.get("id")) or {}
         source_text = payload.get("source_text") if isinstance(payload, dict) else None
         if not (isinstance(source_text, str) and source_text.strip()):

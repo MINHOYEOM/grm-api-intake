@@ -1,0 +1,55 @@
+name: GRM 미국 라벨의 국내 제조소 받기
+
+# DailyMed 처방약·OTC 라벨 묶음 전체를 읽어, 제조소로 적힌 국내 회사 → foreign_permit_maker(migration 246).
+# ★기본 꺼짐: 예약 실행은 저장소 변수 ENABLE_FOREIGN_MAKER_SYNC='true' 일 때만 돈다(246 적용 뒤 켠다).
+# ★손으로 돌리면 기본은 저장 없음(줄 수만 찍는다). 약 25분. 국내 회사 이름은 로그에 찍지 않는다.
+# ★exit 2 = 묶음을 다 읽지 못함·30% 넘게 줄어듦 → 아무것도 바꾸지 않는다.
+
+on:
+  schedule:
+    - cron: '23 7 8 * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'true = 운영 DB 에 저장'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    if: >-
+      (github.event_name == 'schedule' && vars.ENABLE_FOREIGN_MAKER_SYNC == 'true') ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Run
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        run: |
+          ARGS=()
+          if [ "$APPLY" = "true" ]; then ARGS+=(--apply); fi
+          python foreign_maker_sync.py "${ARGS[@]}"
+
+  failure-issue:
+    needs: load
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.load.result }}

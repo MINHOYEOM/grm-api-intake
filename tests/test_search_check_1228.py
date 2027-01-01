@@ -20,16 +20,14 @@ sys.path[:0] = [str(ROOT), str(ROOT / "web")]
 
 import render  # noqa: E402
 
-SEARCH_JS = ROOT / "web" / "assets" / "search.js"
+WORD_JS = ROOT / "web" / "assets" / "word-match.js"   # 두 검색이 함께 쓰는 말 맞추기
 CHECK = json.loads((ROOT / "tests/fixtures/search_check_2026_12_28.json").read_text(encoding="utf-8"))
 WORDS = json.loads((ROOT / "web/data/search_synonyms.json").read_text(encoding="utf-8"))
 
 
 def node(body: str, data: dict) -> object:
-    s = SEARCH_JS.read_text(encoding="utf-8")
-    cut = s[s.index("  var CHO = "):s.index("  var FN = null")]
-    code = ("const D=" + json.dumps(data) + ";const X=new Function(" + json.dumps(
-        "var _HANGUL=/[가-힣]/;" + cut + ";return {firmIndex,readNames,nearFirms};") + ")();" + body)
+    s = WORD_JS.read_text(encoding="utf-8").replace("    compact: compact,", "    compact: compact, firmIndex: firmIndex,", 1)
+    code = ("const D=" + json.dumps(data) + ",window={};new Function('window'," + json.dumps(s) + ")(window);const X=window.GRM_WORDS;" + body)
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "t.js"
         p.write_text(code, encoding="utf-8")
@@ -100,3 +98,20 @@ class WordCheckTests(unittest.TestCase):
         for k, name in WORDS["card"].items():
             self.assertEqual(k, re.sub(r"\s", "", k).lower())
             self.assertIn(f'"{name}"', text)
+
+    def test_field_words_are_known(self) -> None:
+        """현장에서 쓰는 말(위수탁·감사증적·정온)을 사전의 말로 알아듣는다. '~' 말은 다른 말을 칠 때 찾지 않는다."""
+        by = {f.strip("~"): g.lstrip("=").split("|") for g in WORDS["groups"] for f in g.lstrip("=").split("|")}
+        for word, same in (("위수탁", "위탁"), ("감사증적", "감사추적"), ("정온", "콜드체인"), ("정온유지", "콜드체인")):
+            self.assertIn(same, by[word])
+        self.assertIn("~정온", by["콜드체인"])
+        for q in ("낙하균", "침강균", "부유균", "표면균"):
+            self.assertEqual(WORDS["card"][q], "생균 환경모니터링")
+
+    @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+    def test_former_name_beats_a_similar_one(self) -> None:
+        """'한올제약'은 한솔제약의 오타가 아니라 한올바이오파마의 옛 이름이다."""
+        names = {"schema": "grm-firm-names/v1", "common": [], "pairs": [], "ko": [], "alias": render._load_firm_aliases(),
+                 "firms": [["한솔제약(주)", ["한솔제약(주)"], 6], ["한올바이오파마(주)", ["한올바이오파마(주)"], 10]]}
+        got = node("""process.stdout.write(JSON.stringify(X.readNames(X.firmIndex(D.names),{terms:[]},D.names,"한올제약").list.map(f=>f.n)))""", {"names": names})
+        self.assertEqual(got, ["한올바이오파마(주)"])

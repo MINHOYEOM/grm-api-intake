@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIG = ROOT / "web" / "migrations" / "175_findings_search_ranked.sql"
-JS = ROOT / "web" / "assets" / "findings.js"
+JS = ROOT / "web" / "assets" / "word-match.js"   # 두 검색이 함께 쓰는 말 맞추기
 FIRMS_KO = ROOT / "web" / "data" / "firm_names_ko.json"
 
 SIG = "text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[]"
@@ -94,27 +94,25 @@ class ExpandQueryJs(unittest.TestCase):
     }
 
     def run_js(self, queries):
-        src = JS.read_text(encoding="utf-8")
-        a, b = src.index("var RANKED_OFF"), src.index("  function fetchSearch(page) {")
         prog = (
-            "const code=" + json.dumps(src[a:b] + ";module.exports={expandQuery,fixTypos};") + ";"
-            "const m={exports:{}};new Function('module','assetRoot','root','_isEn',code)(m,'','',false);"
-            "const lk=" + json.dumps(self.LOOKUP, ensure_ascii=False) + ";"
+            "const window={};new Function('window'," + json.dumps(JS.read_text(encoding="utf-8")) + ")(window);const W=window.GRM_WORDS;"
+            "const lk=W.open(" + json.dumps(self.LOOKUP, ensure_ascii=False) + ",null,null).lk;"
             "const out={};for(const q of " + json.dumps(queries, ensure_ascii=False) + ")"
-            "out[q]={alts:m.exports.expandQuery(lk,q),fix:m.exports.fixTypos(lk,q)};"
+            "out[q]={alts:W.phrases(lk,q).alts,fix:W.fixTerm(lk,q)};"
             "process.stdout.write(JSON.stringify(out));"
         )
-        r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, encoding="utf-8", check=True)
+        r = subprocess.run(["node", "-"], input=prog, capture_output=True, text=True, encoding="utf-8", check=True)
         return json.loads(r.stdout)
 
     def test_expansion(self):
         out = self.run_js(["데이터 무결성", "데이터무결성", "OOS", "CAPA", "시정", "화이자",
                            "data intergrity", "validaton", "validation"])
         self.assertIn("데이터 완전성", out["데이터 무결성"]["alts"])
-        self.assertEqual(out["데이터무결성"]["alts"], out["데이터 무결성"]["alts"])
+        self.assertEqual(set(out["데이터무결성"]["alts"]) - {"데이터무결성"}, set(out["데이터 무결성"]["alts"]) - {"데이터 무결성"})
         self.assertIn("OOS", out["OOS"]["alts"])
         self.assertIn("Out-of-Specification", out["OOS"]["alts"])
-        self.assertIn("시정 및 예방조치", out["CAPA"]["alts"])
+        # 서버는 글자 조각으로 찾는다 — '예방조치' 를 보내면 '시정 및 예방조치' 도 함께 걸린다(겹치는 긴 말은 뺀다)
+        self.assertTrue(any(a in "시정 및 예방조치" for a in out["CAPA"]["alts"]), out["CAPA"]["alts"])
         self.assertEqual(out["시정"]["alts"], [])          # 부분 일치로는 펼치지 않는다
         self.assertEqual(out["화이자"]["alts"], ["pfizer"])
         self.assertEqual(out["data intergrity"]["fix"], "data integrity")

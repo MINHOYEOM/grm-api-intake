@@ -80,6 +80,11 @@ _ESTER_NAMES = {"아세트산": "아세테이트", "벤조산": "벤조에이트
 _ESTER_BODY = re.compile(
     r"토코페롤|프로게스테론|코르티손|프레드니|덱사메타손|베타메타손|트리암시놀론|레티놀|에스트라디올|노르에티스테론|시프로테론"
     r"|테스토스테론|이소소르비드|이노시톨")
+# 산 이름 뒤가 알코올이면 염이 아니라 에스테르다(살리실산글리콜 = 글리콜 살리실레이트). 뒤집으면 '글리콜'만 남아
+# 다른 산의 글리콜 에스테르(스테아르산글리콜)와 한 묶음이 된다 → 이름을 그대로 둔다.
+_ESTER_ALCOHOL = re.compile(
+    r"(?:디|트리|테트라|폴리)?(?:에틸렌|프로필렌|부틸렌|헥실렌)?글리콜|이소프로필|이소부틸|이소아밀|글리세릴|글리세롤"
+    r"|미리스틸|스테아릴|세토스테아릴|세틸|라우릴|올레일|옥틸도데실|에틸헥실|페녹시에틸|소르비탄|수크로스|벤질")
 
 # 이 말만 남으면 유효성분이 아니라 무기염의 앞쪽이거나, 짝이 되는 금속이 곧 약효다 → 통째로 둔다.
 _KEEP_WHOLE_STEMS = frozenset({
@@ -113,7 +118,7 @@ def _respell(s: str) -> str:
     prefix, core = (m.group(1) or ""), m.group(2)
     lead = _LEADING_ACID.match(core)
     if lead and not _METAL_HEAD.match(lead.group(2)) and not lead.group(2).startswith(("에스테르", "에스텔")) \
-            and not _BOTANICAL_STRONG.search(core):
+            and not _BOTANICAL_STRONG.search(core) and not _ESTER_ALCOHOL.fullmatch(lead.group(2)):
         acid, body = lead.groups()
         if not _ESTER_BODY.search(body):
             core = f"{body}{acid}염"

@@ -17,6 +17,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import source_text_policy
+
 GRADES = ("critical", "major", "other")
 _WORDS = {w: i for i, w in enumerate(
     "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -243,7 +245,9 @@ def document_notes(rows: list[dict[str, Any]], spec: dict[str, dict[str, Any]]) 
         note: dict[str, Any] = {"source": str(row.get("source") or "")}
         if stated:
             note["stated"] = {k: stated[k] for k in ("total", *GRADES, "other_name") if stated.get(k)}
-        if entry and entry["action"] == "split":
+        if source_text_policy.is_withheld_source(row.get("source")):
+            pass                                 # [2026-12-29] MHRA 는 원문 문장(나머지 글)을 화면 자료에 싣지 않는다
+        elif entry and entry["action"] == "split":
             note["rest"], note["rest_ko"] = list(entry["rest"]), list(entry["rest_ko"])
         elif not entry:
             items = valid_items(nature, row.get("ncr_items"))

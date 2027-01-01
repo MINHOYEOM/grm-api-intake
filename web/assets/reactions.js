@@ -585,6 +585,7 @@
   function maybeNudge(user) {
     if (nudgeEl || !SUB_ACTION || !user || !user.email) return;
     if (isAdminEmail(user.email)) return;
+    if (document.documentElement.hasAttribute("data-mc-reg")) return;   // 회사를 등록하는 중 — 보인 것으로도 적지 않는다
     var md = user.user_metadata || {};
     if (md.newsletter_prompted || lsGet(SUB_OK_KEY) || lsGet(NUDGE_KEY)) return;
     if (!NUDGE_STATUS) { showNudge(user); return; }
@@ -973,6 +974,8 @@
           body: "{}"
         }).then(function (r) {
           if (r.ok) {
+            // 마이페이지가 이 브라우저에만 둔 회사 선택·확인함(member-company-local.js)도 지운다
+            try { window.localStorage.removeItem("grm-mc-local:" + session.user.id); } catch (x) {}
             try { sb.auth.signOut({ scope: "local" }); } catch (x) {}
             delPop.querySelector(".grm-login-card").innerHTML =
               '<h3 class="grm-login-title">' + _t("계정이 삭제되었습니다") + '</h3>' +

@@ -1,32 +1,25 @@
 {
   "schema_version": "grm-library-staging-diff/v1",
-  "generated_on": "2026-12-27",
+  "generated_on": "2026-12-29",
   "live_catalog_swapped": true,
   "sources": {
     "mfds": {
-      "baseline_count": 198,
-      "candidate_count": 206,
-      "new_count": 8,
+      "baseline_count": 206,
+      "candidate_count": 207,
+      "new_count": 1,
       "changed_count": 0,
       "removed_count": 0,
       "new_ids": [
-        "data0005-15000",
-        "data0010-15311",
-        "data0010-15328",
-        "data0011-16049",
-        "data0011-16050",
-        "data0011-16051",
-        "data0011-16059",
-        "data0011-16061"
+        "data0013-33737"
       ],
       "changed_ids": [],
       "removed_ids": [],
-      "collector_items": 55,
-      "derived_items": 38,
+      "collector_items": 53,
+      "derived_items": 36,
       "dropped_items": 17,
       "collector_error": null,
-      "change_count": 8,
-      "change_percent": 4.04
+      "change_count": 1,
+      "change_percent": 0.49
     },
     "ich": {
       "baseline_count": 68,

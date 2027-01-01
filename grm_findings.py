@@ -332,6 +332,16 @@ FINDING_SCHEMA_VERSION = "grm-finding/v1"
 #   3) 식약처 회수 공표(document_type=recall-quality)의 품질 부적합 사유는 complaint_recall 로 둔다. 같은 사유가
 #      원문에 '회수'가 적혀 있다는 이유만으로 이미 그리 분류돼 있었다. 문서 종류를 알 때만 적용한다.
 #   4) 카테고리 코드·라벨·개수(20) 불변. v1~v10-tagged 레코드는 그대로 유효하다.
+#   5) [2026-12-29 덧붙임 · 버전·마이그레이션 불변] 낱말만 보고 잘못 가르던 두 문형.
+#      · 'maintenance' → 설비/시설: 기록·문서의 유지관리("The maintenance of records was inadequate.")는 설비 신호가 아니다.
+#        매칭 전에 그 구절의 낱말만 중립 토큰으로 바꾸고, 문장이 전부 그런 꼴이면 문서화/기록관리로 둔다.
+#      · 인력 수 부족 → 밸리데이션/적격성평가: "The number of qualified personnel is inadequate" 가 qualif… 때문에 갔다.
+#        그 분류로 갔을 때만 교육/작업자로 바로잡는다(다른 분류로 가던 글은 건드리지 않음).
+#   6) [2026-12-30 덧붙임 · 버전·마이그레이션 불변] 5)로 바뀔 144건을 원문과 대조해 찾은 네 가지.
+#      · "The maintenance of personnel records was inadequate." 만 있는 글은 교육/작업자다(원문 조항이 기록 조항이면 문서화).
+#      · "The maintenance of records was inadequate." 만 있는 글은 원문 조항이 안정성시험(C.02.027·028)이면 안정성/보관이다.
+#        글에 무엇의 기록인지 없을 때만 조항을 본다. 다른 말이 있으면 글을 따른다.
+#      · 증빙 유지관리 문장이 늘어놓는 "… packaging, … storage, …" 와 포장 책임자의 직책 설명은 분류 신호가 아니다.
 TAXONOMY_VERSION = "grm-finding-taxonomy/v11"
 TAXONOMY_VERSIONS: tuple[str, ...] = (
     "grm-finding-taxonomy/v1",
@@ -423,6 +433,9 @@ _DOCUMENT_TYPE_BY_SOURCE_KIND = {
     "gmp-non-compliance": "gmp-non-compliance",
     "who-inspection": "who-inspection",
 }
+
+
+HC_INSPECTION_DOCUMENT_TYPE = "hc-inspection"
 
 
 def normalize_document_type(source: str, source_kind: str) -> str:
@@ -1053,7 +1066,8 @@ _LAST_STEP_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = tuple(
             "the traceability, legibility", "the recorded information",
             "the controls were inadequate for creating", "the master production documents", "the master formula",
             "documents were not available", "the retention time for records", "no records were available",
-            "the distribution records")),
+            "the distribution records",
+            "[\"“]?the upkeep of (?:[a-z-]+ ){0,2}?(?:records?|documents?|documentation|evidence)")),
         ("quality_unit_oversight", (
             "the implementation of a self-inspection", "the written self-inspection",
             "the assessment to release finished", "senior management",
@@ -1147,7 +1161,43 @@ def last_step_category(text: str, document_type: str) -> str:
     return _last_step_category(_text(text).lower(), document_type)
 
 
-def classify_finding_category(text: str, document_type: str = "") -> str:
+# v11 덧붙임(2026-12-29): '인력 수가 부족하다'는 지적. 문장에 "qualified personnel / qualifications" 가 있어 밸리데이션/
+# 적격성평가(qualif…)로 갔다. **그 분류로 갔을 때만** 인력/교육으로 바로잡는다 — 다른 카테고리로 가던 글은 건드리지 않는다.
+# 기록·문서의 유지관리를 말하는 'maintenance' 는 설비 신호가 아니다. 낱말만 보고 설비/시설로 가던 글(캐나다 고정 문장
+# "The maintenance of records was inadequate.")이 있어, 매칭 전에 이 구절의 낱말만 중립 토큰으로 바꾼다(저장 글은 그대로).
+_RECORD_MAINTENANCE_WORD_RE = re.compile(
+    r"\bmaintenance(?=\s+of\s+(?:the\s+|all\s+|its\s+|these\s+|an?\s+)?(?:[a-z-]+\s+){0,2}?"
+    r"(?:records?|documents?|documentation|logs?|logbooks?|evidence|data\s+governance|(?:quality|technical)\s+agreements?)\b)")
+# 캐나다 고정 문장 "the establishment and/or the maintenance of a data governance plan was inadequate" 는 데이터 완전성이다.
+_DATA_GOVERNANCE_RE = re.compile(r"\bdata\s+governance\b")
+_STAFF_SHORTAGE_RE = re.compile(
+    r"\bnumber\s+of(?:\s+[a-z-]+){0,3}\s*(?:personnel|staff|employees|operators)\b[^.]{0,100}?"
+    r"\b(?:inadequate|insufficient|not\s+(?:adequate|sufficient))\b"
+    r"|\bnot\s+an?\s+(?:adequate|sufficient)\s+number\s+of\s*(?:[a-z-]+\s+){0,3}?(?:personnel|staff|employees|operators)\b"
+    r"|\b(?:inadequate|insufficient)\s+number\s+of\s*(?:[a-z-]+\s+){0,3}?(?:personnel|staff|employees|operators)\b"
+    r"|(?:인력|인원|직원|작업자)(?:\s*수)?(?:가|이|는)?\s*(?:충분하지|부족)")
+
+
+# 문장이 전부 "The maintenance of (personnel) records was …" 꼴이면 기록 이야기다. 'personnel' 낱말만 보고 교육/작업자로 가던
+# 글("maintenance of personnel records")이 있어 키워드 검사보다 먼저 본다. 다른 문장이 하나라도 섞이면 쓰지 않는다.
+_RECORD_MAINTENANCE_HEAD_RE = re.compile(
+    r"""^[\s"'“‘]*the\s+(?:maintenance|upkeep)\s+of\s+(?:[a-z-]+\s+){0,2}?(?:records?|documents?|documentation|logs?|logbooks?|evidence)\b""")
+
+
+# 캐나다 고정 문장에서 지적 내용이 아닌 말. 증빙이 다뤄야 할 작업을 늘어놓은 부분(storage·packaging …)과,
+# 교육·경험이 부족한 사람의 직책 설명(packaging operations · reporting structure)이다.
+_EVIDENCE_SCOPE_RE = re.compile(r"(\bupkeep\s+of\s+evidence\s+was\s+inadequate)\s+for\s+manufacturing,[^.]*")
+_PACKAGING_LEAD_RE = re.compile(
+    r"\breporting\s+structure\s+of\s+the\s+individual\s+responsible\s+for\s+packaging\s+operations\b")
+
+# 기록 유지관리 문장만 있는 캐나다 글은 "무엇의 기록인지"가 원문 조항에만 있을 때가 있다. 조항은 이때만 본다.
+_HC_RECORDS_CLAUSE_RE = re.compile(r"^\s*C\.02\.02[0-4]\b", re.I)
+_HC_STABILITY_CLAUSE_RE = re.compile(r"^\s*C\.02\.02[78]\b", re.I)
+_PLAIN_RECORDS_RE = re.compile(r"""^[\s"'“‘]*the\s+upkeep\s+of\s+records\s+was\s+inadequate\b[\s."'”’]*$""")
+_PERSONNEL_RECORDS_RE = re.compile(r"""^[\s"'“‘]*the\s+upkeep\s+of\s+personnel\s+records\s+was\s+inadequate\b[\s."'”’]*$""")
+
+
+def classify_finding_category(text: str, document_type: str = "", regulation: str = "") -> str:
     """Deterministic v6 keyword+pattern classifier.
 
     The order of FINDING_TAXONOMY is part of the contract.  It gives highly
@@ -1172,13 +1222,55 @@ def classify_finding_category(text: str, document_type: str = "") -> str:
     evade.  Neither step ever mutates the stored finding_text -- both operate on
     a private in-memory haystack.  See the TAXONOMY_VERSION change log above for
     what changed between v1..v6.
+
+    `regulation` 은 캐나다 실사 지적에 붙은 원문 조항("C.02.028 - Stability")이다. document_type 이
+    hc-inspection 이고 글만으로 무엇의 기록인지 알 수 없을 때만 쓴다(clause_dependent_categories).
     """
-    haystack = _text(text).lower()
+    haystack = _classification_haystack(text)
     if not haystack:
         return "other_quality_system"
-    haystack = _repair_split_words(haystack)
-    haystack = _repair_adhesion(haystack)
+    if _only_record_maintenance_sentences(haystack):
+        return _record_maintenance_category(haystack, regulation if document_type == HC_INSPECTION_DOCUMENT_TYPE else "")
+    found = _first_keyword_category(haystack)
+    if found == "validation_qualification" and _STAFF_SHORTAGE_RE.search(haystack):
+        return "training_personnel"
+    if found:
+        return found
+    if _DATA_GOVERNANCE_RE.search(haystack):   # 앞 규칙이 모두 비껴간 글만 — 다른 분류로 가던 글은 건드리지 않는다
+        return "data_integrity"
+    return _last_step_category(haystack, document_type)
+
+
+def _classification_haystack(text: str) -> str:
+    haystack = _repair_adhesion(_repair_split_words(_text(text).lower()))
     haystack = _NEGATED_STERILE_RE.sub(_NEGATED_STERILE_PLACEHOLDER, haystack)
+    haystack = _RECORD_MAINTENANCE_WORD_RE.sub("upkeep", haystack)
+    haystack = _EVIDENCE_SCOPE_RE.sub(r"\1", haystack)
+    return _PACKAGING_LEAD_RE.sub("role", haystack)
+
+
+def _record_maintenance_category(haystack: str, regulation: str) -> str:
+    """기록 유지관리 문장만 있는 글의 분류. 조항이 없으면 글만 보고 정한다."""
+    if _PERSONNEL_RECORDS_RE.match(haystack):
+        return "documentation_records" if _HC_RECORDS_CLAUSE_RE.match(regulation) else "training_personnel"
+    if _PLAIN_RECORDS_RE.match(haystack) and _HC_STABILITY_CLAUSE_RE.match(regulation):
+        return "stability_storage"
+    return "documentation_records"
+
+
+def clause_dependent_categories(text: str, document_type: str) -> frozenset[str]:
+    """원문 조항에 따라 갈릴 수 있는 분류들. 조항을 볼 필요가 없는 글이면 빈 집합."""
+    if document_type != HC_INSPECTION_DOCUMENT_TYPE:
+        return frozenset()
+    haystack = _classification_haystack(text)
+    if _PERSONNEL_RECORDS_RE.match(haystack):
+        return frozenset({"training_personnel", "documentation_records"})
+    if _PLAIN_RECORDS_RE.match(haystack):
+        return frozenset({"stability_storage", "documentation_records"})
+    return frozenset()
+
+
+def _first_keyword_category(haystack: str) -> str:
     for category in FINDING_TAXONOMY:
         if category.code == "other_quality_system":
             continue
@@ -1186,7 +1278,13 @@ def classify_finding_category(text: str, document_type: str = "") -> str:
             return category.code
         if any(_pattern_matches(haystack, pattern) for pattern in category.patterns):
             return category.code
-    return _last_step_category(haystack, document_type)
+    return ""
+
+
+def _only_record_maintenance_sentences(haystack: str) -> bool:
+    """문장이 전부 "The maintenance of (…) records was …" 꼴인가. 다른 이야기가 한 문장이라도 섞이면 거짓이다."""
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", haystack.strip()) if s.strip(" \"'“”‘’.")]
+    return bool(sentences) and all(_RECORD_MAINTENANCE_HEAD_RE.match(s) for s in sentences)
 
 
 # FIND-1 M10a: FDA 483 페이지 넘김 헤더(양식 라벨·값 인터리브) 스크럽. 483 PDF 는 페이지가
@@ -1444,6 +1542,15 @@ def _normalize_inspection_date(value: str) -> str:
     return iso
 
 
+def finding_id_for(raw_signal_id: Any, ordinal: int, text: str) -> str:
+    return "finding-" + stable_hash({
+        "schema_version": FINDING_SCHEMA_VERSION,
+        "raw_signal_id": raw_signal_id,
+        "ordinal": int(ordinal),
+        "finding_text": text,
+    })[:24]
+
+
 def finding_from_raw_signal(
     raw_signal: dict[str, Any],
     *,
@@ -1461,17 +1568,13 @@ def finding_from_raw_signal(
     confidence: float = 1.0,
     finding_text_ko: str = "",
     translation_method: str = "",
+    regulation: str = "",
 ) -> dict[str, Any]:
     """Build one grm-finding/v1 record from a validated raw signal."""
     text = _text(finding_text)
     document_type = normalize_document_type(_text(raw_signal.get("source")), _text(raw_signal.get("source_kind")))
-    category = category_code or classify_finding_category(text, document_type)
-    finding_id = "finding-" + stable_hash({
-        "schema_version": FINDING_SCHEMA_VERSION,
-        "raw_signal_id": raw_signal.get("raw_signal_id"),
-        "ordinal": int(ordinal),
-        "finding_text": text,
-    })[:24]
+    category = category_code or classify_finding_category(text, document_type, regulation)
+    finding_id = finding_id_for(raw_signal.get("raw_signal_id"), ordinal, text)
     return {
         "schema_version": FINDING_SCHEMA_VERSION,
         "taxonomy_version": TAXONOMY_VERSION,

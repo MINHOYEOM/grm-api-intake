@@ -58,6 +58,7 @@ def build_rows(entry: dict[str, Any], old: dict[str, Any]) -> list[dict[str, Any
             evidence_url=str(old.get("evidence_url") or ""), mfds_refs=p["mfds_refs"], confidence=float(confidence or 0),
             finding_text_ko=p["text_ko"])
         row.update({k: old[k] for k in _INHERIT if old.get(k) is not None})
+        row["translation_method"] = row.get("translation_method") or "llm_assisted"    # 옛 줄에 국문이 아직 없던 글
         rows.append(row)
     return rows
 
@@ -90,7 +91,8 @@ def check(entry: dict[str, Any], have: dict[str, dict[str, Any]], today: date) -
     why = []
     if md5(old.get("finding_text")) != entry["finding_text_md5"]:
         why.append("지적 글이 표를 만든 뒤 바뀜")
-    if md5(old.get("finding_text_ko")) != entry["finding_text_ko_md5"]:
+    # None = 표를 만들 때 국문이 아직 없던 줄. 그 뒤 매일 번역이 채워도 옛 줄은 숨길 줄이라 보지 않는다.
+    if entry["finding_text_ko_md5"] is not None and md5(old.get("finding_text_ko")) != entry["finding_text_ko_md5"]:
         why.append("국문이 표를 만든 뒤 바뀜")
     if old.get("raw_signal_id") != entry["raw_signal_id"] or old.get("document_id") != entry["document_id"]:
         why.append("문서가 다름")

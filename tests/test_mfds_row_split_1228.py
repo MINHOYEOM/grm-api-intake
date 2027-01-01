@@ -25,7 +25,7 @@ class SpecTest(unittest.TestCase):
             n = by_unit.setdefault(e["unit"][:2], [0, 0])
             n[0] += 1
             n[1] += len(e["pieces"])
-        self.assertEqual(by_unit, {"실사": [1, 3], "처분": [70, 186]})
+        self.assertEqual(by_unit, {"실사": [1, 3], "처분": [71, 188]})
         for key in ("document_id", "finding_id", "raw_signal_id"):
             self.assertEqual(len({e[key] for e in SPEC}), len(SPEC), key)
 
@@ -65,7 +65,7 @@ class SpecTest(unittest.TestCase):
 
     def test_apply_from_matches_the_mail_window(self):
         early = {e["document_id"]: e.get("apply_from") for e in SPEC if tool.window_reasons(e, DAY)}
-        self.assertEqual(early, {"admin-2026008776": "2026-12-29"})
+        self.assertEqual(early, {"admin-2026008776": "2026-12-29", "admin-2026009644": "2027-01-05"})
         for doc, day in early.items():
             self.assertEqual(tool.window_reasons(next(e for e in SPEC if e["document_id"] == doc), date.fromisoformat(day)), [])
 
@@ -94,6 +94,15 @@ def entry_for(old):
     return {"document_id": "doc-1", "raw_signal_id": "rawsig-1", "finding_id": old["finding_id"],
             "finding_text_md5": tool.md5(old["finding_text"]), "finding_text_ko_md5": tool.md5(old["finding_text_ko"]),
             "pieces": pieces, "rest": ["평가 결과"]}
+
+
+class NoKoreanYetTest(unittest.TestCase):
+    def test_translation_added_later_does_not_block_the_split(self):
+        old = old_row()
+        entry = {**entry_for(old), "finding_text_ko_md5": None}
+        for ko in ("", "나중에 붙은 국문이다."):
+            row = {**old, "finding_text_ko": ko, "translation_method": "llm_assisted" if ko else ""}
+            self.assertEqual(tool.check(entry, {row["finding_id"]: row}, date(2026, 12, 28)), [])
 
 
 class FakeStore:

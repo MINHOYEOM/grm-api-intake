@@ -46,6 +46,8 @@ create index if not exists mfds_gmp_cert_live_idx on public.mfds_gmp_cert (last_
 create index if not exists mfds_permit_item_consign_gin on public.mfds_permit_item using gin (public.mfds_consign_keys(cnsgn_manuf))
   where cnsgn_manuf is not null;
 reindex index public.mfds_permit_item_consign_gin;   -- 색인은 만든 때의 이름 읽기로 굳는다. mfds_consign_keys(238)를 고치면 247 을 한 번 더 실행한다
+-- 허가 자료를 저장하는 계정(service_role)이 줄을 고칠 때 색인이 이 함수를 부른다. 권한이 없으면 저장이 42501 로 멈춘다(2027-01-01 38품목).
+grant execute on function public.mfds_consign_keys(text) to service_role;
 analyze public.mfds_permit_item;
 analyze public.mfds_gmp_cert;
 

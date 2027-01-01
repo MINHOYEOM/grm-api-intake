@@ -465,6 +465,20 @@ def _state(mode):
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class StateTest(unittest.TestCase):
+    def test_renewal_lines_past_dates_have_no_next_due(self):
+        # 245 갱신 신청 기한: 날짜마다 한 줄. 지난 날짜는 다가오는 기한(next_due)이 없어 90일 칸·갈래 수에 들지 않는다
+        o = _state("renew")
+        r = [n for n in o["notices"] if n[4] == 1 and n[0] > 0]
+        self.assertEqual(len(r), 57)
+        self.assertEqual(sum(n[2] is None for n in r), 18)
+        self.assertEqual(sum(n[0] for n in r), 164)
+
+    def test_past_renewals_fold_into_one_line(self):
+        self.assertIn('var past = function (b) { return b.g.kind_code === "renewal" && !b.g.plan.next_due; };', UI)
+        self.assertIn('out.term = out.term.filter(function (b) { return !past(b); });', UI)   # 갈래 수·90일 칸·차례에서 뺀다
+        self.assertIn('fold("renew-past", T("지난 갱신 신청 기한 " + N(l.length) + "건"', UI)
+        self.assertIn('if (!f || f === "term") out.push(renewPast(s.renewPast));', UI)
+
     def test_five_notices_on_one_company(self):
         o = _state("five")
         self.assertEqual(len(o["notices"]), 5)

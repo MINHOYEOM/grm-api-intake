@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T16:01:04Z",
+ "generated_at": "2027-01-01T20:39:02Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53195270486,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T20:29:35Z",
+    "updatedAt": "2027-01-01T20:38:04Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #3065 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53195270486"
+   },
+   {
     "databaseId": 53160358900,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게) (#3068)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53155484378"
-   },
-   {
-    "databaseId": 53155430991,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2027-01-01T15:00:00Z",
-    "updatedAt": "2027-01-01T15:00:28Z",
-    "headBranch": "main",
-    "displayTitle": "회원 화면 문구를 업무용 표현으로 고치기 (#3066)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53155430991"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53196314056,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T20:38:06Z",
+    "updatedAt": "2027-01-01T20:38:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53196314056"
+   },
+   {
     "databaseId": 53161060893,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53148245931"
-   },
-   {
-    "databaseId": 53147400649,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T13:49:07Z",
-    "updatedAt": "2027-01-01T13:49:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147400649"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 53195246937,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2027-01-01T20:29:22Z",
+    "updatedAt": "2027-01-01T20:29:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53195246937"
+   },
+   {
     "databaseId": 53108005213,
     "status": "completed",
     "conclusion": "success",
@@ -670,20 +681,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52827936059"
-   },
-   {
-    "databaseId": 52701576644,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-30T07:16:42Z",
-    "updatedAt": "2026-12-30T07:17:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52701576644"
    }
   ],
   "grm-cloud-request.yml": [
+   {
+    "databaseId": 53195674997,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T20:32:45Z",
+    "updatedAt": "2027-01-01T20:33:07Z",
+    "headBranch": "claude/request-2027-01-02-intake-0532",
+    "displayTitle": "request: intake 20270102-0532-intake",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53195674997"
+   },
    {
     "databaseId": 53159354811,
     "status": "completed",
@@ -727,17 +738,6 @@
     "headBranch": "claude/request-2026-12-21-delta-bridge",
     "displayTitle": "request: delta-bridge 2026-12-21",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697063080"
-   },
-   {
-    "databaseId": 50644402363,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T15:32:39Z",
-    "updatedAt": "2026-12-20T15:33:02Z",
-    "headBranch": "claude/request-2026-12-21-intake-0032",
-    "displayTitle": "request: intake 20261221-0032-intake",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50644402363"
    }
   ]
  },

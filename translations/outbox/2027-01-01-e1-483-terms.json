@@ -2,7 +2,7 @@
  {
   "finding_id": "finding-00578064639c619b02e16a5e",
   "finding_text": "The persons double-checking the cleaning and maintenance are not dating and signing or initialing the equipment cleaning and use log.",
-  "finding_text_ko": "세척 및 유지관리를 이중 확인하는 사람이 설비 세척 및 사용 로그에 날짜를 기재하고 서명 또는 이니셜을 하지 않았다.",
+  "finding_text_ko": "세척 및 유지관리를 이중 확인하는 사람이 설비 세척 및 사용 로그에 날짜도, 서명이나 이니셜도 기재하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "41e502a31c4edaa4267b57dad662ac96"
  },
@@ -1374,7 +1374,7 @@
  {
   "finding_id": "finding-2592bcdfebdf697b3d78db8f",
   "finding_text": "The persons double-cbecldng the cleaning and maintenance a~e not dating and signing or initialing the equipment cleaning and use log, Specifically, No second signature verifying that maintenance was completed.",
-  "finding_text_ko": "세척 및 유지관리를 이중 확인하는 사람이 설비 세척 및 사용 로그에 날짜를 기재하고 서명 또는 이니셜을 하지 않았다. 구체적으로, 유지관리가 완료되었음을 검증하는 2차 서명이 없었다.",
+  "finding_text_ko": "세척 및 유지관리를 이중 확인하는 사람이 설비 세척 및 사용 로그에 날짜도, 서명이나 이니셜도 기재하지 않는다. 구체적으로, 유지관리가 완료되었음을 검증하는 2차 서명이 없었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "1cc7309225db7e350e5468f4ba19e020"
  },
@@ -1780,7 +1780,7 @@
  {
   "finding_id": "finding-309c65746f225764ffce7ee0",
   "finding_text": "Facilities and equipment are not adequately validated and maintained for .__~~~~~~~~~~___, manufacture.",
-  "finding_text_ko": "시설 및 설비가 (판독 불가) 제조를 위해 적절히 밸리데이션되고 유지관리되지 않았다.",
+  "finding_text_ko": "시설 및 설비가 (판독 불가) 제조를 위해 적절히 밸리데이션되지도, 유지관리되지도 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "28aceea217de9f2342844745c6584354"
  },

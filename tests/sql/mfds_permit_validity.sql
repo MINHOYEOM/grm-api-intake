@@ -70,4 +70,48 @@ select t.ok(t.items('영국제약') = (select list -> 'items' from t.snap where 
 select t.ok((select count(*) from jsonb_array_elements(public.member_signal_list_for(null, '영국제약') -> 'sources') i where i ->> 'name' = '식약처 품목 유효기간') = 1
             and (length(pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure)) - length(replace(pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure), 'public.member_signal_renewals(', ''))) = length('public.member_signal_renewals('),
             '다시 올려도 한 번만');
+-- 운영 크기(유효기간 6만 줄, 한 회사 600품목): 기한 줄과 품목 상세가 표 전체를 훑지 않는다(2027-01-01 운영 적용 때 current() 를 거쳐 목록이 9초를 넘겼다)
+-- 닫힌 판 하나(판 날짜 = 어제)를 둔다
+insert into public.mfds_permit_sync_state (job, state, updated_at) values ('validity', jsonb_build_object('full_on', t.day(1), 'last_ok', now(), 'distinct', 60000), now())
+on conflict (job) do update set state = excluded.state, updated_at = excluded.updated_at;
+insert into public.mfds_permit_item
+select (jsonb_populate_record(null::public.mfds_permit_item, to_jsonb(i) || jsonb_build_object('item_seq', (700000000 + g)::text, 'entp_name', '크기제약', 'entp_key', '크기제약'))).*
+  from public.mfds_permit_item i, generate_series(1, 600) g where i.item_seq = '800000001';
+insert into public.mfds_permit_validity (item_seq, valid_until, valid_until_raw, renew_due, renew_due_raw, first_seen_on, last_seen_on, content_sha)
+select (700000000 + g)::text, t.day(-180 + g % 765)::date + 183, null, t.day(-365 + g % 765)::date, null,
+       (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity'),
+       (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity'), repeat('c', 64)
+  from generate_series(1, 60000) g;
+analyze public.mfds_permit_item; analyze public.mfds_permit_validity;
+create temp table big_seqs as select (700000000 + g)::text as s from generate_series(1, 600) g;
+-- 함수 본문을 그대로 실행 계획으로 본다(인자만 값으로 바꾼다). 옛 본문(current() 를 거침)은 Function Scan 이 나와야 시험이 뜻이 있다
+create function t.plan(p_src text) returns text language plpgsql as $$
+declare r text; out text := '';
+begin
+  for r in execute 'explain ' || p_src loop out := out || r || E'\n'; end loop;
+  return out;
+end $$;
+create function t.src(p_fn text, p_arg text, p_val text) returns text language sql as $$
+  select replace(prosrc, p_arg, p_val) from pg_proc where oid = p_fn::regprocedure $$;
+do $$
+declare
+  arr text := '(select array_agg(s) from big_seqs)';
+  now_r text := t.src('public.member_signal_renewals(text[])', 'p_seqs', arr);
+  old_r text := replace(replace(now_r, 'from public.mfds_permit_validity v', 'from public.mfds_permit_validity_current() v'),
+                        $q$and v.last_seen_on = (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')$q$, '');
+  now_d text := rtrim(btrim(t.src('public.mfds_permit_item_detail(text)', 'p_item_seq', quote_literal('700000300'))), ';');
+  t0 timestamptz; ms numeric; n integer;
+begin
+  if old_r = now_r then raise exception '실패: 옛 본문을 만들지 못했다'; end if;
+  if t.plan(old_r) !~ 'Function Scan' then raise exception '실패: 옛 본문에 Function Scan 이 없다 — 시험이 잡지 못한다'; end if;
+  if t.plan(now_r) ~ 'Function Scan' then raise exception '실패: 기한 줄이 표 전체를 훑는다%', E'\n' || t.plan(now_r); end if;
+  if t.plan(now_d) ~ 'Function Scan' then raise exception '실패: 품목 상세가 표 전체를 훑는다%', E'\n' || t.plan(now_d); end if;
+  t0 := clock_timestamp();
+  select count(*) into n from public.member_signal_renewals((select array_agg(s) from big_seqs));
+  ms := round(extract(epoch from clock_timestamp() - t0) * 1000, 1);
+  raise notice '기한 줄(600품목, 유효기간 60,000줄): %ms, 줄 %', ms, n;
+  if n < 100 then raise exception '실패: 기한 줄이 너무 적다 %', n; end if;
+  if ms > 500 then raise exception '실패: 기한 줄 %ms', ms; end if;
+end $$;
+select t.ok(public.mfds_permit_item_detail('700000300') -> 'validity' ->> 'renew_due' is not null, '운영 크기에서 상세의 기한');
 \echo '245 확인 끝'

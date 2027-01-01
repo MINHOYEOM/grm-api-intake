@@ -140,7 +140,7 @@
           "source": "FDA Warning Letter",
           "firm": "Persōn & Covey, Inc.",
           "date": "2025-09-30",
-          "quote_ko": "실사에서 (b)(4) 소프트웨어에 귀속 가능한 사용자 유형은 \"System Administrator\"뿐이었고, 실험실 직원들이 Windows 및 (b)(4) 소프트웨어 시스템에 공용 비밀번호를 공유한 것이 확인되었다.",
+          "quote_ko": "실사에서 (b)(4) 소프트웨어에 귀속 가능한 사용자 유형은 \"System Administrator\"뿐이었고, 시험실 직원들이 Windows 및 (b)(4) 소프트웨어 시스템에 공용 비밀번호를 공유한 것이 확인되었다.",
           "quote_en": "The inspection documented that “System Administrator” was the only user type attributable in the (b)(4) Software and laboratory personnel shared a common password for the Windows and (b)(4) software systems."
         },
         {

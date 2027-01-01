@@ -67,7 +67,7 @@
   ],
   "clauses": [
     { "key": "21 CFR 211.84(d)(1)", "finding_id": "finding-c2bc91ce5ac0a0cb697589cd", "firm": "Guangdong Bangze Medicine Co., Ltd.", "date": "2026-11-03",
-      "quote_ko": "귀사는 각 원료(component)의 시료에 대해 순도, 함량, 품질에 관한 모든 적절한 문서화된 규격에 따른 확인시험 및 적합성 시험을 실시하지 않았다",
+      "quote_ko": "귀사는 각 원료(component)의 검체에 대해 순도, 함량, 품질에 관한 모든 적절한 문서화된 규격에 따른 확인시험 및 적합성 시험을 실시하지 않았다",
       "quote_en": "Your firm failed to test samples of each component for identity and conformity with all appropriate written specifications for purity, strength, and quality",
       "note_ko": "원료의 확인시험과 규격 적합성 시험을 하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "The firm was cited under this provision for not testing components for identity and for conformity with specifications." },

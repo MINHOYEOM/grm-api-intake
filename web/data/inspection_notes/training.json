@@ -32,7 +32,7 @@
       "quotes": [
         { "finding_id": "finding-1b7a071a08b8697b8297871f", "raw_signal_id": "rawsig-91f11d6c2d25f9a0889f2fa5", "document_id": "ed5ec19accbe", "source": "FDA Warning Letter",
           "firm": "Shimoga Chemicals", "date": "2026-07-21",
-          "quote_ko": "예를 들어, 보고되지 않은 시료 주입(injection)을 수행한 분석자는 문서화된 시험실 교육훈련과 CGMP 교육훈련을 받은 기록이 없었다.",
+          "quote_ko": "예를 들어, 보고되지 않은 검체 주입(injection)을 수행한 분석자는 문서화된 시험실 교육훈련과 CGMP 교육훈련을 받은 기록이 없었다.",
           "quote_en": "For example, an analyst who performed unreported injections lacked documented laboratory training and CGMP training." },
         { "finding_id": "finding-b55b38a80f3ce3a8a85c4680", "raw_signal_id": "rawsig-e4e1295d2e5e46dc6f9be6c6", "document_id": "fda483-195285", "source": "FDA 483",
           "firm": "Emcure Pharmaceuticals Limited", "date": "2026-10-20",

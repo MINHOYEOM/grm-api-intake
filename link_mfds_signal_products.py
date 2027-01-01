@@ -34,7 +34,7 @@ import sys
 import time
 import zlib
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Iterable
 
 import findings_supabase_append as fsa
@@ -449,16 +449,17 @@ def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
 OWN_REST_S = 2.0         # 부르기 사이에 쉬는 초
 OWN_SLOW_S = 3.0         # 한 번이 이보다 오래 걸리면 그 자리에서 멈춘다(평소 1곳에 0.3초 안팎)
 OWN_TIMEOUT_S = 10       # 답을 기다리는 초(DB 의 제한은 8초)
-OWN_MAX = 60             # 하루에 보는 회사 수의 상한
+OWN_MAX = 80             # 하루에 부르는 수의 상한(운영 01-01: 업체 키 377개, 요일 몫 48~61번)
 OWN_WAIT_DAYS = 3        # 공개 전(번역·검수 중)인 글은 이 날수까지 기다린다
 OWN_RECENT_DAYS = OWN_WAIT_DAYS + 1     # 새로 들어온 문서의 회사는 이 날수 동안 날마다 본다
 
 
-def own_plan(firm_of: dict[str, str], *, prior: Iterable[str], recent: Iterable[str], weekday: int) -> list[tuple[str, str]]:
+def own_plan(firm_of: dict[str, str], *, prior: Iterable[str], recent: Iterable[str], day: date) -> list[tuple[str, str]]:
     """오늘 볼 자리 [(이어 부를 자리, 바라는 회사 키 | '')]. firm_of = raw_signal_id → 업체 키, prior·recent = raw_signal_id.
 
     DB 함수는 '이 키 다음 허가 회사'를 본다. 요일 몫은 키마다 정해진 요일에 그 다음 회사를 보므로, 글자 순서가 DB 와 달라도
     일곱 요일이면 모든 허가 회사를 지난다. 콕 집어 보는 회사는 바로 앞 키로 부르고, 온 답(next)이 그 회사인지 부른 쪽이 확인한다.
+    요일 몫은 주마다 다른 차례로 늘어놓는다 — 상한에 걸려도 같은 회사가 매주 빠지지 않는다.
     """
     order = sorted({k for k in firm_of.values() if k})
     before = dict(zip(order, ["", *order]))
@@ -466,8 +467,9 @@ def own_plan(firm_of: dict[str, str], *, prior: Iterable[str], recent: Iterable[
     for ids in (prior, recent):
         for key in sorted({firm_of.get(i, "") for i in ids} - {""}):
             out.setdefault(before[key], key)
-    for key in ["", *order]:
-        if zlib.crc32(key.encode("utf-8")) % 7 == weekday:
+    week = day.toordinal() // 7
+    for key in sorted(["", *order], key=lambda k: zlib.crc32(f"{week}|{k}".encode("utf-8"))):
+        if zlib.crc32(key.encode("utf-8")) % 7 == day.weekday():
             out.setdefault(key, "")
     return list(out.items())
 
@@ -536,7 +538,7 @@ def check_own(db: Any, docs: list[str], *, now: datetime, sleep: Callable[[float
     except Exception as exc:                     # noqa: BLE001 — 점검이 연결을 멈추지 않는다
         return {"firms": 0, "documents": 0, "missing": sorted(docs), "waiting": 0, "left": 0, "unmatched": 0,
                 "error": f"볼 회사를 읽지 못했다({type(exc).__name__})"}
-    plan = own_plan(firm_of, prior=raw_of.values(), recent=recent, weekday=now.astimezone(KST).weekday())
+    plan = own_plan(firm_of, prior=raw_of.values(), recent=recent, day=now.astimezone(KST).date())
     return own_missing(db.own_missing, plan, prior={d: firm_of.get(r, "") for d, r in raw_of.items()}, sleep=sleep)
 
 

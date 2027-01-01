@@ -8,7 +8,7 @@ import re
 import sys
 import types
 import unittest
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -329,13 +329,13 @@ class OwnMissingTest(unittest.TestCase):
 
     def test_plan_names_new_firms_first_and_seven_days_see_every_firm(self) -> None:
         firm_of = {f"r{i}": f"회사{i % 40:02}" for i in range(90)}
-        plan = tool.own_plan(firm_of, prior=["r5"], recent=["r7", "r47", "없는줄"], weekday=0)
+        plan = tool.own_plan(firm_of, prior=["r5"], recent=["r7", "r47", "없는줄"], day=date(2027, 1, 4))
         self.assertEqual(plan[:2], [("회사04", "회사05"), ("회사06", "회사07")])
         # DB 가 키를 다른 순서로 늘어놓아도(여기서는 거꾸로) 일곱 요일이면 모든 회사를 지난다
         order = sorted(set(firm_of.values()), reverse=True)
         seen, most = set(), 0
         for day in range(7):
-            spots = tool.own_plan(firm_of, prior=[], recent=[], weekday=day)
+            spots = tool.own_plan(firm_of, prior=[], recent=[], day=date(2027, 1, 4) + timedelta(days=day))
             most = max(most, len(spots))
             for after, want in spots:
                 self.assertEqual(want, "")
@@ -343,6 +343,11 @@ class OwnMissingTest(unittest.TestCase):
                 seen |= set(later[:1])
         self.assertEqual(seen, set(order))
         self.assertLess(most, len(order) // 2)
+        # 같은 요일이면 보는 자리는 같고 차례만 주마다 다르다
+        many = {f"r{i}": f"회사{i:03}" for i in range(377)}
+        one, two = (tool.own_plan(many, prior=[], recent=[], day=date(2027, 1, d)) for d in (4, 11))
+        self.assertEqual(set(one), set(two))
+        self.assertNotEqual(one, two)
 
     def test_what_to_look_at_comes_from_small_reads(self) -> None:
         reads: list[tuple[str, dict]] = []

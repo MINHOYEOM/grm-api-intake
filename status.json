@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T09:15:42Z",
+ "generated_at": "2027-01-01T09:46:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 53117098027,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 53121129209,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2027-01-01T09:06:51Z",
-    "updatedAt": "2027-01-01T09:13:03Z",
+    "createdAt": "2027-01-01T09:45:08Z",
+    "updatedAt": "2027-01-01T09:45:46Z",
     "headBranch": "main",
-    "displayTitle": "fix(permit): 247 색인이 부르는 함수를 저장 계정도 실행할 수 있게 (#3030)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53117098027"
+    "displayTitle": "fix(member): 운영 자료 점검에서 나온 회원 화면 흠 다섯 가지 (#3033)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53121129209"
    },
    {
-    "databaseId": 53116233344,
+    "databaseId": 53120880174,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2027-01-01T09:42:42Z",
+    "updatedAt": "2027-01-01T09:45:25Z",
+    "headBranch": "main",
+    "displayTitle": "통합 검색: 찾은 글이 적으면 비슷한 지적을 이어 보이고, 찾는 대상이 있는 글을 앞에 둔다 (#3034)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53120880174"
+   },
+   {
+    "databaseId": 53120102355,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2027-01-01T08:58:36Z",
-    "updatedAt": "2027-01-01T09:03:27Z",
+    "createdAt": "2027-01-01T09:35:14Z",
+    "updatedAt": "2027-01-01T09:42:27Z",
+    "headBranch": "claude/member-maker-fda-0101",
+    "displayTitle": "해외 허가가 없는 제조사의 FDA 483 잇기 (251, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53120102355"
+   },
+   {
+    "databaseId": 53119086422,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T09:25:41Z",
+    "updatedAt": "2027-01-01T09:38:07Z",
+    "headBranch": "automation/glossary-cases-auto-53116630896",
+    "displayTitle": "chore: refresh glossary case counts",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53119086422"
+   },
+   {
+    "databaseId": 53118966084,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T09:24:34Z",
+    "updatedAt": "2027-01-01T09:31:10Z",
     "headBranch": "claude/mfds-quasi-dmf-248",
     "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (251, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53116233344"
-   },
-   {
-    "databaseId": 53115229027,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T08:48:25Z",
-    "updatedAt": "2027-01-01T08:55:13Z",
-    "headBranch": "fix/consign-index-grant-0101",
-    "displayTitle": "fix(permit): 허가 자료 저장이 247 색인 권한 때문에 멈추던 것",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53115229027"
-   },
-   {
-    "databaseId": 53110300636,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T08:01:10Z",
-    "updatedAt": "2027-01-01T08:09:31Z",
-    "headBranch": "main",
-    "displayTitle": "지적 문장 검색: 단추 하나 없애고 한 번의 검색으로 (초안) (#3029)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53110300636"
-   },
-   {
-    "databaseId": 53108395939,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T07:42:12Z",
-    "updatedAt": "2027-01-01T07:48:54Z",
-    "headBranch": "claude/findings-one-search-0101",
-    "displayTitle": "지적 문장 검색: 단추 하나 없애고 한 번의 검색으로 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53108395939"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53118966084"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53121164963,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T09:45:26Z",
+    "updatedAt": "2027-01-01T09:45:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53121164963"
+   },
+   {
     "databaseId": 53117750326,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53072678977"
-   },
-   {
-    "databaseId": 52999870527,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T16:29:57Z",
-    "updatedAt": "2026-12-31T16:30:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52999870527"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -485,6 +486,99 @@ class PatchTimeoutTest(unittest.TestCase):
         for err in ("http_400", "http_500", "ConnectionError"):
             got, waits = self._apply(self._get(self.OLD), ("patch", (0, None, err)))
             self.assertEqual((got, waits), (("errored", f"f1: PATCH {err}"), 0))
+
+
+class FullReapplyTest(unittest.TestCase):
+    """전체 재적용은 글마다 가장 새 값만, 라이브가 더 새것·가린 것이면 쓰지 않는다."""
+
+    K1, K2 = KO + " 첫째.", KO + " 둘째."
+    V1, V2 = _item(detail_text_ko=K1), _item(detail_text_ko=K2)
+
+    def _run(self, live_ko, items, history, edits=(), live_en=EN):
+        patched = []
+
+        def send(verb, base, key, *, params=None, json_body=None):
+            if verb == "patch":
+                patched.append(json_body["detail_text_ko"])
+                return 200, [{}], ""
+            return 200, [{"finding_text": "Heading.", "detail_text": live_en if live_ko else None,
+                          "detail_text_ko": live_ko or None}], ""
+
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for n, item in enumerate(items):
+                paths.append(Path(d) / f"{n}.json")
+                paths[-1].write_text(json.dumps([item]), encoding="utf-8")
+            report = app.run(paths, "https://x", "k", send=send, history=history, edit_items=list(edits))
+        return report, patched
+
+    def _history(self, *pairs):
+        return {app._value(item): at for item, at in pairs}
+
+    def test_newest_by_history_not_file_order(self):
+        report, patched = self._run("", [self.V2, self.V1], self._history((self.V2, 20), (self.V1, 10)))
+        self.assertEqual((patched, report["superseded"]), ([self.K2], 1))
+
+    def test_same_time_follows_expected_chain(self):
+        v2 = dict(self.V2, expected_detail_ko_md5=app.md5_text(self.V1["detail_text_ko"]))
+        _, patched = self._run("", [v2, self.V1], self._history((v2, 10), (self.V1, 10)))
+        self.assertEqual(patched, [self.K2])
+
+    def test_live_older_value_is_updated_and_newest_is_left_alone(self):
+        history = self._history((self.V1, 10), (self.V2, 20))
+        self.assertEqual(self._run(self.K1, [self.V1, self.V2], history)[1], [self.K2])
+        report, patched = self._run(self.K2, [self.V1, self.V2], history)
+        self.assertEqual((patched, report["unchanged"]), ([], 1))
+
+    def test_value_overwritten_in_place_counts_as_older(self):
+        history = self._history((self.V1, 10), (self.V2, 20))
+        self.assertEqual(self._run(self.K1, [self.V2], history)[1], [self.K2])
+
+    def test_unknown_live_value_is_newer(self):
+        report, patched = self._run("[이름 생략] 가린 번역이다.", [self.V1], self._history((self.V1, 10)))
+        self.assertEqual((patched, report["newer_live"], report["errored"]), ([], 1, 0))
+
+    def test_correction_prepared_on_live_is_written(self):
+        v2 = dict(self.V2, expected_detail_ko_md5=app.md5_text("가린 번역이다."))
+        self.assertEqual(self._run("가린 번역이다.", [v2], {})[1], [self.K2])
+
+    def test_pre_mask_value_and_cleared_finding_are_held(self):
+        mask = {"op": "mask_names", "finding_id": "f1", "spans": [], "spans_ko": [[0, 1]],
+                "old_detail_md5": app.md5_text(EN), "old_detail_ko_md5": app.md5_text(self.K1)}
+        for edit in (mask, {"op": "clear_detail", "finding_id": "f1"}):
+            report, patched = self._run("", [self.V1], {}, [edit])
+            self.assertEqual((patched, report["held_by_edit"]), ([], 1), edit["op"])
+        self.assertEqual(self._run("", [self.V2], {}, [mask])[1], [self.K2])   # 가린 칸의 옛 값이 아니다
+
+    def test_named_files_keep_the_old_behaviour(self):
+        report, patched = self._run("알 수 없는 값이다.", [self.V1, self.V2], None)
+        self.assertEqual(patched, [self.K1, self.K2])
+        self.assertNotIn("newer_live", report)
+
+
+class GitHistoryTest(unittest.TestCase):
+    def test_introduction_time_comes_from_commits(self):
+        def git(*args, at=0):
+            date = f"{1_700_000_000 + at} +0000"
+            env = dict(os.environ, GIT_COMMITTER_DATE=date, GIT_AUTHOR_DATE=date)
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid", *args],
+                           check=True, capture_output=True, env=env)
+
+        a, b, c = _item(detail_text_ko="가이다."), _item(finding_id="f2"), _item(detail_text_ko="나이다.")
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            try:
+                git("init", "-q")
+                Path("box").mkdir()
+                for at, name, items in ((100, "Z.json", [a, b]), (200, "A.json", [c]), (300, "Z.json", [a])):
+                    Path("box", name).write_text(json.dumps(items), encoding="utf-8")
+                    git("add", "box")
+                    git("commit", "-q", "-m", "x", at=at)
+                history = app.git_history("box")
+            finally:
+                os.chdir(cwd)
+        self.assertEqual([history[app._value(x)] for x in (a, b, c)], [1_700_000_000 + n for n in (100, 100, 200)])
 
 
 if __name__ == "__main__":

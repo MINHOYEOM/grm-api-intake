@@ -1,0 +1,44 @@
+[
+ {
+  "finding_id": "finding-3906f538ce88e3836af85daa",
+  "finding_text": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room.",
+  "finding_text_ko": "원자재 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2d25e70ce45c451c9b589fa9afe54641"
+ },
+ {
+  "finding_id": "finding-3a85583c6bdd75226a67de12",
+  "finding_text": "You established for Clean Hold Time (CHT) and Dirty Hold Time Study (DHT) for the following shared equipment (non-dedicated) that is used to manufacture : which was not based on the worst-case molecules.",
+  "finding_text_ko": "귀사는 제조에 사용되는 다음의 공용 설비(비전용)에 대해 세척 후 보관시간(CHT) 및 세척 전 방치시간(DHT) 시험을 설정했으나, 이는 최악 조건 분자를 근거로 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1f36b86aad2240888b68e17cce13a717"
+ },
+ {
+  "finding_id": "finding-7acd66ec23893eb7d955e6b0",
+  "finding_text": "Labeling equipment is not qualified in preparation for commercialization ofdrug product.",
+  "finding_text_ko": "의약품 상업화 준비를 위한 표시 설비의 적격성평가가 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2e8f381c2955b4e3fa6bac26bceb5bf9"
+ },
+ {
+  "finding_id": "finding-8dccd6db1fb17fdd179f46fb",
+  "finding_text": "Smoke studies were inadequately performed under dynamic conditions.",
+  "finding_text_ko": "동적 조건에서 연기 시험이 부적절하게 수행되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "936fe7d263e9445e3a4804da9098f7cf"
+ },
+ {
+  "finding_id": "finding-971aa5b98f8c7d454054b459",
+  "finding_text": "Equipment is not qualified or monitored for its intended use.",
+  "finding_text_ko": "설비가 의도된 용도에 대해 적격성평가되거나 모니터링되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cbf76fa2dac7e91e5adc6dcadfbec45c"
+ },
+ {
+  "finding_id": "finding-e2c6cf1c8610bf85d69299b1",
+  "finding_text": "Inadequate quality oversight to assure that the Yimmugo drug product has the identity, strength, quality, and purity it purports or is represented to possess.",
+  "finding_text_ko": "Yimmugo 의약품이 표방하거나 표시한 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 품질 감독이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c1a0eecb6c551250d8ca9183db75e526"
+ }
+]

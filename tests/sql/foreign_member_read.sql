@@ -411,6 +411,7 @@ set role authenticated;
 do $$ begin assert public.foreign_firm_find('pair lab')->'items'->0->>'n_permits' = '5' and public.foreign_permit_items('US', 'pair lab')->>'total' = '5' and public.foreign_signals_for_firm('US', 'pair lab')->>'total' = '2', 'member reads'; end $$;
 reset role;
 \ir ../../web/migrations/rollback/255_foreign_firm_same_down.sql
+select pg_temp.fin();   -- 되돌린 함수로 회사별 수를 다시 센다
 do $$ begin
   assert (select count(*) from before255) = (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%')
      and not exists (select f, prosrc, acl from before255 except

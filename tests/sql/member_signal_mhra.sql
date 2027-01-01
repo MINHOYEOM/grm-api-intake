@@ -108,4 +108,21 @@ insert into t.snap select 'uk:' || f, public.member_signal_list_for(null, f), nu
 \ir ../../web/migrations/242_member_signal_ema_signal.sql
 \ir ../../web/migrations/243_member_signal_mhra.sql
 select t.ok(s.list -> 'items' = t.items(f) and jsonb_array_length(s.list -> 'items') > 0, '끝까지 올리면 그대로 ' || f) from unnest(array['영국제약', '신호제약']) f join t.snap s on s.label = 'uk:' || f;
+-- 254 성분 대조를 첫 낱말이 같은 것끼리만: 목록은 글자까지 그대로다
+create temp table w254 as select f, public.member_signal_list_for(null, f) as j from unnest(array['영국제약', '신호제약']) f;
+create function t.first_word() returns integer language sql as $$
+  select count(*)::int from unnest(array['member_signal_ema', 'member_signal_ema_signal', 'member_signal_mhra']) f
+   where position('split_part(n.name' in pg_get_functiondef(('public.' || f || '(text[])')::regprocedure)) > 0 $$;
+\ir ../../web/migrations/254_member_signal_ingr_first_word.sql
+\ir ../../web/migrations/254_member_signal_ingr_first_word.sql
+select t.ok(t.first_word() = 3, '254 세 함수에 들어갔다');
+select t.ok(w.j = public.member_signal_list_for(null, w.f), '254 목록 그대로 ' || w.f) from w254 w;
+select t.ok(exists (select 1 from w254, jsonb_array_elements(j -> 'items') i where i ->> 'id' like 'mhra:%')
+        and exists (select 1 from w254, jsonb_array_elements(j -> 'items') i where i ->> 'id' like 'ema-signal:%'), '254 견줄 줄이 있었다');
+-- 같다고 보는 짝은 첫 낱말도 같다
+select t.ok(not exists (select 1 from (values ('abc hydrochloride', 'abc'), ('abc def sodium hydrate', 'abc def'), ('abc', 'abc'), ('abcdef', 'abc'), ('x abc', 'abc')) v(part, name)
+                         where public.ema_ingr_same(part, name) and split_part(part, ' ', 1) <> split_part(name, ' ', 1)), '254 첫 낱말');
+select t.ok(not has_function_privilege(r, 'public.' || f || '(text[])', 'execute'), '254 권한 그대로') from unnest(array['anon', 'authenticated']) r, unnest(array['member_signal_ema', 'member_signal_ema_signal', 'member_signal_mhra']) f;
+\ir ../../web/migrations/rollback/254_member_signal_ingr_first_word_down.sql
+select t.ok(t.first_word() = 0 and not exists (select 1 from w254 w where w.j <> public.member_signal_list_for(null, w.f)), '254 되돌려도 그대로');
 \echo '243 확인 끝'

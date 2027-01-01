@@ -61,6 +61,8 @@ on:
       - 'web/migrations/248_member_signal_own_unplaced.sql'
       - 'web/migrations/rollback/248_member_signal_own_unplaced_down.sql'
       - 'tests/sql/member_signal_own_unplaced.sql'
+      - 'web/migrations/254_member_signal_ingr_first_word.sql'
+      - 'web/migrations/rollback/254_member_signal_ingr_first_word_down.sql'
       - 'web/migrations/checks/member_signal_order.sql'
       - 'tests/sql/check_member_todos.py'
       - 'member_alert_service.py'

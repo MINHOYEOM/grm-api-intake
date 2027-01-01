@@ -30,7 +30,8 @@ class KrRelayTest(unittest.TestCase):
         self.addCleanup(gc.kr_proxy_circuit_reset)
         self.logs = []
         for p in (mock.patch.dict(os.environ, ON),
-                  mock.patch.object(gc, "log", lambda *a: self.logs.append(" ".join(a)))):
+                  mock.patch.object(gc, "log", lambda *a: self.logs.append(" ".join(a))),
+                  mock.patch.object(gc.time, "sleep")):
             p.start()
             self.addCleanup(p.stop)
 
@@ -73,10 +74,43 @@ class KrRelayTest(unittest.TestCase):
                 mock.patch.object(gc.requests, "get", side_effect=get):
             gc.kr_egress_get(URL)
             gc.kr_egress_get(URL)
-        self.assertEqual(post.call_count, 1)           # 중계 회로가 열렸다
+        self.assertEqual(post.call_count, 2)           # 한 번 더 부른 뒤 회로가 열렸다
         self.assertEqual([bool(p) for p in seen], [True, False, False])
         self.assertNotIn("DUMMYSERVICEKEY", " ".join(self.logs))
         self.assertNotIn("dummy-role-key", " ".join(self.logs))
+
+    def test_brief_outage_is_retried_once(self):
+        for first in (resp(502, {}), resp(503, {}), requests.exceptions.ConnectionError("x")):
+            with mock.patch.object(gc.requests, "post", side_effect=[first, resp()]) as post, \
+                    mock.patch.object(gc.requests, "get") as get:
+                gc.kr_egress_get(URL)
+            self.assertEqual(post.call_count, 2)
+            get.assert_not_called()
+            self.assertFalse(gc.kr_relay_circuit_open())
+
+    def test_refusal_opens_the_circuit_without_retry(self):
+        for headers, status in (({"x-kr-relay-error": "unauthorized"}, 401),
+                                ({"x-kr-relay-error": "not_configured"}, 500)):
+            gc.kr_relay_circuit_reset()
+            with mock.patch.object(gc.requests, "post", return_value=resp(status, headers)) as post, \
+                    mock.patch.object(gc.requests, "get", return_value=resp()):
+                gc.kr_egress_get(URL)
+            self.assertEqual(post.call_count, 1)
+            self.assertTrue(gc.kr_relay_circuit_open())
+
+    def test_cooldown_is_short_without_a_proxy(self):
+        gc.kr_relay_circuit_trip("x")
+        now = gc._kr_relay_tripped_at
+        self.assertTrue(gc.kr_relay_circuit_open(now + 599))
+        with mock.patch.dict(os.environ, {"MFDS_HTTP_PROXY": ""}):
+            self.assertTrue(gc.kr_relay_circuit_open(now + 59))
+            self.assertFalse(gc.kr_relay_circuit_open(now + 61))
+
+    def test_preflight_retries_once(self):
+        ok = resp(body=b'{"region":"ap-northeast-2"}')
+        with mock.patch.object(gc.requests, "post", side_effect=[resp(503, {}), ok]):
+            self.assertEqual(gc.probe_kr_egress_proxy()[0], gc.KR_EGRESS_PROXY_REACHABLE)
+        self.assertFalse(gc.kr_relay_circuit_open())
 
     def test_one_slow_origin_does_not_open_the_circuit(self):
         slow = resp(502, {"x-kr-relay-error": "upstream_timeout"})
@@ -88,8 +122,7 @@ class KrRelayTest(unittest.TestCase):
     def test_failure_text_has_no_secret(self):
         boom = requests.exceptions.ConnectionError(f"failed {URL} dummy-role-key")
         with mock.patch.object(gc.requests, "post", side_effect=boom), \
-                mock.patch.object(gc.requests, "get", side_effect=requests.exceptions.ConnectionError("x")), \
-                mock.patch.object(gc.time, "sleep"):
+                mock.patch.object(gc.requests, "get", side_effect=requests.exceptions.ConnectionError("x")):
             with self.assertRaises(RuntimeError) as ctx:
                 gc.http_get_json(URL, retries=0)
         for text in [str(ctx.exception), *self.logs]:

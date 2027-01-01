@@ -114,6 +114,9 @@ def check_permit_pages(max_pages: int = 0, delay: float = 0.5, sleep=time.sleep)
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("mode", choices=("auth", "permit-pages"))
     ap.add_argument("--redirect-url", default="")

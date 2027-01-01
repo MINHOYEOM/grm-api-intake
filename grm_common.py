@@ -221,6 +221,11 @@ _KR_RELAY_PER_REQUEST = {"upstream_timeout", "upstream_unreachable", "redirect_b
                          "too_many_redirects", "target_not_allowed", "bad_request",
                          "gateway-504", "gateway-546", "read-timeout",
                          "truncated", "ChunkedEncodingError", "ContentDecodingError"}
+# 다시 불러도 같은 답인 거절 — 재시도 없이 바로 회로를 연다.
+_KR_RELAY_NO_RETRY = {"unauthorized", "not_configured", "gateway-401", "gateway-403"}
+KR_RELAY_RETRY_SECONDS = 2
+# 프록시가 없으면 중계를 쉬는 동안 직결뿐이라 짧게 쉰다.
+KR_RELAY_COOLDOWN_WITHOUT_PROXY_SECONDS = 60
 _kr_relay_tripped_at: float | None = None
 
 
@@ -245,10 +250,16 @@ def _kr_relay_headers(key: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {key}", "apikey": key, "x-region": KR_RELAY_REGION}
 
 
+def _kr_relay_cooldown() -> int:
+    if os.environ.get("MFDS_HTTP_PROXY", "").strip():
+        return KR_PROXY_CIRCUIT_COOLDOWN_SECONDS
+    return KR_RELAY_COOLDOWN_WITHOUT_PROXY_SECONDS
+
+
 def kr_relay_circuit_trip(reason: str = "") -> None:
     global _kr_relay_tripped_at
     if _kr_relay_tripped_at is None:
-        log("WARN", f"KR 중계 회로 차단 — {KR_PROXY_CIRCUIT_COOLDOWN_SECONDS}초 동안 건너뛴다"
+        log("WARN", f"KR 중계 회로 차단 — {_kr_relay_cooldown()}초 동안 건너뛴다"
                     f"{(' (' + reason + ')') if reason else ''}")
     _kr_relay_tripped_at = time.monotonic()
 
@@ -262,7 +273,7 @@ def kr_relay_circuit_open(now: float | None = None) -> bool:
     if _kr_relay_tripped_at is None:
         return False
     now = time.monotonic() if now is None else now
-    return (now - _kr_relay_tripped_at) < KR_PROXY_CIRCUIT_COOLDOWN_SECONDS
+    return (now - _kr_relay_tripped_at) < _kr_relay_cooldown()
 
 
 def _kr_relay_request(relay: tuple[str, str], method: str, url: str, *, params: Any = None,
@@ -327,15 +338,21 @@ def kr_egress_request(method: str, url: str, *, session: Any = None, **kwargs: A
     if relay and not kr_relay_circuit_open():
         extra = {k: kwargs[k] for k in ("params", "timeout", "stream", "allow_redirects") if k in kwargs}
         headers = {**(getattr(session, "headers", None) or {}), **(kwargs.get("headers") or {})}
-        try:
-            resp = _kr_relay_request(relay, method, url, headers=headers, **extra)
-        except KrRelayError as e:
-            log("WARN", f"KR 중계 실패 — 다음 통로로 host={host} reason={e.reason}")
-            if e.reason not in _KR_RELAY_PER_REQUEST:
+        for attempt in (1, 2):
+            try:
+                resp = _kr_relay_request(relay, method, url, headers=headers, **extra)
+            except KrRelayError as e:
+                log("WARN", f"KR 중계 실패({attempt}회) host={host} reason={e.reason}")
+                if e.reason in _KR_RELAY_PER_REQUEST:
+                    break
+                if attempt == 1 and e.reason not in _KR_RELAY_NO_RETRY:
+                    time.sleep(KR_RELAY_RETRY_SECONDS)     # 잠깐의 장애에 회로를 열지 않는다
+                    continue
                 kr_relay_circuit_trip(e.reason)
-        else:
-            kr_relay_circuit_reset()
-            return resp
+                break
+            else:
+                kr_relay_circuit_reset()
+                return resp
 
     def send(target: str, *, proxies: Any, **kw: Any) -> requests.Response:
         if session is not None:
@@ -399,18 +416,22 @@ def kr_egress_proxy_endpoint(proxy: str | None = None) -> tuple[str, int] | None
 
 def _probe_kr_relay(relay: tuple[str, str], timeout: float) -> tuple[str, str]:
     endpoint, key = relay
-    try:
-        resp = requests.post(endpoint, headers=_kr_relay_headers(key), json={"ping": True},
-                             timeout=timeout, allow_redirects=False)
-        if resp.headers.get("x-kr-relay") != "1":
-            reason = resp.headers.get("x-kr-relay-error") or f"HTTP {resp.status_code}"
-        else:
-            region = str(resp.json().get("region") or "")
-            if region == KR_RELAY_REGION:
-                return KR_EGRESS_PROXY_REACHABLE, f"중계 함수 응답 region={region}"
-            reason = f"region={region or '?'}"
-    except (requests.RequestException, ValueError) as e:
-        reason = type(e).__name__
+    for attempt in (1, 2):
+        try:
+            resp = requests.post(endpoint, headers=_kr_relay_headers(key), json={"ping": True},
+                                 timeout=timeout, allow_redirects=False)
+            if resp.headers.get("x-kr-relay") != "1":
+                reason = resp.headers.get("x-kr-relay-error") or f"gateway-{resp.status_code}"
+            else:
+                region = str(resp.json().get("region") or "")
+                if region == KR_RELAY_REGION:
+                    return KR_EGRESS_PROXY_REACHABLE, f"중계 함수 응답 region={region}"
+                reason = f"region={region or '?'}"
+        except (requests.RequestException, ValueError) as e:
+            reason = type(e).__name__
+        if attempt == 2 or reason in _KR_RELAY_NO_RETRY:
+            break
+        time.sleep(KR_RELAY_RETRY_SECONDS)
     kr_relay_circuit_trip("preflight")
     return KR_EGRESS_PROXY_UNREACHABLE, f"중계 함수 사용 불가 ({reason})"
 

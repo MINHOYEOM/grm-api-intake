@@ -28,7 +28,7 @@
           "quote_en": "You also relied on your suppliers' certificates of analysis (COA) for (b)(4) without demonstrating the reliability of your suppliers' test analyses at appropriate intervals." },
         { "finding_id": "finding-4a419a2bfe0f77a2ada78931", "raw_signal_id": "rawsig-9239684adbdafa6a0ea49e63", "document_id": "fda483-196223", "source": "FDA 483",
           "firm": "Sumitomo Osaka Cement Co., Ltd", "date": "2026-11-05",
-          "quote_ko": "구매 / 외주업체 관리 절차 매뉴얼의 공급업체 적격성 평가 프로세스에 대한 귀사의 서면 절차 SOP GMP-SOP-S-017, 개정 2는 원료의 공급업체 적격성 평가 중 공급업체 COA의 검증을 위해 시험해야 하는 배치 수를 규정하지 않아 미흡하다.",
+          "quote_ko": "구매 / 외주업체 관리 절차 매뉴얼의 공급업체 적격성 평가 프로세스에 대한 귀사의 서면 절차 SOP GMP-SOP-S-017, 개정 2는 원자재의 공급업체 적격성 평가 중 공급업체 COA의 검증을 위해 시험해야 하는 배치 수를 규정하지 않아 미흡하다.",
           "quote_en": "Your written procedure for supplier qualification process, SOP GMP-SOP-S-017, revision 2 on Purchasing / subcontractor management procedure manual is deficient and does not specify the number of batches required to be tested for verification of vendor COA during vendor qualification of raw materials." }
       ] },
     { "title_ko": "DEG·EG 오염 위험이 높은 원료를 확인시험으로 적절히 시험하지 않았다", "title_en": "Components at high risk of DEG and EG contamination were not adequately tested for identity",
@@ -57,11 +57,11 @@
       "quotes": [
         { "finding_id": "finding-385733c2a5a4f4461e993ee6", "raw_signal_id": "rawsig-58ae818faa1b8dd9d6f525f9", "document_id": "fda483-195597", "source": "FDA 483",
           "firm": "FinVector Oy", "date": "2026-10-20",
-          "quote_ko": "구체적으로, 귀사는 Adstiladrin 완제의약품의 일차 용기로 사용하는 [redacted] 바이알에 대해 최소 하나의 특이적 확인 시험을 수행하지 않았으며, 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 공급업체 분석의 신뢰성을 확립하지 않았다.",
+          "quote_ko": "구체적으로, 귀사는 Adstiladrin 완제의약품의 일차 용기로 사용하는 [redacted] 바이알에 대해 최소 하나의 특이적인 확인시험을 수행하지 않았으며, 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 공급업체 분석의 신뢰성을 확립하지 않았다.",
           "quote_en": "Specifically, your firm has not conducted at least one specific identity test and has not established the reliability of the suppliers analyses through appropriate validation of the supplier's test result at appropriate intervals for [redacted] vial used as primary container for Adstiladrin drug product." },
         { "finding_id": "finding-a4d7811c20067b9151743578", "raw_signal_id": "rawsig-f3cf361958ac329f8becc4d5", "document_id": "fda483-195531", "source": "FDA 483",
           "firm": "Duke University", "date": "2026-10-30",
-          "quote_ko": "외부 공급업체가 멸균한 중요 제품 접촉 장비(즉, 멸균 Starclick 검체 최종 용기 마개 시스템, 조직 절단기)의 무균성을 입고 로트의 주기적 검체 채취로 확인하지 않는다.",
+          "quote_ko": "외부 공급업체가 멸균한 중요 제품 접촉 기구(즉, 멸균 Starclick 검체 최종 용기 마개 시스템, 조직 절단기)의 무균성을 입고 로트의 주기적 검체 채취로 확인하지 않는다.",
           "quote_en": "Sterility of critical product-contact equipment sterilized by external vendors (i.e., sterile Starclick specimen final container closure system, tissue slicer, is not being verified through periodic sampling of incoming lots." }
       ] }
   ],

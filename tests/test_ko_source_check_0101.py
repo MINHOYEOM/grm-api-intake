@@ -82,6 +82,14 @@ class RuleTest(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn("term:" + rule, rules(en, ko))
 
+    def test_api_is_written_in_korean(self):
+        en = "The API batches were not tested."
+        self.assertEqual(rules(en, "API 배치를 시험하지 않았다."), ["term:api"])
+        self.assertEqual(rules(en, "API(원료의약품) 배치를 시험하지 않았다."), ["term:api"])
+        for ko in ("원료의약품(API) 배치를 시험하지 않았다.", "원료의약품 배치를 시험하지 않았다.",
+                   "원료의약품 배치를 시험하지 않았다(SOP 'API Release')."):
+            self.assertEqual(rules(en, ko), [], ko)
+
     def test_same_korean_word_for_another_english_word_is_left_alone(self):
         for en, ko in (("quality assurance staff ensure this", "품질보증 인력이 이를 보장한다"),
                        ("personal protective equipment", "개인 보호장비"),

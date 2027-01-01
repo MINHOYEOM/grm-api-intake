@@ -804,9 +804,9 @@ grm-api-intake/
 ├─ kg_edges.py                        # 지식그래프 조항 파싱과 지적·용어 연결 생성
 ├─ kg_hc_clause.py                    # 캐나다 실사 지적과 근거 조항 연결
 ├─ kg_fda_std_clause.py               # FDA 483 지적을 FDA 표준 관찰문과 글자 대조해 조항에 연결(게이트·드라이런)
-├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계
+├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계. 483 조항은 표준 관찰문을 쓴 글만 분모로 본다
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
-├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
+├─ kg_fda_std_near.py                 # 표준 관찰문과 낱말 몇 개만 다른 483 지적을 같은 조항에 연결(겹침 0.90 이상·공식 인용 일치 98% 관문, basis fda_std_citation_near). 점검의 483 분모도 센다
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
 ├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
 ├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)
@@ -886,7 +886,8 @@ grm-api-intake/
 │  ├─ migrations/248_member_signal_own_unplaced.sql # (미적용) 등록 회사가 받은 회수·처분이 제품·범위 어느 갈래에도 걸리지 않으면 회사 단위로 반드시 싣는다(reach unplaced, 회사 전체 처분 아님). 원료의약품 처분에는 reach api. 점검 함수 member_signal_own_missing(허가 회사의 회원 목록에 없는 회수·처분의 문서 번호, 서비스 키만). 245·247 앞뒤 어느 때 올려도 같다. 시험 tests/sql/member_signal_own_unplaced.sql. 되돌리기 rollback/248_…
 │  ├─ migrations/249_foreign_member_read.sql # (미적용) 해외 허가 제품 화면이 읽는 회원용 함수 — 246 읽기 함수 4개를 회원에게 열고, 국내 회사별 개수·허가 목록·해외 시그널(회수는 번호로 이어진 제품, 483·경고서한은 이름이 완전히 같은 회사, 수입경보는 확인된 시설)을 더한다
 │  ├─ migrations/250_foreign_source_checks.sql # (미적용) 249 의 해외 시그널 답에 자료별 확인 시각(checked)을 더한다 — FDA 483·경고서한·회수는 수집 끝에 record_fda_checks.py 가 목록을 끝까지 읽고 저장까지 된 때만 적고, 수입경보는 매일 스냅샷 날짜를 쓴다
-│  ├─ migrations/252_mfds_permit_seen.sql # (미적용) 허가 품목을 마지막으로 본 날을 좁은 표 mfds_permit_seen 으로 옮긴다 — 바뀌지 않은 품목은 이 표만 고치고(넓은 줄·색인 8개를 다시 쓰지 않는다), 이어 받기 셈(mfds_permit_seen_since)이 이 표를 센다. 넓은 표의 last_seen 색인은 지운다. 사라진 품목은 지우지 않고 본 날만 멈춘다. 운영 크기 시험 tests/sql/mfds_permit_seen.sql. 되돌리기 rollback/252_…_down.sql
+│  ├─ migrations/251_member_firm_fda.sql # (미적용) 국내 회사 ↔ FDA 시설번호(FEI) 표 member_firm_fda(공식 문서에 FEI 와 주소가 함께 적힌 것만 사람이 넣는다)와, 해외 허가가 없는 제조사에도 FEI 로 483·경고서한·수입경보를 잇는 foreign_signals_for_entp. 249·250 을 다시 적용하면 251 도 이어서 실행한다
+│  ├─ migrations/253_mfds_permit_seen.sql # (미적용) 허가 품목을 마지막으로 본 날을 좁은 표 mfds_permit_seen 으로 옮긴다 — 바뀌지 않은 품목은 이 표만 고치고(넓은 줄·색인 8개를 다시 쓰지 않는다), 이어 받기 셈(mfds_permit_seen_since)이 이 표를 센다. 넓은 표의 last_seen 색인은 지운다. 사라진 품목은 지우지 않고 본 날만 멈춘다. 운영 크기 시험 tests/sql/mfds_permit_seen.sql. 되돌리기 rollback/253_…_down.sql
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다

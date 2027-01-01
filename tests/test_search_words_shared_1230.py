@@ -81,6 +81,21 @@ class SharedWords(unittest.TestCase):
                        "'장갑'+'가'.repeat(80)+' 교체','벽을 청소했다.',''].map(t=>W.nearScore(t,n))))")
         self.assertEqual(o, [4, 2, 0, 0, 0, 0])
 
+    def pick(self, q: str, texts: list[str]) -> list[int]:
+        return self.words("const n=W.nearWords(lk," + json.dumps(q) + "),t=" + json.dumps(texts) +
+                          ";process.stdout.write(JSON.stringify(W.nearPick(t.map((_,i)=>i),n,i=>t[i])))")
+
+    def test_near_puts_the_thing_asked_about_first(self) -> None:
+        """'공조기 필터 교체 주기': 낱말이 더 많이 맞아도 공조기가 빠진 글은 공조기 글 뒤에 온다."""
+        t = ["조제액 여과필터의 교체 주기를 정할 것.", "필터 교체를 하지 않았다.", "공조기 필터를 점검하지 않았다.", "공조기 배기 필터의 교체 기록이 없다."]
+        self.assertEqual(self.pick("공조기 필터 교체 주기", t), [3, 2, 0, 1])
+
+    def test_near_pick_drops_the_same_sentence_and_limits_long_ones(self) -> None:
+        t = ["장갑을 교체하지 않았다", "장갑을 교체하지 않았다.", "벽을 청소했다."]
+        self.assertEqual(self.pick("장갑 손상 교체 기록", t), [0])
+        long = ["장갑을 교체하지 않았다. " + chr(0xAC00 + 50 * i) * 3 + "".join(chr(0xAC00 + (i * 977 + j * 131) % 11000) for j in range(420)) for i in range(6)]
+        self.assertEqual(self.pick("장갑 손상 교체 기록", long), [0, 1, 2, 3])
+
     def near(self, **kw) -> dict:
         """lookNear 를 실제로 돌린다: 무엇을 물었고 무엇을 그렸나."""
         js = self.finding_js("  var NEAR_UNDER = 12", "  function renderNear(rows, near, q)")
@@ -89,14 +104,14 @@ class SharedWords(unittest.TestCase):
                "got": ["a|손상된 장갑을 교체한 기록", "b|장갑을 교체하지 않았다", "c|벽을 청소했다", "d|손상된 장갑의 교체 기록이 없었다", "e|장갑을 교체하지 않았다."]}
         opt.update(kw)
         return self.words("const o=" + json.dumps(opt) + ",log=[];const f=new Function('W','lk','o','log','setTimeout',"
-                          "'var navToken=1,state={q:o.q,text_only:o.textOnly},currentPage=o.page,RANKED_OFF=o.off,SPLIT_OFF=false,SIMILAR_VARIANT_DICE=0.8,"
+                          "'var navToken=1,state={q:o.q,text_only:o.textOnly},currentPage=o.page,RANKED_OFF=o.off,SPLIT_OFF=false,"
                           "LAST={documents:o.docs,totals:{findings:o.findings,documents:o.documents}};"
                           "function offerWords(){log.push(\"offer\");return Promise.resolve()}function loadLookup(){return Promise.resolve(lk)}"
-                          "function _bodyText(r){return r.t}function similarDice(a,b){return a.replace(/[.]/g,\"\")===b.replace(/[.]/g,\"\")?1:0}"
+                          "function _bodyText(r){return r.t}"
                           "function fetchRanked(p,q,a,s,ov){log.push([p,a.length,s.rx.length,ov]);if(o.late)navToken=2;if(o.fail)return Promise.reject(new Error(\"x\"));"
                           "return Promise.resolve({documents:o.got.map(function(x){x=x.split(\"|\");return {findings:[{finding_id:x[0],t:x[1]}]}})})}"
                           "function renderNear(rows){log.push(rows.map(function(r){return r.finding_id}))}'+" + json.dumps(js) +
-                          "+';lookNear(1);');f(W,lk,o,log,(g)=>setTimeout(g,0));setTimeout(()=>process.stdout.write(JSON.stringify(log)),60);")
+                          "+';lookNear(1);');f(W,lk,o,log,(g)=>setTimeout(g,0));setTimeout(()=>process.stdout.write(JSON.stringify(log)),400);")
 
     def test_near_shows_only_new_matching_findings(self) -> None:
         ask = [1, 0, 3, {"p_text_only": True, "p_sort": "relevance"}]

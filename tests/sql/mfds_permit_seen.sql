@@ -1,9 +1,9 @@
 -- 별도 빈 테스트 DB 에서만 실행한다. 247 까지 올린 자리(member_firm_makers.sql)에 운영 크기의 허가 자료를 넣고,
--- 바뀌지 않은 품목을 다시 받는 전체 대조 한 판을 252 전(230 본문)과 뒤에 돌려 시간·WAL·표 크기를 잰다.
--- 그 뒤 252 의 뜻(사라진 품목을 지우지도 남겨 두지도 않게 날짜만 멈춤, 이어 받기 셈, 저장 계정, 되돌리기)을 본다. 업체·제품은 지어낸 것이다.
+-- 바뀌지 않은 품목을 다시 받는 전체 대조 한 판을 253 전(230 본문)과 뒤에 돌려 시간·WAL·표 크기를 잰다.
+-- 그 뒤 253 의 뜻(사라진 품목을 지우지도 남겨 두지도 않게 날짜만 멈춤, 이어 받기 셈, 저장 계정, 되돌리기)을 본다. 업체·제품은 지어낸 것이다.
 \set ON_ERROR_STOP on
 \ir member_firm_makers.sql
-\echo '── 252 운영 크기 ──'
+\echo '── 253 운영 크기 ──'
 
 -- 운영 크기: 42,664품목, 회사 3,000곳, 줄마다 성분·원료 글이 넓다(운영 1줄 약 1.6KB), 일곱에 하나는 수탁 제조소
 create temp table big (n integer primary key, j jsonb not null);
@@ -57,27 +57,27 @@ select t.ok((select count(*) from public.mfds_permit_item where item_seq like '6
 vacuum analyze public.mfds_permit_item;
 checkpoint;
 
--- 252 전: 230 본문으로 바뀌지 않은 4만 2천여 줄을 다시 받는다
+-- 253 전: 230 본문으로 바뀌지 않은 4만 2천여 줄을 다시 받는다
 insert into m (label, size_before) values ('230 (before)', pg_temp.sz());
 update m set pass = pg_temp.pass(current_date + 11) where label = '230 (before)';
 update m set size_after = pg_temp.sz() where label = '230 (before)';
 vacuum analyze public.mfds_permit_item;
 checkpoint;
 
-\ir ../../web/migrations/252_mfds_permit_seen.sql
+\ir ../../web/migrations/253_mfds_permit_seen.sql
 select t.ok((select count(*) from public.mfds_permit_seen) = (select count(*) from public.mfds_permit_item)
         and not exists (select 1 from public.mfds_permit_item i join public.mfds_permit_seen s using (item_seq) where s.last_seen <> i.last_seen),
-        '252 가 있는 품목의 날짜를 모두 옮긴다');
+        '253 가 있는 품목의 날짜를 모두 옮긴다');
 select t.ok(to_regclass('public.mfds_permit_item_last_seen_idx') is null, '넓은 표의 last_seen 색인은 지운다');
 vacuum analyze public.mfds_permit_item;
 vacuum analyze public.mfds_permit_seen;
 checkpoint;
 
--- 252 뒤: 같은 판
+-- 253 뒤: 같은 판
 create temp table before_row as select item_seq, ctid::text as tid, xmin::text as xid from public.mfds_permit_item;
-insert into m (label, size_before) values ('252 (after)', pg_temp.sz());
-update m set pass = pg_temp.pass(current_date + 12) where label = '252 (after)';
-update m set size_after = pg_temp.sz() where label = '252 (after)';
+insert into m (label, size_before) values ('253 (after)', pg_temp.sz());
+update m set pass = pg_temp.pass(current_date + 12) where label = '253 (after)';
+update m set size_after = pg_temp.sz() where label = '253 (after)';
 
 \echo '── 바뀌지 않은 42,664줄 전체 대조 한 판 ──'
 select label, pass ->> 'same' as same, pass ->> 'ms' as ms,
@@ -87,11 +87,11 @@ select label, pass ->> 'same' as same, pass ->> 'ms' as ms,
        size_after ->> 'item_indexes' as item_indexes
   from m order by label;
 select t.ok((select (pass ->> 'same')::int from m where label = '230 (before)') = 42664
-        and (select (pass ->> 'same')::int from m where label = '252 (after)') = 42664, '두 판 모두 4만 2천여 줄이 같다');
-select t.ok((select (pass ->> 'wal_bytes')::bigint from m where label = '252 (after)') * 4
-          < (select (pass ->> 'wal_bytes')::bigint from m where label = '230 (before)'), '252 뒤 WAL 이 1/4 아래');
+        and (select (pass ->> 'same')::int from m where label = '253 (after)') = 42664, '두 판 모두 4만 2천여 줄이 같다');
+select t.ok((select (pass ->> 'wal_bytes')::bigint from m where label = '253 (after)') * 4
+          < (select (pass ->> 'wal_bytes')::bigint from m where label = '230 (before)'), '253 뒤 WAL 이 1/4 아래');
 select t.ok(not exists (select 1 from public.mfds_permit_item i join before_row b using (item_seq) where i.ctid::text <> b.tid or i.xmin::text <> b.xid),
-        '252 뒤 바뀌지 않은 품목의 넓은 줄은 한 줄도 다시 쓰지 않는다');
+        '253 뒤 바뀌지 않은 품목의 넓은 줄은 한 줄도 다시 쓰지 않는다');
 select t.ok((select count(*) from public.mfds_permit_seen where last_seen = current_date + 12) = 42664
         and public.mfds_permit_seen_since(current_date + 12) = 42664, '본 날은 좁은 표에 남고 이어 받기 셈이 센다');
 
@@ -151,13 +151,13 @@ select t.ok(not exists (select 1 from pg_depend d
     and not has_function_privilege('service_role', d.refobjid, 'execute')), '색인·제약이 부르는 함수 권한');
 
 -- 두 번 올려도 같다
-\ir ../../web/migrations/252_mfds_permit_seen.sql
+\ir ../../web/migrations/253_mfds_permit_seen.sql
 select t.ok((select count(*) from public.mfds_permit_seen) = (select count(*) from public.mfds_permit_item)
         and (select last_seen from public.mfds_permit_seen where item_seq = '600000001') = current_date + 13
         and public.mfds_permit_seen_since(current_date + 13) = 20001, '두 번 올려도 같다');
 
 -- 되돌리기: 본 날은 넓은 표로 돌아가고 셈도 같다
-\ir ../../web/migrations/rollback/252_mfds_permit_seen_down.sql
+\ir ../../web/migrations/rollback/253_mfds_permit_seen_down.sql
 select t.ok(to_regclass('public.mfds_permit_seen') is null and to_regclass('public.mfds_permit_item_last_seen_idx') is not null
         and (select last_seen from public.mfds_permit_item where item_seq = '600000001') = current_date + 13
         and (select last_seen from public.mfds_permit_item where item_seq = '600030000') = current_date + 12
@@ -166,6 +166,6 @@ select t.ok(to_regclass('public.mfds_permit_seen') is null and to_regclass('publ
 select public.mfds_permit_upsert((select jsonb_agg(j) from big where n = 8), false, current_date + 16) ->> 'same' as old_body \gset
 select t.ok(:old_body = 1 and (select last_seen from public.mfds_permit_item where item_seq = '600000008') = current_date + 16, '되돌린 뒤는 230 본문');
 -- 다시 올리면 옮겨 온다
-\ir ../../web/migrations/252_mfds_permit_seen.sql
+\ir ../../web/migrations/253_mfds_permit_seen.sql
 select t.ok(public.mfds_permit_seen_since(current_date + 13) = 20001 and public.mfds_permit_seen_since(current_date + 16) = 1, '되돌린 뒤 다시 올려도 같다');
-\echo '252 확인 끝'
+\echo '253 확인 끝'

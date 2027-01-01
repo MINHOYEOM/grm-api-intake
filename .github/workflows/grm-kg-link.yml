@@ -56,6 +56,15 @@ on:
         options:
           - "false"
           - "true"
+      std_near_all:
+        description: "483 가까운 관찰문 조항을 전체 이력에 잇기(다른 단계 안 돎). plan=건수만 읽기, apply=적재(관문 통과 시). 평소는 off."
+        required: false
+        default: "off"
+        type: choice
+        options:
+          - "off"
+          - "plan"
+          - "apply"
 
 permissions:
   contents: read
@@ -116,6 +125,10 @@ jobs:
           if [ "${{ inputs.term_plan }}" = "true" ]; then
             ARGS="--days $DAYS --term-plan"   # 읽기만 한다 — dry_run(네트워크 0)·다른 선택보다 우선
           fi
+          case "${{ inputs.std_near_all }}" in
+            plan)  python kg_fda_std_near.py --all; exit $? ;;
+            apply) python kg_fda_std_near.py --all --apply; exit $? ;;
+          esac
           python kg_link_new.py $ARGS
 
       # [219 2026-12-28] 같은 공장(FEI)의 식약처 실사·EU/영국 부적합·수입경보 — 후보는 넣지 않는다. 219 미적용이면 건너뛴다.

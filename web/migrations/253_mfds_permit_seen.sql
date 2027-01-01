@@ -1,12 +1,27 @@
--- 252 되돌리기: 좁은 표의 날짜를 넓은 표로 옮기고, 230 의 쓰기 본문과 222 의 이어 받기 셈, last_seen 색인을 되살린 뒤 좁은 표를 지운다.
-do $$ begin
-  if to_regclass('public.mfds_permit_seen') is not null then
-    update public.mfds_permit_item i set last_seen = s.last_seen
-      from public.mfds_permit_seen s where s.item_seq = i.item_seq and s.last_seen > i.last_seen;
-  end if;
-end $$;
-create index if not exists mfds_permit_item_last_seen_idx on public.mfds_permit_item (last_seen);
+-- 253: 허가 자료 전체 대조 때 바뀌지 않은 품목을 다시 쓰지 않는다.
+-- 지금(230)은 지문이 같은 품목도 last_seen·fetched_at 을 고쳐 줄 전체(운영 1줄 약 1.6KB)를 새로 쓴다. last_seen 에 색인이 있어
+-- HOT 이 되지 않고 색인 8개(GIN 5개)에 새 항목이 들어간다 — 매달 전체 대조 한 번에 4만 2천여 줄.
+-- 바꾸는 것:
+--   · 품목을 마지막으로 본 날은 좁은 표 mfds_permit_seen(품목코드, 날짜)에 둔다. 바뀌지 않은 품목은 이 표만 고친다.
+--   · 이어 받기 셈(mfds_permit_seen_since)은 이 표를 센다. 넓은 표의 last_seen 색인은 읽는 곳이 없어져 지운다.
+--   · 넓은 표의 last_seen·fetched_at 은 이제 '마지막으로 내용이 바뀐 날·시각'이다(화면·메일은 두 칸을 읽지 않는다).
+-- 지우는 것은 없다: 목록에서 사라진 품목은 좁은 표의 날짜가 멈출 뿐 두 표 모두에 남는다(지금과 같다).
+-- 다시 올려도 같다. 되돌리기는 rollback/253_mfds_permit_seen_down.sql(좁은 표의 날짜를 넓은 표로 옮긴 뒤 지운다).
+-- 230 을 나중에 다시 올리면 넓은 표만 고치는 옛 본문이 돌아온다 — 그때 전체 대조는 '서로 다른 품목코드 < 전체' 로 빨갛게 끝난다(조용히 넘어가지 않는다). 253 를 이어서 올린다.
 
+create table if not exists public.mfds_permit_seen (
+  item_seq  text primary key references public.mfds_permit_item (item_seq) on delete cascade,
+  last_seen date not null
+) with (fillfactor = 70);   -- 날짜만 고치는 줄이 같은 쪽에 남게(HOT). 날짜 색인은 두지 않는다(HOT 을 막는다. 4만 줄 세기는 훑어도 빠르다)
+alter table public.mfds_permit_seen enable row level security;
+revoke all on public.mfds_permit_seen from public, anon, authenticated;
+grant all on public.mfds_permit_seen to service_role;
+-- 있는 품목의 날짜를 옮긴다(처음 한 번. 다시 올리면 더 늦은 날만)
+insert into public.mfds_permit_seen as s (item_seq, last_seen)
+select item_seq, last_seen from public.mfds_permit_item
+on conflict (item_seq) do update set last_seen = excluded.last_seen where s.last_seen < excluded.last_seen;
+
+-- 쓰기: 230 본문에서 같은 품목의 길만 바꾼다(결과 모양은 같다)
 create or replace function public.mfds_permit_upsert(p_rows jsonb, p_record_new boolean default true,
                                                      p_today date default null)
 returns jsonb
@@ -16,6 +31,7 @@ as $$
 declare
   r        jsonb;
   old_row  jsonb;
+  old_sha  text;
   new_row  jsonb;
   k        text;
   changed  text[];
@@ -45,12 +61,17 @@ begin
   for r in select * from jsonb_array_elements(p_rows) loop
     begin
       old_row := null;
-      select to_jsonb(t) into old_row from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
-      if old_row is not null and old_row->>'content_sha' = r->>'content_sha' then
-        update public.mfds_permit_item set last_seen = greatest(last_seen, d), fetched_at = now()
-         where item_seq = r->>'item_seq';
+      old_sha := null;
+      select t.content_sha into old_sha from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
+      if old_sha is not null and old_sha = r->>'content_sha' then
+        -- 253: 바뀌지 않은 품목은 넓은 줄(색인 8개)을 다시 쓰지 않고 좁은 표의 날짜만 고친다
+        insert into public.mfds_permit_seen as s (item_seq, last_seen) values (r->>'item_seq', d)
+        on conflict (item_seq) do update set last_seen = excluded.last_seen where s.last_seen < excluded.last_seen;
         n_same := n_same + 1;
         continue;
+      end if;
+      if old_sha is not null then
+        select to_jsonb(t) into old_row from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
       end if;
       insert into public.mfds_permit_item as t (
         item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, entp_eng_name, cancel_name, cancel_date,
@@ -81,6 +102,8 @@ begin
         change_history_raw = excluded.change_history_raw, main_ingr_eng = excluded.main_ingr_eng,
         chart = excluded.chart, content_sha = excluded.content_sha,
         last_seen = greatest(t.last_seen, d), fetched_at = now();
+      insert into public.mfds_permit_seen as s (item_seq, last_seen) values (r->>'item_seq', d)
+      on conflict (item_seq) do update set last_seen = excluded.last_seen where s.last_seen < excluded.last_seen;
       select to_jsonb(t) into new_row from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
       firm_keys := firm_keys || (new_row->>'entp_key') || coalesce(old_row->>'entp_key', new_row->>'entp_key');
       if old_row is null then
@@ -130,15 +153,16 @@ $$;
 revoke all on function public.mfds_permit_upsert(jsonb, boolean, date) from public, anon, authenticated;
 grant execute on function public.mfds_permit_upsert(jsonb, boolean, date) to service_role;
 
+-- 쓰기(대조용): 이 날 이후 본 품목 수 — 좁은 표를 센다
 create or replace function public.mfds_permit_seen_since(p_since date)
 returns integer
 language sql
 stable
 set search_path = public
 as $$
-  select count(*)::integer from public.mfds_permit_item where last_seen >= p_since;
+  select count(*)::integer from public.mfds_permit_seen where last_seen >= p_since;
 $$;
 revoke all on function public.mfds_permit_seen_since(date) from public, anon, authenticated;
 grant execute on function public.mfds_permit_seen_since(date) to service_role;
 
-drop table if exists public.mfds_permit_seen;
+drop index if exists public.mfds_permit_item_last_seen_idx;

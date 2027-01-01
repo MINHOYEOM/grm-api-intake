@@ -1,0 +1,35 @@
+{
+  "_note": "경고서한에서 빠졌던 글 20건 가운데 조항 번호가 없어 자동 승격 규칙이 판정하지 못하는 6행. 모두 저장된 서한 원문과 대조했다.",
+  "decisions": [
+    {
+      "finding_id": "finding-9fb1e728fc609f5d2ef94765",
+      "decision": "accepted",
+      "reason": "ProRx WL. 배지충전 회신 평가. 배지충전 배치 생산 기록과 재교육·재적격성평가 일정이 없다."
+    },
+    {
+      "finding_id": "finding-4b910f2ff5023f361fa828e0",
+      "decision": "accepted",
+      "reason": "ProRx WL. 변경관리 회신 평가. 공사의 교차오염 위험평가가 없고 변경관리 절차에 QA 승인·거부 기준이 없다."
+    },
+    {
+      "finding_id": "finding-76aee3530b747585aa312ae3",
+      "decision": "accepted",
+      "reason": "72ed097b4de1 WL. 서면 절차 회신 평가. 육안검사 경보 한도의 근거가 없고 보관 시간 시험이 PV 프로토콜로 끝나지 않았다."
+    },
+    {
+      "finding_id": "finding-45cd5043fb17588050dd7b59",
+      "decision": "accepted",
+      "reason": "The New Hope Center WL. 공여자 선별 절차 회신 평가. CJD·이종이식 위험은 검사가 아니라 병력 문항으로 선별한다."
+    },
+    {
+      "finding_id": "finding-ae16ccb4e2db63cd8e626bbc",
+      "decision": "accepted",
+      "reason": "e617ae63f91b WL. 육안검사 회신 평가. 새 SOP 에 100% 검사·AQL·작업자 적격성평가·결함 분류가 없다."
+    },
+    {
+      "finding_id": "finding-b9361ea316c2e6b0d02f8cd5",
+      "decision": "accepted",
+      "reason": "e617ae63f91b WL. 소독제 회신 평가. 시설 표면에 대한 세척제·세척 방법의 적합성과 효력 평가가 필요하다."
+    }
+  ]
+}

@@ -283,21 +283,5 @@
     48
    ]
   ]
- },
- {
-  "op": "mask_names",
-  "finding_id": "finding-b62c33bb125009e34570f957",
-  "finding_text_md5": "6079f8b182625bbcd93776be5f7044f4",
-  "old_detail_md5": "e8852a1e0182467ed0b77666d25ae997",
-  "old_detail_ko_md5": "d2e2fef6241488f27ead53586052e634",
-  "new_detail_md5": "5f9408488704ed11f62ca8fb82f37223",
-  "new_detail_ko_md5": "d2e2fef6241488f27ead53586052e634",
-  "spans": [
-   [
-    440,
-    455
-   ]
-  ],
-  "spans_ko": []
  }
 ]

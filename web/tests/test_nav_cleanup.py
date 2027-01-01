@@ -189,6 +189,21 @@ class NavCleanupRenderedTest(unittest.TestCase):
         self.assertIn("/en/briefs/ /en/archive/ 301\n", red)
         self.assertFalse((self.out / "briefs" / "index.html").exists())
 
+    def test_no_trace_of_the_company_intro_without_members(self):
+        """[2027-01-01] 회원 기능이 꺼진 빌드: 옛 /company/ 를 가리키는 링크·규칙·목록이 없고 푸터 링크가 모두 실재한다."""
+        self.assertFalse((self.out / "company").exists())
+        self.assertFalse((self.out / "me").exists())
+        for name in ("_redirects", "llms.txt", "sitemap.xml", "sitemap-full.xml"):
+            self.assertNotRegex(self._read(name), r"(?m)(^|/en|solutions\.com)/company[/ ]", name)
+        for p in self._all_pages():
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r'href="[./]*(en/)?company/', str(p))
+        for rel in ("index.html", "en/index.html", "glossary/index.html", "en/glossary/index.html", "browse/index.html"):
+            html = self._read(rel)
+            for h in re.findall(r'href="([^"#?]+)', html[html.index('<footer class="site">'):]):
+                if not re.match(r"[a-z]+:|/assets/", h):
+                    f = (self.out / rel).parent / h
+                    self.assertTrue((f / "index.html" if h.endswith("/") else f).resolve().is_file(), f"{rel} → {h}")
+
     # ── 전역 검색 ─────────────────────────────────────────────────────────
     def test_header_search_form_and_search_page(self):
         for root in ("", "en/"):

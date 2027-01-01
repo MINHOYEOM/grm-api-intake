@@ -8,6 +8,9 @@ const cfg = JSON.parse(fs.readFileSync(path.join(assets, "site-promo.json"), "ut
 const code = fs.readFileSync(path.join(assets, "site-promo.js"), "utf8");
 const realNow = new Date(nowIso).getTime();
 const store = JSON.parse(storeJson || "{}");
+// PROMO_VIEW="0,1,0,1" — 카드가 화면 안에 있는지(1·0). 첫 값은 놓일 때, 뒤 값은 스크롤할 때마다의 상태.
+const views = (process.env.PROMO_VIEW || "0").split(",").map(Number), winL = {}, seen = [];
+let inView = views[0];
 function Node_(tag) {
   this.tag = tag; this.children = []; this.attrs = {}; this.className = ""; this.parentNode = null;
   this._text = ""; this.listeners = {}; this.classList = { remove() {}, add() {} }; this.offsetWidth = 1; this.style = {};
@@ -17,21 +20,30 @@ Node_.prototype.removeChild = function (c) { this.children = this.children.filte
 Node_.prototype.setAttribute = function (k, v) { this.attrs[k] = String(v); };
 Node_.prototype.addEventListener = function (t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); };
 Node_.prototype.querySelector = function () { return null; };
+Node_.prototype.getBoundingClientRect = function () { return inView ? { top: 300, bottom: 720, height: 420 } : { top: 2000, bottom: 2420, height: 420 }; };
 Object.defineProperty(Node_.prototype, "firstChild", { get() { return this.children[0] || null; } });
 Object.defineProperty(Node_.prototype, "textContent", { set(v) { this._text = String(v); this.children = []; }, get() { return this._text + this.children.map((c) => c.textContent).join(""); } });
-const body = new Node_("body"), head = new Node_("head");
+const body = new Node_("body"), head = new Node_("head"), main = new Node_("main");
+// PROMO_HOST="ct-body"|"fd-body" — 본문 단이 따로 있는 화면. 비면 <main> 만 있는 화면, "none" 은 <main> 도 없는 화면.
+const hostCls = process.env.PROMO_HOST || "";
+let col = null;
+if (hostCls && hostCls !== "none") { col = new Node_("div"); col.className = "wrap " + hostCls; main.appendChild(col); main.appendChild(new Node_("div")); }
+const pick = (sel) => {
+  if (hostCls === "none") return null;
+  for (const s of sel.split(",").map((x) => x.trim())) {
+    if (s === "main") return main;
+    if (col && s === "main ." + hostCls) return col;
+  }
+  return null;
+};
 const timers = [];
-// PROMO_BOX="보임,안보임,…"(1·0) — 화면에 구독 칸이 있는 페이지. 첫 값은 카드가 뜰 때, 뒤 값은 스크롤할 때마다의 상태.
-const boxSteps = (process.env.PROMO_BOX || "").split(",").filter(Boolean).map(Number), winL = {};
-let boxOn = boxSteps[0];
-const box = { getBoundingClientRect: () => (boxOn ? { top: 300, bottom: 420, height: 120 } : { top: -200, bottom: -80, height: 120 }) };
 const sandbox = {
   console, Date: Object.assign(function () { return new (Function.prototype.bind.apply(Date, [null].concat([].slice.call(arguments))))(); }, { now: () => realNow }),
   Promise, JSON, parseInt, String, Array, Math,
   document: {
     documentElement: { lang, scrollTop: 0 }, head, body,
     createElement: (t) => new Node_(t), createTextNode: (s) => { const n = new Node_("#text"); n._text = s; return n; },
-    addEventListener() {}, removeEventListener() {}, getElementById: () => null, querySelectorAll: () => (boxSteps.length ? [box] : []),
+    addEventListener() {}, removeEventListener() {}, getElementById: () => null, querySelector: pick, querySelectorAll: () => [],
   },
   location: { pathname: pathname || (lang === "en" ? "/en/clauses/" : "/clauses/") },
   window: null,
@@ -41,33 +53,30 @@ const sandbox = {
 sandbox.Date.prototype = Date.prototype;
 sandbox.window = {
   localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; } },
+  GRM_RUM_UI: (_kind, _node, id) => seen.push(id),
   addEventListener(t, f) { (winL[t] = winL[t] || []).push(f); },
-  removeEventListener(t, f) { winL[t] = (winL[t] || []).filter((g) => g !== f); }, pageYOffset: 0, innerHeight: 800, innerWidth: +(process.env.PROMO_WIDTH || 1280), matchMedia: () => ({ matches: false }),
+  removeEventListener(t, f) { winL[t] = (winL[t] || []).filter((g) => g !== f); }, pageYOffset: 0, innerHeight: 800, innerWidth: 1280, matchMedia: () => ({ matches: false }),
 };
 sandbox.window.document = sandbox.document;
 require("vm").runInNewContext(code, sandbox);
 setTimeout(() => {
-  const out = { scheduled: timers.length, delay: timers[0] ? timers[0].ms : null, rendered: false };
-  if (timers.length) {
-    timers[0].f();
-    const state = () => (body.children[0] ? (body.children[0].style.visibility === "hidden" ? "aside" : "shown") : "none");
-    if (boxSteps.length) {
-      out.steps = [state()];
-      boxSteps.slice(1).forEach((v) => { boxOn = v; (winL.scroll || []).slice().forEach((f) => f()); out.steps.push(state()); });
-    }
-    const pop = body.children[0];
-    if (pop) {
-      out.rendered = true; out.role = pop.attrs.role; out.label = pop.attrs["aria-label"];
-      const hrefs = [], texts = [];
-      (function walk(n) { if (n.tag === "a") hrefs.push(n.href); if (n._text) texts.push(n._text); n.children.forEach(walk); })(pop);
-      out.hrefs = hrefs; out.text = pop.textContent;
-      // 오늘 하루 보지 않기 / 다시 보지 않기 눌러 보기
-      const later = pop.children.filter((c) => c.className === "later")[0];
-      out.laterButtons = later.children.map((b) => b.textContent);
-      later.children[+(process.env.PROMO_CLICK || -1)] && later.children[+process.env.PROMO_CLICK].listeners.click[0]();
-      out.afterClickRemoved = body.children.length === 0;
-      out.store = store;
-    }
+  const slot = col || main.children[0] || null, pop = slot ? slot.children[slot.children.length - 1] || null : null;
+  // scheduled = 이 방문에 카드가 놓이는가(1·0). overlay = 본문 밖(body)에 떠 붙은 것의 수.
+  const out = { scheduled: pop ? 1 : 0, timers: timers.length, rendered: false, overlay: body.children.length };
+  views.slice(1).forEach((v) => { inView = v; (winL.scroll || []).slice().forEach((f) => f()); });
+  out.seen = seen.slice();
+  if (pop) {
+    out.rendered = true; out.tag = pop.tag; out.role = pop.attrs.role || null; out.label = pop.attrs["aria-label"];
+    out.hostClass = slot.className; out.style = pop.style;
+    const hrefs = [], texts = [];
+    (function walk(n) { if (n.tag === "a") hrefs.push(n.href); if (n._text) texts.push(n._text); n.children.forEach(walk); })(pop);
+    out.hrefs = hrefs; out.text = pop.textContent;
+    // 오늘 하루 보지 않기 / 다시 보지 않기 눌러 보기
+    const later = pop.children.filter((c) => c.className === "later")[0];
+    out.laterButtons = later.children.map((b) => b.textContent);
+    later.children[+(process.env.PROMO_CLICK || -1)] && later.children[+process.env.PROMO_CLICK].listeners.click[0]();
+    out.afterClickRemoved = slot.children.length === 0;
+    out.store = store;
   }
   console.log(JSON.stringify(out));
 }, 20);

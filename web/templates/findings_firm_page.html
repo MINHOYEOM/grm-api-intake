@@ -25,11 +25,13 @@
     §4 한글 안전: 인라인 letter-spacing/text-transform 금지 · 한글에 모노 금지. -#}
 <style>
   .ff-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ff-crumb + .kick{margin-top:18px}
+  .ff-crumb + .kick,.ff-crumb + .ff-h1{margin-top:18px}
+  .ff-ia + .kick,.ff-ia + .ff-h1{margin-top:34px}
   .ff-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .ff-crumb a:hover{color:var(--coral)}
   .ff-crumb i{font-style:normal;color:var(--line-2)}
   .ff-h1{font-family:var(--serif);font-size:clamp(25px,3.6vw,37px);line-height:1.26;color:var(--ink);margin:12px 0 0;word-break:keep-all}
+  .ff-h1-en{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--muted);margin-left:8px}
   .ff-lede{font-family:var(--sans);font-size:15.5px;line-height:1.8;color:var(--body);margin:14px 0 0;max-width:780px;word-break:keep-all}
   .ff-lede b{color:var(--ink);font-weight:600}
   .ff-meta{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
@@ -63,6 +65,7 @@
   .ff-grp-h{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin:0 0 2px}
   .ff-grp-h span{font-weight:400;color:var(--muted);margin-left:6px}
   .ff-doc-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+  .ff-doc-when{font-family:var(--sans);font-size:12.5px;color:var(--muted);white-space:nowrap}
   .ff-doc-dt{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .ff-doc-ag{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--body-s)}
   .ff-doc-n{font-family:var(--sans);font-size:12.5px;color:var(--coral-2)}
@@ -110,7 +113,7 @@
 <main>
   <div class="wrap">
     <nav class="ff-crumb" aria-label="{{ _('현재 위치') }}">
-      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/firm/">{{ _('업체') }}</a><i>&rsaquo;</i><span>{{ firm.name }}</span>
+      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/firm/">{{ _('업체') }}</a><i>&rsaquo;</i><span>{{ firm_name_ko ~ " " if firm_name_ko }}{{ firm.name }}</span>
     </nav>
     {#- [수입경보 1단계 2026-11-10] FDA 수입경보(66-40·66-41) 현재 등재 제조소 — 뷰가 매칭해 넘긴
         행이 있을 때만 선다(render.firm_import_alerts: 표기명·법인격까지 일치, 두 나라 이상 이름 제외).
@@ -125,18 +128,20 @@
         {% if a.site_lines %}<details class="ff-ia-sites"><summary>{{ _('제조소 {n}곳', n=a.n_sites) }}</summary><ul>{% for s in a.site_lines %}<li>{{ s.city }}{% if s.published %} · {{ s.published }}{% endif %}</li>{% endfor %}</ul></details>{% elif a.n_sites %}<p class="ff-ia-meta">{{ _('제조소 {n}곳', n=a.n_sites) }}</p>{% endif +%}
       </div>
       {%- endfor %}
-      <p class="ff-ia-note">{{ _('{date}에 확인한 FDA 수입경보 목록에 같은 업체명으로 올라 있는 제조소입니다. 등재 주소와 품목은 FDA 원문에서 확인하세요.', date=import_alerts_on) }}{% if 'findings/import-alerts/' in en_paths %} <a href="{{ rel_root }}findings/import-alerts/">{{ _('수입경보 전체 목록') }}</a>{% endif %}</p>
+      <p class="ff-ia-note">{{ _('{date} FDA 목록과 이름만 맞춰 본 결과입니다. 다른 회사일 수 있습니다.', date=import_alerts_on) }}{% if 'findings/import-alerts/' in en_paths %} <a href="{{ rel_root }}findings/import-alerts/">{{ _('수입경보 전체 목록') }}</a>{% endif %}</p>
     </section>
     {%- endif %}
+    {%- if lang != 'ko' %}
     <p class="kick">Firm Record</p>
-    <h1 class="ff-h1">{{ firm.name }}</h1>
+    {%- endif %}
+    <h1 class="ff-h1">{% if firm_name_ko %}{{ firm_name_ko }} <span class="ff-h1-en">{{ firm.name }}</span>{% else %}{{ firm.name }}{% endif %}</h1>
     {#- [2026-08-28] 종전 문구는 "아래 날짜는 실사한 날이 아니라 문서가 공개된 날"이었다.
         이 페이지의 타임라인은 행마다 '공개'/'실사 종료'를 적고 있어서 **자기 화면과
-        모순**이었고, 캐나다 실사는 그 '공개' 자리에 실사일이 들어간다. 한 문장으로
-        단정하는 대신 행이 스스로 말한다는 사실을 가리킨다. -#}
-    <p class="ff-lede">{{ _("규제기관이 공개한 문서 <b>{a}건</b>에서 확인된 지적 <b>{b}건</b>입니다. 문서 유형별로 묶었고, 아래 <b>행마다 날짜의 종류</b>를 함께 적었습니다.", a=firm.doc_count, b=firm.finding_count) }}</p>
+        모순**이었고, 캐나다 실사는 그 '공개' 자리에 실사일이 들어간다.
+        [2026-12-29] 머리글은 건수만 적고, 날짜의 종류는 아래 문서 줄마다 날짜 옆에 적는다. -#}
+    <p class="ff-lede">{{ _("공개 문서 <b>{a}건</b> · 지적 <b>{b}건</b>", a=firm.doc_count, b=firm.finding_count) }}</p>
     {#- [UI 3단 2026-11-12] 칩 걷어냄 — 기관·기간은 한 줄 평문(문서·지적 건수는 위 한 줄 요약에 있다). -#}
-    <p class="ff-sub">{% for a in firm.agencies %}{{ agency_labels.get(a, a) }}{% if not loop.last %} · {% endif %}{% endfor %} · <b>{{ firm.first_seen }}</b> ~ <b>{{ firm.last_seen }}</b>{% if measured_on %} · {{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}{% endif %}</p>
+    <p class="ff-sub">{% for a in firm.agencies %}{{ agency_labels.get(a, a) }}{% if not loop.last %} · {% endif %}{% endfor %} · <b>{{ firm.first_seen }}</b>{% if firm.last_seen != firm.first_seen %} ~ <b>{{ firm.last_seen }}</b>{% endif %}{% if measured_on %} · {{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}{% endif %}</p>
     {#- [영문 구독 2026-11-27] 영문 독자는 검색으로 이 면에 곧장 들어온다 — 첫 화면에 줄형 구독 칸(영문 트리만). -#}
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
     {#- [식약처 GMP 적합판정 2026-11-11] DB 가 업체와 연결한 판정서만(render.firm_gmp_cert_index).
@@ -202,7 +207,7 @@
               대표 지적 한 문장 — 원문 무변형(잘림 없이). 어느 언어의 본문인지는 뷰가 정한다. -#}
           {%- if d.excerpt %}<span class="ff-doc-ex">{{ d.excerpt }}</span>{% endif %}
           <span class="ff-doc-h">
-            <span class="ff-doc-dt">{{ d.published_date }}</span>
+            <span class="ff-doc-when"><span class="ff-doc-dt">{{ d.published_date }}</span> {{ _('실사') if d.agency == 'HC' else _('공개') }}</span>
             <span class="ff-doc-ag">{{ agency_labels.get(d.agency, d.agency) }}</span>
             {%- set _nf = (d.findings | length) or d.n_findings or 0 %}
             {%- if _nf %}<span class="ff-doc-n">{{ (d.get('stated_label') or {}).get(lang) or _("지적 {n}건", n=_nf) }}</span>{% endif %}

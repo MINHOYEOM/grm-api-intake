@@ -1,0 +1,69 @@
+{
+ "schema_version": "grm-mfds-admin-name-hide/v1",
+ "documents": [
+  {
+   "document_id": "admin-2026008776",
+   "raw_signal_id": "rawsig-cae0c99c7b60f9c3665fc935",
+   "finding_id": "finding-4d98e873f275db43dc7d417a",
+   "keep_id": "finding-b009872af28b11fd9416151f",
+   "finding_text_md5": "1a09a3ee8a505937c4a9670e7133eaa8",
+   "finding_text_ko_md5": "cfe600dbe42c3275154bf379e9b9cf53"
+  },
+  {
+   "document_id": "admin-2026008778",
+   "raw_signal_id": "rawsig-b5f4e1ca9bb18efcca9aca40",
+   "finding_id": "finding-91cb4ab88149ae0afc62cd2d",
+   "keep_id": "finding-3ff1d7633362482c1e36ceea",
+   "finding_text_md5": "dd34d3bf7c27e3d86dc2fb442da8f092",
+   "finding_text_ko_md5": "ebfd03a491edcc14edebd6584cffadf4"
+  },
+  {
+   "document_id": "admin-2026008915",
+   "raw_signal_id": "rawsig-8ed9845e9ea19879e58628cd",
+   "finding_id": "finding-012672c81c9643e3ff5490f5",
+   "keep_id": "finding-718c5c9095af8f315dbe7606",
+   "finding_text_md5": "a382be07989773175f9f6484c037a81d",
+   "finding_text_ko_md5": "4b16cbc8908be8a4cad8099b80cce056"
+  },
+  {
+   "document_id": "admin-2026008935",
+   "raw_signal_id": "rawsig-06706b0670e0c59978890406",
+   "finding_id": "finding-d98b861801e8b5c5b5c6fef2",
+   "keep_id": "finding-f713d624e5e454bb7eb4c408",
+   "finding_text_md5": "37bb98970d10ffc8a1f9c313b5ade1b3",
+   "finding_text_ko_md5": "3b572255a9029dfa1cd3093800c1fdbb"
+  },
+  {
+   "document_id": "admin-2026008955",
+   "raw_signal_id": "rawsig-58189378851fe02a82fd6313",
+   "finding_id": "finding-ee7b1380424390cead7a5c0d",
+   "keep_id": "finding-2900110df73529c6c0faf7de",
+   "finding_text_md5": "ec0a6e59d17869ea7eccff34b44493c2",
+   "finding_text_ko_md5": "458e53fbcbca1b9487fad3a72c9c3dee"
+  },
+  {
+   "document_id": "admin-2026008956",
+   "raw_signal_id": "rawsig-1b758c5eb379cfbc265a3470",
+   "finding_id": "finding-c4cea540238f70e1471b09e4",
+   "keep_id": "finding-71d8c4dff9a5d36d4584911e",
+   "finding_text_md5": "ec0a6e59d17869ea7eccff34b44493c2",
+   "finding_text_ko_md5": "458e53fbcbca1b9487fad3a72c9c3dee"
+  },
+  {
+   "document_id": "admin-2026009238",
+   "raw_signal_id": "rawsig-4e8b52fa5e07a85b75625cfb",
+   "finding_id": "finding-6d9c65146c88a406b72449d1",
+   "keep_id": "finding-7a538b1cc625e82487ffcc8c",
+   "finding_text_md5": "2dc23ece9caeb30266e7c491bb2a47a6",
+   "finding_text_ko_md5": "a7922cc3f37cc84c6b3cc61664bcf42e"
+  },
+  {
+   "document_id": "admin-2026009255",
+   "raw_signal_id": "rawsig-5b34833cdbb153421e9865c3",
+   "finding_id": "finding-c763afc78492942372cdbe84",
+   "keep_id": "finding-6844262f54a3bf49c6be10d8",
+   "finding_text_md5": "fc70c023813bf9bd189fef46e50c935f",
+   "finding_text_ko_md5": "f1277a02723bf8e1c980561bee0291df"
+  }
+ ]
+}

@@ -118,6 +118,58 @@ class PicksDriftTest(unittest.TestCase):
         self.assertIsNone(rows[0]["excerpt"])
         self.assertTrue(all(d["shown"] for d in ct.picks_drift(self._docs("Short new body."), picks)))
 
+    def test_restamp_only_where_the_quote_is_still_there(self):
+        import tempfile
+        q, qk = "No investigation was performed.", "조사를 하지 않았다"
+        old = {"text_orig": "Old. " + q, "text_ko": "앞 글. " + qk + "."}
+        def after(orig, ko, **extra):
+            pick = {"finding_id": "f1", "quote": q, "quote_ko": qk, "why": "w", **extra}
+            pick.update(fp=ct.pick_fingerprint(old, "en"), fp_ko=ct.pick_fingerprint(old, "ko"))
+            docs = [{"findings": [{"finding_id": "f1", "text_orig": orig, "text_ko": ko}]}] if orig else []
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "p.json"
+                path.write_text(json.dumps({"schema": "x", "clauses": {"c": {"picks": [pick]}}}), encoding="utf-8")
+                before = path.read_bytes()
+                n = ct.restamp_picks(docs, path)
+                self.assertEqual(path.read_bytes() == before, n == 0)
+                return n, [d["kept"] for d in ct.picks_drift(docs, ct.load_picks(path))]
+        self.assertEqual(after("New. " + q, "새 글. " + qk + "."), (1, []))
+        self.assertEqual(after(old["text_orig"], old["text_ko"]), (0, []))
+        # 짧은 글이라 화면에는 통째로 보여도, 구절이 사라졌으면 지문을 고치지 않고 목록에 남긴다
+        self.assertEqual(after("New. " + q, "새 글. 조사할 것."), (0, [False, False]))
+        self.assertEqual(after("New text.", "새 글. " + qk + "."), (0, [False, False]))
+        self.assertEqual(after("", ""), (0, [False]))                 # 숨겨진 지적
+        # 국문 구절이 따로 없는데 국문이 길다 — 화면에서 빠지므로 남긴다
+        self.assertEqual(after("New. " + q, "긴 글. " * 300, quote_ko=""), (0, [True, True]))
+
+    def test_next_quote_keeps_the_case_on_screen_across_a_body_change(self):
+        # 곧 바뀔 본문의 구절(quote_ko_next)을 미리 적어 둔 사례 — 바뀌기 전·뒤 모두 그 문장을 보이고, 지문을 고칠 때 옮긴다
+        import tempfile
+        q, now, nxt = "No investigation was performed.", "조사를 하지 않았다.", "조사가 이루어지지 않았다."
+        fill = "다른 내용이다. " * 120
+        mk = lambda ko: [{**self._docs(q)[0], "findings": [{"finding_id": "f1", "text_orig": q, "text_ko": fill + ko}]}]
+        old, new, other = mk(now), mk(nxt), mk("전혀 다른 문장.")
+        pick = {"finding_id": "f1", "quote": q, "why": "w", "quote_ko": now, "quote_ko_next": nxt}
+        f = old[0]["findings"][0]
+        pick.update(fp=ct.pick_fingerprint(f, "en"), fp_ko=ct.pick_fingerprint(f, "ko"))
+        cid, h = "eu_gmp/annex1/9-30", "clauses/eu-gmp/annex1/9-30/"
+        show = lambda docs, p: ct.topic_cases_by_href(docs, self._view(), lambda x: x["text_ko"], picks={cid: [p]})
+        self.assertEqual(show(old, pick)[h][0]["excerpt"]["hit"], now)
+        self.assertEqual(show(new, pick)[h][0]["excerpt"]["hit"], nxt)
+        self.assertEqual(show(other, pick), {})                      # 둘 다 없으면 여전히 빠지고
+        self.assertEqual([(d["shown"], d["kept"], d["quote"]) for d in ct.picks_drift(other, {cid: [pick]})],
+                         [(False, False, now)])                      # 목록에 남는다
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.json"
+            save = lambda: path.write_text(json.dumps({"schema": "x", "clauses": {cid: {"picks": [pick]}}}), encoding="utf-8")
+            save()
+            self.assertEqual([ct.restamp_picks(d, path) for d in (old, other)], [0, 0])
+            self.assertEqual(ct.load_picks(path)[cid], [pick])
+            self.assertEqual(ct.restamp_picks(new, path), 1)
+            got = ct.load_picks(path)[cid][0]
+            self.assertEqual((got["quote_ko"], "quote_ko_next" in got), (nxt, False))
+            self.assertEqual(ct.picks_drift(new, {cid: [got]}), [])
+
     def test_drift_is_bounded(self):
         docs = json.loads((DATA / "findings_docs.json").read_text(encoding="utf-8"))["documents"]
         lost = [d for d in ct.picks_drift(docs) if not d["shown"]]
@@ -134,7 +186,8 @@ class PicksNotResponseTest(unittest.TestCase):
     def test_no_response_evaluation_quotes(self):
         raw = json.loads(ct.PICKS_FILE.read_text(encoding="utf-8"))
         bad = [(cid, p["finding_id"]) for cid, v in raw["clauses"].items() for p in v.get("picks") or []
-               if self.RESP.search(p["quote"]) or self.RESP.search(p.get("quote_ko") or "")]
+               if self.RESP.search(p["quote"]) or self.RESP.search(p.get("quote_ko") or "")
+               or self.RESP.search(p.get("quote_ko_next") or "")]
         self.assertEqual(bad, [])
 
 

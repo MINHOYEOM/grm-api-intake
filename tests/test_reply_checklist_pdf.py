@@ -5,6 +5,8 @@ import copy
 import io
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -120,12 +122,23 @@ class ReplyChecklistTest(unittest.TestCase):
         self.assertLess(tick.index("el.hasAttribute('data-done')"), tick.index("if(hidden())"))
 
     def test_popup_waits_while_the_korean_card_is_up(self):
-        """하단 창과 국문 카드는 같은 질문지를 말한다 — 카드가 떠 있으면 창은 올라오지 않는다(쓰는 중이면 접지 않는다)."""
+        """하단 창과 국문 카드는 같은 질문지를 말한다 — 카드가 **화면에 보이는 동안만** 창이 기다린다(쓰는 중이면 접지 않는다).
+        카드는 본문 끝에 늘 있으므로(2026-12-28) '있다'로 판정하면 국문에서 창이 영영 안 뜬다."""
         base = (WEB / "templates" / "base.html").read_text(encoding="utf-8")
         tick = base[base.index("function tick(){"):]
         rule = "if(cardUp()&&!el.contains(document.activeElement)){el.classList.remove('on');return;}"
         self.assertLess(tick.index(rule), tick.index("el.classList.add('on')"))
-        self.assertIn("document.querySelector('.grm-promo.one')", base)
+        fn = re.search(r"function cardUp\(\)\{.*\}", base).group(0)
+        self.assertIn("document.querySelector('.grm-promo.one')", fn)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        js = ("var innerHeight=800,R=null,document={querySelector:function(){return R&&{getBoundingClientRect:function(){return R}}}};"
+              + fn + "console.log(JSON.stringify([null,[2000,2400],[500,900],[-500,-100],[0,0]].map(function(r){"
+              "R=r&&{top:r[0],bottom:r[1],height:r[1]-r[0]};return cardUp()})))")
+        out = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
+        #                      카드 없음 · 아래쪽  · 화면 안 · 지나감 · 숨김
+        self.assertEqual(out.stdout.strip(), "[false,false,true,false,false]", out.stderr)
 
 
 if __name__ == "__main__":

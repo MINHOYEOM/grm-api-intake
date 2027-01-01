@@ -35,13 +35,15 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
    라벨 `automation-warning`, 본문 = 출처별 건수·원문 길이 중앙값. 같은 제목의 열린 이슈가 있으면 본문만 갱신한다. 번역팀이 일괄 처리한다. `plan.json` 은 절대 고치지 않는다 — 적용 도구가 원문을 바이트로 대조해,
    한 글자라도 다르면 배치 전체를 거부한다. 번역 지침(반드시 지킨다):
    - 독자: 한국 제약사 GMP/QA 실무자. 문체는 간결한 보고체("~했다/~하지 않았다").
-   - 업계 고유 개념은 원어 유지 또는 병기: 무균공정(aseptic), 배지충전(media fill), 일탈(deviation), 허위표시(misbranded),
-     청정구역(critical area), 일방향 기류(unidirectional airflow), 제조기록(batch record).
+   - 용어는 `PLAYBOOK.md` 2절의 확정 용어를 쓰고 괄호 영어는 붙이지 않는다: 무균공정, 배지충전, 일탈, 허위표시, 중요 구역,
+     일방향 기류, 제조기록.
    - 법 조항 인용(21 U.S.C., 21 CFR, FD&C Act §, 약사법 등)은 원문 표기 그대로.
    - 회사명·URL·기관명·문서번호·날짜·수치는 원문 그대로.
    - **사실 왜곡 금지**: 없는 내용 추가 금지, 수치·날짜·조항 번호 변경 금지. 긴 원문도 요약하지 말고 완역한다.
    - `finding_text_ko` 는 원문과 같은 문자열이면 안 되고 한글을 1자 이상 담아야 한다(위반 시 배치 전체 거부).
    - 원문이 한국어(MFDS 등)인 표 형태 지적사항은 문장형 평문으로 다듬되 사실·수치·조항 번호는 그대로.
+     **원문이 '~할 것'이면 국문도 '~할 것'으로 둔다.** 식약처가 요구한 것이지 '하지 않았다'고 단정한 것이 아니다 — 위 문체보다 이 규칙이 먼저다.
+     예: '시험에서 얻은 모든 기록을 보존할 것' → '시험에서 얻은 모든 기록을 보존할 것(…)'. '기록을 보존하지 않았다'는 틀린 번역이다.
 6-1. **WL 절단 복원(restore)** — 6단계 `pick.json` 의 `picked_chars` 가 4만 자 미만이고 `remaining_rows` 가 0 일 때만 남은 용량을 restore 항목으로 채운다. 계획은 Actions 아티팩트인데 `/actions` 가 막혀 있어,
    `grm-wl-truncation-restore-plan.yml` 이 `claude/ops-status` 브랜치 `wl-restore/` 에 사본을 둔다:
    `git fetch origin claude/ops-status && mkdir -p /tmp/restore && git show FETCH_HEAD:wl-restore/wl_truncation_restore_plan.json > /tmp/restore/wl_truncation_restore_plan.json`.
@@ -60,6 +62,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
 8. `apply_report.json` 의 `ready` 가 `false` 면 아무것도 커밋하지 말고, 어떤 항목이 왜 실패했는지 요약해 `실패` 로 끝낸다(우회 금지).
    - 국문에 `…N tokens truncated…` 같은 실행기 출력 잘림 흔적이 있으면 `ready:false`(배치 전체 거부) — 그 항목을 파일에서 다시 번역한다. 화면 출력을 거쳐 복사하지 않는다.
    - `apply_report.json` 의 `held` 에 든 항목(영문 400자 이상인데 국문이 0.3배 미만)은 이번 적용에서 빠진다(`ready` 는 그대로). 결과에 건수·finding_id 를 적고, 번역이 정말 빠졌으면 다시 번역한다. 영문이 OCR 중복·깨진 글이라 짧은 게 맞으면 그 항목에 `"short_ko_ok": true` 를 더한다.
+     `reason` 이 `ko_demand_lost` 면 원문의 '~할 것'이 국문에서 단정으로 바뀐 것이다 — 그 항목을 '~할 것'으로 다시 옮긴다.
+   - `skipped_ko_same_as_source` 는 한국어 원문을 글자까지 그대로 국문에 둔 항목 수다(번호는 `ko_same_as_source_ids`). 그 항목만 빠지고 나머지는 적용된다 — 결과에 건수를 적는다. 영문 원문이 그대로 든 항목은 전처럼 `ready:false`.
 9. **outbox 정리(기아 방지):** `git fetch origin main && python3 findings_outbox_archive.py --ref FETCH_HEAD --keep $D-batch.json --apply`.
    파일마다 main 첫 부모 줄기의 머지 커밋에서 반영 체크(`Apply queued translation outbox → Supabase`) success 를 확인한 것만 `git mv` 로
    `translations/applied/` 에 옮긴다(판정은 코드가 한다 — 체크를 못 읽으면 남긴다). 출력의 `moved` 개수와 `keep:*` 이유를 결과에 한 줄로 남긴다.
@@ -83,6 +87,10 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
 483 상세(`detail_text`)가 소급 수리로 바뀌어 국문(`detail_text_ko`)이 낡은 행은 이 일일 작업이 번역하지 않는다.
 매일 `grm-findings-detail-stale-monitor.yml` 이 행 수만 세고, 줄지 않으면 이슈로 알린다. 원문 묶음은 아래 '483 새 상세' 의
 방법으로 로컬에서 만든다(국문이 있는 행 가운데 `detail_text` 가 지금 원문과 다른 것). 국문을 새 원문에 맞춰 같은 방법으로 낸다.
+원문과 저장 영문을 끝까지 대조해 **늘어난 것이 되풀이·양식 칸뿐**이면 국문을 고치지 않고 `translations/detail_stale_accepted.json` 에
+`{"finding_id","detail_text_md5","stored_detail_md5"}` 를 더한다(앞은 지금 원문, 뒤는 저장 영문의 md5). **사람이 읽은 행만 적는다.**
+둘 중 하나라도 바뀌면 다시 세고, 본문 문장이 빠져 있으면 표식이 있어도 센다. 표 줄처럼 낱말이 적은 누락은 자동으로 못 잡는다.
+영문을 고치는 묶음을 낼 때는 고친 뒤의 영문 md5 로 적는다.
 
 ## 483 새 상세(pending) — 이것도 이 작업의 절차 밖, 번역팀이 매주 목요일
 새로 들어온 483 은 표제만 이 일일 작업이 번역한다. 상세(`detail_text`·`detail_text_ko`)는 번역팀이 매주 목요일 따로 낸다 —
@@ -92,7 +100,7 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
 **원문 묶음은 저장소 밖 로컬 폴더에만 둔다.** 483 원문에는 가리지 않은 사람 이름이 있고 이 저장소는 공개다 — 아티팩트·이슈·PR·커밋에
 원문 묶음을 올리지 않는다.
 1. **읽기:** 운영 DB 에서 게시일을 나눠 한 번씩 읽어 파일로 저장한다(읽기 전용, `statement_timeout` 9초, 문서 50개 안팎).
-   `<부터>`·`<까지>` 만 바꾼다. `det` 가 비면 저장된 상세가 없는 행이니 뺀다. `translations/detail_hold.json` 에 md5 까지 같은 행도 뺀다.
+   `<부터>`·`<까지>` 만 바꾼다. 표제 앞에 양식 머리글이 붙은 관찰도 짝으로 잡는다. `det` 가 비면 저장된 상세가 없는 행이니 뺀다. `translations/detail_hold.json` 에 md5 까지 같은 행도 뺀다.
    ```sql
    set statement_timeout='9s';
    with e as (
@@ -105,7 +113,8 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
      select raw_signal_id, raw_json::jsonb j from raw_signals where raw_signal_id in (select raw_signal_id from e))
    select e.finding_id, e.document_id, e.published_date, md5(e.finding_text) finding_text_md5, e.finding_text, e.finding_text_ko,
           (select x->>'detail' from jsonb_array_elements(r.j->'fda_483_observations') x
-           where regexp_replace(btrim(x->>'deficiency'),'\s+',' ','g')=e.t limit 1) det
+           where right(regexp_replace(btrim(x->>'deficiency'),'\s+',' ','g'), length(e.t)+1) in (e.t, ' '||e.t)
+           order by length(x->>'deficiency') limit 1) det
    from e join r using (raw_signal_id) order by published_date desc, document_id, finding_id;
    ```
 2. **나누기:** 최신 게시일부터, 한 문서는 한 묶음에, 묶음마다 영문 3만 5천 자 안팎.

@@ -1,0 +1,114 @@
+name: GRM 해외 허가 제품 받기
+
+# 미국(openFDA 묶음 파일 ndc·drugsfda)과 EU 중앙허가(EMA JSON) → foreign_permit_item(migration 246).
+# ★기본 꺼짐: 예약 실행은 저장소 변수 ENABLE_FOREIGN_PERMIT_SYNC='true' 일 때만 돈다(246 적용 뒤 켠다).
+# ★손으로 돌리면 기본은 저장 없음(survey). 저장은 mode=sync, apply=true.
+# ★exit 2 = 다 받지 못함·10% 넘게 줄어듦 → 아무것도 바꾸지 않는다.
+# PR 에서는 빈 DB 로 246 을 시험한다. 운영 DB 열쇠를 쓰지 않는다.
+
+on:
+  schedule:
+    - cron: '23 6 * * 3'
+  pull_request:
+    paths:
+      - 'web/migrations/246_foreign_permit_store.sql'
+      - 'web/migrations/rollback/246_foreign_permit_store_down.sql'
+      - 'tests/sql/foreign_permit_*.sql'
+      - 'web/migrations/249_foreign_member_read.sql'
+      - 'web/migrations/rollback/249_foreign_member_read_down.sql'
+      - 'tests/sql/foreign_member_read.sql'
+      - 'web/migrations/250_foreign_source_checks.sql'
+      - 'web/migrations/rollback/250_foreign_source_checks_down.sql'
+      - '.github/workflows/grm-foreign-permit-sync.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'survey = 저장 없이 세고 빈 DB 로 크기 재기 / sync = 받아서 견주기'
+        type: choice
+        options: ['survey', 'sync']
+        default: 'survey'
+      apply:
+        description: 'true = 운영 DB 에 저장(sync 일 때만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb foreign_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_test -f tests/sql/foreign_permit_store.sql
+          sudo -u postgres createdb foreign_read_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_read_test -f tests/sql/foreign_member_read.sql
+
+  survey:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'survey'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Count without saving
+        run: python foreign_permit_sync.py --mode survey --out-dir out | tee out_report.json
+        shell: bash
+      - name: Measure size in an empty database
+        run: |
+          cp out/rows.jsonl /tmp/foreign_rows.jsonl && chmod a+r /tmp/foreign_rows.jsonl
+          sudo systemctl start postgresql
+          sudo -u postgres createdb foreign_size
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_size -f tests/sql/foreign_permit_store.sql
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_size -f tests/sql/foreign_permit_size.sql | tee out/size.txt
+          cp out_report.json out/report.json
+          cp /tmp/foreign_firms.json out/firm_permits.json
+          rm out/rows.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: foreign-permit-survey
+          path: out/
+          retention-days: 14
+
+  load:
+    if: >-
+      (github.event_name == 'schedule' && vars.ENABLE_FOREIGN_PERMIT_SYNC == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'sync')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Run
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        run: |
+          ARGS=(--mode sync)
+          if [ "$APPLY" = "true" ]; then ARGS+=(--apply); fi
+          python foreign_permit_sync.py "${ARGS[@]}"
+
+  failure-issue:
+    needs: load
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.load.result }}

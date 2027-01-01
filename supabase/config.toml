@@ -15,3 +15,7 @@ verify_jwt = false
 
 [functions.newsletter-subscribe]
 verify_jwt = false
+
+# 메일 하단 알림 끄기 — 로그인 없이 열쇠(HMAC)로만. 배포는 운영 승인 뒤 사람이 한다(배포 작업 목록에 없음)
+[functions.member-alert-off]
+verify_jwt = false

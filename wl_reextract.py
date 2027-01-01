@@ -47,7 +47,8 @@ SCHEMA_VERSION = "grm-wl-reextract/v1"
 CAUSES = ("numbered", "footer", "example", "single_item",
           "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket", "drug_section",
           "points_above", "product_obtained", "insanitary", "page_header", "quoted_list", "reply_guidance",
-          "unnumbered", "unlicensed", "condition_503", "refusal", "charge", "spans", "spans_only", "leads", "other_section")
+          "unnumbered", "unlicensed", "condition_503", "refusal", "charge", "spans", "spans_only", "leads", "other_section",
+          "reference_number", "next_title", "mid_title", "section_number")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -105,6 +106,10 @@ _LEGACY = {
     "spans_only": ("WL_SPANS_ONLY", frozenset()),
     "leads": ("WL_LEADS", {}),
     "other_section": ("_WL_OTHER_SECTION_RE", _NEVER_RE),  # [2026-12-27] Violations 로 끝나지 않는 절 제목
+    "reference_number": ("_WL_REFERENCE_NUMBER_PREV_RE", _NEVER_RE),   # [2026-12-29] 'No. 14.' 의 수를 항목 번호로 읽던 것
+    "next_title": ("_WL_NEXT_LIST_TITLE_RE", _NEVER_RE),   # [2026-12-29] 다시 1 부터 시작하는 목록의 제목이 앞 글에 붙던 것
+    "mid_title": ("_WL_MID_LIST_TITLE_RE", _NEVER_RE),   # [2026-12-29] 이어지는 번호 사이의 절 제목
+    "section_number": ("_WL_TRAILING_SECTION_NUMBER_RE", _NEVER_RE),   # [2026-12-29] 끝에 남은 "III."
     "quoted_list": ("_wl_numbers_all_quoted", lambda _text, _anchors: False),   # [2026-12-26] 인용문 속 번호
     "reply_guidance": ("_drop_wl_reply_guidance", lambda text: text),   # [2026-12-26] 서한 끝 회신 안내 떼기
     "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기

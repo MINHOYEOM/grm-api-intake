@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 import collect_intake as ci
@@ -191,6 +192,134 @@ class LookupContractTest(unittest.TestCase):
             timeout=20, retries=1, label="nedrug 품목구분",
         )
         self.assertEqual(raw[mic.KEY_GUBUN_LOOKUP], mic.LOOKUP_OK)
+
+
+class _Resp:
+    def __init__(self, body, status=200):
+        self.body, self.status_code = body, status
+
+    def json(self):
+        return self.body
+
+
+class StoredPermitFirstTest(unittest.TestCase):
+    """저장된 허가 자료를 먼저 보고, 믿을 수 없거나 없으면 API 로 묻는다."""
+
+    SEQ = "200504683"
+    DONE = [{"state": {"last_ok": {"ok": True, "finished_at": (
+        datetime.now(timezone.utc) - timedelta(days=34)).isoformat()}}}]
+    OLD = [{"state": {"last_ok": {"ok": True, "finished_at": (
+        datetime.now(timezone.utc) - timedelta(days=36)).isoformat()}}}]
+    ROW = [{"atc_code": "l01fd01 ", "main_ingr_raw": "[M000001]가", "ingr_raw": "[M000002]나"}]
+    API = {"body": {"items": [{"ATC_CODE": "L01FD01", "MAIN_ITEM_INGR": "[M000001]가",
+                               "INGR_NAME": "[M000002]나"}]}}
+    ANSWER = {mic.KEY_LOOKUP: "ok", mic.KEY_ATC: "L01FD01", mic.KEY_INGREDIENT: "[M000001]가"}
+
+    def _run(self, state, row, *, seqs=(SEQ,), env=True, api=None, ask=None):
+        def get(url, **kw):
+            answer = state if url.endswith("mfds_permit_sync_state") else row
+            if isinstance(answer, Exception):
+                raise answer
+            return answer if isinstance(answer, _Resp) else _Resp(answer)
+        creds = {"SUPABASE_URL": "https://db.test/", "SUPABASE_SERVICE_ROLE_KEY": "k",
+                 "MFDS_HTTP_PROXY": "http://proxy.test:1"} if env \
+            else {"SUPABASE_URL": "", "SUPABASE_SERVICE_ROLE_KEY": ""}
+        with (
+            mock.patch.dict(os.environ, creds),
+            mock.patch.object(mic, "_store_ready", None),
+            mock.patch.object(mic, "_store_fresh", False),
+            mock.patch.object(mic, "_lookups_used", 0),
+            mock.patch.object(mic, "log") as self.log,
+            mock.patch.object(mic.requests, "get", side_effect=get) as self.db,
+            mock.patch.object(mic, "http_get_json", return_value=api or self.API) as self.api,
+        ):
+            return [ask(s) if ask else mic.fetch_item_class(s, service_key="k") for s in seqs]
+
+    def test_stored_row_answers_without_api(self) -> None:
+        self.assertEqual(self._run(self.DONE, self.ROW), [self.ANSWER])
+        self.api.assert_not_called()
+        self.assertEqual(self.db.call_args.kwargs["params"]["item_seq"], f"eq.{self.SEQ}")
+        self.assertIsNone(self.db.call_args.kwargs["proxies"])   # 키를 프록시로 보내지 않는다
+
+    def test_both_ways_give_the_same_answer(self) -> None:
+        stored = self._run(self.DONE, self.ROW)
+        self.assertEqual(self._run(self.OLD, []), stored)
+        self.api.assert_called_once()
+
+    def test_additive_is_used_only_when_main_ingredient_is_empty(self) -> None:
+        row = [{"atc_code": None, "main_ingr_raw": None, "ingr_raw": "[M000002]나"}]
+        self.assertEqual(self._run(self.DONE, row),
+                         [{mic.KEY_LOOKUP: "ok", mic.KEY_INGREDIENT: "[M000002]나"}])
+
+    def test_missing_row_asks_api_and_is_not_called_not_found(self) -> None:
+        for state in (self.OLD, [{"state": {"last_ok": {"finished_at": "모름"}}}]):
+            with self.subTest(state=state):
+                self.assertEqual(self._run(state, []), [self.ANSWER])
+                self.api.assert_called_once()
+
+    def test_old_full_sync_still_answers_with_a_stored_row(self) -> None:
+        self.assertEqual(self._run(self.OLD, self.ROW), [self.ANSWER])
+        self.api.assert_not_called()
+
+    def _enrich(self, gubun, state=None, api=None):
+        page = f"<table><tr><td>품목구분{gubun}</td></tr></table>" if gubun else ""
+        with mock.patch.object(mic, "http_get_html", return_value=page) as self.web:
+            return self._run(state or self.DONE, [], api=api,
+                             ask=lambda seq: mic.enrich_raw_payload({}, seq, service_key="k"))[0]
+
+    def test_absent_from_recent_store_goes_straight_to_gubun(self) -> None:
+        for gubun in sorted(mic.GUBUN_OUTSIDE_PERMIT_API):
+            with self.subTest(gubun=gubun):
+                self.assertEqual(self._enrich(gubun), {
+                    mic.KEY_LOOKUP: mic.LOOKUP_NOT_STORED, mic.KEY_GUBUN: gubun, mic.KEY_GUBUN_LOOKUP: "ok"})
+                self.api.assert_not_called()
+                self.web.assert_called_once()
+
+    def test_new_drug_absent_from_recent_store_still_gets_its_evidence(self) -> None:
+        for gubun in ("의약품", "생물의약품", "마약류", ""):
+            with self.subTest(gubun=gubun):
+                self.assertEqual(self._enrich(gubun), self.ANSWER)
+                self.api.assert_called_once()
+                self.web.assert_called_once()
+
+    def test_absent_everywhere_keeps_not_found_and_asks_gubun_once(self) -> None:
+        got = self._enrich("마약류", api={"body": {"items": []}})
+        self.assertEqual(got, {mic.KEY_LOOKUP: "not_found", mic.KEY_GUBUN: "마약류", mic.KEY_GUBUN_LOOKUP: "ok"})
+        self.web.assert_called_once()
+
+    def test_old_full_sync_asks_api_before_gubun(self) -> None:
+        self.assertEqual(self._enrich("의약외품", state=self.OLD), self.ANSWER)
+        self.api.assert_called_once()
+        self.web.assert_not_called()
+
+    def test_outside_gubun_is_the_same_as_the_linker(self) -> None:
+        import link_mfds_signal_products as linker
+        self.assertEqual(mic.GUBUN_OUTSIDE_PERMIT_API, linker.OUTSIDE_PERMIT_API)
+
+    def test_unfinished_full_sync_is_not_trusted(self) -> None:
+        running = [{"state": {"next_page": 31, "started_on": "2026-12-29"}}]
+        failed = [{"state": {"last_run": {"ok": False, "finished_at": "2026-12-29T03:40:00+00:00"}}}]
+        for state in ([], running, failed):
+            with self.subTest(state=state):
+                self._run(state, self.ROW, seqs=(self.SEQ, "200402427"))
+                self.assertEqual(self.api.call_count, 2)
+                self.assertEqual(self.db.call_count, 1)      # 받기 상태만 한 번 본다
+
+    def test_unreadable_store_falls_back_and_is_not_retried(self) -> None:
+        for state, row in ((OSError("https://db.test/secret"), self.ROW),
+                           (_Resp({}, 503), self.ROW), (self.DONE, _Resp({}, 500)),
+                           (self.DONE, [{"other": 1}])):
+            with self.subTest(state=state, row=row):
+                got = self._run(state, row, seqs=(self.SEQ, self.SEQ))
+                self.assertEqual(got, [self.ANSWER] * 2)
+                self.assertEqual(self.api.call_count, 2)
+                warns = [c.args[1] for c in self.log.call_args_list if c.args[0] == "WARN"]
+                self.assertEqual(len(warns), 1)
+                self.assertNotIn("db.test", warns[0])
+
+    def test_no_credentials_uses_api_only(self) -> None:
+        self.assertEqual(self._run(self.DONE, self.ROW, env=False), [self.ANSWER])
+        self.db.assert_not_called()
 
 
 if __name__ == "__main__":

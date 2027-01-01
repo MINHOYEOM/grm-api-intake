@@ -164,6 +164,8 @@ EN_DENY = frozenset({
     "archive", "archival", "returns", "time limit", "sanitary", "pest", "adulterated", "potency",
     "quality audit", "internal audit", "duties and responsibilities", "positive pressure",
     "equipment log", "usage log", "logbook", "quality system", "selectivity",
+    # 2026-12-28 전수: 나라 이름, 병 증상(발작), '비슷한', '불순물의', 등급·단계 번호.
+    "korea", "seizure", "comparable", "of impurities", "class i", "stage 1", "stage 2",
 })
 KO_ALIAS_DENY = frozenset({"로그북", "사용기록"})
 

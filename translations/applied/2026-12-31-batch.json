@@ -1,0 +1,602 @@
+[
+  {
+    "finding_id": "finding-f9afe463fd7ca519a6c58ae6",
+    "finding_text": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity (21 CFR 211.160(b)). Your firm is a contract testing laboratory for various over-the-counter drug products used (b)(4) , where product quality and reliability directly affect patient safety. You failed to conduct appropriate testing to ensure that the results your firm provided to customers were accurate and scientifically sound. Specifically, your firm failed to establish adequate procedures and processes for media you use to test drug products, including for in-house media preparation, storage, qualification, visual inspection, and growth promotion. For example, your firm used (b)(4) different microwave ovens, all having differing wattage, to prepare media. You use these ovens interchangeably without validated operating parameters, qualification documentation, or validated volume-based time adjustments. Additionally, your 2015 microwave validation study has not been modified or extended (via a bridging study) to include all media types for which you currently use this microwave process, nor did it specify the equipment models currently in use by your firm. In your response, you acknowledged the observation and committed to replacing in-house prepared media with commercially prepared media. You committed to removing and destroying existing inventory, quarantining media already in use, and implementing interim growth promotion testing. You stated that your impact assessment did not identify any adverse impact to product performance or safety and that a third-party assessment concluded your practices were consistent with current United States Pharmacopeia <61> and <62>. Your response is inadequate because you did not provide a comprehensive retrospective assessment of the impact your deficient media practices had on microbiological test results obtained using deficient media practices. You failed to evaluate the validity of microbial results obtained from the use of defective plates and whether any product dispositions should be re-evaluated. You also did not provide qualification documentation for the new commercially prepared media with each of your test methods, nor did you provide established procedures for receipt, storage, and growth promotion testing. Further, you did not provide supporting documentation or scientific justification for your conclusion that no adverse impact occurred. In response to this letter, provide: A comprehensive, independent assessment of your laboratory practices, procedures, methods, equipment, documentation, supervisory oversight, and analyst competencies. Based on this review, provide a detailed plan to remediate and evaluate the effectiveness of your laboratory system. A retrospective risk assessment of gaps found in your growth media qualification and suitability testing practices over the past three years. Describe how these gaps will be remediated to ensure reliable microbial enumeration and appropriate identification of objectionable microorganisms. Documentation for the new commercially prepared media qualification. Provide a summary report of your qualification records, receipt testing procedures, and growth promotion protocols for all commercially prepared media that will replace the in-house media.",
+    "finding_text_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 동일성, 함량, 품질, 순도에 관한 적절한 기준에 적합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다(21 CFR 211.160(b)). 귀사는 (b)(4) 사용되는 다양한 일반의약품의 위탁시험기관이며, 이때 제품의 품질과 신뢰성은 환자 안전에 직접 영향을 미친다. 귀사는 고객에게 제공한 결과가 정확하고 과학적으로 타당함을 보장하기 위한 적절한 시험을 실시하지 않았다. 구체적으로, 귀사는 의약품 시험에 사용하는 배지에 대해 자체 배지 조제, 보관, 적격성평가, 육안검사, 성장촉진시험을 포함한 적절한 절차와 프로세스를 수립하지 않았다. 예를 들어 귀사는 배지를 조제하기 위해 와트 수가 모두 다른 (b)(4) 전자레인지를 사용했다. 귀사는 이 전자레인지들을 밸리데이션된 작동 조건, 적격성평가 문서, 또는 밸리데이션된 용량별 시간 조정 없이 서로 바꿔 가며 사용했다. 또한 2015년 전자레인지 밸리데이션 연구는 귀사가 현재 이 전자레인지 공정을 적용하는 모든 배지 유형을 포함하도록 (브리징 연구를 통해) 수정되거나 확장되지 않았고, 귀사가 현재 사용하는 기기 모델도 명시하지 않았다. 귀사는 회신에서 해당 지적을 인정하고 자체 조제 배지를 상업적으로 조제된 배지로 교체하겠다고 약속했다. 또한 기존 재고를 제거·폐기하고, 이미 사용 중인 배지를 격리하며, 잠정 성장촉진시험을 실시하겠다고 약속했다. 귀사는 영향평가에서 제품 성능이나 안전성에 대한 부정적 영향이 확인되지 않았고, 제3자 평가에서 귀사의 방식이 현행 미국약전(USP) <61> 및 <62>에 부합한다고 결론 내렸다고 밝혔다. 귀사의 회신은 부적절하다. 부적절한 배지 사용 관행이 해당 배지로 얻은 미생물 시험 결과에 미친 영향에 대한 포괄적인 소급 평가를 제출하지 않았기 때문이다. 귀사는 결함이 있는 평판에서 얻은 미생물 시험 결과의 유효성과, 제품 처분을 다시 평가해야 하는지 여부를 평가하지 않았다. 또한 새로 도입하는 상업적 조제 배지에 대해 귀사의 각 시험방법별 적격성평가 문서를 제출하지 않았고, 입고, 보관 및 성장촉진시험에 대해 수립된 절차도 제출하지 않았다. 나아가 귀사는 악영향이 없었다는 결론을 뒷받침하는 문서나 과학적 근거를 제출하지 않았다. 이 서한에 대한 회신에서 다음을 제출하라: 귀사의 시험실 관행, 절차, 방법, 기기, 문서, 관리감독 및 분석자 역량에 대한 포괄적이고 독립적인 평가. 이 검토에 근거하여 시험실 시스템을 개선하고 그 효과를 평가하기 위한 상세 계획. 지난 3년간 성장배지 적격성평가 및 적합성시험 관행에서 발견된 미비점에 대한 소급 위험평가. 신뢰할 수 있는 미생물 계수와 유해 미생물의 적절한 동정을 보장하기 위해 이러한 미비점을 어떻게 개선할 것인지에 대한 설명. 새로 도입하는 상업적 조제 배지의 적격성평가 문서. 자체 조제 배지를 대체할 모든 상업적 조제 배지에 대한 적격성평가 기록, 입고시험 절차 및 성장촉진시험 계획서의 요약 보고서.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3f1957370da0434846926d41",
+    "finding_text": "시설 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제2.2호 시험 기계·설비의 시간표시장치를 표준시간으로 관리할 것",
+    "finding_text_ko": "시설 관리 기타 — 「의약품 등의 안전에 관한 규칙」 [별표 1] 제2.2호: 시험 기계·설비의 시간표시장치를 표준시간으로 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a99eccdcfc36b6e80eb14ec6",
+    "finding_text": "1.키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+    "finding_text_ko": "1. 키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 중 일부(제조번호 및 사용기한)를 기재하지 않음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c258dcd54c9d02107c5852ae",
+    "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제6.4호 세척 밸리데이션을 적절하게 실시할 것",
+    "finding_text_ko": "밸리데이션 기타 — 「의약품 등의 안전에 관한 규칙」 [별표 1] 제6.4호: 세척 밸리데이션을 적절하게 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-53c3c47bb86c40b6b566e8aa",
+    "finding_text": "24.키와고체치약: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+    "finding_text_ko": "24. 키와고체치약: 외부 포장 기재사항 중 일부(제조번호 및 사용기한)를 기재하지 않음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1f7b8e750c5a98a917a0bd9c",
+    "finding_text": "시설장비 기타 [별표 1] 제2.1호 - 제조에 사용하는 중요 기계‧설비의 정기적 점검절차를 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.1호: 제조에 사용하는 중요 기계·설비의 정기적 점검 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-407a0629531b9808c5df2ab1",
+    "finding_text": "The United States Food and Drug Administration (FDA) reviewed your company’s YouTube channel at www.youtube.com/@CellebrationClinic (last visited December 2026), as well as other information available to the FDA. Your company markets an umbilical cord blood derived product(s), which you also describe as “stem cells”, “stem cells umbilical cord”, and “cord blood [stem cells]”, for allogeneic use (collectively, “your product(s)”). This letter is to advise you that your misbranding of your product(s) while held for sale after shipment in interstate commerce violates section 301(k) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. § 331(k). 1 Based on information and records reviewed by FDA, including your YouTube channel, www.youtube.com/@CellebrationClinic, (last visited December 2026), your product(s) is intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease or conditions in humans and/or is intended to affect the structure or function of the body. For example, your YouTube channel, www.youtube.com/@CellebrationClinic/videos, contains various patient testimonials that, in conjunction with your own statements in such testimonials, establish that your product(s) is intended for the following indications: Treatment of chronic pain, as stated by patient “Adrienne” in the video titled “Stem Cell Testimonial - Adrienne”: “Today just finishing my first dose of stem cell therapy through Cellebration…Antonio came to my home to do the IV…I was beginning to lose hope that I was going to have to always live in chronic pain…I had this very searing electric pain in my left thigh…It’s been about six weeks for me…the pain was gone…I still have rheumatoid arthritis…and I have osteoarthritis and I’m hoping it will help in those other areas too.” [Stem Cell Testimonial - Adrienne - YouTube] Treatment of shoulder pain, as stated by patient “Humberto” in the video titled “Stem Cell Testimonial - Humberto”: “He’s [his son] doing exercise he doesn’t feel the pain…he’s in love with the treatment. That’s why I’m here…” Your own statements in this video include: “We treated your son, his shoulder…his shoulder has improved…we’re getting people in their 50’s who are now referring their parents…if it works it works…” [Stem Cell Testimonial - Humberto] Treatment of orthopedic conditions, as stated by you in the video titled “George’s Tennis Comeback Post Stem Cell Therapy”. Your statements include: “Double knee transplant…I did stem cells, injected my knees…couldn’t walk…this is…day one stem cell injections…I can move around. I couldn’t do this before stem cells…” [George's Tennis Comeback Post Stem Cell Therapy] Treatment of pain, as stated by patient “Jason” in the video titled “Stem Cell Testimonial - Jason”: “My third intravenal with Cellebration…I have some sports injuries that I come to treat but after each injection I’ve had I felt most of the pain go away…it has kept me doing what I want to do without pain…if you have pain…try out Cellebration try out stem cells it works.” [Stem Cells Testimonial - Jason] Treatment of arm and shoulder pain as stated by patient “Valerie” in the video titled “Stem Cell Testimonial - Valerie”: “The worst pain was in my left upper arm and shoulder…It was really extremely painful everyday…I had constant pain…the pain has basically left…” Therefore, your product(s) is a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product(s) as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i). Your product(s) is also a human cell, tissue, or cellular or tissue-based product (HCT/P) as defined in 21 CFR 1271.3(d) and is subject to regulation under 21 CFR part 1271, issued under the authority of section 361 of the PHS Act, 42 U.S.C. § 264. HCT/Ps that do not meet all the criteria in 21 CFR 1271.10(a) are not regulated solely under section 361 of the PHS Act and the regulations in 21 CFR part 1271. Unless an exception in 21 CFR 1271.15 applies, such products are regulated as drugs, devices, and/or biological products under the FD&C Act and/or the PHS Act and are subject to additional regulation, including applicable premarket review. Based on a review of relevant materials, Cellebration LLC does not qualify for any exception in 21 CFR 1271.15, and your products fail to meet all criteria in 21 CFR 1271.10(a). For example, your product(s) fails to meet the criterion that the HCT/Ps be “intended for homologous use only,” which means that the “labeling, advertising, or other indications of the manufacturer’s objective intent” demonstrate that the HCT/P is intended to perform “the same basic function or functions in the recipient as in the donor” (21 CFR 1271.3(c) and 1271.10(a)(2)). Your product(s) is not intended solely to perform the same basic function or functions of the HCT/P in the recipient as in the donor (e.g., forming and replenishing the lymphohematopoietic system for umbilical cord blood). Rather, your product(s) is intended for use in the treatment of chronic pain, for example, which is not a basic function of umbilical cord blood in the donor. Moreover, your umbilical cord blood derived stem cell product(s) fails to meet the criterion in 21 CFR 1271.10(a)(4) because it is manufactured from allogeneic umbilical cord blood, is dependent on the metabolic activity of living cells for its primary function, and is not for autologous use, allogeneic use in a first-degree or second-degree blood relative, or reproductive use. Therefore, this HCT/P is not regulated solely under section 361 of the PHS Act, 42 U.S.C. § 264, and the regulations in 21 CFR part 1271. 2 See 21 CFR 1271.20. In addition to being regulated under section 361 of the PHS Act and 21 CFR part 1271, your product(s) is regulated as a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product(s) as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i), as stated above. To lawfully market a drug that is also a biological product, a valid biologics license must be in effect. 42 U.S.C. § 262(a). Such licenses are issued only after a demonstration that the product is safe, pure, and potent. While in the development stage, such products may be distributed for clinical use in humans only if the sponsor has an investigational new drug application (IND) in effect as specified by FDA regulations. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. Neither of your product(s) is the subject of an approved biologics license application (BLA) nor is there an IND in effect for the intended uses described above. Your product(s) is misbranded drugs under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). A drug is misbranded under section 502(f)(1) if the drug fails to bear adequate directions for its intended use(s). “Adequate directions for use” means directions under which a layperson can use a drug safely and for the purposes for which it is intended. 21 CFR 201.5. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act, 21 U.S.C. § 353(b)(1)(A), can only be used safely at the direction, and under the supervision, of a licensed practitioner. Your product(s) is intended for use in the treatment of one or more diseases that are not amenable to self-diagnosis or treatment without the supervision of a licensed practitioner. Therefore, it is impossible to write adequate directions for a layperson to use your product(s) safely for its intended purposes. Accordingly, your product(s) fails to bear adequate directions for its intended uses and, therefore, is misbranded under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). Misbranding your product(s) while it is held for sale after shipment of the drug or one or more of its components in interstate commerce is prohibited under section 301(k) of the FD&C Act, 21 U.S.C. § 331(k).",
+    "finding_text_ko": "미국 식품의약국(FDA)은 귀사의 유튜브 채널(www.youtube.com/@CellebrationClinic, 최종 방문 2026년 12월)과 FDA가 입수할 수 있는 그 밖의 정보를 검토했다. 귀사는 \"줄기세포\", \"탯줄 줄기세포\", \"제대혈 [줄기세포]\"로도 설명하는 제대혈 유래 제품(이하 \"귀사 제품\")을 동종 용도로 판매한다. 이 서한은 귀사가 주간 상거래로 운송된 후 판매를 위해 보유하는 동안 귀사 제품을 허위표시한 것이 연방 식품·의약품·화장품법(FD&C Act) 제301조(k)항, 21 U.S.C. § 331(k)를 위반함을 알리기 위한 것이다. 1 귀사의 유튜브 채널 www.youtube.com/@CellebrationClinic(최종 방문 2026년 12월)을 포함해 FDA가 검토한 정보와 기록에 따르면, 귀사 제품은 인체 질병 또는 상태의 진단, 치유, 완화, 치료 또는 예방을 목적으로 하거나 신체의 구조 또는 기능에 영향을 주려는 목적으로 사용된다. 예를 들어 귀사의 유튜브 채널 www.youtube.com/@CellebrationClinic/videos 에는 다양한 환자 후기 영상이 있으며, 이 영상 속 귀사 자신의 발언과 함께 보면 귀사 제품은 다음 적응증을 목적으로 한다는 점이 확인된다. 만성 통증 치료: \"Stem Cell Testimonial - Adrienne\" 영상에서 환자 \"Adrienne\"가 말한 내용: \"오늘 Cellebration에서 줄기세포 치료 첫 투여를 막 마쳤다…담당자가 우리 집에 와서 정맥주사를 놓았다…나는 평생 만성 통증을 안고 살아야 할 것 같아 희망을 잃어 가고 있었다…왼쪽 허벅지에 찌르는 듯한 전기 통증이 있었다…6주쯤 지났다…통증이 사라졌다…여전히 류마티스 관절염이 있고…골관절염도 있는데 다른 부위에도 도움이 되기를 바란다.\" [Stem Cell Testimonial - Adrienne - YouTube] 어깨 통증 치료: \"Stem Cell Testimonial - Humberto\" 영상에서 환자 \"Humberto\"가 말한 내용: \"그[아들]는 운동을 해도 통증을 느끼지 않는다…치료를 매우 좋아한다. 그래서 내가 여기 있는 것이다…\" 이 영상에서 귀사 자신의 발언은 다음과 같다: \"아드님의 어깨를 치료했다…어깨가 좋아졌다…50대 분들이 이제 부모님을 소개해 주고 있다…효과가 있으면 있는 것이다…\" [Stem Cell Testimonial - Humberto] 정형외과적 상태 치료: \"George's Tennis Comeback Post Stem Cell Therapy\" 영상에서 귀사가 말한 내용. 귀사의 발언은 다음과 같다: \"양쪽 무릎 이식…줄기세포를 무릎에 주사했다…걸을 수 없었다…이것은…줄기세포 주사 첫날이다…움직일 수 있다. 줄기세포 전에는 이렇게 할 수 없었다…\" [George's Tennis Comeback Post Stem Cell Therapy] 통증 치료: \"Stem Cell Testimonial - Jason\" 영상에서 환자 \"Jason\"이 말한 내용: \"Cellebration에서 세 번째 정맥주사를 맞았다…치료하러 오는 운동 부상이 몇 가지 있는데 주사를 맞을 때마다 통증 대부분이 사라지는 것을 느꼈다…통증 없이 하고 싶은 일을 계속할 수 있게 해 주었다…통증이 있다면…Cellebration을, 줄기세포를 써 보라. 효과가 있다.\" [Stem Cells Testimonial - Jason] 팔과 어깨 통증 치료: \"Stem Cell Testimonial - Valerie\" 영상에서 환자 \"Valerie\"가 말한 내용: \"가장 심한 통증은 왼쪽 위팔과 어깨였다…매일 정말 극심하게 아팠다…계속 통증이 있었다…통증이 거의 사라졌다…\" 따라서 귀사 제품은 FD&C Act 제201조(g)(1), 21 U.S.C. § 321(g)(1)에서 정의하는 의약품이며, PHS Act 제351조(i), 42 U.S.C. § 262(i)에서 정의하는 생물학적제제이다. 귀사 제품은 또한 21 CFR 1271.3(d)에서 정의하는 인체 세포, 조직 또는 세포·조직 기반 제품(HCT/P)이며, PHS Act 제361조, 42 U.S.C. § 264에 따라 제정된 21 CFR part 1271의 규제를 받는다. 21 CFR 1271.10(a)의 모든 기준을 충족하지 못하는 HCT/P는 PHS Act 제361조와 21 CFR part 1271만으로 규제되지 않는다. 21 CFR 1271.15의 예외가 적용되지 않는 한, 이러한 제품은 FD&C Act 및/또는 PHS Act에 따라 의약품, 의료기기 및/또는 생물학적제제로 규제되며, 해당되는 시판 전 심사를 포함한 추가 규제를 받는다. 관련 자료를 검토한 결과, Cellebration LLC는 21 CFR 1271.15의 어떤 예외에도 해당하지 않으며 귀사 제품은 21 CFR 1271.10(a)의 모든 기준을 충족하지 못한다. 예를 들어 귀사 제품은 HCT/P가 \"상동 사용만을 위해 의도\"되어야 한다는 기준을 충족하지 못한다. 이는 \"표시, 광고 또는 제조업체의 객관적 의도를 보여 주는 그 밖의 징표\"가 해당 HCT/P가 \"공여자에서와 동일한 기본 기능을 수혜자에서도 수행\"하도록 의도되었음을 보여 주어야 한다는 뜻이다(21 CFR 1271.3(c) 및 1271.10(a)(2)). 귀사 제품은 HCT/P가 공여자에서 수행하는 것과 동일한 기본 기능만을 수혜자에서 수행하도록 의도되지 않았다(예: 제대혈의 경우 림프조혈계의 형성과 보충). 오히려 귀사 제품은 예컨대 만성 통증 치료에 사용하도록 의도되었으며, 이는 공여자에서 제대혈의 기본 기능이 아니다. 또한 귀사의 제대혈 유래 줄기세포 제품은 동종 제대혈로 제조되고, 주된 기능이 살아 있는 세포의 대사 활동에 의존하며, 자가 용도, 1촌 또는 2촌 혈족에 대한 동종 용도 또는 생식 용도가 아니므로 21 CFR 1271.10(a)(4)의 기준도 충족하지 못한다. 따라서 이 HCT/P는 PHS Act 제361조, 42 U.S.C. § 264 및 21 CFR part 1271만으로 규제되지 않는다. 2 21 CFR 1271.20 참조. PHS Act 제361조 및 21 CFR part 1271에 따른 규제에 더하여, 귀사 제품은 위에서 설명한 대로 FD&C Act 제201조(g)(1), 21 U.S.C. § 321(g)(1)에서 정의하는 의약품이자 PHS Act 제351조(i), 42 U.S.C. § 262(i)에서 정의하는 생물학적제제로 규제된다. 생물학적제제이기도 한 의약품을 합법적으로 판매하려면 유효한 생물학적제제 허가가 있어야 한다. 42 U.S.C. § 262(a). 이러한 허가는 제품이 안전하고 순수하며 역가가 있음을 입증한 후에만 발급된다. 개발 단계에서는 FDA 규정에 정한 대로 의뢰자의 임상시험용 신약 신청(IND)이 유효한 경우에 한해 이러한 제품을 사람에게 임상 목적으로 유통할 수 있다. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. 귀사 제품 어느 것도 승인된 생물학적제제 허가신청(BLA)의 대상이 아니며, 위에서 설명한 용도에 대해 유효한 IND도 없다. 귀사 제품은 FD&C Act 제502조(f)(1), 21 U.S.C. § 352(f)(1)에 따른 허위표시 의약품이다. 의약품이 의도한 용도에 대한 적절한 사용지침을 기재하지 않으면 제502조(f)(1)에 따라 허위표시된 것이다. \"적절한 사용지침\"이란 일반인이 의약품을 안전하게, 그리고 의도한 목적에 맞게 사용할 수 있는 지침을 뜻한다. 21 CFR 201.5. FD&C Act 제503조(b)(1)(A), 21 U.S.C. § 353(b)(1)(A)에서 정의하는 전문의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 사용할 수 있다. 귀사 제품은 면허를 가진 의료인의 감독 없이는 스스로 진단하거나 치료할 수 없는 하나 이상의 질병의 치료에 사용하도록 의도되었다. 따라서 일반인이 귀사 제품을 의도한 목적으로 안전하게 사용하도록 하는 적절한 사용지침을 작성하는 것은 불가능하다. 따라서 귀사 제품은 의도한 용도에 대한 적절한 사용지침을 기재하지 않았으므로 FD&C Act 제502조(f)(1), 21 U.S.C. § 352(f)(1)에 따라 허위표시된 것이다. 의약품 또는 그 원료가 주간 상거래로 운송된 후 판매를 위해 보유하는 동안 귀사 제품을 허위표시하는 것은 FD&C Act 제301조(k)항, 21 U.S.C. § 331(k)에 의해 금지된다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-f18e12ceec5fd32aaffa5f01",
+    "finding_text": "제조 기타 [별표 1] 제6.2호 및 제8.1호 [별표 3의3] 제5호 - 공정 밸리데이션 시 미리 설정된 기준에 대해 검증할 것 - 제조지시 및 기록서에 작업시간, 충전완료에 대한 점검결과 등을 포함할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 제6.2호 및 제8.1호, [별표 3의3] 제5호: 공정 밸리데이션 시 미리 설정된 기준에 대해 검증할 것. 제조지시 및 기록서에 작업시간, 충전 완료에 대한 점검 결과 등을 포함할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-36f7cfd7309c28ddbc3f7500",
+    "finding_text": "Your firm failed to routinely calibrate, inspect, or check according to a written program designed to assure proper performance of automatic, mechanical, electronic equipment, or other types of equipment, including computers, used in the manufacture, processing, packing, and holding of a drug product (21 CFR 211.68(a)). Your firm failed to ensure that computer-related systems used for testing drug products perform and function adequately for their intended use. Specifically, your firm lacked appropriate qualification of the laboratory information management system (LIMS) to ensure accurate, complete, and reliable data for finished drug testing. For example, deviation report number 19948 regarding sterile (b)(4) , lot (b)(4) , the “Container Planned” field in the LIMS stability module displayed an incorrect sample count to be pulled for testing ( (b)(4) instead of the required (b)(4) ) due to a confirmed software defect. We also note that your firm failed to appropriately investigate multiple LIMS discrepancies and other failures arising from the poorly qualified system which may have affected finished drug product test results per 21 CFR 211.192. In your response, you acknowledged that existing controls did not ensure that input and output from computerized systems were checked for accuracy. You committed to reviewing LIMS design and change controls and assessing procedures to ensure data requirements are clearly defined in accordance with attributable, legible, contemporaneous, original, accurate (ALCOA+) principles. You also stated that you reviewed the five deviation records individually cited on Form FDA 483 and identified 106 additional LIMS-related deviations. Your response is inadequate because, while you reviewed the five deviation records cited on the Form FDA 483, you did not extend your assessment to determine whether other stability studies, analytical tests, product lots, or certificates of analysis were similarly affected by the identified LIMS deficiencies. Furthermore, you failed to provide an impact assessment for the additional LIMS-related deviations you have identified after the inspection. Your firm relies on LIMS to ensure accurate, complete, and reliable data for the finished drugs you test for your customers. You must demonstrate that your laboratory information management system is thoroughly validated per 21 CFR Part 11, and that all data generated is independently reviewed to ensure accurate communication to your customers. In response to this letter, provide: An independent, retrospective review of all critical investigations (including each in-process, release, and stability test specification failure) for the last three years as of the date of this letter. Evaluate the adequacy of each investigation, including but not limited to: o Determine whether a thorough review of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, batch failure history) was conducted. o Assess sufficiency of review of related data and investigations to identify if there are potential systemic linkages. o Evaluate adequacy of scope, rigor, staff investigation competencies, subject matter expertise, scientific/analytical foundation, root cause determinations, and corrective action and preventive action (CAPA). o Summary of findings of the assessment, and associated detailed CAPA, for each of the above elements. Your CAPA plan to implement routine, vigilant operations management oversight of facilities and equipment. This plan should ensure, among other things, prompt detection of equipment/facilities performance issues, effective execution of repairs, adherence to appropriate preventive maintenance schedules, timely technological upgrades to the equipment/facility infrastructure, and improved systems for senior management review. Data Integrity Remediation Your quality system does not adequately ensure the integrity of data to support the safety, effectiveness, and quality of the drugs you test. See FDA’s guidance document Data Integrity and Compliance with Drug CGMP: Questions and Answers for guidance on establishing and following CGMP compliant data integrity practices at https://www.fda.gov/media/119267/download. We strongly recommend that you retain a qualified consultant to assist in your remediation. In response to this letter, provide: A comprehensive investigation into the extent of the inaccuracies and inconsistencies in data, records, and reporting including results of the data review. Include a detailed description of the scope and root causes of all data integrity deviations. A retrospective risk assessment of the potential effects of each observed deviation on the quality of the drugs you test. Your assessment should include analyses of the risks to patients caused by the release of drugs affected by each occurrence of a data integrity event. The assessment should also determine risks posed by current operational conditions and any needed interim measures. A management strategy for your firm that includes the details of your global CAPA plan to implement ALCOA+ records throughout your operation. The detailed corrective action plan should describe how you intend to ensure the reliability and completeness of all data, including microbiological and analytical data, manufacturing records, and all data submitted to FDA. Responsibilities of a Contract Testing Lab FDA considers contractors as extensions of the manufacturer’s own facility. Your failure to comply with CGMP may affect the quality, safety, and efficacy of the drugs you test for your clients. It is essential that you understand your responsibility to operate in full compliance with CGMP, and that you promptly inform all your customers of any out-of-specification results or significant problems encountered during the testing of these drugs. Repeat Violations at Multiple Sites FDA cited similar CGMP violations for inadequate investigations which resulted in a warning letter and/or regulatory meeting at other facilities in your company’s network – your Waukegan, Illinois, and Hartland, Wisconsin, sites. These repeated failures at multiple sites demonstrate that management oversight and control over the manufacture of drugs is inadequate. Your executive management remains responsible for fully resolving all deficiencies and ensuring ongoing CGMP compliance. You should immediately and comprehensively assess your company’s global manufacturing operations to ensure that systems, processes, and the products manufactured conform to FDA requirements. Invitation to a Regulatory Meeting We request that you contact the Office of Manufacturing Quality by email at CDER-OC-OMQ-Communications@fda.hhs.gov within five days of receipt of this letter to schedule a regulatory meeting to discuss these violations and the corrective actions and preventive actions you intend to implement. FDA will send a separate letter with details including meeting logistics to your office. Please ensure that corporate leadership, including quality assurance, is available to participate in the meeting. CGMP Consultant Recommended Based upon the nature of the violations we identified at your firm, you should engage a consultant qualified as set forth in 21 CFR 211.34 to assist your firm in meeting CGMP requirements. The qualified consultant should also perform a comprehensive six-system audit 1 of your entire operation for CGMP compliance and evaluate the completion and efficacy of your corrective actions and preventive actions before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
+    "finding_text_ko": "귀사는 의약품의 제조, 가공, 포장 및 보관에 사용하는 컴퓨터를 포함한 자동·기계·전자 설비 또는 그 밖의 설비가 적절히 작동함을 보장하도록 설계된 문서화된 프로그램에 따라 정기적으로 교정, 점검 또는 확인하지 않았다(21 CFR 211.68(a)). 귀사는 의약품 시험에 사용하는 컴퓨터 관련 시스템이 의도한 용도에 맞게 적절히 작동하고 기능하도록 보장하지 않았다. 구체적으로 귀사는 완제의약품 시험 데이터의 정확성, 완전성, 신뢰성을 보장하기 위한 시험실정보관리시스템(LIMS)의 적절한 적격성평가가 없었다. 예를 들어 무균 (b)(4), 로트 (b)(4)에 관한 일탈보고서 번호 19948에서, LIMS 안정성 모듈의 \"Container Planned\" 항목이 확인된 소프트웨어 결함으로 인해 시험을 위해 채취할 검체 수를 잘못 표시했다(필요한 (b)(4) 대신 (b)(4)). 또한 귀사가 적격성평가가 미흡한 시스템에서 비롯되어 완제의약품 시험 결과에 영향을 미쳤을 수 있는 여러 LIMS 불일치 및 그 밖의 실패를 21 CFR 211.192에 따라 적절히 조사하지 않았음을 밝혀 둔다. 귀사는 회신에서 기존 관리가 컴퓨터화 시스템의 입력과 출력의 정확성 확인을 보장하지 못했음을 인정했다. 귀사는 LIMS 설계와 변경관리를 검토하고, 데이터 요건이 귀속성, 가독성, 동시성, 원본성, 정확성(ALCOA+) 원칙에 따라 명확히 정의되도록 절차를 평가하겠다고 약속했다. 귀사는 또한 Form FDA 483에 개별적으로 인용된 일탈기록 5건을 검토했고 LIMS와 관련된 추가 일탈 106건을 확인했다고 밝혔다. 귀사의 회신은 부적절하다. 귀사는 Form FDA 483에 인용된 일탈기록 5건을 검토했지만, 확인된 LIMS 결함이 다른 안정성시험, 분석시험, 제품 로트 또는 시험성적서에도 마찬가지로 영향을 미쳤는지 판단하기 위해 평가를 확대하지 않았다. 또한 귀사는 실사 후 확인한 추가 LIMS 관련 일탈에 대한 영향평가를 제출하지 않았다. 귀사는 고객을 위해 시험하는 완제의약품 데이터의 정확성, 완전성, 신뢰성을 보장하기 위해 LIMS에 의존한다. 귀사는 시험실정보관리시스템이 21 CFR Part 11에 따라 철저히 밸리데이션되었고, 생성된 모든 데이터가 고객에게 정확히 전달되도록 독립적으로 검토됨을 입증해야 한다. 이 서한에 대한 회신에서 다음을 제출하라: 이 서한 날짜 기준 최근 3년간의 모든 중요 조사(공정 중, 출하, 안정성 시험에서 규격을 충족하지 못한 각 건 포함)에 대한 독립적인 소급 검토. 각 조사의 적절성을 평가하라(다음을 포함하되 이에 국한되지 않음): o 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비·시설의 적합성, 원자재의 변동성, 공정능력, 일탈 이력, 불만 이력, 배치 불합격 이력)가 이루어졌는지 판단하라. o 체계적 연관성 가능성을 확인하기 위해 관련 데이터와 조사에 대한 검토가 충분했는지 평가하라. o 조사의 범위, 엄격성, 담당자의 조사 역량, 전문 지식, 과학적·분석적 근거, 근본 원인 판단, 시정 및 예방조치(CAPA)의 적절성을 평가하라. o 위 각 항목에 대한 평가 결과 요약과 이에 따른 상세 CAPA. 시설과 설비에 대한 일상적이고 철저한 운영 경영진 감독을 시행하기 위한 CAPA 계획. 이 계획은 무엇보다 설비·시설 성능 문제의 신속한 감지, 효과적인 수리 실행, 적절한 예방정비 일정 준수, 설비·시설 인프라의 적시 기술 업그레이드, 최고경영진 검토를 위한 개선된 시스템을 보장해야 한다. 데이터 완전성 개선 귀사의 품질시스템은 귀사가 시험하는 의약품의 안전성, 유효성, 품질을 뒷받침하는 데이터의 완전성을 적절히 보장하지 못한다. CGMP를 준수하는 데이터 완전성 관행을 수립하고 따르기 위한 지침은 FDA 지침 문서 Data Integrity and Compliance with Drug CGMP: Questions and Answers(https://www.fda.gov/media/119267/download)를 참조하라. 개선 작업을 지원할 자격을 갖춘 컨설턴트를 선임할 것을 강력히 권고한다. 이 서한에 대한 회신에서 다음을 제출하라: 데이터 검토 결과를 포함하여 데이터, 기록 및 보고의 부정확성과 불일치의 정도에 대한 포괄적인 조사. 모든 데이터 완전성 일탈의 범위와 근본 원인에 대한 상세한 설명을 포함하라. 관찰된 각 일탈이 귀사가 시험하는 의약품의 품질에 미칠 수 있는 잠재적 영향에 대한 소급 위험평가. 이 평가에는 데이터 완전성 사건이 발생할 때마다 그 영향을 받은 의약품이 출하됨으로써 환자에게 생기는 위험에 대한 분석을 포함해야 한다. 또한 현재 운영 조건이 초래하는 위험과 필요한 잠정 조치도 판단해야 한다. 귀사 전체 운영에 ALCOA+ 기록을 구현하기 위한 글로벌 CAPA 계획의 세부 내용을 포함하는 관리 전략. 상세 시정조치 계획은 미생물 및 분석 데이터, 제조기록, FDA에 제출하는 모든 데이터를 포함한 모든 데이터의 신뢰성과 완전성을 어떻게 보장할 것인지 설명해야 한다. 위탁시험기관의 책임 FDA는 수탁업체를 제조업체 자체 시설의 연장으로 본다. 귀사가 CGMP를 준수하지 않으면 귀사가 고객사를 위해 시험하는 의약품의 품질, 안전성, 유효성에 영향을 줄 수 있다. 귀사는 CGMP를 완전히 준수하며 운영할 책임이 있음을 이해하고, 이러한 의약품의 시험 중 발생한 모든 기준일탈 결과나 중대한 문제를 모든 고객에게 신속히 알려야 한다. 여러 사업장에서의 반복 위반 FDA는 귀사 네트워크의 다른 시설인 일리노이주 워키건(Waukegan)과 위스콘신주 하틀랜드(Hartland) 사업장에서도 부적절한 조사에 대해 유사한 CGMP 위반을 지적하여 경고서한 및/또는 규제 회의가 이루어졌다. 여러 사업장에서 되풀이되는 이러한 실패는 의약품 제조에 대한 경영진의 감독과 통제가 부적절함을 보여 준다. 귀사 최고경영진은 모든 결함을 완전히 해결하고 지속적인 CGMP 준수를 보장할 책임이 있다. 귀사는 시스템, 프로세스, 제조되는 제품이 FDA 요건에 부합함을 보장하기 위해 귀사의 전 세계 제조 운영을 즉시 포괄적으로 평가해야 한다. 규제 회의 초청 이 서한을 받은 후 5일 이내에 제조품질국(Office of Manufacturing Quality)에 이메일(CDER-OC-OMQ-Communications@fda.hhs.gov)로 연락하여, 이러한 위반과 귀사가 실행할 시정 및 예방조치를 논의할 규제 회의 일정을 잡을 것을 요청한다. FDA는 회의 일정 등 세부 사항이 담긴 별도의 서한을 귀사 사무소로 보낼 것이다. 품질보증 부서를 포함한 회사 경영진이 회의에 참석할 수 있도록 하라. CGMP 컨설턴트 권고 귀사에서 확인한 위반의 성격에 비추어, 귀사는 CGMP 요건 충족을 지원하기 위해 21 CFR 211.34에 정한 자격을 갖춘 컨설턴트를 선임해야 한다. 이 자격을 갖춘 컨설턴트는 또한 귀사의 FDA 준수 상태 해결을 추진하기 전에, CGMP 준수 여부에 대해 귀사 전체 운영의 포괄적인 6개 시스템 감사 1 를 수행하고 시정 및 예방조치의 완료 여부와 효과를 평가해야 한다. 컨설턴트를 선임했다고 해서 귀사의 CGMP 준수 의무가 면제되지는 않는다. 귀사 최고경영진은 지속적인 CGMP 준수를 보장하기 위해 모든 미흡 사항과 체계적 결함을 해결할 책임이 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-77c89fe1c6e31fbd368a7730",
+    "finding_text": "시설 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제5호 컴퓨터시스템 시간 동기화 시 표준 시간을 확인하는 절차를 마련할 것",
+    "finding_text_ko": "시설 관리 기타 — 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제5호: 컴퓨터시스템 시간 동기화 시 표준시간을 확인하는 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-726e6d2b35afdfbf15c346db",
+    "finding_text": "① 수거검사 품질부적합 ② 원료약품에 대한 품질검사 미실시 ③ 제조 및 품질관리 기준 미준수(기계기구 사용대장 미작성, 시험중인 완제품 별도 구분업이 보관, 실험실 기계기구 검교정 미실시)",
+    "finding_text_ko": "① 수거검사 결과 품질 부적합 ② 원료약품에 대한 품질검사 미실시 ③ 제조 및 품질관리 기준 미준수(기계기구 사용대장 미작성, 시험 중인 완제품을 별도로 구분하지 않고 보관, 실험실 기계기구 검·교정 미실시)",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ba74f9af8c6d2aeee165bbaf",
+    "finding_text": "시설 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제4호 작업소 내 온·습도 센서 위치를 적절하게 설정할 것",
+    "finding_text_ko": "시설 관리 기타 — 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제4호: 작업소 내 온·습도 센서 위치를 적절하게 설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0cb3f14ffe585e3d0ee35dfe",
+    "finding_text": "○ 제조 한약재 ‘자은우황’의 신고한 사항 중 신고사항과 다른 제조방법(직접 포장용기)*으로 제조한 제품을 출하한 사실이 있음",
+    "finding_text_ko": "○ 제조 한약재 '자은우황'에 대해 신고한 사항과 다른 제조방법(직접 포장용기)*으로 제조한 제품을 출하한 사실이 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0f6acbe6b7f38ae4d3e6e683",
+    "finding_text": "시설장비 기타 [별표 1] 제9.2호 - 소독력 평가 시 재질별로 평가한 결과를 제출할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제9.2호: 소독력 평가 시 재질별로 평가한 결과를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-040c5959f8fd3428893a1865",
+    "finding_text": "○ 수입 의약품 ‘테크네라이트제너레이터(과테크네튬산나트륨(99mTc)주사액제너레이터'의 허가받은 사항 중 기준 및 시험방법에 대하여 변경허가를 받지 아니하고, 허가사항과 다르게 시험하여 출하한 사실이 있음 ○ 수입 의약품 ‘카디올라이트(테트라키스)(2-메톡시이소부틸이소니트릴)구리(Ⅰ)테트라플루오로보레이트)‘, ‘뉴롤라이트’ 및 ‘테크네라이트제너레이터(과테크네튬산나트륨(99mTc)주사액제너레이터’를 수입·판매함에 있어, 「의약품의 표시 등에 관한 규정」제6조제9항에 따라 용기나 포장에 자세한 품목신고사항을 확인할 수 있는 방법(업체 홈페이지 또는 식품의약품안전처 의약품 통합정보시스템(https://nedrug.mfds.go.kr) 참조 등)을 기재하여야 하나, 해당 사항을 기재하지 않는 등 「약사법」제59조의 기재상의 주의사항을 준수하지 않은 사실이 있음",
+    "finding_text_ko": "○ 수입 의약품 '테크네라이트제너레이터(과테크네튬산나트륨(99mTc)주사액제너레이터)'에 대해, 허가받은 사항 중 기준 및 시험방법의 변경허가를 받지 않고 허가사항과 다르게 시험하여 출하한 사실이 있음 ○ 수입 의약품 '카디올라이트(테트라키스)(2-메톡시이소부틸이소니트릴)구리(Ⅰ)테트라플루오로보레이트)', '뉴롤라이트' 및 '테크네라이트제너레이터(과테크네튬산나트륨(99mTc)주사액제너레이터)'를 수입·판매하면서, 「의약품의 표시 등에 관한 규정」 제6조제9항에 따라 용기나 포장에 자세한 품목신고사항을 확인할 수 있는 방법(업체 홈페이지 또는 식품의약품안전처 의약품 통합정보시스템(https://nedrug.mfds.go.kr) 참조 등)을 기재하여야 하나 해당 사항을 기재하지 않는 등 「약사법」 제59조의 기재상의 주의사항을 준수하지 않은 사실이 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-34c3f29d93f0eb8e4c21dcd4",
+    "finding_text": "시설장비 기타 [별표 1] 제2.2호 - 데이터 완전성 관리가 미흡한 분석 장비에 대하여 관리방안을 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.2호: 데이터 완전성 관리가 미흡한 분석 장비에 대하여 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7762c54b0eb297de6114b5f9",
+    "finding_text": "품질경영 기타 [별표 1] 제14호 나목 무균작업자 및 이물검사자의 교육 및 적격성평가에 관한 상세 사항 자사 기준서 반영 필요",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제14호 나목: 무균작업자 및 이물검사자의 교육 및 적격성평가에 관한 상세 사항을 자사 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3a966665dea01d950b2e0dfd",
+    "finding_text": "제조 기타 [별표 1의2] 제8.1호 - 제조지시 및 기록서에 공정 변수를 명확히 지시하고 관리할 것",
+    "finding_text_ko": "제조 기타 — [별표 1의2] 제8.1호: 제조지시 및 기록서에 공정 변수를 명확히 지시하고 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-68af25d5ee25d7ccb114b4c9",
+    "finding_text": "시설장비 기타 [별표 1] 제9.3호 다목 약액 이송튜브의 세척 기록 절차 마련 및 세척주기 자사 기준서 반영 필요",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제9.3호 다목: 약액 이송튜브의 세척 기록 절차를 마련하고 세척주기를 자사 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-42231e136d21b2024d33f59f",
+    "finding_text": "제조 기타 [별표 1] 제6.4호, 제8.1호 - 세척 밸리데이션 최악품목 선정 절차와 허용기준의 근거를 보완할 것 - 중요한 제조공정 결과 및 기록 등을 점검하는 절차를 보완할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 제6.4호, 제8.1호: 세척 밸리데이션 최악품목 선정 절차와 허용기준의 근거를 보완할 것. 중요한 제조공정 결과 및 기록 등을 점검하는 절차를 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-654c7a68d8e76c215a65d521",
+    "finding_text": "품질경영 기타 [별표 1] 제12호 가목 변경관리 미흡 사항 재검토 필요",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제12호 가목: 변경관리 미흡 사항을 재검토할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-65e53e67a0aec36982fa5632",
+    "finding_text": "품질경영 기타 [별표 1] 제3.3호, 제5.1호, 제14호 - 공급업체 평가 절차를 개선할 것 - 문서의 작성, 관리 절차를 개선할 것 - 전체 인원에 대해 교육을 실시할 수 있도록 절차를 보완할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제3.3호, 제5.1호, 제14호: 공급업체 평가 절차를 개선할 것. 문서의 작성·관리 절차를 개선할 것. 전체 인원에 대해 교육을 실시할 수 있도록 절차를 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4c14b1fe8e987886e1b71b21",
+    "finding_text": "시설장비 기타 [별표 1] 제9.1호 가목 작업복 관리에 관한 사항 기준서 반영 필요",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제9.1호 가목: 작업복 관리에 관한 사항을 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-67c9c5cdde7e730440f5fe73",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 - 조제시약(FDG K22표준액)의 사용기한을 평가한 자료를 제출할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1] 제7.1호: 조제시약(FDG K22표준액)의 사용기한을 평가한 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4504cd1ed45a90dc2c1f2d99",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 가목 제조 공정별 작업내용의 기초자료 보관 관리 필요",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호 가목: 제조 공정별 작업내용의 기초자료를 보관·관리할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-700ef1cacbd5906f901deb5a",
+    "finding_text": "원자재 기타 [별표 1의2] 제10.1호 - 적재 상태에서의 온도분포 평가를 실시할 것",
+    "finding_text_ko": "원자재 기타 — [별표 1의2] 제10.1호: 적재 상태에서의 온도분포 평가를 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-33053c9207493d109a7038b2",
+    "finding_text": "시설장비 기타 [별표 1] 제2.3호 나목 공조기 필터 및 관리사항 자사 기준서 반영 필요, 청정실, 청정공기장치의 재적격성평가 관련, ‘의약품 제조 및 품질관리에 관한 규정’ 개정사항 기준서 반영 필요",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.3호 나목: 공조기 필터 및 관리사항을 자사 기준서에 반영할 필요가 있음. 청정실·청정공기장치의 재적격성평가와 관련하여 「의약품 제조 및 품질관리에 관한 규정」 개정사항을 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a9142e396a23192dcd2b7e67",
+    "finding_text": "품질경영 기타 [별표 1] 제5호 - 제조소에서 작성되는 모든 양식을 포함하여 문서관리 규정을 개정할 것 - 제품∙품질에 영향을 미치는 평가 요소(미생물 시험)를 포함하여 적격성평가 주기를 재설정할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제5호: 제조소에서 작성되는 모든 양식을 포함하여 문서관리 규정을 개정할 것. 제품·품질에 영향을 미치는 평가 요소(미생물 시험)를 포함하여 적격성평가 주기를 재설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2afad3970ac0015853059ec0",
+    "finding_text": "시험실 기타 [별표 1] 제4.2호 위탁시험에 대한 시험결과의 판정방법 등을 자사 기준서에 반영 필요",
+    "finding_text_ko": "시험실 기타 — [별표 1] 제4.2호: 위탁시험에 대한 시험결과의 판정방법 등을 자사 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-23669dce99b312f388d79716",
+    "finding_text": "제조 기타 [별표 1] 제6.4호 - 연속생산 후 세척에 대한 타당한 검증 자료를 제출할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 제6.4호: 연속생산 후 세척에 대한 타당한 검증 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-112a8b7bf334f40320e457ce",
+    "finding_text": "시설장비 기타 [별표 1] 제2.3호 가목 청정구역에서 갱의 전·후 상태의 물리적 구분 필요, 환경모니터링 실시에 관한 사항 자사 기준서 반영 미흡, 미생물시험실 환경관리에 관한 규정 마련 필요",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.3호 가목: 청정구역에서 갱의 전·후 상태를 물리적으로 구분할 필요가 있음. 환경모니터링 실시에 관한 사항의 자사 기준서 반영이 미흡함. 미생물시험실 환경관리에 관한 규정을 마련할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-29793bf8c7803fda2db74904",
+    "finding_text": "시설장비 기타 [별표 1의2] 제4호 - 원료의약품 작업소 중 여과·분쇄·정제 및 충전 작업을 하는 작업실의 천장은 먼지가 떨어질 우려가 없도록 마무리할 것 - 정제수 제조장치 일부 구성품의 관리 및 점검방안을 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1의2] 제4호: 원료의약품 작업소 중 여과·분쇄·정제 및 충전 작업을 하는 작업실의 천장은 먼지가 떨어질 우려가 없도록 마무리할 것. 정제수 제조장치 일부 구성품의 관리 및 점검방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0d8ceb967c90312c569b26e3",
+    "finding_text": "시설장비 기타 [별표 1] 제2.1호 아목 패스박스의 UV 램프 교체기준 마련 필요, 질소가스 관리 기준 마련 미흡, 자동합성장치 성능 적격성평가 실시에 관한 사항 자사 기준서 반영 필요",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.1호 아목: 패스박스 UV 램프의 교체기준을 마련할 필요가 있음. 질소가스 관리 기준 마련이 미흡함. 자동합성장치 성능 적격성평가 실시에 관한 사항을 자사 기준서에 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4dd431c77afaa198ccc5d47e",
+    "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제5.1호 - 데이터완전성에 대한 영향평가를 실시할 것 - GMP 문서의 배포, 회수(폐기) 등에 대해 관리할 것 - 자율점검 시 데이터완전성을 평가할 수 있도록 절차를 마련할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제1의2호, 제5.1호: 데이터완전성에 대한 영향평가를 실시할 것. GMP 문서의 배포, 회수(폐기) 등을 관리할 것. 자율점검 시 데이터완전성을 평가할 수 있도록 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-decf7f0d3e42862f5ac9153f",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 제조 공정에 사용되는 이물제거필터 관리에 대한 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호: 제조 공정에 사용되는 이물제거필터 관리에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4ef9b27ca550411cf95dcc86",
+    "finding_text": "제조 기타 [별표 1의2] 제5호, 제8.3호 - 원료의약품 제조 시 제품과 접촉하는 초자류의 세척 기록 관리방안을 마련할 것 - 원료약품 검체채취 및 칭량 시 다른 물질에 의한 오염을 방지할 수 있도록 절차를 보완할 것",
+    "finding_text_ko": "제조 기타 — [별표 1의2] 제5호, 제8.3호: 원료의약품 제조 시 제품과 접촉하는 초자류의 세척 기록 관리방안을 마련할 것. 원료약품 검체채취 및 칭량 시 다른 물질에 의한 오염을 방지할 수 있도록 절차를 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-af7fe16818c3e4ac2cdbe898",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 입고된 원료의 중량 확인 관련 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호: 입고된 원료의 중량 확인과 관련한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5cec64e63ad7aab018f3ee67",
+    "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제5.2호, 제14호 - 표준시계로 사용하는 기기의 관리절차를 마련할 것 - 기록서 및 양식에 대하여 관리 절차를 마련할 것 - 데이터완전성 교육을 절차화하고 연간교육계획서에 반영할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제1의2호, 제5.2호, 제14호: 표준시계로 사용하는 기기의 관리절차를 마련할 것. 기록서 및 양식에 대한 관리 절차를 마련할 것. 데이터완전성 교육을 절차화하고 연간교육계획서에 반영할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9a9f8e77b2a132f0d1f668f9",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 환경모니터링 측정기기 관련 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호: 환경모니터링 측정기기와 관련한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7f9e44ba9cb6b38c9676ec30",
+    "finding_text": "품질경영 기타 [별표 1의2] 제2.2호, 제2.5호, 제3.1호, 제6.1호, 제13호 - 일탈에 대한 조사 절차를 개선할 것 - 제품품질평가를 매년 실시할 것 - 데이터완전성을 포함하여 교육을 실시할 것 - 모든 문서의 작성 및 개정, 승인, 배포, 회수(또는 폐기) 등을 관리할 것 - 변경 시 제품의 품질 또는 공정의 재현성에 미치는 영향을 검토할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 제2.2호, 제2.5호, 제3.1호, 제6.1호, 제13호: 일탈에 대한 조사 절차를 개선할 것. 제품품질평가를 매년 실시할 것. 데이터완전성을 포함하여 교육을 실시할 것. 모든 문서의 작성·개정, 승인, 배포, 회수(또는 폐기) 등을 관리할 것. 변경 시 제품의 품질 또는 공정의 재현성에 미치는 영향을 검토할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-12ac991deb8a359db142e116",
+    "finding_text": "원자재 기타 [별표 1] 제8.2호 포장실 내 적재되어 있는 제품 관리에 대한 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "원자재 기타 — [별표 1] 제8.2호: 포장실 내 적재되어 있는 제품 관리에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-baeb7115e48934015bc6b4b1",
+    "finding_text": "시설장비 기타 [별표 1의2] 제4호 - 일부 작업소의 청소방법에 대한 규정을 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1의2] 제4호: 일부 작업소의 청소방법에 대한 규정을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e4cb4fe03593b89c5746ea9b",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 수율계산을 적절히 수행할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호: 수율 계산을 적절히 수행할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-609b6e6cb05641bee95aa7ed",
+    "finding_text": "시험실 기타 [별표 1의2] 제11.1호 - 1차 포장자재 검체 채취 시 오염이 없도록 할 것 - 검액 및 조제액의 사용기한 설정근거를 마련할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 제11.1호: 1차 포장자재 검체 채취 시 오염이 없도록 할 것. 검액 및 조제액의 사용기한 설정 근거를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-f2a4ef30634a610d6a358640",
+    "finding_text": "품질 경영 기타 [별표 1] 제12호 변경된 내용의 실시(교육 등)에 대한 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제12호: 변경된 내용의 실시(교육 등)에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8c75f82c94911ea98de3f60e",
+    "finding_text": "품질경영 기타 [별표 1의2] 제2.2호, 제12.3호 - 공급업체 중요도 구분을 다시 실시할 것 - 누락된 원료의약품과 주요 출발물질의 시험방법 밸리데이션을 실시할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 제2.2호, 제12.3호: 공급업체 중요도 구분을 다시 실시할 것. 누락된 원료의약품과 주요 출발물질의 시험방법 밸리데이션을 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9c7c61d45fe5a14fe9eefce1",
+    "finding_text": "품질 경영 기타 [별표 1] 제1의2호 데이터 완전성 관리(복구 검증 등)에 대한 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제1의2호: 데이터 완전성 관리(복구 검증 등)에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-60451479f60dd410ad48dcae",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 - 분석장비 사용기록을 적절히 관리할 것 - 분석장비와 연결된 컴퓨터 날짜 변경에 대한 관리방안을 마련할 것 - 시험장비 및 시험결과의 점검기록 (audit trail) 확인절차를 마련할 것 - 저울과 연결된 출력장치의 날짜 변경 가능에 대한 관리방안을 마련할 것 - 시험의뢰서에 제조번호 등을 정확히 기입할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1] 제7.1호: 분석장비 사용기록을 적절히 관리할 것. 분석장비와 연결된 컴퓨터의 날짜 변경에 대한 관리방안을 마련할 것. 시험장비 및 시험결과의 점검기록(audit trail) 확인 절차를 마련할 것. 저울과 연결된 출력장치의 날짜 변경 가능성에 대한 관리방안을 마련할 것. 시험의뢰서에 제조번호 등을 정확히 기입할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9b87009bf3515229bc22a40d",
+    "finding_text": "품질 경영 기타 [별표 1] 제3.2호 멸균기 재적격성평가의 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제3.2호: 멸균기 재적격성평가의 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-620d5ff6dcbdd01bcaa649fe",
+    "finding_text": "제조 기타 [별표 1] 제8.1호, 제8.2호, 제9호 - 칭량저울의 일일점검을 포함하여 점검일지 등을 적절히 관리할 것 - 중요 제조공정의 완료시점 기준을 적절하게 관리할 것 - 기구 및 설비의 청소상태기록 점검 표를 적절히 관리할 것 - 의약품이 노출되는 작업실의 바닥 등 훼손된 부위에 의해 의약품 등이 오염되지 않도록 관리할 것 - 제조장비의 청소 및 세척방법을 적절히 관리할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호, 제8.2호, 제9호: 칭량저울의 일일점검을 포함하여 점검일지 등을 적절히 관리할 것. 중요 제조공정의 완료시점 기준을 적절하게 관리할 것. 기구 및 설비의 청소상태 기록 점검표를 적절히 관리할 것. 의약품이 노출되는 작업실의 바닥 등 훼손된 부위로 인해 의약품 등이 오염되지 않도록 관리할 것. 제조장비의 청소 및 세척방법을 적절히 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7a832a5eb60bd9bf9d5216d9",
+    "finding_text": "품질 경영 기타 [별표 1] 제5.2호 GMP 문서의 관리에 대한 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제5.2호: GMP 문서의 관리에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-83f91e25aa7744a62f416c86",
+    "finding_text": "원자재 기타 [별표 1] 제10.2호 - 보관소 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한하여 관리할 것 - 보관소 내에 원자재 및 완제품 이외의 다른 물품을 보관하지 않도록 관리할 것 - 저온 보관소 온도를 적절히 관리할 것 - 원자재 및 완제품 수불부를 적절히 관리할 것 - 자재 폐기대장을 적절히 관리할 것 - 반품 접수 및 반품처리현황서를 적절히 관리할 것",
+    "finding_text_ko": "원자재 기타 — [별표 1] 제10.2호: 보관소 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한하여 관리할 것. 보관소 내에 원자재 및 완제품 이외의 다른 물품을 보관하지 않도록 관리할 것. 저온 보관소 온도를 적절히 관리할 것. 원자재 및 완제품 수불부를 적절히 관리할 것. 자재 폐기대장을 적절히 관리할 것. 반품 접수 및 반품처리현황서를 적절히 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-521c2677f1a7221e7036f825",
+    "finding_text": "품질 경영 기타 [별표 1] 제11호 회수 방법(정기적인 평가 등)에 대한 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제11호: 회수 방법(정기적인 평가 등)에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-bd55945a83667d1e7597f6bc",
+    "finding_text": "시설장비 기타 [별표 1] 제2.1호 - 작업실 간 차압이 적절히 관리될 수 있도록 조치할 것 - 공기조화장치의 가동일지를 작성할 것 - 계측기의 교정 허용범위를 타당하게 관리할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.1호: 작업실 간 차압이 적절히 관리될 수 있도록 조치할 것. 공기조화장치의 가동일지를 작성할 것. 계측기의 교정 허용범위를 타당하게 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2de4e46e49707165facfaf2a",
+    "finding_text": "품질 경영 기타 [별표 1] 제3.3호 기준일탈의 조사와 기록, 조치사항에 대한 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제3.3호: 기준일탈의 조사와 기록, 조치사항에 대한 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c2a3353b9d57b19fa39f9987",
+    "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제3.2호, 제3.3호, 제5.1호 - 데이터완전성에 대한 관리 방안을 마련할 것 - 원료시험을 포함하여 데이터완전성을 관리할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제1의2호, 제3.2호, 제3.3호, 제5.1호: 데이터완전성에 대한 관리 방안을 마련할 것. 원료시험을 포함하여 데이터완전성을 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-fe4879aaf7843c26084f8478",
+    "finding_text": "제조 기타 [별표 1] 6.1 건조기에 대한 성능 적격성평가 시 실제 작업조건을 고려하여 평가하고, 세부 사항을 명확히 설정할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 6.1: 건조기에 대한 성능 적격성평가 시 실제 작업조건을 고려하여 평가하고, 세부 사항을 명확히 설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-fdb6828368d3309ea4920b38",
+    "finding_text": "품질경영 기타 [별표 1] 제3.3호, 제5.2호, 제6.3호, 제6.4호, 제6.6호, 제12호 - 공급업체 평가시 문서(결제 절차 등) 관리를 적절히 관리할 것 - 불만 발생시 적절한 원인조사가 이 루어질 수 있도록 관리할 것 - 변경의 종료절차를 적절히 관리할 것 - 직원에 대한 교육이 적절히 이루어질 수 있도록 관리할 것 - 별규 시험항목의 시험방법밸리데이션을 실시할 것 - 백업데이터의 완전성, 정확성 및 데이터 복구 능력을 정기적으로 점검하는 절차를 마련할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제3.3호, 제5.2호, 제6.3호, 제6.4호, 제6.6호, 제12호: 공급업체 평가 시 문서(결재 절차 등) 관리를 적절히 관리할 것. 불만 발생 시 적절한 원인조사가 이루어질 수 있도록 관리할 것. 변경의 종료절차를 적절히 관리할 것. 직원에 대한 교육이 적절히 이루어질 수 있도록 관리할 것. 별규 시험항목의 시험방법 밸리데이션을 실시할 것. 백업데이터의 완전성, 정확성 및 데이터 복구 능력을 정기적으로 점검하는 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e9279236abf7f813a653a204",
+    "finding_text": "품질경영 기타 [별표 1] 7.3 [별표 1의2] 2.5 제품 품질평가 시 중요 공정관리 및 제품의 시험 결과, 시정조치에 대한 기록 등을 포함하여 작성할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 7.3, [별표 1의2] 2.5: 제품 품질평가 시 중요 공정관리 및 제품의 시험 결과, 시정조치에 대한 기록 등을 포함하여 작성할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2f2468f541c81e87abad82f8",
+    "finding_text": "시설장비 기타 [별표 1] 제9.2호 - 장비의 청소 방법을 명확히 절차화하거나 필요시 세척 밸리데이션을 실시할 것. - 소독제 관리 절차(유효기간 등)를 관련 기준서에 반영할 것.",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제9.2호: 장비의 청소 방법을 명확히 절차화하거나 필요시 세척 밸리데이션을 실시할 것. 소독제 관리 절차(유효기간 등)를 관련 기준서에 반영할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-bae7781661c9a94264f486cf",
+    "finding_text": "시험실 기타 [별표 1] 7.1 [별표 1의2] 11.1 의뢰한 시험별로 시험의뢰 및 성적서를 작성하고 관리할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1] 7.1, [별표 1의2] 11.1: 의뢰한 시험별로 시험의뢰 및 성적서를 작성하고 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-313ecd1f3044d1ed3ca86334",
+    "finding_text": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호, 제2.4호, 제2.5호, 제6.1호, 제12.2호, 제12.4호 - 데이터 완전성에 대한 영향평가를 실시할 것. - 공급업체 평가 절차를 개선할 것 - 자율점검시 점검자가 소속부서를 점검하지 않도록 조치할 것 - 당해연도 제조가 없어도 규정에 따른 제품품질평가를 실시할 것 - 정기적으로 문서를 검토할 것 - 누락된 공정 밸리데이션을 실시할 것 - 이송배관, 20L 반응기의 세척 밸리데이션에 대한 영향평가를 실시할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 제2.1호, 제2.2호, 제2.4호, 제2.5호, 제6.1호, 제12.2호, 제12.4호: 데이터 완전성에 대한 영향평가를 실시할 것. 공급업체 평가 절차를 개선할 것. 자율점검 시 점검자가 소속 부서를 점검하지 않도록 조치할 것. 당해연도 제조가 없어도 규정에 따른 제품품질평가를 실시할 것. 정기적으로 문서를 검토할 것. 누락된 공정 밸리데이션을 실시할 것. 이송배관, 20L 반응기의 세척 밸리데이션에 대한 영향평가를 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-b0d98930458d481e39c6ab76",
+    "finding_text": "품질경영 기타 [별표 1] 14 수동으로 작업하는 선별공정 작업 자에 대한 평가 절차를 마련할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 14: 수동으로 작업하는 선별공정 작업자에 대한 평가 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-634cdf1ff34507eb71809336",
+    "finding_text": "시설장비 기타 [별표 1] 제2.1호 - 중요공정에 사용하는 저울의 점검을 적절하게 수행하였는지 확인할 수 있도록 관리방안을 마련할 것.",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.1호: 중요 공정에 사용하는 저울의 점검을 적절하게 수행하였는지 확인할 수 있도록 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a1dee679477e0346438e427b",
+    "finding_text": "품질경영 기타 [별표 1] 13 데이터 완전성 자율점검을 주기적으로 실시할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 13: 데이터 완전성 자율점검을 주기적으로 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-812413e724fa0e081defd463",
+    "finding_text": "시험실 기타 [별표 1의2] 제11.1호 - 배양기의 온도를 추적할 수 있도록 조치할 것 - 시험일지를 개정할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 제11.1호: 배양기의 온도를 추적할 수 있도록 조치할 것. 시험일지를 개정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8de2ae3a9350def8508c50f2",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조기록서에 제조에 사용한 중요 기계 또는 설비에 대한 정보를 포함하여 작성할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 8.1: 제조기록서에 제조에 사용한 중요 기계 또는 설비에 대한 정보를 포함하여 작성할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-928586c6c2e9d30a19840261",
+    "finding_text": "품질경영 기타 [별표 1] 제14호 - 제품품질에 영향을 미칠 수 있는 작업원을 모두 포함하여 데이터 완전성 교육을 실시할 것.",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제14호: 제품품질에 영향을 미칠 수 있는 작업원을 모두 포함하여 데이터 완전성 교육을 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8b19c117e85f3e11476d2af9",
+    "finding_text": "품질경영 기타 [별표 1] 7.3 [별표 1의2] 2.5 자사 완제의약품의 출발물질로 사용하는 원료의약품에 대한 품질 평가를 정기적으로 실시할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 7.3, [별표 1의2] 2.5: 자사 완제의약품의 출발물질로 사용하는 원료의약품에 대한 품질 평가를 정기적으로 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a4d97cf038be69aa977ea235",
+    "finding_text": "품질경영 기타 [별표 1] 제7.1호 - 점검기록(Audit trail)이 불가능한 기기에 대하여 데이터안정성에 관련 영향평가를 실시 및 관리방안을 마련할 것. - 시험결과 계산 시 사용하는 엑셀 시트 양식에 대한 검증을 실시할 것. - 제조 과정 및 공정 중 시험에서 얻은 시험자료는 보존될 수 있도록 관리방안을 마련할 것.",
+    "finding_text_ko": "품질경영 기타 — [별표 1] 제7.1호: 점검기록(audit trail)이 불가능한 기기에 대하여 데이터 안정성과 관련한 영향평가를 실시하고 관리방안을 마련할 것. 시험결과 계산 시 사용하는 엑셀 시트 양식에 대한 검증을 실시할 것. 제조 과정 및 공정 중 시험에서 얻은 시험자료가 보존될 수 있도록 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7b0d4d1a75cb1d3b820d6feb",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조(포장)지시 및 기록서의 공정별 작업 내용에 대하여 상세히 기록할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 8.1: 제조(포장)지시 및 기록서의 공정별 작업 내용을 상세히 기록할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a90f5f522b7b67fa86df34a1",
+    "finding_text": "시설장비 기타 [별표 1] 제9.3호 - 세척이 완료된 설비 및 부품에 대하여 세척 여부, 일자 확인 및 다음 사용 시까지 오염되지 않도록 적절한 관리방안을 마련하할 것. - 제조장비 세척 시, 부속품의 분해방법을 관련 기준서에 절차를 반영할 것.",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제9.3호: 세척이 완료된 설비 및 부품에 대하여 세척 여부와 일자를 확인하고 다음 사용 시까지 오염되지 않도록 적절한 관리방안을 마련할 것. 제조장비 세척 시 부속품의 분해방법을 관련 기준서에 절차로 반영할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-695e9c41c4e4ea84fda138de",
+    "finding_text": "시험실 기타 [별표 1의2] 11.2 안정성시험 계획서(기준서 포함) 에는 시험간격 보관 조건, 포장 형태 등을 포함하여 관리할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 11.2: 안정성시험 계획서(기준서 포함)에는 시험간격, 보관 조건, 포장 형태 등을 포함하여 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-b79ead3f0c6fea6e92bf7714",
+    "finding_text": "제조 기타 [별표 1의2] 제5호, 제8.1호 - 세척한 제조설비는 오염되지 않도록 관리할 것 - 융점측정기의 실 사용범위를 포함하여 점검할 것 - 기계·작업소 청소일지에 사용한 약품을 포함할 것 - 인쇄 표시재료를 제조지시 및 기록서에 첨부할 것. - 공정별 작업내용을 포함하도록 제조지시 및 기록서를 개정할 것",
+    "finding_text_ko": "제조 기타 — [별표 1의2] 제5호, 제8.1호: 세척한 제조설비는 오염되지 않도록 관리할 것. 융점측정기의 실제 사용범위를 포함하여 점검할 것. 기계·작업소 청소일지에 사용한 약품을 포함할 것. 인쇄 표시재료를 제조지시 및 기록서에 첨부할 것. 공정별 작업내용을 포함하도록 제조지시 및 기록서를 개정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5bc5b9b4df5bd92eae29c1ec",
+    "finding_text": "시설장비 기타 [별표 1] 2.1 적격성평가에서 대표 품목 선정 시 해당 기계‧설비로 제조 중인 모든 품목을 포함하여 평가할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 2.1: 적격성평가에서 대표 품목 선정 시 해당 기계·설비로 제조 중인 모든 품목을 포함하여 평가할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-dcf78ba24ee86d9126696aa8",
+    "finding_text": "원자재 기타 [별표 1의2] 제10.1호 - 냉소보관 원료약품, 완제품, 안정성검체 등의 관리방안을 마련할 것.",
+    "finding_text_ko": "원자재 기타 — [별표 1의2] 제10.1호: 냉소 보관 원료약품, 완제품, 안정성 검체 등의 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-59d94d1ea1f73557049b8261",
+    "finding_text": "시설장비 기타 [별표 1] 2.3 의약품 보관 시 적절한 온도가 유지되도록 정기적으로 점검할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 2.3: 의약품 보관 시 적절한 온도가 유지되도록 정기적으로 점검할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-f12b36a709b29705acba04ee",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 - 조제탱크의 적량(부피) 투입으로 사용하는 표선에 대해 타당한 근거자료를 제출할 것.",
+    "finding_text_ko": "제조 기타 — [별표 1] 제8.1호: 조제탱크의 적량(부피) 투입에 사용하는 표선에 대해 타당한 근거자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4111eb42ff85a889295d76cb",
+    "finding_text": "시험실 기타 [별표 1] 7.1 특수제제(성호르몬) 반제품 사용기한에 대한 설정 근거를 마련할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1] 7.1: 특수제제(성호르몬) 반제품 사용기한에 대한 설정 근거를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-fa8d5787ededadf1a37d6a58",
+    "finding_text": "원자재 기타 [별표 1] 제10.2호 - 원자재는 품질에 나쁜 영향을 미치지 않는 조건(보관조건 등)에 보관할 수 있도록 관리방안을 마련할 것.",
+    "finding_text_ko": "원자재 기타 — [별표 1] 제10.2호: 원자재를 품질에 나쁜 영향을 미치지 않는 조건(보관조건 등)에서 보관할 수 있도록 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-25facff56c189af2dfc16c6b",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 8.1: 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-126a9f6d7fbe7e9ffe18f274",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 - 원자재에 대하여 적합판정이 된 것만을 사용할 수 있도록 절차를 보완할 것 - 시험기기 일탈에 대한 시정 및 예방조치를 적절히 실시할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1] 제7.1호: 원자재에 대하여 적합판정이 된 것만 사용할 수 있도록 절차를 보완할 것. 시험기기 일탈에 대한 시정 및 예방조치를 적절히 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0ec32004bd4d2abaceda4343",
+    "finding_text": "제조 기타 [별표 1] 8.1 반제품은 제품의 균질성 확보를 위해 필요한 공정에서 적절한 시험을 하여 완제품의 규격에 맞도록 관리할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 8.1: 반제품은 제품의 균질성 확보를 위해 필요한 공정에서 적절한 시험을 하여 완제품의 규격에 맞도록 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-32246c1103bc79878249aa8c",
+    "finding_text": "시설장비 기타 [별표 1] 제2.1호 - 의약품 제조에 사용되는 중요 기계, 설비에 대하여 작동절차와 기준을 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1] 제2.1호: 의약품 제조에 사용되는 중요 기계·설비에 대하여 작동절차와 기준을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0d11aa39dd1e8e48ee312df8",
+    "finding_text": "제조 기타 [별표 1] 8.1 공정 중의 시험 결과에 대한 모든 데이터를 보존할 것",
+    "finding_text_ko": "제조 기타 — [별표 1] 8.1: 공정 중 시험 결과에 대한 모든 데이터를 보존할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-bb3b97140790b43a4c4a40f4",
+    "finding_text": "품질경영 기타 [별표 1의2] 제2.2호, 제13호, 제15호 - 제품의 품질 또는 공정의 재현성 확보를 위한 변경관리를 철저히 할 것 - 불만 발생시 적절한 원인조사가 이 루질 수 있도록 관리할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 제2.2호, 제13호, 제15호: 제품의 품질 또는 공정의 재현성 확보를 위한 변경관리를 철저히 할 것. 불만 발생 시 적절한 원인조사가 이루어질 수 있도록 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ef6e1a74a3c4b5926bb95abb",
+    "finding_text": "품질경영 기타 [별표 1의2] 6.2 제품표준서에 이력관리 등을 포함하여 관리할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 6.2: 제품표준서에 이력관리 등을 포함하여 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c4d71d67e087ac1bd5874de8",
+    "finding_text": "시험실 기타 [별표 1의2] 제11.1호 - 기초자료가 없는 일부 시험항목에 대하여 중간검토자(확인자)의 검토절 차를 보완할 것 - 기준일탈의 재분석을 포함한 세부적인 절차를 마련할 것 - 원자재 입고시 선택항목을 실시하는 타당한 근거를 마련할 것 - 제조공정 등 주요변경사항에 따른 안정성 시험 배치수를 타당하게 재 설정할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 제11.1호: 기초자료가 없는 일부 시험항목에 대하여 중간검토자(확인자)의 검토 절차를 보완할 것. 기준일탈의 재분석을 포함한 세부적인 절차를 마련할 것. 원자재 입고 시 선택항목을 실시하는 타당한 근거를 마련할 것. 제조공정 등 주요 변경사항에 따른 안정성시험 배치 수를 타당하게 재설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c5d80018dc2e801e34d037c1",
+    "finding_text": "시험실 기타 [별표 1의2] 11.1 시험 결과값 계산에 사용하는 엑셀스프레드시트 등 전자문서를 검증하여 사용할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 11.1: 시험 결과값 계산에 사용하는 엑셀 스프레드시트 등 전자문서를 검증하여 사용할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e99f813e4e7d3c6ce36e4b01",
+    "finding_text": "시설장비 기타 [별표 1의2] 제12.4호 - 제품과 접촉하는 장비의 회수율 평가에 대하여 모든 채취방법을 적용할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1의2] 제12.4호: 제품과 접촉하는 장비의 회수율 평가에 대하여 모든 채취방법을 적용할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7ee0646e1a90ef3dab923b37",
+    "finding_text": "품질경영 기타 [별표 1의2] 2.2 의약품 폐기 절차 기준서를 마련하여 운영할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 2.2: 의약품 폐기 절차 기준서를 마련하여 운영할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-08a1d11b8dbf8db62a3a6d6e",
+    "finding_text": "시험실 기타 [별표 1의2] 제6.2호 나목 완제품 보관검체 관리 기준서에 완제품 보관검체 보관 조건을 반영할 것",
+    "finding_text_ko": "시험실 기타 — [별표 1의2] 제6.2호 나목: 완제품 보관검체 관리 기준서에 완제품 보관검체의 보관 조건을 반영할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-34d32c3ec8919691e6530770",
+    "finding_text": "품질경영 기타 [별표 1의2] 6.2 제품표준서의 공정별 제조방법과 제조지시 및 기록서를 일치시켜 관리할 것",
+    "finding_text_ko": "품질경영 기타 — [별표 1의2] 6.2: 제품표준서의 공정별 제조방법과 제조지시 및 기록서를 일치시켜 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0d63767ed2cb7b7a2ee917dc",
+    "finding_text": "원자재 기타 [별표 1의2] 제6.2호 라목 방충방서 관리 기준서를 현행화 할 것",
+    "finding_text_ko": "원자재 기타 — [별표 1의2] 제6.2호 라목: 방충·방서 관리 기준서를 현행화할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-11892026d3b9467b5b16c9ca",
+    "finding_text": "품질 중요 [별표 1] 제6.3호 주성분 미생물한도시험 관련 ‘측정법의 적합성’ 자료를 제출할 것",
+    "finding_text_ko": "품질 중요 — [별표 1] 제6.3호: 주성분 미생물한도시험 관련 '측정법의 적합성' 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-142b3a15c698a13ba6edc650",
+    "finding_text": "시설장비 기타 [별표 1의2] 제5호 원심분리기, 혼합기의 성능과 관련하여 교정 등 관리 방안을 마련할 것",
+    "finding_text_ko": "시설장비 기타 — [별표 1의2] 제5호: 원심분리기, 혼합기의 성능과 관련하여 교정 등 관리방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ec9afbb11f5828c8e7857dc8",
+    "finding_text": "품질 기타 [별표 1] 제5.1호 가목 기준서 내 문서관리대장 운영 절차 반영 누락",
+    "finding_text_ko": "품질 기타 — [별표 1] 제5.1호 가목: 기준서 내 문서관리대장 운영 절차 반영이 누락됨",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-225294edf2bae6842f63909b",
+    "finding_text": "원자재 기타 [별표 1의2] 제9호 표시재료를 필요량에 따라 정확하게 관리할 것",
+    "finding_text_ko": "원자재 기타 — [별표 1의2] 제9호: 표시재료를 필요량에 따라 정확하게 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e8e3930a07694f74ebe1de44",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 사목 무균시험용 자재 반입 절차 미흡",
+    "finding_text_ko": "시험실 기타 — [별표 1] 제7.1호 사목: 무균시험용 자재 반입 절차가 미흡함",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8933780a9ca945f67a069c41",
+    "finding_text": "포장표시 기타 [별표 1의2] 제9호 제조기록서 서식 상의 원료 명칭을 실제 사용하는 용어로 반영 필요",
+    "finding_text_ko": "포장표시 기타 — [별표 1의2] 제9호: 제조기록서 서식 상의 원료 명칭을 실제 사용하는 용어로 반영할 필요가 있음",
+    "translation_method": "llm_assisted"
+  }
+]

@@ -119,6 +119,31 @@ class GateTest(unittest.TestCase):
         self.assertEqual(g.evaluate(pr(baseRefName="dev"), CODE_FILES, GREEN_CI, []).code, "base_not_main")
         self.assertEqual(g.evaluate(pr(state="MERGED"), CODE_FILES, GREEN_CI, []).code, "not_open")
 
+    # ── 이름이 같은 검사(2026-12-31) — SQL 시험 워크플로 15개 안팎이 잡 이름 `sql` 을 함께 쓴다.
+    # PR 2852 의 실제 모양: 한 커밋에 `sql` 세 개가 서로 다른 워크플로에서 돌았다.
+    def _sql(self, **by_suite):
+        paths = {1: "grm-member-alert-sql-check.yml", 2: "grm-ops-center-sql-check.yml", 3: "grm-member-alert-sql-check.yml"}
+        rows = [{**run("sql", conclusion=c, id_=10 + int(s[1:])), "suite": int(s[1:])} for s, c in by_suite.items()]
+        return g.evaluate(pr(), CODE_FILES, GREEN_CI + g.attach_workflow(rows, paths), [], expected_sha=SHA)
+
+    def test_failure_is_not_hidden_by_same_name_in_another_workflow(self):
+        d = self._sql(s1="failure", s2="success")
+        self.assertEqual((d.action, d.code), ("reject", "checks_failed"))
+        self.assertIn("sql(grm-member-alert-sql-check.yml)=failure", d.message)
+        self.assertEqual(self._sql(s1="success", s2="failure").code, "checks_failed")
+        self.assertEqual(self._sql(s1="success", s2="success").action, "merge")
+
+    def test_new_run_of_the_same_workflow_replaces_the_old_result(self):
+        self.assertEqual(self._sql(s1="failure", s2="success", s3="success").action, "merge")
+        self.assertEqual(self._sql(s1="success", s2="success", s3="failure").code, "checks_failed")
+
+    def test_unknown_workflow_is_split_by_suite(self):
+        self.assertEqual(self._sql(s8="failure", s9="success").code, "checks_failed")
+
+    def test_every_check_with_a_required_name_must_succeed(self):
+        other = g.attach_workflow([{**run("test", conclusion="skipped", id_=9), "suite": 1}], {1: "other.yml"})
+        self.assertEqual(g.evaluate(pr(), CODE_FILES, GREEN_CI + other, []).code, "required_not_success")
+
     def test_own_job_not_counted(self):
         d = g.evaluate(pr(), CODE_FILES, GREEN_CI + [run("automerge (100)", status="in_progress",
                                                          conclusion=None, id_=9)], [])
@@ -128,7 +153,7 @@ class GateTest(unittest.TestCase):
 class RunWiringTest(unittest.TestCase):
     """run() 이 판정대로 gh 를 부르는지 — 머지는 head 고정, 코멘트는 한 번만."""
 
-    def _run(self, p, runs, comments=""):
+    def _run(self, p, runs, comments="", workflows=()):
         calls = []
 
         def fake_gh(args):
@@ -141,6 +166,11 @@ class RunWiringTest(unittest.TestCase):
             if args[0] == "api" and "/check-runs" in args[1]:
                 import json
                 return "\n".join(json.dumps(r) for r in runs)
+            if args[0] == "api" and "/actions/runs?" in args[1]:
+                if workflows is None:
+                    raise g.subprocess.CalledProcessError(1, args, stderr="HTTP 403")
+                import json
+                return "\n".join(json.dumps(w) for w in workflows)
             if args[0] == "api" and args[1].endswith("/status"):
                 return ""
             if args[0] == "api" and "/comments" in args[1]:
@@ -158,6 +188,13 @@ class RunWiringTest(unittest.TestCase):
         self.assertEqual(len(merge), 1)
         self.assertIn("--squash", merge[0])
         self.assertEqual(merge[0][merge[0].index("--match-head-commit") + 1], SHA)
+
+    def test_same_name_failure_from_another_workflow_blocks_the_merge(self):
+        runs = [*GREEN_CI, {**run("sql", conclusion="failure", id_=5), "suite": 1}, {**run("sql", id_=6), "suite": 2}]
+        for workflows in ([{"suite": 1, "path": "a.yml"}, {"suite": 2, "path": "b.yml"}], None):   # None = 목록 조회 403
+            d, calls = self._run(pr(), runs, workflows=workflows)
+            self.assertEqual(d.code, "checks_failed")
+            self.assertFalse(any(c[:2] == ["pr", "merge"] for c in calls))
 
     def test_reject_comments_once(self):
         d, calls = self._run(pr(title="publish(web): 2026-12-21 주간 브리프"), GREEN_CI)

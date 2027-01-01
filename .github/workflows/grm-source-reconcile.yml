@@ -48,7 +48,9 @@ concurrency:
 
 jobs:
   reconcile:
+    needs: source_run
     if: >-
+      !cancelled() && needs.source_run.outputs.skipped != 'true' &&
       vars.ENABLE_SOURCE_RECONCILE != 'false' &&
       (github.event_name != 'workflow_dispatch' || inputs.check != 'content') &&
       (github.event_name == 'workflow_dispatch' ||
@@ -58,6 +60,11 @@ jobs:
          (github.event.workflow_run.event == 'workflow_dispatch' &&
           !contains(github.event.workflow_run.display_title, '[partial]') &&
           !contains(github.event.workflow_run.display_title, '[dry-run]')))))
+    # [2027-01-01 운영 DB 멈춤] DB 를 무겁게 읽는 일은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py)
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -249,7 +256,9 @@ jobs:
   # 읽기 전용(REST GET). 데이터는 고치지 않고 이슈 하나(라벨 content-completeness → 데이터품질팀)로 알린다.
   # 끄기: repo 변수 ENABLE_CONTENT_COMPLETENESS=false.
   content:
+    needs: source_run
     if: >-
+      !cancelled() && needs.source_run.outputs.skipped != 'true' &&
       vars.ENABLE_CONTENT_COMPLETENESS != 'false' &&
       (github.event_name != 'workflow_dispatch' || inputs.check != 'reconcile') &&
       (github.event_name == 'workflow_dispatch' ||
@@ -259,6 +268,11 @@ jobs:
          (github.event.workflow_run.event == 'workflow_dispatch' &&
           !contains(github.event.workflow_run.display_title, '[partial]') &&
           !contains(github.event.workflow_run.display_title, '[dry-run]')))))
+    # [2027-01-01 운영 DB 멈춤] DB 를 무겁게 읽는 일은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py)
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -386,3 +400,27 @@ jobs:
               await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `정상 실행으로 복귀해 닫습니다 (실행 ${context.runId}).` });
               await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
             }
+
+  # 늦게 온 예약이 '이미 수집됨'으로 끝난 실행(grm-intake.yml gate)이면 다시 대조하지 않는다 — 그날 수집 뒤에 이미 돌았거나
+  # 예약 보완기가 띄운다. 확인하지 못하면 대조한다.
+  source_run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skipped: ${{ steps.check.outputs.skipped }}
+    steps:
+      - name: 앞선 수집이 실제로 돌았는지
+        id: check
+        if: ${{ github.event_name == 'workflow_run' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          N=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+              --jq '[.jobs[] | select(.name == "Collect sources into Supabase" and .conclusion == "skipped")] | length')
+          if [ "$N" -gt 0 ]; then
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            echo "이미 수집됨으로 끝난 예약($RUN_ID) — 원천 대조를 되풀이하지 않는다" >> "$GITHUB_STEP_SUMMARY"
+          fi

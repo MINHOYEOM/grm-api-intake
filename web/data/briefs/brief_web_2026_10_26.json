@@ -8167,7 +8167,7 @@
     },
     {
      "label": "실사일",
-     "value": "03/26/2023"
+     "value": "2026-03-26"
     }
    ],
    "quotes": [],
@@ -11718,7 +11718,7 @@
    "type_tag": "483",
    "headline_target": "Centrient Pharmaceuticals India Private Limited",
    "title_issue": "비전용 설비 세척 미흡·교차오염 위험",
-   "summary": "FDA가 01/19/2026 실사일로 시작된 Centrient Pharmaceuticals India Private Limited(FEI 3004497364) API 제조소 실사에서 3건의 관찰사항을 담은 483을 발부했다. 핵심은 비전용 설비에서 배치 간 세척 없이 잔류물이 두껍게 축적돼 교차오염 위험이 있다는 지적이다.",
+   "summary": "FDA가 2026년 1월 19일부터 27일까지 한 Centrient Pharmaceuticals India Private Limited(FEI 3004497364) API 제조소 실사에서 3건의 관찰사항을 담은 483을 발부했다. 핵심은 비전용 설비에서 배치 간 세척 없이 잔류물이 두껍게 축적돼 교차오염 위험이 있다는 지적이다.",
    "facts": [
     {
      "label": "발행일",
@@ -11738,14 +11738,14 @@
     },
     {
      "label": "실사일",
-     "value": "01/19/2026"
+     "value": "2026-01-27"
     }
    ],
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
     "제조소/업체: Centrient Pharmaceuticals India Private Limited · FEI 3004497364",
-    "실사일: 01/19/2026",
+    "실사 기간: 2026-01-19 ~ 2026-01-27",
     "관찰 1: 비전용 설비가 설치 후 27년 이상 적절히 세척되지 않았고, 세척 완료 표시 설비에서도 육안 잔류물과 API가 검출됨",
     "관찰 2·3: 이물(조각·마모 입자) 혼입 방지 실패, 출입구 외부 문손잡이 환경모니터링 누락(2022년 실사 반복 지적)"
    ],

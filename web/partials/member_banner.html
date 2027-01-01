@@ -1,0 +1,51 @@
+{#- [회원 기능 구역 2026-12-31] 첫 화면의 검색 옆(넓은 화면)·검색 아래(좁은 화면). GRM_MEMBER_COMPANY 가 켜진 빌드에서만.
+    로그인 전과 등록 전은 같은 안내(.mb-g, 서버가 그린다), 등록한 회원은 회사 이름과 다가오는 기한·처분, 최근 회수·처분 최대 세 줄(.mb-m, member-home.js 가 채운다).
+    보일 것이 없거나 읽지 못하면 아무것도 보이지 않는다. 로그인 흔적이 있는 브라우저는 바로 아래 한 줄이 첫 그림 전에 안내를 가리고 자리만 잡는다.
+    grm-mc-home 은 지난번에 보인 줄 수(0~3, 등록 전 안내면 g)뿐이다 — 좁은 화면에서 아래 내용이 밀리지 않게 자리를 잡는 데만 쓴다. 처음 여는 브라우저(값 없음)는 세 줄 자리를 잡는다. 답이 왔을 때 구역이 이미 보이면 잡아 둔 높이를 그대로 둔다(member-home.js 의 held). -#}
+{% set b = member_intro.banner %}
+<div class="mb" id="grm-mb" data-files="{% for name, ver in member_assets if name.endswith(('-data.js', '-source.js', '-local.js', '-sample.js')) %}{% if not loop.first %} {% endif %}/assets/{{ name }}?v={{ ver }}{% endfor %}">
+  <div class="mb-a mb-g">
+    <div class="mb-ft"><p class="mb-t"><span>{{ b.guest[0] }}</span> <span>{{ b.guest[1] }}</span></p><a class="mb-btn" href="{{ rel_root }}me/index.html">{{ b.guest_btn }}</a></div>
+    <div class="mb-card"><p class="mb-hd"><b>{{ b.product }}</b><span>{{ b.example }}</span></p>
+    <ul>{% for k, what, d in b.rows %}<li><span>{{ k }}</span><span>{{ what }}</span><span>{{ d }}</span></li>{% endfor %}</ul></div>
+  </div>
+  <section class="mb-a mb-m" aria-labelledby="grm-mb-n"><div class="mb-h"><b id="grm-mb-n"></b><a href="{{ rel_root }}me/index.html">{{ b.see }}</a></div><ul></ul></section>
+</div>
+<script>
+(function(){try{if(localStorage.getItem("grm-public-auth-v1")){var n=localStorage.getItem("grm-mc-home");document.getElementById("grm-mb").className="mb is-wait"+(n==="g"?"":" is-n"+(/^[0-3]$/.test(n)?n:3));}}catch(e){}})();
+</script>
+<style>
+.mb{display:grid;word-break:keep-all;font-family:var(--sans);color:var(--body);min-width:0}
+.mb p,.mb ul{margin:0;padding:0}.mb ul{list-style:none}
+.mb-a{grid-area:1/1;min-width:0}
+.mb-m,.is-wait .mb-g,.is-member .mb-g,.is-none .mb-g{visibility:hidden}.mb-m{display:none}
+.is-member .mb-m{display:block;visibility:visible}
+.mb-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.mb-t{font-family:var(--serif);font-weight:500;color:var(--ink);font-size:23px;line-height:1.4}
+.mb-t span{display:inline-block}
+.mb-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 20px;border-radius:var(--rad-s);background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.mb-card{border-top:1px solid var(--line-2)}
+.mb-hd{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}.mb .mb-hd{padding:11px 0 9px}.mb-hd b{font-size:15px;font-weight:600;color:var(--ink)}
+.mb-card li{display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+.mb-card li>span:first-child,.mb-card li>span:last-child{font-size:14px;color:var(--muted)}.mb-card li>span:last-child{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.mb-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--ink)}
+.mb-h b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-h a{flex:none;padding:4px 0;font-size:14.5px;font-weight:500;color:var(--coral-2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mb-m li{padding:12px 0 11px;border-top:1px solid var(--line)}.mb-m li:first-child{border-top:0}
+.mb-m li>b{display:block;font-size:16px;font-weight:600;line-height:24px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-m li>div{display:flex;justify-content:space-between;gap:18px;font-size:14px;line-height:22px;color:var(--muted);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.mb-m li span+span{min-width:0;overflow:hidden;text-overflow:ellipsis}.mb-m .mb-hot{color:var(--coral-2);font-weight:600}
+html[lang=en] .mb-t{font-size:20px}
+@media(min-width:1000px){
+  .mb{min-height:255px}
+  .home-top.has-mb{display:grid;grid-template-columns:minmax(0,1fr) 404px;column-gap:56px;row-gap:12px;align-items:start}
+  html[lang=en] .home-top.has-mb{grid-template-columns:minmax(0,1fr) 380px;column-gap:36px}
+  .has-mb>*{grid-column:1}.has-mb>.mb{grid-column:2;grid-row:1/span 4}.has-mb>.grm-inl--band{grid-column:1/-1}
+}
+@media(max-width:999px){
+  .mb{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .mb-card{display:none}.mb-ft{align-items:center;margin:0}.mb-t{font-size:19px}html[lang=en] .mb-t{font-size:17px}.mb-btn{padding:0 16px}
+  .is-n0,.is-none{display:none}
+  .is-n1{min-height:133px}.is-n2{min-height:203px}.is-n3{min-height:274px}
+}
+</style>

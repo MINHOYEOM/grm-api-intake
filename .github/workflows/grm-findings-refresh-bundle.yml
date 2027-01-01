@@ -73,6 +73,10 @@ jobs:
       CLAUSES_PATH: web/data/findings_clauses.json
       DETAIL_EN_PATH: web/data/findings_detail_en.json
       NCR_NOTES_PATH: web/data/ncr_doc_notes.json
+      # [원문 번호 2026-12-29] 지적의 원문 차례·번호(findings 표 · anon). 실패하면 지난 파일 유지.
+      FINDING_ORDER_PATH: web/data/finding_order.json
+      # [12-30] 조항 화면의 고른 사례 — 구절이 그대로면 지문만 새로 적어 같은 PR 에 넣는다(findings_quote_audit.py --restamp-picks).
+      CASE_PICKS_PATH: web/data/clause_case_picks.json
       EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
       DOC_AFTERMATH_PATH: web/data/doc_aftermath.json
       # [집계]
@@ -139,6 +143,17 @@ jobs:
       - name: "[문서] Regenerate files derived from document data"
         run: python -X utf8 clause_eu_findings.py
 
+      # [원문 번호 2026-12-29] 새 경고서한과 양식이 여럿인 483 의 지적 차례 — 저장된 원문(raw_signals)이 anon 에 열려 있지 않아
+      # service-role 로 읽는다. 공개 문서 정본에 있는 지적의 차례·번호만 적는다. 실패하면 지난 파일을 두고 갱신은 계속한다.
+      - name: "[문서] Fill original order of new findings (service-role, public rows only)"
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if ! python -X utf8 web/finding_order.py; then
+            echo "새 문서의 지적 차례를 채우지 못했습니다(번호 없이 보입니다). 다음 갱신이 다시 채웁니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: "[문서] Refresh after-inspection records (service-role, public rows only)"
         id: aftermath
         env:
@@ -168,7 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
-            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" || status=$?
+            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" --restamp-picks || status=$?
           cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
@@ -184,7 +199,7 @@ jobs:
       - name: "[문서] Detect meaningful changes"
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -348,7 +363,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" \
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" \
             "$FACETS_PATH" "$FACETS_PATH_EN" "$MONTHLY_PATH" web/tests/golden
           git commit -m "chore: refresh findings documents, facets and monthly topics"
           git push -u origin "$BRANCH"

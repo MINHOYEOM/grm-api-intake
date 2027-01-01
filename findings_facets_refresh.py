@@ -69,6 +69,9 @@ from typing import Any
 
 import requests
 
+import source_text_policy
+from ko_wording_guard import public_ko_text
+
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 import grm_findings
 
@@ -129,7 +132,8 @@ def post_search(base_url: str, anon_key: str, payload: dict[str, Any],
         timeout=timeout,
     )
     resp.raise_for_status()
-    return resp.json()
+    # [2026-12-29 · MHRA 이용 조건] DB 가 아직 옛 원문을 내려줘도 커밋되는 자료에는 요약만 실린다.
+    return source_text_policy.sanitize_search_response(resp.json())
 
 
 def _sample_view(doc: dict[str, Any], finding: dict[str, Any]) -> dict[str, Any]:
@@ -141,7 +145,7 @@ def _sample_view(doc: dict[str, Any], finding: dict[str, Any]) -> dict[str, Any]
     """
     # [다국어 4단계 2026-09-04] 규제기관 원문 — 영어판 모음 페이지의 사례 본문이 이것이다.
     # 국문과 **다를 때만** 싣는다(원문이 한국어인 지적은 같은 문장을 두 번 적게 된다).
-    _ko = finding.get("finding_text_ko") or ""
+    _ko = public_ko_text(finding)
     _orig = (finding.get("finding_text") or "").strip()
     return {
         "finding_id": finding["finding_id"],
@@ -193,7 +197,7 @@ def collect_samples(resp: dict[str, Any], limit: int,
     out: list[dict[str, Any]] = []
     for doc in resp.get("documents", []):
         for finding in doc.get("findings", []):
-            text = (finding.get("finding_text_ko") or "").strip()
+            text = public_ko_text(finding).strip()
             if not text:
                 continue
             if is_absence_declaration(text):

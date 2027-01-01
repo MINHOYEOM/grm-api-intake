@@ -325,6 +325,27 @@
       if (t) { x.finding_text = t.finding_text || ""; x.finding_text_ko = t.finding_text_ko || ""; x.evidence_url = t.evidence_url; x.document_id = t.document_id; x.early = !!early; }
     });
   }
+  // 결과 한 줄. o.groups: 칠할 낱말 · o.name: 업체 이름
+  function hitCard(x, o) {
+    var li = el("li", "sr-hit"), text = _bodyText(x);
+    // 영어 화면에는 한국어 문장을 싣지 않는다 — 문서 종류·업체·날짜와 원문 링크만 둔다.
+    if (text && !(_isEn && _HANGUL.test(text))) {
+      var p = el("p", "", o.groups ? "" : text);
+      if (o.groups) drawMarked(p, pickText(x, o.groups), o.groups);
+      li.appendChild(p);
+    }
+    var meta = el("span", "sr-meta");
+    meta.appendChild(document.createTextNode([label(SOURCE_LABEL, kindOf(x.source, x.document_type)), plainName(o.name(x) || ""), x.published_date || ""].filter(Boolean).join(" · ")));
+    var href = _docPageHref(ROOT, x.document_id);
+    if (href || x.evidence_url) {
+      var a = el("a", "", href ? _t("문서 보기") : _t("원문"));
+      a.href = href || x.evidence_url;
+      if (!href) { a.rel = "noopener"; a.target = "_blank"; }
+      meta.appendChild(document.createTextNode(" · ")); meta.appendChild(a);
+    }
+    li.appendChild(meta);
+    return li;
+  }
   // 가벼운 줄(글 없이)로 건수·필터를 화면에서 만들고, 보이는 만큼만 본문을 읽는다.
   // o.window: 관련순에서 한 번에 읽어 순서를 매길 줄 수 · o.groups: 칠할 낱말 · o.sort: 정렬 고르기를 보인다.
   function rowList(all, o) {
@@ -375,26 +396,7 @@
       }
       return out;
     }
-    function card(x) {
-      var li = el("li", "sr-hit"), text = _bodyText(x);
-      // 영어 화면에는 한국어 문장을 싣지 않는다 — 문서 종류·업체·날짜와 원문 링크만 둔다.
-      if (text && !(_isEn && _HANGUL.test(text))) {
-        var p = el("p", "", o.groups ? "" : text);
-        if (o.groups) drawMarked(p, pickText(x, o.groups), o.groups);
-        li.appendChild(p);
-      }
-      var meta = el("span", "sr-meta");
-      meta.appendChild(document.createTextNode([label(SOURCE_LABEL, kind(x)), plainName(o.name(x) || ""), x.published_date || ""].filter(Boolean).join(" · ")));
-      var href = _docPageHref(ROOT, x.document_id);
-      if (href || x.evidence_url) {
-        var a = el("a", "", href ? _t("문서 보기") : _t("원문"));
-        a.href = href || x.evidence_url;
-        if (!href) { a.rel = "noopener"; a.target = "_blank"; }
-        meta.appendChild(document.createTextNode(" · ")); meta.appendChild(a);
-      }
-      li.appendChild(meta);
-      return li;
-    }
+    function card(x) { return hitCard(x, o); }
     // 먼저 온 글만으로 첫 열 건을 그린다. 고르는 기준이 다 받은 뒤와 같아 순서는 바뀌지 않는다. 건수·필터 자리는 비워 둔다.
     function preview() {
       renderFilters({ facets: { by_agency: facet("agency", function (x) { return x.agency; }), by_source: facet("source", kind), by_month: [] }, sort: o.sort }, function () {});
@@ -406,6 +408,7 @@
     }
     function draw() {
       var mine = runSeq = ++seq;
+      clearNear();
       if (barEl) barEl.style.visibility = "";
       var rows = all.filter(function (x) { return keep(x, ""); });
       renderFilters({ facets: { by_agency: facet("agency", function (x) { return x.agency; }),
@@ -435,6 +438,7 @@
           b.addEventListener("click", function () { shown += 10; b.disabled = true; draw().catch(function () { b.disabled = false; }); });
           li.appendChild(b); hitsEl.appendChild(li);
         }
+        if (o.near && !state.agency && !state.source && !state.period) o.near(mine);
       });
     }
     function redraw() {
@@ -992,6 +996,53 @@
     });
   }
 
+  // ── 비슷한 지적 ── 찾은 글이 적으면 목록 아래에 이어 보인다(지적 문장 검색 findings.js 와 같은 낱말·같은 차례 — word-match.js).
+  // 검색 하나에 한 번만 묻고, 위 목록의 순서·건수는 그대로다. 조건을 고르면 감춘다. 맞는 글이 없거나 실패하면 그리지 않는다.
+  var NEAR_UNDER = 12, nearEl = null;
+  function clearNear() {
+    if (nearEl && nearEl.parentNode) nearEl.parentNode.removeChild(nearEl);
+    nearEl = null;
+  }
+  function nearOf(lk, q, rows) {
+    var near = rows.length < NEAR_UNDER ? W.nearWords(lk, q) : null, asked = null;
+    if (!near) return null;
+    var shown = {}, groups = near.all.map(function (x) { return { re: new RegExp(x, "gi") }; });
+    rows.forEach(function (x) { shown[x.finding_id] = 1; });
+    return function (mine) {
+      asked = asked || rankedRows(q, near.groups).then(function (found) {
+        return W.nearPick(found.filter(function (x) { return !shown[x.finding_id]; }), near, _bodyText);
+      });
+      asked.then(function (found) {
+        if (mine !== runSeq || !found.length) return;
+        clearNear();
+        nearEl = el("section", "sr-more");
+        var head = el("div", "sr-sec"), list = el("ul", "sr-hits");
+        head.appendChild(el("h2", "", _t("비슷한 지적")));
+        found.forEach(function (x) { list.appendChild(hitCard(x, { groups: groups, name: function (y) { return y.firm_name; } })); });
+        nearEl.appendChild(head); nearEl.appendChild(list);
+        moreEl.parentNode.insertBefore(nearEl, moreEl);
+      }).catch(function () {});
+    };
+  }
+  function rankedRows(q, groups) {
+    return _fetchT(URL_ + "/rest/v1/rpc/findings_search_ranked", { timeoutMs: 9000, method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_q: q, p_alts: [], p_groups: groups, p_firm_keys: [], p_source: "", p_category: "", p_month: "", p_evidence: "",
+        p_review_status: "", p_agency: "", p_country: "", p_sort: "relevance", p_page: 1, p_docs_per_page: 24, p_orig_lang: _isEn ? "en" : "", p_text_only: true })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("findings_search_ranked " + r.status);
+      return r.json();
+    }).then(function (d) {
+      return [].concat.apply([], d.documents.map(function (doc) {
+        return (doc.findings || []).map(function (f) {
+          var x = {};
+          [doc, f].forEach(function (from) { FIELDS.concat("document_id", "evidence_url", "finding_text", "finding_text_ko").forEach(function (k) { if (from[k]) x[k] = from[k]; }); });
+          return x;
+        });
+      }));
+    });
+  }
+
   function groupRe(g) { return g.re || (g.re = new RegExp(groupRx(g), "gi")); }
   function findMarks(text, groups) {
     var out = [];
@@ -1086,7 +1137,7 @@
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
       var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));
-      var o = opts(r.groups); o.note = used;
+      var o = opts(r.groups); o.note = used; o.near = nearOf(lk, r.to || Q, r.rows);
       return rowList(r.rows, o);
     }).catch(function () {
       if (seq !== runSeq) return;

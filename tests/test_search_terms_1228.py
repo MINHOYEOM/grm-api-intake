@@ -42,6 +42,12 @@ ROWS = [
     ("c192", "FDA", "2026-10-13", "불일치를 조사하지 않았다.", "Discrepancies were not investigated.", ["21 CFR 211.192"]),
 ]
 REST = r"""
+  if (u.endsWith('/rpc/findings_search_ranked') && sc.near) {
+    const b = JSON.parse(o.body); calls.push('이어 찾음 ' + b.p_groups.length + ' ' + b.p_q);
+    if (sc.near === 'down') return resp(500, {});
+    return resp(200, { totals: {}, documents: sc.near.map(r => ({ document_id: 'd-' + r[0], source: 'FDA 483', firm_name: '업체 ' + r[0], published_date: '2026-01-01', evidence_url: 'https://e.example/' + r[0],
+      findings: [{ finding_id: r[0], finding_text_ko: r[1], finding_text: 'x' }] })) });
+  }
   if (u.endsWith('search-words.json')) return sc.words === 'html' ? Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse('<!doctype html>') })
     : sc.words ? resp(200, sc.words) : resp(404, {});
   if (u.endsWith('/rpc/search_term_rows')) {
@@ -79,10 +85,15 @@ REST = r"""
 class TermSearchTests(unittest.TestCase):
     RPC = None   # 231 search_term_rows 가 없을 때(404) — 종전 방식
 
-    def go(self, q: str, **extra) -> dict:
+    def go(self, q: str, pick=(), **extra) -> dict:
         h = H.replace("  return resp(404, {});\n}", REST, 1)
         h = h.replace("fetch(u, o) {", "fetch(u, o) {\n  if (/rpc.findings_search/.test(u)) calls.push('그때 보인 글 ' + snap().hits);", 1)
         h = h.replace("hits: $('sr-hits')", "texts: $('sr-hits').children.filter(c => c.className === 'sr-hit').map(c => c.textContent), hits: $('sr-hits')", 1)
+        h = h.replace("const calls = [];", "const calls = [], area = new E('div'); ids['sr-more'] = new E('div'); area.appendChild(ids['sr-more']);", 1)
+        h = h.replace("return { best:", "return { near: area.children.filter(c => c !== ids['sr-more']).map(c => c.children.map(x => x.children.map(y => y.textContent))), best:", 1)
+        for old, new in pick:
+            self.assertIn(old, h)
+            h = h.replace(old, new, 1)
         lang = extra.pop("lang", "ko")
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "words": WORDS, "rows": ROWS, "i18n": i18n, "certMs": 50,
@@ -116,6 +127,37 @@ class TermSearchTests(unittest.TestCase):
         r = self.go("장갑 냉장고")["end"]
         self.assertEqual(r["head"], "지적 문장 2건")
         self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["fix"])
+
+    # ── 비슷한 지적: 찾은 글이 적을 때 목록 아래에 이어 보인다 ──
+    NEAR = [["glove", "작업자의 장갑이 찢어져 있었다."], ["far", "벽을 청소했다."], ["tape", "설비가 손상되어 교체했다."], ["swap", "장갑을 교체하지 않았다."]]
+
+    def test_few_results_are_followed_by_near_findings(self) -> None:
+        r = self.go("장갑 손상 교체", near=self.NEAR)
+        self.assertEqual([c for c in r["calls"] if c.startswith("이어 찾음")], ["이어 찾음 3 장갑 손상 교체"])   # 한 번만
+        (head,), rows = r["end"]["near"][0]
+        self.assertEqual(head, "비슷한 지적")
+        self.assertEqual([x.split(".")[0] for x in rows], ["장갑을 교체하지 않았다", "설비가 손상되어 교체했다"])   # 위에 나온 글·무관한 글은 빠지고, 장갑이 있는 글이 먼저
+        self.assertIn("업체 swap · 2026-01-01", rows[0])
+        alone = self.go("장갑 손상 교체", near=[])["end"]
+        self.assertEqual((alone["head"], alone["hits"], alone["fix"]), (r["end"]["head"], r["end"]["hits"], r["end"]["fix"]))   # 위 목록은 그대로
+
+    def test_near_findings_stay_out_when_not_needed(self) -> None:
+        many = [("g%02d" % i, "FDA", "2026-01-%02d" % (i + 1), "찢어진 장갑을 교체하지 않았다.", "Torn gloves.", []) for i in range(12)]
+        for q, kw in (("장갑", {}), ("장갑 손상 교체", {"rows": many}), ("식약처 장갑 손상 교체", {})):
+            r = self.go(q, near=self.NEAR, **kw)
+            self.assertEqual((r["end"]["near"], [c for c in r["calls"] if c.startswith("이어")]), ([], []), q)
+
+    def test_near_findings_failing_or_empty_leave_no_box(self) -> None:
+        for near in ("down", [["far", "벽을 청소했다."]]):
+            r = self.go("장갑 손상 교체", near=near)
+            self.assertEqual(r["end"]["near"], [])
+            self.assertGreater(r["end"]["hits"], 0)
+            self.assertNotIn("불러오지", r["end"]["note"])
+
+    def test_near_findings_hide_under_a_filter(self) -> None:
+        r = self.go("장갑 손상 교체", near=self.NEAR, pick=[("location: { search: '?q=' + encodeURIComponent(sc.q)", "location: { search: '?agency=FDA&q=' + encodeURIComponent(sc.q)")])
+        self.assertEqual(r["end"]["near"], [])
+        self.assertGreater(r["end"]["hits"], 0)
 
     def test_agency_word_and_clause(self) -> None:
         self.assertEqual(self.head("식약처 안정성시험"), "지적 문장 1건")

@@ -602,10 +602,12 @@
       out[k] = D.bundle(k === "own" ? g.own.filter(function (y) { return !y.visit; }) : k === "visit" ? g.own.filter(function (y) { return y.visit; }) : g[k]);
       out[k].forEach(function (b) { b.sort = k; });
     });
-    // 245 갱신 신청 기한 중 지난 날짜는 한 묶음으로 접는다 — 갈래 수·90일 칸·차례에 넣지 않는다(최근 날짜부터)
-    var past = function (b) { return b.g.kind_code === "renewal" && !b.g.plan.next_due; };
-    out.renewPast = out.term.filter(past).sort(function (a, b) { return lastDue(a.g) < lastDue(b.g) ? 1 : -1; });
-    out.term = out.term.filter(function (b) { return !past(b); });
+    // 245 갱신 신청 기한 중 지난 날짜와 90일 넘게 남은 날짜는 각각 한 묶음으로 접는다 — 갈래 수·칸·차례에 넣지 않는다
+    var renew = function (b) { return b.g.kind_code === "renewal"; };
+    var past = function (b) { return renew(b) && !b.g.plan.next_due; }, later = function (b) { return renew(b) && b.g.plan.next_due && daysTo(b.g.plan.next_due) > SOON; };
+    out.renewPast = out.term.filter(past).sort(function (a, b) { return lastDue(a.g) < lastDue(b.g) ? 1 : -1; });   // 최근 날짜부터
+    out.renewLater = out.term.filter(later).sort(function (a, b) { return a.g.plan.next_due < b.g.plan.next_due ? -1 : 1; });   // 가까운 날짜부터
+    out.term = out.term.filter(function (b) { return !past(b) && !later(b); });
     return out;
   }
   // 전체 화면의 세 칸 — 90일 안의 기한과 처분, 최근 30일에 나온 것(회사 자신의 회수·처분·실사가 맨 위), 나머지. 한 줄은 한 칸에만 든다.
@@ -705,7 +707,7 @@
       if (f) part("f", T(sortName(f) + " " + N(s[f].length) + "건", sortName(f) + ": " + N(s[f].length)), s[f], lines, 40);
       else split(all).forEach(function (x) { part(x[0], x[1], x[2], lines, x[0] === "else" ? 10 : Math.min(12, x[2].filter(function (b) { return b.sort !== "limit"; }).length + REFS)); });
     }
-    if (!f || f === "term") out.push(renewPast(s.renewPast));
+    if (!f || f === "term") out.push(renewFold("renew-later", s.renewLater, "다가오는 갱신 신청 기한 ", "upcoming renewal deadline"), renewFold("renew-past", s.renewPast, "지난 갱신 신청 기한 ", "past renewal deadline"));
     if (!f) {
       var term = sortName("term"), regs = sortName("regs");
       var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
@@ -727,11 +729,11 @@
     }
     put(out);
   }
-  // 245 지난 갱신 신청 기한 — 날짜만, 접어서(열면 날짜마다 한 줄과 품목 수)
-  function renewPast(l) {
+  // 245 갱신 신청 기한 묶음(90일 넘게 남은 것, 지난 것) — 접어서 한 줄(열면 날짜마다 한 줄과 품목 수)
+  function renewFold(k, l, ko, en) {
     l = l || [];
     var n = l.reduce(function (c, b) { return c + together(b).length; }, 0);
-    return l.length ? fold("renew-past", T("지난 갱신 신청 기한 " + N(l.length) + "건", cnt(l.length, "past renewal deadline")), T("품목 " + N(n) + "개", cnt(n, "product")), function () { return lines(l); }, "mc-seen") : null;
+    return l.length ? fold(k, EN ? cnt(l.length, en) : ko + N(l.length) + "건", T("품목 " + N(n) + "개", cnt(n, "product")), function () { return lines(l); }, "mc-seen") : null;
   }
   // FDA 자료를 맞춰 본 회사인가 — 미국 허가가 있거나, 허가가 없어도 FDA 시설번호로 이어졌다(251)
   function fdaOn() { return lands().indexOf("US") >= 0 || !!(state.foreign && state.foreign.linked); }

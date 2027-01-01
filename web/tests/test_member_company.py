@@ -473,11 +473,14 @@ class StateTest(unittest.TestCase):
         self.assertEqual(sum(n[2] is None for n in r), 18)
         self.assertEqual(sum(n[0] for n in r), 164)
 
-    def test_past_renewals_fold_into_one_line(self):
-        self.assertIn('var past = function (b) { return b.g.kind_code === "renewal" && !b.g.plan.next_due; };', UI)
-        self.assertIn('out.term = out.term.filter(function (b) { return !past(b); });', UI)   # 갈래 수·90일 칸·차례에서 뺀다
-        self.assertIn('fold("renew-past", T("지난 갱신 신청 기한 " + N(l.length) + "건"', UI)
-        self.assertIn('if (!f || f === "term") out.push(renewPast(s.renewPast));', UI)
+    def test_past_and_later_renewals_fold_into_one_line_each(self):
+        # 지난 날짜, 90일 넘게 남은 날짜는 각각 한 줄로 접는다. 90일 안의 갱신만 90일 칸·갈래 수·차례에 든다
+        self.assertIn('past = function (b) { return renew(b) && !b.g.plan.next_due; }', UI)
+        self.assertIn('later = function (b) { return renew(b) && b.g.plan.next_due && daysTo(b.g.plan.next_due) > SOON; }', UI)
+        self.assertIn('out.term = out.term.filter(function (b) { return !past(b) && !later(b); });', UI)
+        self.assertIn('renewFold("renew-later", s.renewLater, "다가오는 갱신 신청 기한 "', UI)
+        self.assertIn('renewFold("renew-past", s.renewPast, "지난 갱신 신청 기한 "', UI)
+        self.assertIn('ko + N(l.length) + "건", T("품목 " + N(n) + "개"', UI)
 
     def test_five_notices_on_one_company(self):
         o = _state("five")

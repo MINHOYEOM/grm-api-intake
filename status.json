@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:01:40Z",
+ "generated_at": "2027-01-01T13:03:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53142173124,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-01T13:02:11Z",
+    "updatedAt": "2027-01-01T13:02:45Z",
+    "headBranch": "main",
+    "displayTitle": "통합 검색: WHO TRS·PIC/S 문서를 번호로 찾으면 자료실의 그 문서로 (#3059)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142173124"
+   },
+   {
+    "databaseId": 53142167099,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2027-01-01T13:02:08Z",
+    "updatedAt": "2027-01-01T13:02:13Z",
+    "headBranch": "main",
+    "displayTitle": "용어 사례 수: 덜 잡히던 4개를 되찾고 적합판정·PIC/S 는 뺀다 (#3035 대신) (#3037)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142167099"
+   },
+   {
     "databaseId": 53140592759,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "마이페이지: 대부분의 품목에 걸린 공고는 거르개에서 빼기, 닫히지 않은 함량 괄호 고치기 (#3050)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140191493"
-   },
-   {
-    "databaseId": 53139913412,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T12:41:23Z",
-    "updatedAt": "2027-01-01T13:01:29Z",
-    "headBranch": "claude/renew-past-fold",
-    "displayTitle": "회원 화면: 지난·90일 넘게 남은 갱신 신청 기한은 각각 한 줄로 접는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53139913412"
-   },
-   {
-    "databaseId": 53139561682,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T12:38:16Z",
-    "updatedAt": "2027-01-01T12:54:22Z",
-    "headBranch": "claude/validity-245-direct",
-    "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53139561682"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53142178550,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T13:02:14Z",
+    "updatedAt": "2027-01-01T13:02:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142178550"
+   },
+   {
     "databaseId": 53141485320,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53130256609"
-   },
-   {
-    "databaseId": 53125395245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T10:25:38Z",
-    "updatedAt": "2027-01-01T10:26:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53125395245"
    }
   ],
   "grm-findings-translate-apply.yml": [

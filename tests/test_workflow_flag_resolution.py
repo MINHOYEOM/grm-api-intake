@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import os
 import re
+import tempfile
 import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -134,6 +135,9 @@ def _declared_dispatch_inputs(path: str) -> dict[str, dict[str, object]]:
 
 def _scalar(raw: str) -> object:
     """YAML 스칼라 최소 해석 — 따옴표 제거·bool·리스트(flow) 처리."""
+    # 값 뒤 주석을 뗀다. 따옴표 안의 # 은 값이다(2027-01-01: 'default: ops   # 설명' 을 통째로 값으로 읽고 있었다).
+    m = re.match(r"""('[^']*'|"[^"]*"|\[[^\]]*\])\s*(?:#.*)?$""", raw)
+    raw = m.group(1) if m else re.split(r"\s+#", raw, maxsplit=1)[0]
     if raw.startswith("[") and raw.endswith("]"):
         body = raw[1:-1].strip()
         if not body:
@@ -330,6 +334,66 @@ class DispatchInputCapTest(unittest.TestCase):
             if len(ins) > MAX_DISPATCH_INPUTS:
                 over.append(f"{os.path.basename(path)}: {len(ins)}개 > {MAX_DISPATCH_INPUTS}")
         self.assertEqual(over, [], "입력 상한 초과:\n  " + "\n  ".join(over))
+
+
+class StdlibParserKnownAnswerTest(unittest.TestCase):
+    """답을 아는 보기로 자체 파서를 본다 — 아래 PyYAML 대조는 CI 에서 건너뛰므로 이것이 CI 의 지킴이다."""
+
+    def test_known_answer(self):
+        sample = """name: x
+on:
+  schedule:
+    - cron: '1 2 * * *'
+  workflow_dispatch:
+    inputs:
+      # 주석 줄
+      source:
+        description: '따옴표 안 # 은 값'
+        type: choice   # 고르기
+        options: ['ops', "fetch"]   # 둘
+        default: ops   # ★기본
+      level:
+        type: choice
+        options:
+          - low
+
+          - 'high'   # 끝
+        default: 'low' # 낮게
+        required: true
+      apply:
+        type: boolean
+        default: false   # 안전
+      tag:
+        default: a#b
+      empty:
+        default: ''
+
+permissions:
+  contents: read
+"""
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "w.yml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(sample)
+            self.assertEqual(_declared_dispatch_inputs(path), {
+                "source": {"description": "따옴표 안 # 은 값", "type": "choice", "options": ["ops", "fetch"], "default": "ops"},
+                "level": {"type": "choice", "options": ["low", "high"], "default": "low", "required": True},
+                "apply": {"type": "boolean", "default": False}, "tag": {"default": "a#b"}, "empty": {"default": ""}})
+
+    def test_every_typed_default_fits_its_type(self):
+        """실제 워크플로 전부: 잘못 읽은 값은 대개 여기서 어긋난다(고르기 기본값은 보기 안에, 불리언은 참·거짓)."""
+        bad, seen = [], 0
+        for path in _workflow_files():
+            for key, spec in _declared_dispatch_inputs(path).items():
+                if "default" not in spec:
+                    continue
+                seen += 1
+                if spec.get("type") == "choice" and spec["default"] not in spec.get("options", []):
+                    bad.append(f"{os.path.basename(path)}:{key} {spec['default']!r} ∉ {spec.get('options')!r}")
+                if spec.get("type") == "boolean" and not isinstance(spec["default"], bool):
+                    bad.append(f"{os.path.basename(path)}:{key} {spec['default']!r}")
+        self.assertGreater(seen, 0)
+        self.assertEqual(bad, [])
 
 
 class StdlibParserAgreesWithPyYamlTest(unittest.TestCase):

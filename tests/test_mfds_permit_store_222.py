@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 import unittest
 from datetime import date
 from pathlib import Path
@@ -529,20 +530,20 @@ class Workflow(unittest.TestCase):
         import subprocess
         import tempfile
 
-        try:
-            import yaml
-        except ImportError:
-            self.skipTest("PyYAML 없음")
-        wf = yaml.safe_load(WF)
-        crons = [c["cron"] for c in wf[True]["schedule"]]
+        # CI 에는 PyYAML 이 없다 — 글자로 잘라 낸다. 덩어리를 못 찾으면 index·assert 가 실패한다.
+        crons = re.findall(r"^    - cron: '([^']+)'", WF[WF.index("\non:\n"):WF.index("\njobs:\n")], re.M)
         self.assertEqual(crons, ["37 9 * * *", "37 1 3 * *"])
-        run = next(s for s in wf["jobs"]["sync"]["steps"] if s.get("name") == "Run")
-        self.assertIn("github.event.schedule == '37 1 3 * *' && 'full'", run["env"]["GRM_MODE"])   # 칸 이름과 고르는 식이 같은 글
-        self.assertIn('if [ -n "$DEFERRED" ]; then echo "$DEFERRED" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$DEFERRED"; exit 3; fi', run["run"])
+        step = WF[WF.index("\n      - name: Run\n") + 1:]
+        step = step[:step.index("\n      - name: ", 1)]
+        env_part, body = step.split("\n        run: |\n")
+        mode = re.findall(r"^          GRM_MODE: (.+)$", env_part, re.M)
+        self.assertEqual(len(mode), 1)
+        self.assertIn("github.event.schedule == '37 1 3 * *' && 'full'", mode[0])   # 칸 이름과 고르는 식이 같은 글
+        body = textwrap.dedent(body)
+        self.assertIn('if [ -n "$DEFERRED" ]; then echo "$DEFERRED" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$DEFERRED"; exit 3; fi', body)
         bash = shutil.which("bash")
         if not bash:
             self.skipTest("bash 없음")
-        body = run["run"]
         guard = body[body.index('DEFERRED=""'):body.index('case "$GRM_PAGE_DELAY"')]
         got = {}
         with tempfile.TemporaryDirectory() as d:

@@ -6,14 +6,14 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
+import textwrap
 import unittest
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock
-
-import yaml
 
 import field_contract as fc
 from grm_common import (SOURCE_ECA, SOURCE_EMA, SOURCE_EU_GMP_NCR, SOURCE_FDA_483, SOURCE_FDA_WL,
@@ -257,16 +257,16 @@ class CrashIssueTest(unittest.TestCase):
     FIELD = "[content-completeness] 칸 대조 감시 자체가 실패했습니다"
 
     def run_step(self, content, field, open_titles=()):
-        wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github/workflows/grm-source-reconcile.yml").read_text(encoding="utf-8"))
-        steps = wf["jobs"]["content"]["steps"]
-        step = next(s for s in steps if s.get("name") == "Monitor crash issue")
-        self.assertEqual(step["if"], "always()")
-        ids = {s.get("id") for s in steps}
+        wf = (Path(__file__).resolve().parent.parent / ".github/workflows/grm-source-reconcile.yml").read_text(encoding="utf-8")
+        job = wf.split("\n  content:\n")[1].split("\n  source_run:\n")[0]
+        step = job.split("      - name: Monitor crash issue\n")[1]
+        self.assertTrue(step.startswith("        if: always()\n"))
         env = {}
-        for key, expr in step["env"].items():
-            sid = expr.split("steps.")[1].split(".outcome")[0]
-            self.assertIn(sid, ids)
+        for key, sid in re.findall(r"^          (\w+): \$\{\{ steps\.(\w+)\.outcome \}\}$", step, re.M):
+            self.assertIn(f"\n        id: {sid}\n", job)
             env[key] = {"content": content, "field_contract": field}[sid]
+        self.assertEqual(len(env), 2)
+        script = textwrap.dedent(re.match(r"(?:            .*\n|\n)+", step.split("          script: |\n")[1]).group(0))
         js = """
 const o=JSON.parse(require('fs').readFileSync(0,'utf8')),log=[];Object.assign(process.env,o.env);
 const issues={listForRepo:async()=>({data:o.open.map((title,i)=>({title,number:i+1}))}),
@@ -275,7 +275,7 @@ const issues={listForRepo:async()=>({data:o.open.map((title,i)=>({title,number:i
 new (Object.getPrototypeOf(async function(){}).constructor)('github','context','core',o.script)
  ({rest:{issues}},{repo:{owner:'o',repo:'r'},runId:7},{}).then(()=>process.stdout.write(JSON.stringify(log)));"""
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8", timeout=30,
-                             input=json.dumps({"env": env, "open": list(open_titles), "script": step["with"]["script"]}))
+                             input=json.dumps({"env": env, "open": list(open_titles), "script": script}))
         self.assertEqual(out.returncode, 0, out.stderr)
         return json.loads(out.stdout)
 

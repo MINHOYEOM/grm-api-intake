@@ -246,6 +246,91 @@ do $$ begin
   assert not has_function_privilege('anon', 'public.foreign_signals_for_entp(text, integer, integer)', 'execute')
      and not has_function_privilege('anon', 'public.foreign_signals_for_firm(text, text, integer, integer)', 'execute'), 'anon';
 end $$;
+-- 251 국내 회사 ↔ FEI
+create function public.mfds_entp_key(p text) returns text language sql immutable as $$ select regexp_replace(p, '\s+', '', 'g') $$;
+create temp table before251 as select p.oid::regprocedure::text as f, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) as acl from pg_proc p
+  where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%';
+create temp table ga as select public.foreign_signals_for_entp('가', 100) as r;
+\ir ../../web/migrations/251_member_firm_fda.sql
+\ir ../../web/migrations/251_member_firm_fda.sql
+do $$ begin
+  assert (select count(*) = 2 and count(distinct entp_key) = 2 from public.member_firm_fda), 'seed once';
+  -- FEI 를 넣지 않은 회사의 답은 그대로다
+  assert (select r from ga) || '{"fda_linked": true}' = public.foreign_signals_for_entp('가', 100), 'unchanged';
+end $$;
+insert into public.raw_signals select k, 'FDA 483', k, '2026-08-01', k, n, 'https://example.test/' || k, '{}' from (values
+  ('m1', 'Mock Maker Co., Ltd.'), ('m2', 'Mock Makers'), ('m3', 'Mock Maker Co., Ltd.'), ('m4', 'Mock Maker Co., Ltd'), ('m5', 'Mock Maker America'), ('m6', 'Mock Maker'), ('m7', 'Mock Makers')) v(k, n);
+insert into public.raw_signals values ('m8', 'OpenFDA Recall', 'D-88', '2026-08-02', 'recall', 'MOCK MAKER COMPANY LIMITED', 'u', '{}');
+insert into public.firm_event values
+  ('m1', 'fda_483', '2026-08-01', null, '7000001', 'Mock Maker Co., Ltd.', 'KR', 'fei', 'm1', 'm1'),           -- 이름과 FEI 가 모두 맞다
+  ('m2', 'fda_warning_letter', '2026-08-02', null, '7000001', 'Mock Makers', 'KR', 'fei', 'm2', 'm2'),         -- 표기만 다르다
+  ('m3', 'fda_483', '2026-08-03', null, null, 'Mock Maker Co., Ltd.', 'KR', 'unmatched', 'm3', 'm3'),          -- 번호가 없고 이름이 같다
+  ('m4', 'fda_483', '2026-08-04', null, '7000002', 'Mock Maker Co., Ltd', 'KR', 'fei', 'm4', 'm4'),            -- 둘째 시설
+  ('m5', 'fda_483', '2026-08-05', null, '7000009', 'Mock Maker America', 'US', 'fei', 'm5', 'm5'),             -- 이름이 비슷한 다른 회사
+  ('m6', 'fda_483', '2026-08-06', null, '7000001', 'Mock Maker', 'KR', 'name_country', 'm6', 'm6'),            -- 번호를 이름으로 짐작했다
+  ('m7', 'fda_483', '2026-08-07', null, '7000001', 'Mock Makers', 'KR', 'fei', 'm7', 'm7');                    -- 공개된 지적이 없다
+insert into public.findings select 'n' || k, '[]', k, 'ok', 'auto', '국문', 'EN' from unnest(array['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) k;
+insert into public.import_alert_listing values ('66-40', '66-40|K|MOCK', 'Mock Mkr', 'K', 'Town', '2026-07-01', true, '2026-12-30'), ('66-41', '66-41|K|MOCK', 'Mock Mkr', 'K', 'Town', '2026-07-02', true, '2026-12-30');
+insert into public.firm_site_link values ('66-40|66-40|K|MOCK', '7000001', 'fda_import_alert', 'name_address', true), ('66-40|66-40|K|MOCK', '7000002', 'fda_import_alert', 'name_address', false),
+  ('66-41|66-41|K|MOCK', '7000001', 'fda_import_alert', 'name_city', true);   -- 도시만 같음
+set role authenticated;
+do $$ declare r jsonb; begin
+  r := public.foreign_signals_for_entp('목제조');
+  assert r->>'total' = '0' and r->'fda_linked' = 'false' and r ? 'checked', r::text;
+end $$;
+reset role;
+insert into public.member_firm_fda values ('7000001', '목제조', 'Mock Maker Co., Ltd.', 'SECRETBASIS', 'https://secret.test/8', '2027-01-01'),
+  ('7000002', '목제조', 'Mock Maker Co., Ltd.', 'SECRETBASIS', 'https://secret.test/9', '2027-01-01');
+set role authenticated;
+do $$
+declare r jsonb; t text; ok boolean;
+begin
+  r := public.foreign_signals_for_entp('목제조');
+  select string_agg((i->>'id') || ':' || (i->>'level') || ':' || (i->>'by'), ' ' order by o) into t from jsonb_array_elements(r->'items') with ordinality x(i, o);
+  assert t = 'm4:company:fei m3:company:firm_name m2:company:fei m8:company:firm_name m1:company:fei ia:66-40|66-40|K|MOCK:site:site', t;
+  assert (r->>'total')::int = 6 and r->'counts' = '{"fda_483": 3, "fda_warning_letter": 1, "fda_recall": 1, "fda_import_alert": 1}' and r->'fda_linked' = 'true', r::text;
+  assert (select bool_and(i->>'group' = 'own' and i->>'holder' is null) from jsonb_array_elements(r->'items') i), 'not a licence holder';
+  assert r->'checked' = public.foreign_signals_for_entp('나')->'checked' and (select count(*) from jsonb_object_keys(r->'checked')) = 4, 'checked';
+  assert r::text !~* 'secret|evidence|checked_on|basis', r::text;
+  r := public.foreign_signals_for_entp('목제조', 2, 1);
+  assert (r->>'total')::int = 6 and jsonb_array_length(r->'items') = 2 and r->'items'->0->>'id' = 'm3', r::text;
+  -- 허가 수나 품목은 생기지 않는다
+  assert public.foreign_counts_for_entp('목제조')->'us'->'own'->>'n_permits' = '0' and public.foreign_signals_for_entp('')->'fda_linked' = 'false'
+     and public.foreign_signals_for_entp(null)->>'total' = '0', 'nothing else';
+  foreach t in array array['select 1 from public.member_firm_fda', 'select public.foreign_signals_of(''[]'', 1, 0)'] loop
+    ok := false;
+    begin execute t; exception when insufficient_privilege then ok := true; end;
+    assert ok, t;
+  end loop;
+end $$;
+reset role;
+do $$ declare x text; ok boolean; begin
+  foreach x in array array[$q$('300', '목제조', 'n', 'b', 'https://x.test', '2027-01-01')$q$, $q$('7000003', '목 제조', 'n', 'b', 'https://x.test', '2027-01-01')$q$,
+                           $q$('7000003', '목제조', 'n', ' ', 'https://x.test', '2027-01-01')$q$, $q$('7000003', '목제조', 'n', 'b', 'http://x.test', '2027-01-01')$q$] loop
+    ok := false;
+    begin execute 'insert into public.member_firm_fda values ' || x; exception when check_violation then ok := true; end;
+    assert ok, x;
+  end loop;
+  assert not has_function_privilege('anon', 'public.foreign_signals_for_entp(text, integer, integer)', 'execute') and not has_table_privilege('anon', 'public.member_firm_fda', 'select'), 'anon';
+end $$;
+-- 허가 회사와 이어진 회사에 FEI 를 더해도 겹친 줄이 없다
+insert into public.firm_event values ('e6', 'fda_483', '2026-05-05', null, '7000007', 'Acme, Inc.', 'US', 'fei', 'w4', 'w4');
+insert into public.member_firm_fda values ('7000007', '가', 'Acme, Inc.', 'b', 'https://secret.test/10', '2027-01-01');
+do $$ declare r jsonb; begin
+  r := public.foreign_signals_for_entp('가', 100);
+  assert (r->>'total')::int = (select (g.r->>'total')::int + 1 from ga g) and (r->'counts'->>'fda_483')::int = 2, r->>'counts';
+  r := public.foreign_signals_of('[{"country":"US","holder_key":"acme inc","name":"Acme, Inc.","grp":"own"},{"country":"US","holder_key":"acme inc","grp":"own","fei":"7000007"}]', 100, 0);
+  assert (select count(*) = count(distinct i->>'id') from jsonb_array_elements(r->'items') i), 'no twice';
+  assert (select count(*) = 1 from jsonb_array_elements(public.foreign_signals_of('[{"country":"US","holder_key":"acme inc","name":"Acme, Inc.","grp":"own"},{"country":"US","holder_key":"acme inc","grp":"own","fei":"7000007"}]', 100, 100)->'items') i
+           where i->>'id' = 'e6' and i->>'holder' = 'Acme, Inc.' and i->>'by' = 'fei'), 'holder kept';
+end $$;
+\ir ../../web/migrations/rollback/251_member_firm_fda_down.sql
+do $$ begin
+  assert not exists (select f, prosrc, acl from before251 except
+                     select p.oid::regprocedure::text, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) from pg_proc p where p.pronamespace = 'public'::regnamespace), 'back to 250';
+  assert to_regclass('public.member_firm_fda') is null, 'dropped';
+end $$;
+
 \ir ../../web/migrations/rollback/250_foreign_source_checks_down.sql
 do $$ begin
   assert not exists (select f, prosrc, acl from before250 except

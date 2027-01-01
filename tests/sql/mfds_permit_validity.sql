@@ -95,7 +95,7 @@ create function t.src(p_fn text, p_arg text, p_val text) returns text language s
   select replace(prosrc, p_arg, p_val) from pg_proc where oid = p_fn::regprocedure $$;
 do $$
 declare
-  arr text := '(select array_agg(s) from big_seqs)';
+  arr text := 'array(select s from big_seqs)';   -- any(array(...)) — '(select array_agg…)' 로 넣으면 any(부분질의)로 읽혀 text = text[] 가 된다
   now_r text := t.src('public.member_signal_renewals(text[])', 'p_seqs', arr);
   old_r text := replace(replace(now_r, 'from public.mfds_permit_validity v', 'from public.mfds_permit_validity_current() v'),
                         $q$and v.last_seen_on >= (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')$q$, '');

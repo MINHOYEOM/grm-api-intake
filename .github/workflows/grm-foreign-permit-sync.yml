@@ -21,6 +21,8 @@ on:
       - 'web/migrations/rollback/250_foreign_source_checks_down.sql'
       - 'web/migrations/251_member_firm_fda.sql'
       - 'web/migrations/rollback/251_member_firm_fda_down.sql'
+      - 'web/migrations/255_foreign_firm_same.sql'
+      - 'web/migrations/rollback/255_foreign_firm_same_down.sql'
       - '.github/workflows/grm-foreign-permit-sync.yml'
   workflow_dispatch:
     inputs:

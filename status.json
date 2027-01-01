@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:49:41Z",
+ "generated_at": "2027-01-01T13:58:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 53147381964,
+    "databaseId": 53147554507,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:50:28Z",
+    "updatedAt": "2027-01-01T13:52:43Z",
+    "headBranch": "claude/validity-255-no-rewrite",
+    "displayTitle": "256 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147554507"
+   },
+   {
+    "databaseId": 53147543287,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:50:22Z",
+    "updatedAt": "2027-01-01T13:57:38Z",
+    "headBranch": "claude/validity-245-direct",
+    "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147543287"
+   },
+   {
+    "databaseId": 53147381964,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-01T13:48:57Z",
-    "updatedAt": "2027-01-01T13:49:02Z",
+    "updatedAt": "2027-01-01T13:56:52Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 483 상세 국문 1,870글 용어 맞춤 (초안, 합치면 운영 적용) (#3052)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147381964"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 글 9건 끝부분 바로잡기, 상세 글 값 맞추기 (초안, 합치면 운영 적용) (#3067)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147301065"
-   },
-   {
-    "databaseId": 53145358926,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T13:30:45Z",
-    "updatedAt": "2027-01-01T13:38:11Z",
-    "headBranch": "data/483-mfds-hc-terms-0101",
-    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53145358926"
-   },
-   {
-    "databaseId": 53144982672,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T13:27:18Z",
-    "updatedAt": "2027-01-01T13:37:28Z",
-    "headBranch": "claude/member-wording-0101",
-    "displayTitle": "회원 화면 문구를 업무용 표현으로 고치기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144982672"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53148245931,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T13:56:54Z",
+    "updatedAt": "2027-01-01T13:58:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53148245931"
+   },
+   {
     "databaseId": 53147400649,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143897870"
-   },
-   {
-    "databaseId": 53142506674,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T13:05:08Z",
-    "updatedAt": "2027-01-01T13:11:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142506674"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53147338263,
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
     "createdAt": "2027-01-01T13:48:33Z",
-    "updatedAt": "2027-01-01T13:48:34Z",
+    "updatedAt": "2027-01-01T13:50:17Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 1,112글 국문 용어 맞춤 (초안, #3046 다음 · 합치면 운영 적용) (#3064)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147338263"

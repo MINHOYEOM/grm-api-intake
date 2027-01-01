@@ -17,7 +17,7 @@
           "quote_en": "You failed to perform adequate identity testing of incoming components used in the manufacture of your OTC drug products." },
         { "finding_id": "finding-2a2e0a58f2f9a7aec3000c89", "raw_signal_id": "rawsig-28bd7cc3322779d11bde888c", "document_id": "fda483-196290", "source": "FDA 483",
           "firm": "Tripak Pharmaceuticals Pty Ltd.", "date": "2026-11-13",
-          "quote_ko": "공급업체의 시험성적서에 근거하여 적합 판정된 구성 성분에 대해 특정 확인시험(identification test)이 실시되지 않고 있다.",
+          "quote_ko": "공급업체의 시험성적서에 근거해 승인된 원료에 대해 특이적인 확인시험이 수행되지 않는다.",
           "quote_en": "Specific identification tests are not conducted on components that have been accepted based on the supplier's report of analysis." }
       ] },
     { "title_ko": "공급업체 시험성적서의 신뢰성을 검증하는 체계를 갖추지 않았다", "title_en": "There was no sound basis for verifying the reliability of supplier certificates of analysis",

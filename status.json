@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T11:31:27Z",
+ "generated_at": "2027-01-01T12:57:22Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 53132375204,
-    "status": "queued",
+    "databaseId": 53140592759,
+    "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2027-01-01T11:31:29Z",
-    "updatedAt": "2027-01-01T11:31:29Z",
-    "headBranch": "data/483-mfds-hc-terms-0101",
-    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,946글 용어 맞춤 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53132375204"
+    "createdAt": "2027-01-01T12:47:33Z",
+    "updatedAt": "2027-01-01T12:51:46Z",
+    "headBranch": "claude/validity-255-no-rewrite",
+    "displayTitle": "255 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140592759"
    },
    {
-    "databaseId": 53131994978,
-    "status": "queued",
+    "databaseId": 53140236580,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T12:44:21Z",
+    "updatedAt": "2027-01-01T12:55:51Z",
+    "headBranch": "main",
+    "displayTitle": "마이페이지: 품목이 많은 회사의 화면 계산 시간 줄이기 (#3057)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140236580"
+   },
+   {
+    "databaseId": 53140191493,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2027-01-01T12:43:56Z",
+    "updatedAt": "2027-01-01T12:44:22Z",
+    "headBranch": "main",
+    "displayTitle": "마이페이지: 대부분의 품목에 걸린 공고는 거르개에서 빼기, 닫히지 않은 함량 괄호 고치기 (#3050)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140191493"
+   },
+   {
+    "databaseId": 53139913412,
+    "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2027-01-01T11:28:03Z",
-    "updatedAt": "2027-01-01T11:28:03Z",
-    "headBranch": "claude/member-faster-0101",
-    "displayTitle": "마이페이지: 품목이 많은 회사의 화면 계산 시간 줄이기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53131994978"
+    "createdAt": "2027-01-01T12:41:23Z",
+    "updatedAt": "2027-01-01T12:54:05Z",
+    "headBranch": "claude/renew-past-fold",
+    "displayTitle": "회원 화면: 지난·90일 넘게 남은 갱신 신청 기한은 각각 한 줄로 접는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53139913412"
    },
    {
-    "databaseId": 53130656346,
+    "databaseId": 53139561682,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2027-01-01T11:15:32Z",
-    "updatedAt": "2027-01-01T11:24:29Z",
-    "headBranch": "data/483-detail-terms-0101",
-    "displayTitle": "data(findings): 483 상세 국문 1,870글 용어 맞춤 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53130656346"
-   },
-   {
-    "databaseId": 53130633058,
-    "status": "queued",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T11:15:19Z",
-    "updatedAt": "2027-01-01T11:15:19Z",
-    "headBranch": "data/483-mfds-hc-terms-0101",
-    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,946글 용어 맞춤 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53130633058"
-   },
-   {
-    "databaseId": 53129992883,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T11:09:26Z",
-    "updatedAt": "2027-01-01T11:30:19Z",
-    "headBranch": "claude/member-filter-0101",
-    "displayTitle": "마이페이지: 대부분의 품목에 걸린 공고는 거르개에서 빼기, 함량 괄호 고치기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53129992883"
+    "createdAt": "2027-01-01T12:38:16Z",
+    "updatedAt": "2027-01-01T12:54:22Z",
+    "headBranch": "claude/validity-245-direct",
+    "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53139561682"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,39 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53141485320,
+    "status": "queued",
+    "conclusion": "",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T12:55:53Z",
+    "updatedAt": "2027-01-01T12:55:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53141485320"
+   },
+   {
+    "databaseId": 53140240983,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T12:44:23Z",
+    "updatedAt": "2027-01-01T12:55:45Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140240983"
+   },
+   {
+    "databaseId": 53140197071,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T12:43:59Z",
+    "updatedAt": "2027-01-01T12:55:21Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140197071"
+   },
+   {
     "databaseId": 53130256609,
     "status": "completed",
     "conclusion": "success",
@@ -420,42 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53125395245"
-   },
-   {
-    "databaseId": 53124540576,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T10:17:34Z",
-    "updatedAt": "2027-01-01T10:18:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53124540576"
-   },
-   {
-    "databaseId": 53122372789,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T09:57:10Z",
-    "updatedAt": "2027-01-01T09:58:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53122372789"
-   },
-   {
-    "databaseId": 53121164963,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T09:45:26Z",
-    "updatedAt": "2027-01-01T09:45:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53121164963"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53141147134,
+    "status": "queued",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-01T12:52:42Z",
+    "updatedAt": "2027-01-01T12:52:42Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 식약처 적용_A_국문만 (#3053)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53141147134"
+   },
    {
     "databaseId": 53125250968,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2026-12-31 (#2985)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52917399351"
-   },
-   {
-    "databaseId": 52719454788,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T09:16:49Z",
-    "updatedAt": "2026-12-30T09:19:31Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454788"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

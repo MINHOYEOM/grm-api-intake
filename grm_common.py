@@ -553,9 +553,9 @@ def http_get_json(
 
 def describe_non_xml(content: bytes) -> str:
     """XML 이 아닌 응답이 무엇이었는지 한 줄로 — 쪽 제목만 싣고 이용자 ID·인증키는 지운다."""
-    head = content[:4000].decode("utf-8", errors="replace")
-    kind = "HTML 쪽" if re.search(r"(?i)<!doctype html|<html", head) else "XML 아님"
-    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", head)
+    page = content.decode("utf-8", errors="replace")
+    kind = "HTML 쪽" if re.search(r"(?i)<!doctype html|<html", page) else "XML 아님"
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
     title = " ".join(m.group(1).split()) if m else ""
     title = re.sub(r"(?i)\b(oc|servicekey)=[^&\s]+", r"\1=***", title)[:60]
     return f"{kind} {len(content)}바이트" + (f" 제목={title!r}" if title else "")

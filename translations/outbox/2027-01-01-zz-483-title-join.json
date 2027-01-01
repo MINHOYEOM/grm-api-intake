@@ -1,0 +1,227 @@
+[
+ {
+  "finding_id": "finding-4bf05d81885baab13dc9cedc",
+  "kind": "restore",
+  "finding_text_old_md5": "06c353c2262d1b6ac609072e2d795361",
+  "expected_ko_md5": "72a68ca9c7c82f9c5f4a0c614774ee86",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications.",
+  "finding_text_ko": "설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-fcedb847378589081b01a6a7",
+  "kind": "restore",
+  "finding_text_old_md5": "06c353c2262d1b6ac609072e2d795361",
+  "expected_ko_md5": "3df2afbf549830624dcda56c65c96719",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications.",
+  "finding_text_ko": "설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-ea12eaa76277bb8a2b9cbeb5",
+  "kind": "restore",
+  "finding_text_old_md5": "0f26fab5ee93e2210ea1890033cfdb45",
+  "expected_ko_md5": "25df74ceb3191d86ffb699d3da2875ee",
+  "finding_text": "Equipment and utensils are not maintained at appropriate intervaJs to prevent malfunctions and contamination that would alter the safety, identity, strength, quaJity or purity of the drug product.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오작동과 오염을 막도록 적절한 주기로 유지관리하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-2400a041533059e6f350604b",
+  "kind": "restore",
+  "finding_text_old_md5": "dce5d0cdf96e21e455efdf8385c79b6c",
+  "expected_ko_md5": "341bbe8c7a73ed8cf07ac2f248032de4",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications, standards and test procedures designed to assure that components conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에는 원료가 동일성, 함량, 품질 및 순도의 적절한 기준에 맞는지 보장하도록 설계한, 과학적으로 타당하고 적절한 규격, 기준 및 시험 절차의 수립이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-20a4ff341010a2164cc43106",
+  "kind": "restore",
+  "finding_text_old_md5": "0bdc42b269c7e34224dbc399a213a87f",
+  "expected_ko_md5": "3620aaae67b70bba9241c16418fa4e80",
+  "finding_text": "Facilities and equipment are not maintained to ensure the purity, quality, strength and identity of the API.",
+  "finding_text_ko": "시설과 설비를 API의 순도, 품질, 함량 및 동일성을 보장하도록 유지관리하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-cccf9439a83431608b919ffb",
+  "kind": "restore",
+  "finding_text_old_md5": "c1ecae1280efd7117e8c3087bb63ce8c",
+  "expected_ko_md5": "85bace3c1d2d990c0d44d8e1d2282d10",
+  "finding_text": "Equipment and [redacted] are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+  "finding_text_ko": "설비와 [redacted]을(를) 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오염을 막도록 적절한 주기로 유지관리하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-806d3009273caf08c1907c88",
+  "kind": "restore",
+  "finding_text_old_md5": "83d0b2acb6f3e04b818577d66c54f858",
+  "expected_ko_md5": "08f6330f7ca73e4dcdd293cb7925fdc5",
+  "finding_text": "Laboraory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug product conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에는 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 맞는지 보장하도록 설계한, 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-b3b89b8f1a1d9dd3d0882a5a",
+  "kind": "restore",
+  "finding_text_old_md5": "7da5111a2c77c71807e9ec9eb8f50ba5",
+  "expected_ko_md5": "b9c7afbb7d7acf0a3a549e018dfd4f20",
+  "finding_text": "Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity ofthe drug product.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오염을 막도록 적절한 주기로 세척하고 위생 처리하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-865060f50b2895de48a4b1f4",
+  "kind": "restore",
+  "finding_text_old_md5": "beffd61ba52b6e94649a639fb53cae3e",
+  "expected_ko_md5": "03212dd090176eddaea9da56c315bf46",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they pwport or are represented to possess.",
+  "finding_text_ko": "의약품이 표방하거나 표시한 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 생산 및 공정관리 서면 절차가 없다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-ef14cc8b8cc27c9915c9a17a",
+  "kind": "restore",
+  "finding_text_old_md5": "4b82149598eefb37baab36181c88f1d0",
+  "expected_ko_md5": "f5f67050159de5b160022c4a741d8ce6",
+  "finding_text": "Each lot ofcomponents, drug product containers, aud closmes is not withheld from use until the Jot has been sampled, tested, examined, and released by tbe quality control unit.",
+  "finding_text_ko": "원료, 의약품 용기 및 마개의 각 로트를 품질관리부서가 검체 채취, 시험, 검사하고 사용 승인할 때까지 사용 보류하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3e3c28f521e20cd39c068d08",
+  "kind": "restore",
+  "finding_text_old_md5": "9012a80f51b02a11a4a52e269e56d8d2",
+  "expected_ko_md5": "b6cd899019e2055369309f4023347e06",
+  "finding_text": "Laboratory controls do not include the establishment ofscientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that in-process materials and drug products confonn to appropriate standards ofidentity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에는 공정 중 물질과 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 맞는지 보장하도록 설계한, 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-786e6323e4f7e47ea75defd7",
+  "kind": "restore",
+  "finding_text_old_md5": "371162f484e8173e9bca82c543ee47a6",
+  "expected_ko_md5": "ecc009c268646fa5da41bcee305d0c27",
+  "finding_text": "There is # failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9a04a8db14317553942f17d8",
+  "kind": "restore",
+  "finding_text_old_md5": "75186dc6770f5ae8811d79f31f5fa19c",
+  "expected_ko_md5": "d2681634982fb2de29fb98b2f25eec0e",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비가 의도된 용도의 작업을 원활히 하도록 적절하게 설계되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-b1cc7eb1c1ac35f36471ea54",
+  "kind": "restore",
+  "finding_text_old_md5": "a6428be1be85b435355eb70e3cb58684",
+  "expected_ko_md5": "51d1217047427e409a02e8f1ac89fe60",
+  "finding_text": "Drug products failing to meet established specifications are not rejected.",
+  "finding_text_ko": "확립된 규격을 충족하지 못하는 의약품을 부적합 처리하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-06ee17daf98b87f17f6dedfd",
+  "kind": "restore",
+  "finding_text_old_md5": "34eb0e11dbb3bb8d05e0529669bb014b",
+  "expected_ko_md5": "99285d5b394332fca6372a4845ea0da7",
+  "finding_text": "The responsibilities and procedure applicable to the quality contro! unit are not in writing.",
+  "finding_text_ko": "품질관리부서(QCU)에 적용되는 책임과 절차가 문서화되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-6631b34ca45aac86354d0679",
+  "kind": "restore",
+  "finding_text_old_md5": "9e357b9e9e99ade0f6f5b5acfc587364",
+  "expected_ko_md5": "912caef88e6756dfb6fdd3bcafe3363b",
+  "finding_text": "The firm’s deviation control system is inadequate in that it fails to adequately assess the classification of deviations that may affect product quality.",
+  "finding_text_ko": "귀사의 일탈 관리 시스템은 제품 품질에 영향을 줄 수 있는 일탈의 분류를 적절히 평가하지 못한다는 점에서 부적절하다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-dabf7954be5112ffda6431e3",
+  "kind": "restore",
+  "finding_text_old_md5": "a6adc97f8654ac0c890d5e3ebf5c39a9",
+  "expected_ko_md5": "47f1f76153506cf50e4d10b48a4b1685",
+  "finding_text": "Buildings used in the manufacture, processing, packing, or holding of a drug product do not have the suitable construction to facilitate cleaning, maintenance, and proper operations.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 건물이 청소, 유지관리 및 적절한 작업을 쉽게 하는 적합한 구조로 되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-e5510529419188078caccc26",
+  "kind": "restore",
+  "finding_text_old_md5": "272fce1d6428b67997924f810b315528",
+  "expected_ko_md5": "3948ece70c72eb18937fe74fab3ce971",
+  "finding_text": "the firm does not test for pyrogen for their closures (i.e. stoppers) used in the capping of their v ials for all sterile drug products.",
+  "finding_text_ko": "업체는 모든 무균 의약품의 바이알 캡핑에 쓰는 밀봉재(즉, 마개)에 대해 발열성물질 시험을 하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d3c04d4e09c8d1f7d654c057",
+  "kind": "restore",
+  "finding_text_old_md5": "d93e265cdd638d768064115e82d0a711",
+  "expected_ko_md5": "58e1dcef3f70f533449926fc027f4364",
+  "finding_text": "\"Planned Deviations” allow departures.from procedures or manufacturing processes and no reports are written about the acceptability ofthe product manufactured under the deviation.",
+  "finding_text_ko": "\"Planned Deviations\"(계획된 일탈)는 절차 또는 제조공정으로부터의 이탈을 허용하는데, 그 일탈 아래 제조한 제품의 적합성에 관한 보고서는 작성되지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a27f7d9da06d452644559848",
+  "kind": "restore",
+  "finding_text_old_md5": "578ed79d45f4e3684ce461fec2a202fe",
+  "expected_ko_md5": "12bcb65d04229582f7fdcb4594051ffb",
+  "finding_text": "There is no assurance that environmental samples taken in the filling suite in Building@& Room @@@ and the capping area Building @} RoomQB are representative ofactual conditions in the filling suite.",
+  "finding_text_ko": "(판독 불가) 건물 (판독 불가)호실의 충전실과 (판독 불가) 건물 (판독 불가)호실의 캡핑 구역에서 채취한 환경 검체가 충전실의 실제 상태를 대표한다는 보증이 없다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-58073d4989f1a4b4e633796b",
+  "kind": "restore",
+  "finding_text_old_md5": "e4c04137f54e968c792de46bc1cb9b8e",
+  "expected_ko_md5": "8b978f9b3934149f7c65c3470327fc0b",
+  "finding_text": "The reported assay precision in the analytical runs was not accurate because the precision analysis did not include the standards and QCs which failed to meet the acceptance criteria.",
+  "finding_text_ko": "분석 런에서 보고된 정량 정밀도가 정확하지 않았다. 정밀도 분석에 허용기준을 충족하지 못한 표준품과 QC 시료를 넣지 않았기 때문이다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d014d99bfe2d8d6759f9ac1b",
+  "kind": "restore",
+  "finding_text_old_md5": "cb9b56e5a7e4c05079f9919d9721aeae",
+  "expected_ko_md5": "b8240b8825b54d1d7f544a7520a1d523",
+  "finding_text": "Media fills were not performed that closely simulate aseptic production operations incorporating, as appropriate, worst-case activities and conditions that provide a challenge to aseptic operations.",
+  "finding_text_ko": "무균 작업에 부하를 주는 최악조건의 작업과 조건을 필요에 따라 포함해 무균 생산 작업을 면밀히 모사하는 배지충전이 수행되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-4961926480380329ea26390b",
+  "kind": "restore",
+  "finding_text_old_md5": "ff9c39ee7f9ad3ce5dd284835e9615e0",
+  "expected_ko_md5": "0de726e9646bdbd56788c55f82d2cf7c",
+  "finding_text": "The investigation report, approved by management 10/11/00, indicated thatafl? positives were found inSMvials; however, batch production records indicated that only SMD vials: were incubated.",
+  "finding_text_ko": "경영진이 10/11/00에 승인한 조사 보고서에는 (판독 불가) 바이알에서 (판독 불가) 양성이 나왔다고 되어 있으나, 배치 생산 기록서에는 SMD 바이알만 배양한 것으로 되어 있었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d3b42289571658178b70f349",
+  "kind": "restore",
+  "finding_text_old_md5": "70d594ce3517648148e664b9fb2bf0d6",
+  "expected_ko_md5": "30bd7615109d96f22379954ccdb788d2",
+  "finding_text": "Empty chamber cold spot heat distribution studies in 1996 indicate that protocol specifications were not met, in that thermocouple ranges were not withinaifM$C from mean temperatures.",
+  "finding_text_ko": "1996년에 한 빈 챔버 콜드스팟 열분포 시험에서는 열전대 온도 범위가 평균 온도에서 (판독 불가) 이내가 아니어서 프로토콜 규격을 충족하지 못했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-224fcf61cb8824450f753728",
+  "kind": "restore",
+  "finding_text_old_md5": "d67591d52beb514575a4f674256f81be",
+  "expected_ko_md5": "8c84e7bcd2d4d45de93c1093f82b3481",
+  "finding_text": "During the review of 2 Wariance Report No. 0511-24 for a Yield OOS investigation for Ribavirin (Rebetol 200 mg.) we olfserved that the Variance ReportMemo, dated 9/22/00 indicates that as of 9/22/00 the personnel i olved was stressed (trained) on proper documentation of all waste.",
+  "finding_text_ko": "리바비린(Rebetol 200 mg)의 수율 기준일탈(OOS) 조사에 관한 일탈 보고서 번호 0511-24를 검토하는 중, 9/22/00자 일탈 보고서 메모에 9/22/00 현재 관련 직원이 모든 폐기물의 올바른 문서화에 대해 교육받았다고 적힌 것을 관찰했다.",
+  "translation_method": "llm_assisted"
+ }
+]

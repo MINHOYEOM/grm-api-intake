@@ -37,6 +37,9 @@ jobs:
           # MFDS 는 해외 러너 IP 를 거부한다 — 프록시 없이 재면 카탈로그의 mfds.go.kr
           # 링크가 실제 상태와 무관하게 network_or_tls 로 찍힌다.
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python library_linkcheck.py --delay "$CHECK_DELAY"
       - name: Commit health snapshot only
         run: |

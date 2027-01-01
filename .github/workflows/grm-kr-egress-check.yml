@@ -1,0 +1,57 @@
+name: GRM KR egress relay check
+
+# kr-egress 함수 배포 뒤 확인(수동 실행 전용). DB·저장소에 아무것도 쓰지 않는다.
+#   auth         = 인증·주소 제한
+#   permit-pages = 허가 목록 전 쪽을 중계로만 받아 쪽마다 상태·바이트·시간·줄 수
+# 저장소 변수 GRM_KR_RELAY 를 켜기 전에 돌릴 수 있다.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: ['auth', 'permit-pages']
+        default: 'auth'
+      max_pages:
+        description: 'permit-pages 에서 받을 쪽 수(0 = 전부)'
+        type: string
+        default: '0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kr-egress-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check relay
+        env:
+          MODE: ${{ inputs.mode }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: |
+          set -o pipefail
+          python check_kr_egress.py "$MODE" --max-pages "$MAX_PAGES" | tee -a "$GITHUB_STEP_SUMMARY"

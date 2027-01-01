@@ -111,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
     budget = effective_budget(sum(_len(x) for x in plan_items), args.max_chars, args.catchup_cap)
     result = pick(plan_items, budget, args.max_rows, {r["finding_id"] for r in ko_held_ledger.load(args.held_list)})
     result["budget_chars"] = budget
+    # 채운 파일을 그대로 --apply 에 넣을 수 있게 — 이 칸이 없으면 적용 도구가 배치 전체를 거부한다.
+    result["schema_version"] = plan.get("schema_version")
     result["backlog_alert"] = result["remaining_chars"] > args.max_chars * ALERT_DAYS
     with open(args.output, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=2)

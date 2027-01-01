@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T23:41:10Z",
+ "generated_at": "2027-01-01T01:59:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53071725358,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T01:50:18Z",
+    "updatedAt": "2027-01-01T01:59:07Z",
+    "headBranch": "main",
+    "displayTitle": "회원 화면: FDA 확인 날짜를 한 모양으로, 받지 못한 FDA 자료를 '해당 사항 없음'으로 적지 않음 (#3025)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53071725358"
+   },
+   {
+    "databaseId": 53069104689,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T01:26:55Z",
+    "updatedAt": "2027-01-01T01:33:20Z",
+    "headBranch": "claude/member-fda-check-dates-0101",
+    "displayTitle": "회원 화면: FDA 확인 날짜 모양과 조회 실패 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53069104689"
+   },
+   {
+    "databaseId": 53062133144,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T00:27:08Z",
+    "updatedAt": "2027-01-01T00:32:37Z",
+    "headBranch": "automation/glossary-cases-auto-53055586781",
+    "displayTitle": "chore: refresh glossary case counts",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53062133144"
+   },
+   {
     "databaseId": 52998636099,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회사 등록 소개 화면(/company/)을 등록 화면(/me/)으로 합친다 (#3016)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52996909773"
-   },
-   {
-    "databaseId": 52996020829,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T16:04:16Z",
-    "updatedAt": "2026-12-31T16:11:52Z",
-    "headBranch": "claude/member-company-register-0101",
-    "displayTitle": "회원 등록 화면: 구독 띠·홍보 카드 빼고 범위 문구 나누기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52996020829"
-   },
-   {
-    "databaseId": 52993289351,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T15:45:41Z",
-    "updatedAt": "2026-12-31T15:54:14Z",
-    "headBranch": "claude/member-company-into-me-0101",
-    "displayTitle": "회사 등록 소개 화면(/company/)을 등록 화면(/me/)으로 합치기 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52993289351"
-   },
-   {
-    "databaseId": 52993088021,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T15:44:23Z",
-    "updatedAt": "2026-12-31T15:53:43Z",
-    "headBranch": "main",
-    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면 (#3000)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52993088021"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53072678977,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T01:59:09Z",
+    "updatedAt": "2027-01-01T01:59:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53072678977"
+   },
+   {
     "databaseId": 52999870527,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52991357927"
-   },
-   {
-    "databaseId": 52974275420,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T13:36:15Z",
-    "updatedAt": "2026-12-31T13:36:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52974275420"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -147,7 +147,7 @@ class FindingsRename(unittest.TestCase):
         body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts, split, over)")]
         code = """
 const run = async (n, fixed, then = 5) => { const used = [], asked = [];
-  const W = { phrases: (lk, q) => ({ q, alts: ['a' + q], show: ['s' + q] }), repair: () => { used.push('repair'); return fixed; }, splitWords: () => null };
+  const W = { phrases: (lk, q) => ({ q, alts: ['a' + q], show: ['s' + q] }), repair: () => { used.push('repair'); return fixed; }, splitWords: () => null, plain: x => x };
   const f = new Function('state','loadLookup','fetchRanked','fetchSearchPlain','W',
     'var RANKED_OFF = false, SPLIT_OFF = false;' + BODY + ';return fetchSearch;')(
     { q: 'Q', text_only: false }, () => Promise.resolve({}),

@@ -118,6 +118,12 @@ _REVIEWED_KEEP: dict[str, str] = {
     # 'contamination' 만 보고 contamination_control. 표제가 같은 다른 글(공개 19건)은 페니실린류 분리 같은
     # 교차오염 지적이 대부분이라, 규칙을 바꾸지 않고 이 행만 적는다.
     "finding-9a79899391d4c69cbabf0b8c": "aseptic_sterility_assurance",
+    # 2027-01-01 #2927 — MHRA NCR 52165: 중대 결함에 신뢰할 수 없는 GMP 기록(data integrity 훼손)이 있다.
+    # 회수 3건은 실사를 하게 된 계기다. 분류기는 'recalls' 를 보고 complaint_recall.
+    "finding-70d914b50ff3f97c73c9206e": "data_integrity",
+    # 2027-01-01 #2927 — MHRA NCR 322/14798-0032[H]: 중대 결함은 품질시스템·배치 관리·QP 의 배치 확인이다. 분류기는
+    # 'Qualified Persons' 를 보고 validation_qualification. 저장된 값을 바꾼 뒤부터 지킨다(그 전엔 아무 일도 하지 않는다).
+    "finding-4c43d318d20e6adba9adb592": "other_quality_system",
 }
 
 

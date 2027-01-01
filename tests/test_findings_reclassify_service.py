@@ -496,6 +496,15 @@ class ReviewedKeepTest(unittest.TestCase):
         self.assertEqual(report["reviewed_keep_skipped"], 1)
         self.assertEqual(report["category_changes"], 0)
 
+    def test_recall_that_only_triggered_the_inspection_is_not_drift(self) -> None:
+        """#2927: 회수는 실사의 계기일 뿐, 결함은 GMP 기록의 신뢰성이다. 명단이 없으면 표류로 센다."""
+        fid = "finding-70d914b50ff3f97c73c9206e"
+        text = "Three class II recalls in the UK triggered an unannounced MHRA inspection in June 2026, which raised five critical deficiencies."
+        row = {**_row(fid, text, "data_integrity", gf.TAXONOMY_VERSION), "source": "MHRA GMP NCR"}
+        self.assertEqual(svc.plan_reclassification([row]), [])
+        other = {**row, "finding_id": "finding-" + "0" * 24}
+        self.assertEqual([p["new_category"] for p in svc.plan_reclassification([other])], ["complaint_recall"])
+
     def test_kept_row_counts_again_if_category_was_changed(self) -> None:
         fid = "finding-e5eefc76a97ad321aeae8a68"
         rows = [_row(fid, self._TEXT, "documentation_records", gf.TAXONOMY_VERSION)]

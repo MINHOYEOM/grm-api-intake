@@ -2536,6 +2536,7 @@
   // 검색어 하나를 묻는다. 낱말이 둘 이상이거나 업체 이름이 섞여 있으면 나눈 말(232 의 p_groups·p_firm_keys)도 보낸다.
   // 232 가 아직 없으면(404) 그 인자를 빼고 다시 묻는다 — 이번 방문 내내.
   function askRanked(page, lk, q) {
+    q = W.plain(q);
     var p = lk ? W.phrases(lk, q) : { q: q, alts: [], show: [] }, sp = SPLIT_OFF ? null : W.splitWords(lk, q);
     var ask = sp ? fetchRanked(page, sp.firms.length && !sp.rx.length ? "" : p.q, p.alts, sp).catch(function (err) {
       if (!err || err.status !== 404) throw err;
@@ -2555,7 +2556,7 @@
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
       body: JSON.stringify(Object.assign(more, {
         p_q: q, p_alts: alts,
-        p_source: state.source, p_category: state.category_code, p_month: state.month,
+        p_source: state.source || (split && split.source) || "", p_category: state.category_code, p_month: state.month,
         p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency || (split && split.agency) || "",
         p_sort: state.sort, p_page: page, p_docs_per_page: DOCS_PER_PAGE, p_country: state.country,
         p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: !!state.text_only,
@@ -2748,7 +2749,7 @@
     (none ? offerWords(token) : Promise.resolve()).then(function () {
       if (!few || state.text_only || RANKED_OFF || SPLIT_OFF) return null;
       return loadLookup().then(function (lk) {
-        var near = W.nearWords(lk, q);
+        var near = W.nearWords(lk, W.plain(q));
         if (!near) return null;
         return new Promise(function (ok) { setTimeout(ok, none ? 0 : NEAR_WAIT); }).then(function () {
           if (token !== navToken) return null;

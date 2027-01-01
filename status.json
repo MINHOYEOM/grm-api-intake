@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:18:04Z",
+ "generated_at": "2027-01-01T13:36:45Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53145358926,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:30:45Z",
+    "updatedAt": "2027-01-01T13:33:39Z",
+    "headBranch": "data/483-mfds-hc-terms-0101",
+    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53145358926"
+   },
+   {
+    "databaseId": 53144982672,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:27:18Z",
+    "updatedAt": "2027-01-01T13:31:43Z",
+    "headBranch": "claude/member-wording-0101",
+    "displayTitle": "회원 화면 문구를 업무용 표현으로 고치기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144982672"
+   },
+   {
+    "databaseId": 53144747496,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:25:07Z",
+    "updatedAt": "2027-01-01T13:27:35Z",
+    "headBranch": "claude/member-wording-0101",
+    "displayTitle": "회원 화면 문구를 업무용 표현으로 고치기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144747496"
+   },
+   {
+    "databaseId": 53144142650,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T13:19:45Z",
+    "updatedAt": "2027-01-01T13:25:56Z",
+    "headBranch": "fix/tests-without-yaml-0101",
+    "displayTitle": "시험: PyYAML 이 없어 CI 에서 늘 건너뛰던 것을 yaml 없이 돌린다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144142650"
+   },
+   {
     "databaseId": 53143893729,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2027-01-01T13:17:26Z",
-    "updatedAt": "2027-01-01T13:17:30Z",
-    "headBranch": "main",
-    "displayTitle": "회원 화면: 지난·90일 넘게 남은 갱신 신청 기한은 각각 한 줄로 접는다 (#3070)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143893729"
-   },
-   {
-    "databaseId": 53143377720,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T13:12:50Z",
-    "updatedAt": "2027-01-01T13:13:18Z",
-    "headBranch": "claude/validity-255-no-rewrite",
-    "displayTitle": "256 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143377720"
-   },
-   {
-    "databaseId": 53143360550,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T13:12:41Z",
-    "updatedAt": "2027-01-01T13:12:44Z",
-    "headBranch": "claude/validity-245-direct",
-    "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143360550"
-   },
-   {
-    "databaseId": 53142470217,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2027-01-01T13:04:50Z",
-    "updatedAt": "2027-01-01T13:17:27Z",
+    "createdAt": "2027-01-01T13:17:26Z",
+    "updatedAt": "2027-01-01T13:25:42Z",
     "headBranch": "main",
-    "displayTitle": "검색: 함께 나온 글이 없을 때 흔한 말이 아니라 드문 용어 쪽으로 좁힌다 (#3060)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142470217"
-   },
-   {
-    "databaseId": 53142173124,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2027-01-01T13:02:11Z",
-    "updatedAt": "2027-01-01T13:05:06Z",
-    "headBranch": "main",
-    "displayTitle": "통합 검색: WHO TRS·PIC/S 문서를 번호로 찾으면 자료실의 그 문서로 (#3059)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53142173124"
+    "displayTitle": "회원 화면: 지난·90일 넘게 남은 갱신 신청 기한은 각각 한 줄로 접는다 (#3070)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143893729"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53144817503,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T13:25:44Z",
+    "updatedAt": "2027-01-01T13:31:37Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53144817503"
+   },
+   {
     "databaseId": 53143897870,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53141485320"
-   },
-   {
-    "databaseId": 53140240983,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T12:44:23Z",
-    "updatedAt": "2027-01-01T12:55:45Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53140240983"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53143559688,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-01T13:14:27Z",
-    "updatedAt": "2027-01-01T13:15:37Z",
+    "updatedAt": "2027-01-01T13:19:13Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 식약처 적용_B_분야 (#3054)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53143559688"

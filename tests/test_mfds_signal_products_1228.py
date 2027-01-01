@@ -8,6 +8,7 @@ import re
 import sys
 import types
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -279,22 +280,113 @@ class OwnMissingTest(unittest.TestCase):
 
     END = {"firms": 0, "documents": 0, "missing": [], "next": None}
 
-    def test_reads_to_the_end_and_keeps_numbers_only(self) -> None:
-        call, calls = self.pages(self.page("나", {"why": "not_shown", "days": 0, "doc": "admin-2"}, {"why": "unpublished", "days": 1, "doc": "admin-9"}),
-                                 self.page("다", {"why": "unpublished", "days": 3, "doc": "admin-1"}, {"why": "duplicate", "days": 0, "doc": "admin-3"}), self.END)
-        self.assertEqual(tool.own_missing(call), {"firms": 10, "documents": 18, "missing": ["admin-1", "admin-2", "admin-3"], "waiting": 1})
-        self.assertEqual([a for a, _n in calls], ["", "나", "다"])
+    @staticmethod
+    def page1(nxt: str, *missing: dict) -> dict:
+        return {"firms": 1, "documents": 2, "missing": list(missing), "next": nxt}
 
-    def test_a_slow_call_is_retried_one_firm_at_a_time_then_said(self) -> None:
-        call, calls = self.pages(RuntimeError("가나제약(주)"), self.page("나"), self.END)
-        self.assertNotIn("error", tool.own_missing(call))
-        self.assertEqual(calls, [("", tool.OWN_BATCH), ("", 1), ("나", tool.OWN_BATCH)])
-        got = tool.own_missing(self.pages(self.page("나"), RuntimeError("가나제약(주)"), RuntimeError("가나제약(주)"))[0])
-        self.assertEqual(got["error"], "5곳까지 보고 멈춤(RuntimeError)")        # 0건이라고 하지 않고, 업체 이름도 적지 않는다
-        self.assertIn("error", tool.own_missing(self.pages(self.page(""))[0]))     # 제자리에서 돌지 않는다
+    def see(self, call, plan, took=(), **kw):
+        slept: list[float] = []
+        ticks, left = [0.0], list(took)
+
+        def timed(after: str, limit: int):
+            ticks[0] += left.pop(0) if left else 0.3
+            return call(after, limit)
+        return tool.own_missing(timed, plan, sleep=slept.append, clock=lambda: ticks[0], **kw), slept
+
+    def test_reads_one_firm_at_a_time_with_rests_and_keeps_numbers_only(self) -> None:
+        call, calls = self.pages(self.page1("나", {"why": "not_shown", "days": 0, "doc": "admin-2"}, {"why": "unpublished", "days": 1, "doc": "admin-9"}),
+                                 self.page1("다", {"why": "unpublished", "days": 3, "doc": "admin-1"}, {"why": "duplicate", "days": 0, "doc": "admin-3"}),
+                                 self.page1("다", {"why": "not_shown", "days": 0, "doc": "admin-1"}), self.END)
+        got, slept = self.see(call, [("", "나"), ("나", ""), ("나1", ""), ("다", "")])
+        self.assertEqual(got, {"firms": 2, "documents": 4, "missing": ["admin-1", "admin-2", "admin-3"], "waiting": 1, "left": 0, "unmatched": 0})
+        self.assertEqual(calls, [("", 1), ("나", 1), ("나1", 1), ("다", 1)])
+        self.assertEqual(slept, [tool.OWN_REST_S] * 3)
+        self.assertGreaterEqual(tool.OWN_REST_S, 1)
+
+    def test_a_failure_or_a_slow_answer_stops_at_once(self) -> None:
+        plan = [("", ""), ("가", ""), ("나", "")]
+        call, calls = self.pages(self.page1("가"), RuntimeError("가나제약(주)"))
+        got, _ = self.see(call, plan)
+        self.assertEqual((got["error"], got["left"], len(calls)), ("1곳까지 보고 멈춤(RuntimeError)", 2, 2))      # 다시 부르지 않는다
+        call, calls = self.pages(self.page1("가"))
+        got, _ = self.see(call, plan, took=[tool.OWN_SLOW_S + 0.1])
+        self.assertEqual((got["error"], got["left"], len(calls)), ("1곳까지 보고 멈춤(한 곳에 3.1초)", 2, 1))
+        self.assertLessEqual(tool.OWN_SLOW_S, 3)
+        self.assertLessEqual(tool.OWN_TIMEOUT_S, 10)
+
+    def test_a_day_has_a_ceiling(self) -> None:
+        pages = [self.page1(f"회사{i:03}") for i in range(200)]
+        call, calls = self.pages(*pages)
+        got, _ = self.see(call, [(f"자리{i:03}", "") for i in range(200)])
+        self.assertEqual((len(calls), got["left"]), (tool.OWN_MAX, 200 - tool.OWN_MAX))
+
+    def test_a_document_told_before_stays_until_its_firm_is_seen_again(self) -> None:
+        prior = {"admin-7": "나", "admin-8": "다"}
+        call, _ = self.pages(self.page1("나"), RuntimeError("x"))
+        got, _ = self.see(call, [("", "나"), ("나", "다")], prior=prior)
+        self.assertEqual(got["missing"], ["admin-8"])
+        self.assertEqual(tool.prior_docs("앞\n\n문서 번호: admin-2026009495, recall-12\n\n실행: https://x/1"), ["admin-2026009495", "recall-12"])
+
+    def test_plan_names_new_firms_first_and_seven_days_see_every_firm(self) -> None:
+        firm_of = {f"r{i}": f"회사{i % 40:02}" for i in range(90)}
+        plan = tool.own_plan(firm_of, prior=["r5"], recent=["r7", "r47", "없는줄"], weekday=0)
+        self.assertEqual(plan[:2], [("회사04", "회사05"), ("회사06", "회사07")])
+        # DB 가 키를 다른 순서로 늘어놓아도(여기서는 거꾸로) 일곱 요일이면 모든 회사를 지난다
+        order = sorted(set(firm_of.values()), reverse=True)
+        seen, most = set(), 0
+        for day in range(7):
+            spots = tool.own_plan(firm_of, prior=[], recent=[], weekday=day)
+            most = max(most, len(spots))
+            for after, want in spots:
+                self.assertEqual(want, "")
+                later = order if not after else order[order.index(after) + 1:]
+                seen |= set(later[:1])
+        self.assertEqual(seen, set(order))
+        self.assertLess(most, len(order) // 2)
+
+    def test_what_to_look_at_comes_from_small_reads(self) -> None:
+        reads: list[tuple[str, dict]] = []
+
+        class Db:
+            def rows(self, table: str, select: str, order: str, **f: str) -> list[dict]:
+                reads.append((table, f))
+                return {"mfds_signal_scope": [{"raw_signal_id": "r1", "firm_name": "가"}, {"raw_signal_id": "r2", "firm_name": "나"}],
+                        "raw_signals": [{"raw_signal_id": "r2"}], "findings": [{"document_id": "admin-1", "raw_signal_id": "r1"}]}[table]
+
+            def own_missing(self, after: str, limit: int) -> dict:
+                return OwnMissingTest.page1({"": "가", "가": "나"}.get(after, "다"))
+        stub = types.ModuleType("mfds_permit_sync")
+        stub.entp_key = lambda name: name
+        with mock.patch.dict(sys.modules, {"mfds_permit_sync": stub}):
+            got = tool.check_own(Db(), ["admin-1"], now=datetime(2027, 1, 2, tzinfo=timezone.utc), sleep=lambda _s: None)
+        self.assertEqual((got["missing"], got["unmatched"]), ([], 0))
+        self.assertEqual(dict(reads)["raw_signals"]["ingested_at"], "gte.2026-12-29T00:00:00Z")
+
+        class Down:
+            def rows(self, *_a: str, **_f: str) -> list[dict]:
+                raise RuntimeError("가나제약(주)")
+        got = tool.check_own(Down(), ["admin-1"], now=datetime(2027, 1, 2, tzinfo=timezone.utc))
+        self.assertEqual((got["missing"], got["error"]), (["admin-1"], "볼 회사를 읽지 못했다(RuntimeError)"))
 
     def test_before_248(self) -> None:
-        self.assertEqual(tool.own_missing(lambda _a, _n: None), "248 없음")
+        self.assertEqual(tool.own_missing(lambda _a, _n: None, [("", "")]), "248 없음")
+
+    def test_a_skipped_intake_does_not_link_again(self) -> None:
+        text = open(".github/workflows/grm-mfds-signal-products.yml", encoding="utf-8").read()
+        intake = open(".github/workflows/grm-intake.yml", encoding="utf-8").read()
+        self.assertIn("    name: Collect sources into Supabase\n", intake)
+        self.assertIn('.name == "Collect sources into Supabase" and .conclusion == "skipped"', text)
+        link = text[text.index("\n  link:\n"):text.index("\n  own-missing-issue:")]
+        self.assertIn("    needs: source_run\n", link)
+        self.assertIn("!cancelled() && needs.source_run.outputs.skipped != 'true' &&\n      ((", link)
+
+    def test_issue_is_left_alone_when_the_old_one_could_not_be_read(self) -> None:
+        text = open(".github/workflows/grm-mfds-signal-products.yml", encoding="utf-8").read()
+        self.assertIn("rm -f own_prior.txt", text)
+        self.assertRegex(text, r'if not own\.get\("prior_read"\):\n\s+state = ""')
+        title = re.search(r"const title = '([^']+)'", text).group(1)
+        self.assertIn(f'select(.title == "{title}")', text)
+        self.assertIn(".split('\\n').includes(line)", text)
 
     def test_workflow_opens_one_issue_without_turning_the_run_red(self) -> None:
         text = open(".github/workflows/grm-mfds-signal-products.yml", encoding="utf-8").read()

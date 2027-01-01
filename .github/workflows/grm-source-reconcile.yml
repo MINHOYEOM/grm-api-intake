@@ -60,6 +60,11 @@ jobs:
          (github.event.workflow_run.event == 'workflow_dispatch' &&
           !contains(github.event.workflow_run.display_title, '[partial]') &&
           !contains(github.event.workflow_run.display_title, '[dry-run]')))))
+    # [2027-01-01 운영 DB 멈춤] DB 를 무겁게 읽는 일은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py)
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -263,6 +268,11 @@ jobs:
          (github.event.workflow_run.event == 'workflow_dispatch' &&
           !contains(github.event.workflow_run.display_title, '[partial]') &&
           !contains(github.event.workflow_run.display_title, '[dry-run]')))))
+    # [2027-01-01 운영 DB 멈춤] DB 를 무겁게 읽는 일은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py)
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

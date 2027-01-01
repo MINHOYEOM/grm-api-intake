@@ -10,7 +10,8 @@
   4. 성분코드마다 견줄 키를 계산한다(grm_ingredient_match).
   5. 행정처분에서 제조가 멈추는 범위와 기간을 읽어 표 mfds_signal_stop 을 바꾼다(mfds_consign_stop, 238). 238 이 운영에 없으면 건너뛴다.
 
-  6. 허가 회사마다 회원 목록을 불러, 그 회사가 받은 회수·처분 가운데 목록에 없는 것을 센다(248 member_signal_own_missing).
+  6. 허가 회사의 회원 목록을 불러, 그 회사가 받은 회수·처분 가운데 목록에 없는 것을 센다(248 member_signal_own_missing).
+     하루에 지난번 빠졌던 회사·새 문서의 회사·요일 몫만 1곳씩 쉬며 보고, 느리면 바로 멈춘다(2027-01-01 운영 DB 멈춤).
      문서 번호만 남긴다. 1건이라도 있으면 실행 기록에 오류로 적고 워크플로가 이슈를 연다. 연결은 끝난 것이라 끝 상태는 바꾸지 않는다.
 
 기본은 미리보기다. --apply 일 때만 쓴다. 허가정보·의약품안전나라 호출은 --max-lookups 를 줄 때만 한다(기본 0).
@@ -28,8 +29,10 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
+import zlib
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable
@@ -97,10 +100,10 @@ class Db:
                 raise RuntimeError(f"{name} 확인 HTTP {resp.status_code}")
         return got
 
-    def _call(self, name: str, body: dict[str, Any]) -> Any:
+    def _call(self, name: str, body: dict[str, Any], timeout: float = 120) -> Any:
         """값을 돌려받는 함수 호출. 운영에 없는 함수(404)면 None."""
         import requests
-        resp = requests.post(f"{self.url}/rest/v1/rpc/{name}", json=body, timeout=120, headers={
+        resp = requests.post(f"{self.url}/rest/v1/rpc/{name}", json=body, timeout=timeout, headers={
             "apikey": self._key, "Authorization": f"Bearer {self._key}", "Content-Type": "application/json"})
         if resp.status_code == 404:
             return None
@@ -119,7 +122,7 @@ class Db:
 
     def own_missing(self, after: str, limit: int) -> dict[str, Any] | None:
         """248 허가 회사 몇 곳의 회원 목록에 없는 회수·처분. 운영에 없으면 None."""
-        return self._call("member_signal_own_missing", {"p_after": after, "p_limit": limit})
+        return self._call("member_signal_own_missing", {"p_after": after, "p_limit": limit}, OWN_TIMEOUT_S)
 
     def upsert(self, table: str, rows: list[dict[str, Any]]) -> None:
         self._post(table, rows, "resolution=merge-duplicates,return=minimal")
@@ -441,43 +444,100 @@ def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
         "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst")}}}])
 
 
-OWN_BATCH = 5            # 한 번에 볼 회사 수. 한 회사에 0.3초 안팎이고 DB 의 한 번 제한은 8초다
+# [2027-01-01 운영 DB 멈춤] 전수 200곳을 5곳씩 쉬지 않고 부르던 것이 다른 큰 읽기와 겹쳤다(1회 2초 → 11초, 시간 초과 7번, 그래도 계속 불렀다).
+# 이제 한 번에 1곳, 사이에 쉬고, 하루에는 지난번에 빠졌던 회사·새로 들어온 문서의 회사·그 요일 몫만 본다. 전수는 한 주에 한 바퀴다.
+OWN_REST_S = 2.0         # 부르기 사이에 쉬는 초
+OWN_SLOW_S = 3.0         # 한 번이 이보다 오래 걸리면 그 자리에서 멈춘다(평소 1곳에 0.3초 안팎)
+OWN_TIMEOUT_S = 10       # 답을 기다리는 초(DB 의 제한은 8초)
+OWN_MAX = 60             # 하루에 보는 회사 수의 상한
 OWN_WAIT_DAYS = 3        # 공개 전(번역·검수 중)인 글은 이 날수까지 기다린다
+OWN_RECENT_DAYS = OWN_WAIT_DAYS + 1     # 새로 들어온 문서의 회사는 이 날수 동안 날마다 본다
 
 
-def own_missing(call: Callable[[str, int], dict[str, Any] | None]) -> dict[str, Any] | str:
-    """허가 회사 전부를 몇 곳씩 이어서 본다 → {firms, documents, missing[문서 번호], waiting, error?}. 248 이 없으면 '248 없음'.
+def own_plan(firm_of: dict[str, str], *, prior: Iterable[str], recent: Iterable[str], weekday: int) -> list[tuple[str, str]]:
+    """오늘 볼 자리 [(이어 부를 자리, 바라는 회사 키 | '')]. firm_of = raw_signal_id → 업체 키, prior·recent = raw_signal_id.
 
-    회사 이름은 어디에도 남기지 않는다(공개 실행 기록). 끝까지 보지 못하면 0건이라고 하지 않고 error 를 남긴다.
+    DB 함수는 '이 키 다음 허가 회사'를 본다. 요일 몫은 키마다 정해진 요일에 그 다음 회사를 보므로, 글자 순서가 DB 와 달라도
+    일곱 요일이면 모든 허가 회사를 지난다. 콕 집어 보는 회사는 바로 앞 키로 부르고, 온 답(next)이 그 회사인지 부른 쪽이 확인한다.
     """
-    out: dict[str, Any] = {"firms": 0, "documents": 0, "missing": [], "waiting": 0}
-    after, size = "", OWN_BATCH
-    while True:
+    order = sorted({k for k in firm_of.values() if k})
+    before = dict(zip(order, ["", *order]))
+    out: dict[str, str] = {}
+    for ids in (prior, recent):
+        for key in sorted({firm_of.get(i, "") for i in ids} - {""}):
+            out.setdefault(before[key], key)
+    for key in ["", *order]:
+        if zlib.crc32(key.encode("utf-8")) % 7 == weekday:
+            out.setdefault(key, "")
+    return list(out.items())
+
+
+def own_missing(call: Callable[[str, int], dict[str, Any] | None], plan: list[tuple[str, str]], *,
+                prior: dict[str, str] | None = None, sleep: Callable[[float], None] = time.sleep,
+                clock: Callable[[], float] = time.monotonic) -> dict[str, Any] | str:
+    """plan 의 회사를 1곳씩 본다 → {firms, documents, missing[문서 번호], waiting, left, unmatched, error?}. 248 이 없으면 '248 없음'.
+
+    prior = 지난번에 빠졌던 문서 번호 → 그 업체 키. 그 회사를 다시 보지 못했으면 아직 빠진 것으로 둔다.
+    느리거나 실패하면 다시 부르지 않고 바로 멈춘다. 멈추면 0건이라고 하지 않고 error 를 남긴다.
+    회사 이름은 어디에도 남기지 않는다(공개 실행 기록).
+    """
+    out: dict[str, Any] = {"firms": 0, "documents": 0, "missing": [], "waiting": 0, "left": max(0, len(plan) - OWN_MAX), "unmatched": 0}
+    todo, seen = plan[:OWN_MAX], set()
+    for i, (after, want) in enumerate(todo):
+        if i:
+            sleep(OWN_REST_S)
+        began = clock()
         try:
-            got = call(after, size)
+            got = call(after, 1)
         except Exception as exc:                 # noqa: BLE001 — 점검이 연결을 멈추지 않는다. 글에는 종류만 적는다
-            if size > 1:
-                size = 1
-                continue
             out["error"] = f"{out['firms']}곳까지 보고 멈춤({type(exc).__name__})"
+            out["left"] += len(todo) - i
             break
+        took = clock() - began
         if got is None:
             return "248 없음"
-        if not got.get("firms"):
+        firm = got.get("next") if got.get("firms") else ""
+        if want and firm != want:                # 허가 회사가 아니거나 글자 순서가 달랐다 — 요일 몫이 지나간다
+            out["unmatched"] += 1
+        if firm and firm not in seen:
+            seen.add(firm)
+            out["firms"] += got["firms"]
+            out["documents"] += got["documents"]
+            for m in got["missing"]:
+                if m["why"] == "unpublished" and (m.get("days") or 0) < OWN_WAIT_DAYS:
+                    out["waiting"] += 1
+                elif m["doc"] not in out["missing"]:
+                    out["missing"].append(m["doc"])
+        if took > OWN_SLOW_S and i + 1 < len(todo):
+            out["error"] = f"{out['firms']}곳까지 보고 멈춤(한 곳에 {took:.1f}초)"
+            out["left"] += len(todo) - i - 1
             break
-        out["firms"] += got["firms"]
-        out["documents"] += got["documents"]
-        for m in got["missing"]:
-            if m["why"] == "unpublished" and (m.get("days") or 0) < OWN_WAIT_DAYS:
-                out["waiting"] += 1
-            elif m["doc"] not in out["missing"]:
-                out["missing"].append(m["doc"])
-        if not got.get("next") or got["next"] == after:
-            out["error"] = f"{out['firms']}곳까지 보고 멈춤(다음 자리가 없다)"
-            break
-        after, size = got["next"], OWN_BATCH
-    out["missing"].sort()
+    out["missing"] = sorted({*out["missing"], *(d for d, k in (prior or {}).items() if k not in seen)})
     return out
+
+
+def prior_docs(text: str) -> list[str]:
+    """지난 점검 이슈의 글에서 '문서 번호:' 줄의 번호들."""
+    return sorted({d for line in re.findall(r"(?m)^문서 번호: (.+)$", text) for d in re.findall(r"[\w-]{6,80}", line)})
+
+
+def check_own(db: Any, docs: list[str], *, now: datetime, sleep: Callable[[float], None] = time.sleep) -> dict[str, Any] | str:
+    """오늘 볼 회사를 정해 own_missing 을 돌린다. 여기서 읽는 것은 회수·처분의 업체 이름과 새로 들어온 줄 번호뿐이다."""
+    try:
+        firm_of = {r["raw_signal_id"]: permit_firm_key(r.get("firm_name") or "")
+                   for r in db.rows("mfds_signal_scope", "raw_signal_id,firm_name", "raw_signal_id.asc")}
+        since = (now - timedelta(days=OWN_RECENT_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        recent = [r["raw_signal_id"] for r in db.rows("raw_signals", "raw_signal_id", "raw_signal_id.asc", source="eq.MFDS",
+                                                      source_kind=f"in.({','.join(KINDS)})", ingested_at=f"gte.{since}")]
+        raw_of = {d: d for d in docs}
+        if docs:
+            raw_of.update({r["document_id"]: r["raw_signal_id"] for r in
+                           db.rows("findings", "document_id,raw_signal_id", "finding_id.asc", document_id=_in(docs))})
+    except Exception as exc:                     # noqa: BLE001 — 점검이 연결을 멈추지 않는다
+        return {"firms": 0, "documents": 0, "missing": sorted(docs), "waiting": 0, "left": 0, "unmatched": 0,
+                "error": f"볼 회사를 읽지 못했다({type(exc).__name__})"}
+    plan = own_plan(firm_of, prior=raw_of.values(), recent=recent, weekday=now.astimezone(KST).weekday())
+    return own_missing(db.own_missing, plan, prior={d: firm_of.get(r, "") for d, r in raw_of.items()}, sleep=sleep)
 
 
 def exit_code(report: dict[str, Any]) -> int:
@@ -510,6 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="시그널을 앞에서 몇 건만(0=전부)")
     ap.add_argument("--report", default="mfds_signal_product_report.json")
     ap.add_argument("--intake-counts", default="", help="앞선 수집의 grm-intake-counts JSON — 원천을 오류 없이 읽었을 때만 확인 시각을 올린다")
+    ap.add_argument("--own-prior", default="", help="열린 점검 이슈의 글 — 거기 적힌 문서의 회사를 먼저 다시 본다")
     ap.add_argument("--lookups-only", action="store_true",
                     help="연결·성분 키는 쓰지 않고 조회만(DB 큰 일 자리를 잡지 않는 잡에서)")
     ap.add_argument("--lookup-minutes", type=float, default=0, help="조회에 쓸 분(0 = 제한 없음). 넘으면 멈추고 남긴다")
@@ -538,7 +599,16 @@ def main(argv: list[str] | None = None) -> int:
     report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit,
                  lookups_only=args.lookups_only, budget_s=args.lookup_minutes * 60, save_stops=db.save_stops)
     if args.apply and not args.limit and not args.lookups_only and not report.get("error"):
-        seen = report["own_missing"] = own_missing(db.own_missing)
+        docs: list[str] | None = None
+        if args.own_prior:
+            try:
+                with open(args.own_prior, encoding="utf-8") as fh:
+                    docs = prior_docs(fh.read())
+            except OSError:
+                docs = None
+        seen = report["own_missing"] = check_own(db, docs or [], now=datetime.now(timezone.utc))
+        if isinstance(seen, dict):
+            seen["prior_read"] = docs is not None
         if isinstance(seen, dict) and seen["missing"]:
             log("ERROR", "회원 회사 화면에 나오지 않는 회수·처분: " + ", ".join(seen["missing"]))
         if isinstance(seen, dict) and seen.get("error"):

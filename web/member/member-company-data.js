@@ -352,14 +352,21 @@
     });
     return out;
   }
-  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 가장 늦게 끝나는 것. 없으면 null
-  function period(g) {
+  // 회사 찾기 — 찾은 말과 이름이 똑같은 회사를 맨 앞에 둔다. 나머지는 서버가 준 차례 그대로
+  function sameFirst(list, q) {
+    var k = companyKey(q), same = function (c) { return [c.name, c.name_en].some(function (n) { return n && companyKey(n) === k; }); };
+    return list.filter(same).concat(list.filter(function (c) { return !same(c); }));
+  }
+  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 지금 걸린 것이나 다음 것, 모두 지났으면 마지막 것. 없으면 null
+  function period(g, today) {
     if (g.brief) return { from: g.brief.from, to: g.brief.to };
     if (!g.own || g.kind_code !== "action") return null;
-    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), out = null, m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
-    var re = new RegExp(d + " ?~ ?" + d, "g"), on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
-    while ((m = re.exec(text))) if (!out || on(4) > out.to) out = { from: on(1), to: on(4) };
-    return out;
+    // 끝 날짜는 연도나 월을 줄여 적기도 한다: (2026. 11. 23. ~ 25.), (2026. 11. 23. ~ 12. 7.)
+    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), list = [], m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
+    var re = new RegExp(d + " ?~ ?(?:(?:(\\d{4})[.-] ?)?(\\d{1,2})[.-] ?)?(\\d{1,2})(?![\\d-])\\.?", "g"), ymd = function (y, mo, dd) { return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + dd).slice(-2); };
+    while ((m = re.exec(text))) { var p = { from: ymd(m[1], m[2], m[3]), to: ymd(m[4] || m[1], m[5] || m[2], m[6]) }; if (p.to >= p.from) list.push(p); }
+    list.sort(function (a, b) { return a.to < b.to ? -1 : a.to > b.to ? 1 : 0; });
+    return (today && list.filter(function (x) { return x.to >= today; })[0]) || list[list.length - 1] || null;
   }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 서버가 만든 제목과 자료 이름 가운데 화면 말과 다른 것만 바꾼다(238 이 만드는 세 제목). 식약처 원문 제목에는 손대지 않는다.
@@ -508,7 +515,7 @@
   // 받지 못한 자료 [{key, name, name_en, at}] — at: fail 조회 실패, wait 조회 중, done 뒤늦게 왔고 더할 것이 없음, new 뒤늦게 왔고 '보기'를 기다림.
   var PART = { foreign: ["미국·EU 품목과 FDA 자료", "US and EU products and FDA data"], sites: ["제조소와 GMP 적합판정서", "Sites and GMP certificates"], fda: ["FDA 회수·실사 자료", "FDA recall and inspection data"] };
   function part(k, at) { return { key: k, name: PART[k][0], name_en: PART[k][1], at: at }; }
-  function bare(f) { return !(f.lists || []).some(function (l) { return (l.items || []).length; }) && !((f.made || {}).rx || []).length && !((f.made || {}).otc || []).length && !((f.signals || {}).items || []).length; }
+  function bare(f) { return !(f.lists || []).some(function (l) { return (l.items || []).length; }) && !((f.made || {}).rx || []).length && !((f.made || {}).otc || []).length && !((f.signals || {}).items || []).length && !(f.signals || {}).fda_linked; }
   function seated(state, s) { return !!s && !state.total && !!((s.sites || []).length || s.maker || (s.certs || {}).listed); }
   // 제조소는 국내 허가 품목이 없는 회사에만 보인다. 품목이 있으면 받지 못했어도 빠진 것이 없다.
   function lacks(state, e) {
@@ -543,7 +550,7 @@
       by[p.seq] = p; list.push(p);
     }); });
     var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];
-    state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), lost: {} };
+    state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), linked: !!(sg || {}).fda_linked, lost: {} };
     // 시그널만 받지 못했으면 없는 것처럼 두지 않고 확인하지 못한 자료로 적는다
     state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, again: !sg, kinds: [] });
     if (sg) {
@@ -568,7 +575,7 @@
     bundle(items.filter(function (x) { return /^https:\/\//.test(x.url || "") && !x.ref && x.kind_code !== "limit"; }).map(function (x) {
       var v = signalView(x, []); v.brief = v.firmwide ? brief(x.title, company) : null; return v;
     })).forEach(function (b) {
-      var g = b.g, own = g.own && !g.visit, p = own ? period(g) : null, due = own ? "" : g.stages ? deadlines(g, today).next_due : g.due || "", at = p ? p.from : due, n = at ? days(at) : -1;
+      var g = b.g, own = g.own && !g.visit, p = own ? period(g, today) : null, due = own ? "" : g.stages ? deadlines(g, today).next_due : g.due || "", at = p ? p.from : due, n = at ? days(at) : -1;
       var r = { title: b.name || (g.brief ? g.brief.name : clean(headline(g))), title_en: g.title_en || g.kind_en || "", kind: g.doc, kind_en: g.doc_en, due: !own, date: at || "", days: n, why: "", why_en: "", alive: null };
       if (n >= 0 && n <= 90 && (own || g.dated || g.sites || (g.match || {}).seqs)) {
         if (!own && !g.dated && !g.sites) r.alive = g.match.seqs;
@@ -619,7 +626,7 @@
     },
     searchCompanies: function (q) {
       if (companyKey(q).length < 2) return Promise.resolve([]);
-      return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
+      return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); }).then(function (l) { return sameFirst(l, q); });
     },
     // 해외 회사를 찾고 등록할 수 있는 방식인가
     foreign: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.foreignPick); },
@@ -633,19 +640,26 @@
     moveLocal: function () { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.moveLocal(); }); },
     dropLocal: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.dropLocal(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
-    load: function (company) {
-      if (cache.id === company.id) return cache.p.then(settle);
+    // early(정상 허가 품목 수)는 품목이 오는 대로 한 번 부른다.
+    load: function (company, early) {
+      var told = function (r) { if (early) early(r.products.filter(function (x) { return x.status === "active"; }).length); }, quiet = function () { /* 실패는 p 가 알린다 */ };
+      if (cache.id === company.id) { cache.list.then(told).catch(quiet); return cache.p.then(settle); }
       var S = root.GRM_MEMBER_SOURCE, abroad = !!company.country;
       var extra = S.extras ? guard(function () { return S.extras(company); }).catch(function () { return { missed: { foreign: true, sites: true } }; }) : Promise.resolve(null);
-      var p = guard(function () {
-        // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
-        return Promise.all([S.listProducts(company), S.listSignals(company), null]);
-      }).then(function (r) { return docPages((r[1] || {}).items || []).then(function (d) { return r.concat(d); }); }).then(function (r) {
-        var seen = {}, products = (r[0].rows || []).map(product).filter(function (x) {
+      var list = guard(function () { return S.listProducts(company); }).then(function (r) {
+        var seen = {};
+        return { all: r, products: (r.rows || []).map(product).filter(function (x) {
           if (!x.seq || seen[x.seq]) return false;
           seen[x.seq] = 1; return true;
-        });
-        var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: (r[1].sources || []).map(function (s) { var w = SOURCE[s.name], o = {}; Object.keys(s).forEach(function (k) { o[k] = s[k]; }); if (w) { o.name = w[0]; o.name_en = w[1]; } return o; }),
+        }) };
+      });
+      list.then(told).catch(quiet);
+      var p = guard(function () {
+        // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
+        return Promise.all([list, S.listSignals(company), null]);
+      }).then(function (r) { return docPages((r[1] || {}).items || []).then(function (d) { return r.concat(d); }); }).then(function (r) {
+        var products = r[0].products, got = r[0].all;
+        var state = { company: company, products: products, total: got.total, as_of: got.as_of, sources: (r[1].sources || []).map(function (s) { var w = SOURCE[s.name], o = {}; Object.keys(s).forEach(function (k) { o[k] = s[k]; }); if (w) { o.name = w[0]; o.name_en = w[1]; } return o; }),
           raw: r[1].items || [], notes: r[2] || {}, docs: r[3], loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
@@ -675,7 +689,7 @@
         return Promise.race([extra.then(function (e) { clearTimeout(clock); if (!done) { done = true; widen(state, e); } else { arrive(state, e); if (state.told) state.told(); } return state; }),
           new Promise(function (ok) { clock = setTimeout(function () { done = true; state.missing = [part("foreign", "wait")].concat(state.total ? [] : [part("sites", "wait")]); ok(state); }, EXTRA_MS); })]);
       });
-      cache = { id: company.id, p: p };
+      cache = { id: company.id, p: p, list: list };
       p.catch(function () { if (cache.p === p) cache = {}; });
       return p;
     },
@@ -732,5 +746,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, sameFirst: sameFirst, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

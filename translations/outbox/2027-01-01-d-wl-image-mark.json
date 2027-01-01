@@ -1,0 +1,11 @@
+[
+ {
+  "finding_id": "finding-5b5e4e272c78f9a4ba5dee2d",
+  "finding_text": "Regarding the EM (environmental monitoring) Alert and Action limits for personnel who access the ISO (b)(4) environment, we acknowledge you have defined (b)(4) and (b)(4) support compounding personnel in SOP EMP001 (b)(4) Support Compounding Personnel Job Description and SOP EMP002 (b)(4) Support Compounding Personnel Job Description . You also updated SOP CQI003 Clean Room Monitoring to define respective Alert and Action Limits for (b)(4) and (b)(4) support compounding personnel and require labeling “ (b)(4) ” for (b)(4) support compounding, and “ (b)(4) ” for (b)(4) support compounding on the Personnel Monitoring plates. However, you have not designated fields to document (b)(4) Support Compounding Personnel in related forms used in batch records, such as EM/PM form F002. For example, in the newest version of form F002, you still list “ (b)(4) ” and “ (b)(4) ” under each category of Direct Compounding Personnel and (b)(4) Support Compounding Personnel Contact Plates. Furthermore, the scope of the (b)(4) ’s role during compounding operations has not been specified in batch record instructions, or in any updated written procedure.",
+  "finding_text_ko": "ISO (b)(4) 환경에 출입하는 인원에 대한 EM(환경모니터링) 경보(Alert) 및 조치(Action) 기준과 관련하여, 귀사가 SOP EMP001 (b)(4) Support Compounding Personnel Job Description 및 SOP EMP002 (b)(4) Support Compounding Personnel Job Description 에서 (b)(4) 와 (b)(4) 지원 조제 인원을 정의한 것을 확인했다. 또한 SOP CQI003 Clean Room Monitoring 을 개정하여 (b)(4) 와 (b)(4) 지원 조제 인원 각각에 대한 경보 및 조치 기준을 정의하고, 인원 모니터링 평판에 (b)(4) 지원 조제는 \" (b)(4) \", (b)(4) 지원 조제는 \" (b)(4) \" 라고 표기하도록 요구한 것도 확인했다. 그러나 EM/PM 양식 F002 등 제조기록에 사용되는 관련 양식에는 (b)(4) 지원 조제 인원을 기록할 항목을 지정하지 않았다. 예를 들어 F002 양식의 최신 버전에도 직접 조제 인원(Direct Compounding Personnel)과 (b)(4) 지원 조제 인원(Support Compounding Personnel) 접촉 평판(Contact Plates) 각 범주 아래에 \" (b)(4) \" 와 \" (b)(4) \" 가 그대로 나열되어 있다. 더 나아가 조제 작업 중 (b)(4) 의 역할 범위가 제조기록 지시사항이나 개정된 어떤 서면 절차에도 명시되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "kind": "restore",
+  "finding_text_old_md5": "463fc7212bb46f820ef766889354921a",
+  "expected_ko_md5": "f6bbc1876c592a92cc3b7d8957b67245"
+ }
+]

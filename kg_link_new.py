@@ -36,6 +36,7 @@ import requests
 
 import kg_edges
 import kg_fda_std_clause
+import kg_fda_std_near
 import kg_hc_clause
 import kg_product
 import ko_wording_guard
@@ -481,6 +482,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[kg-link] 483 표준 관찰문 조항 실패: {exc}", file=sys.stderr)
             except RuntimeError as exc:  # 부가 단계 — RPC 오류는 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] 483 표준 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
+            try:  # 글자가 똑같은 것을 먼저 잇고, 낱말 몇 개만 다른 것을 잇는다
+                print("[kg-link] 483 가까운 관찰문 조항: "
+                      + kg_fda_std_near.run(base, key, since, apply=not a.std_clause_dry_run, bulk=bulk))
+            except kg_fda_std_clause.GateFailed as exc:
+                std_failed = True
+                print(f"[kg-link] 483 가까운 관찰문 조항 실패: {exc}", file=sys.stderr)
+            except RuntimeError as exc:
+                print(f"[kg-link] 483 가까운 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
         if os.environ.get("GRM_KG_HC_CLAUSE") == "1":  # 기본 꺼짐 — 캐나다 C.02.xxx 조항 연결(원문 regulation 필드)
             try:
                 st, n_hc = kg_hc_clause.link_recent(base, key, since, bulk=bulk)

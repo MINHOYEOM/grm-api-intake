@@ -192,6 +192,7 @@
   var compact = W.compact, bareFirm = W.bareFirm, koKey = W.koKey, enWords = W.enWords, spell = W.spell, KO_TAIL = W.KO_TAIL,
     IS_CHO = W.IS_CHO, HAN = W.HAN, TOO_WIDE = W.TOO_WIDE, firmKo = W.firmKo, readNames = W.readNames, nearFirms = W.nearFirms,
     rankEntities = W.rankEntities, narrow = W.narrow, altsOf = W.altsOf, clauseGroups = W.clauseGroups, buildPlan = W.buildPlan, groupRx = W.groupRx;
+  Q = W.plain(Q);   // 입력칸은 친 그대로 둔다
   var FN = null, firmIdx = [], SW = null;   // 업체 이름표 · 표기 묶음(부팅 때 W.open 이 건다)
 
   function entityHref(e) {

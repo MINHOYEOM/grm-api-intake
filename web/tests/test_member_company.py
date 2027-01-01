@@ -465,6 +465,23 @@ def _state(mode):
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class StateTest(unittest.TestCase):
+    def test_renewal_lines_past_dates_have_no_next_due(self):
+        # 245 갱신 신청 기한: 날짜마다 한 줄. 지난 날짜는 다가오는 기한(next_due)이 없어 90일 칸·갈래 수에 들지 않는다
+        o = _state("renew")
+        r = [n for n in o["notices"] if n[4] == 1 and n[0] > 0]
+        self.assertEqual(len(r), 57)
+        self.assertEqual(sum(n[2] is None for n in r), 18)
+        self.assertEqual(sum(n[0] for n in r), 164)
+
+    def test_past_and_later_renewals_fold_into_one_line_each(self):
+        # 지난 날짜, 90일 넘게 남은 날짜는 각각 한 줄로 접는다. 90일 안의 갱신만 90일 칸·갈래 수·차례에 든다
+        self.assertIn('past = function (b) { return renew(b) && !b.g.plan.next_due; }', UI)
+        self.assertIn('later = function (b) { return renew(b) && b.g.plan.next_due && daysTo(b.g.plan.next_due) > SOON; }', UI)
+        self.assertIn('out.term = out.term.filter(function (b) { return !past(b) && !later(b); });', UI)
+        self.assertIn('renewFold("renew-later", s.renewLater, "다가오는 갱신 신청 기한 "', UI)
+        self.assertIn('renewFold("renew-past", s.renewPast, "지난 갱신 신청 기한 "', UI)
+        self.assertIn('ko + N(l.length) + "건", T("품목 " + N(n) + "개"', UI)
+
     def test_five_notices_on_one_company(self):
         o = _state("five")
         self.assertEqual(len(o["notices"]), 5)

@@ -1007,6 +1007,7 @@ grm-api-intake/
 │  ├─ specs/483_missing_observations_3.json      # 빠진 483 관찰 2차 입력(24문서·62건·표제가 쪽 맨 아래에 걸렸거나 번호 목록 꼴이라 버려진 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음
+│  ├─ specs/483_missing_observations_6.json      # 빠진 483 관찰 5차 입력(30문서·33건·깨진 글자를 사람이 읽어 되살린 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음

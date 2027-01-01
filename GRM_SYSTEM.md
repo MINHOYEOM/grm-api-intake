@@ -752,7 +752,7 @@ grm-api-intake/
 ├─ library_brief_reconcile.py      # 발행 브리프 ↔ 자료실 카탈로그 대조(수록 대상 보드는 수집기×MFDS_TYPES 에서 유도)
 ├─ glossary_candidates.py         # [마케팅 2026-09-28] 주간 용어 추가 후보 — 최근 브리프의 괄호 병기 짝 중 사전에 없는 말(후보만, 정의는 세션이 공식 출처로)
 ├─ glossary_figs.py              # [용어 그림 2026-09-29] 일일 그림 배치 도구 — 후보 순서(queue, 카드 노출 순)·글자 실측(check, 헤드리스 Chrome+Pretendard: viewBox·겹침·상자)·검수 시트(sheet). 그릴지는 세션이 판정
-├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/excluded 무변형 · 0건은 종전 값 유지 · 20% 실패 시 중단)
+├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/alts/excluded 무변형 · alts 가 있는 항목은 findings_search_ranked 로 함께 찾는 표기까지 · 0건은 종전 값 유지 · 20% 실패 시 중단)
 ├─ findings_facets_refresh.py      # [검색 유입] 분류·국가·기관 모음 페이지 정본 재측정(findings_search RPC · anon=공개 RLS · 표본 미달 제외·모르는 기관 코드는 실패)
 ├─ findings_refresh_bundle.py      # [묶음 갱신 2026-12-28] 문서·집계·월간을 PR 하나로 낼 때의 판정(문지기 하나라도 걸리면 사람 검토)과 PR 본문. 네트워크·DB 없음 (grm-findings-refresh-bundle.yml)
 ├─ fda_citation_firms_refresh.py   # [지적 조항 × 업체 2026-11-10] 업체·조항 페이지 블록 정본 web/data/fda_citation_firms.json 재생성(fda_inspection_citations 133 · service_role 읽기 · 제조소(FEI+업체명) 단위 집계, 21 CFR 인용만 · 지적 본문·주소·inspection_id 없음 · 0행/형식/제조소 20% 급감 게이트 · 변경 없으면 exit 10)

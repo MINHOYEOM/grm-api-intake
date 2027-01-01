@@ -3760,7 +3760,9 @@ def build_glossary_view(
             "case_q": case_q,
             "case_findings": case_findings,
             "case_count_label": f"{case_findings:,}" if case_findings else "",
+            # `alts` 가 있는 항목은 그 표기들도 함께 센 수다 — 링크에도 그대로 싣는다.
             "case_href": (f"findings/index.html?q={_url_quote(case_q, safe='')}&text=1"
+                          + "".join(f"&alt={_url_quote(a, safe='')}" for a in case.get("alts") or [])
                           if case_q else ""),
         }
 

@@ -614,8 +614,14 @@
     {
       "id": "alert-limit",
       "q": "Alert Limit",
-      "findings": 61,
-      "documents": 61
+      "alts": [
+        "경보 기준",
+        "경고 기준",
+        "경보 한계",
+        "경고 한계"
+      ],
+      "findings": 71,
+      "documents": 71
     },
     {
       "id": "action-limit",
@@ -692,8 +698,13 @@
     {
       "id": "depyrogenation",
       "q": "Depyrogenation",
-      "findings": 14,
-      "documents": 14
+      "alts": [
+        "발열성물질 제거",
+        "발열성 물질 제거",
+        "발열원 제거"
+      ],
+      "findings": 48,
+      "documents": 47
     },
     {
       "id": "biological-indicator",
@@ -758,8 +769,16 @@
     {
       "id": "airflow-visualization-study",
       "q": "smoke study",
-      "findings": 59,
-      "documents": 57
+      "alts": [
+        "smoke studies",
+        "연기 시험",
+        "연막 시험",
+        "연기 흐름",
+        "기류 시각화",
+        "기류 가시화"
+      ],
+      "findings": 167,
+      "documents": 130
     },
     {
       "id": "critical-intervention",
@@ -1582,8 +1601,12 @@
     {
       "id": "point-of-use",
       "q": "point of use",
-      "findings": 13,
-      "documents": 13,
+      "alts": [
+        "사용 지점",
+        "사용점"
+      ],
+      "findings": 34,
+      "documents": 34,
       "note": "용수 사용 지점 검체채취 누락 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1704,13 +1727,6 @@
       "findings": 61,
       "documents": 46,
       "note": "동종요법 표시 제품의 CGMP·미승인 신약 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
-    },
-    {
-      "id": "mfds-gmp-compliance-certificate",
-      "q": "적합판정",
-      "findings": 4,
-      "documents": 4,
-      "note": "식약처 실사 결과 공개문의 적합판정서 발급 조건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "drug-facts-label",
@@ -1858,13 +1874,6 @@
       "findings": 3,
       "documents": 3,
       "note": "회수 용매 기록·추적 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
-    },
-    {
-      "id": "pic-s",
-      "q": "PIC/S",
-      "findings": 1,
-      "documents": 1,
-      "note": "PIC/S GMP 가이드 근거 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "eudragmdp",
@@ -2668,6 +2677,16 @@
       "id": "active-moiety",
       "term_ko": "활성 모이어티",
       "reason": "FDA 규정(21 CFR 314.3) 정의 용어 — 지적사례 본문의 사용 문장을 이번 회차에 3건 읽어 확인하지 않았다. 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "mfds-gmp-compliance-certificate",
+      "term_ko": "GMP 적합판정서",
+      "reason": "'적합판정'은 결과서 서식의 각주(적합판정서 발급 조건)를 세던 것 — 지적별로 나뉜 뒤 남은 4건 중 같은 뜻은 2건이다(2027-01-01 읽음)"
+    },
+    {
+      "id": "pic-s",
+      "term_ko": "PIC/S 의약품 실사 상호협력기구",
+      "reason": "'PIC/S'는 결과서 서식의 각주(등급 정의)를 세던 것 — 지적별로 나뉜 뒤 남은 1건도 각주다(2027-01-01 읽음)"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

@@ -266,6 +266,11 @@
   var DEEP_LINK_PARAM = "finding_id";
   // [#804 본문 전용 검색] 용어사전 사례 링크가 붙이는 `?text=1` — 값이 "1"일 때만 켠다.
   var TEXT_ONLY_PARAM = "text";
+  // [2027-01-01] 사례 링크가 함께 찾으라고 적은 표기 `&alt=…`(여러 번) — 본문 일치일 때, 링크의 검색어 그대로일 때만 쓴다.
+  var ALT_PARAM = "alt", ALT_MAX = 15, linkAlts = { q: "", alts: [] };
+  function caseAlts() {
+    return state.text_only && linkAlts.alts.length && state.q.trim() === linkAlts.q ? linkAlts.alts : [];
+  }
 
   // [M15] 전면 재설계 — 소스·증거등급·검토상태 칩 그룹을 카테고리·발행월과 동일한
   // <select> 로 통일했다(균일 셀렉트 행). state 키 구조·URL 파라미터·매칭 로직은 M3c
@@ -1862,6 +1867,7 @@
     // 나 text=1 없는 URL 재방문에서만 꺼진다) — glossary_cases_refresh.py 가 같은
     // p_text_only 로 센 숫자와 화면이 계속 같은 모드를 유지해야 하기 때문이다.
     if (state.text_only) params.set(TEXT_ONLY_PARAM, "1");
+    caseAlts().forEach(function (a) { params.append(ALT_PARAM, a); });
     // [문서 단위 페이지네이션] 1페이지(기본값)는 URL 을 더럽히지 않는다 — 딥링크/뒤로가기는
     // 2페이지 이상일 때만 의미가 있다.
     if (currentPage > 1) params.set("page", String(currentPage));
@@ -1902,6 +1908,7 @@
     // 검색 대상 자체를 바꾸는 모드 스위치다).
     var textOnlyRaw = params.get(TEXT_ONLY_PARAM);
     if (textOnlyRaw !== null) state.text_only = textOnlyRaw === "1";
+    linkAlts = { q: state.q.trim(), alts: params.getAll(ALT_PARAM).map(function (a) { return a.trim().slice(0, 64); }).filter(Boolean).slice(0, ALT_MAX) };
   }
 
   // [문서 단위 페이지네이션] URL ?page= → 초기 페이지(양의 정수만, 그 외/누락은 1 —
@@ -2076,6 +2083,7 @@
     if (typeof URLSearchParams === "undefined") return location.pathname;
     var params = new URLSearchParams(location.search);
     params.delete(TEXT_ONLY_PARAM);
+    params.delete(ALT_PARAM);
     var qs = params.toString();
     return location.pathname + (qs ? "?" + qs : "") + location.hash;
   }
@@ -2514,7 +2522,14 @@
   }
 
   function fetchSearch(page) {
-    var q = state.q.trim();
+    var q = state.q.trim(), alts = caseAlts();
+    if (alts.length && !RANKED_OFF) {   // 세는 쪽(glossary_cases_refresh.py)과 같은 함수·같은 인자
+      return fetchRanked(page, q, alts).then(function (d) { d._info = { alts: alts }; d._rx = []; return d; })
+        .catch(function (err) {
+          if (err && err.status === 404) { RANKED_OFF = true; return fetchSearchPlain(page); }
+          throw err;
+        });
+    }
     if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
     return loadLookup().then(function (lk) {
       return askRanked(page, lk, q).then(function (d) {

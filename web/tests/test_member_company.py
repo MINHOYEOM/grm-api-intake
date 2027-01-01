@@ -595,6 +595,14 @@ class StateTest(unittest.TestCase):
         self.assertIn('x.none ? "" : seenAt(x)', UI)
         self.assertIn("return !norecord(!i);", UI)
 
+    def test_fda_check_dates_are_korean_dates_in_one_shape(self):
+        """앞의 셋은 UTC 시각, 수입경보는 날짜로 온다. 화면에는 모두 한국 날짜 하나로 적는다(08:00 KST 는 UTC 로 전날이다)."""
+        stamp = UI[UI.index("  function stamp("):UI.index("  function cname(")]
+        at = UI.index("var seenAt = ")
+        got = _pure("const EN = false;" + stamp + UI[at:UI.index("\n", at)] + """
+          console.log(JSON.stringify(["2026-12-31T23:00:46.747626+00:00", "2027-01-01", "2026-12-31T14:59:59+00:00"].map(v => seenAt({ at: v }))));""")
+        self.assertEqual(got, ["2027-01-01", "2027-01-01", "2026-12-31"])
+
     def test_the_import_alert_line_says_when_the_list_was_checked(self):
         # 249 는 수입경보에만 확인일을 준다. 483·경고서한 줄에는 날짜를 지어 붙이지 않는다
         self.assertIn('row(T("FDA 수입경보", "FDA import alerts"), alerted())', UI)
@@ -1208,15 +1216,21 @@ class ForeignProductTest(unittest.TestCase):
           const link = (cls, v, id, t) => ({ text: flat(t) }), sec = (t, b) => ({ text: "## " + flat(t) + " " + flat(b) });
           const EN = false, T = (k, e) => k, N = String, cnt = String, tx = (o, k) => o[k], stamp = String, D = { local: () => true }, company = { id: "k", name: "예시" }, cname = c => c.name;
           const KIND = { cases: "동일 성분 회수", fda: "FDA", regs: "고시" }, SORTS = [], FEW = 5, LAND = { KR: "한국", US: "미국", EU: "EU" }, STATUS = {}, on = "home", MADE = "", lost = null, bell = null, NOLIC = "";
-          const sortName = k => k, ownT = () => "회수·처분", groups = () => ({ rest: [] }), sets = () => ({}), here = () => ({ f: "" }), staleBox = () => null, drawMail = () => {}, plain = () => null, base = () => null, madeSec = () => null, consigned = () => null, open = {}, hasMade = () => false, maker = () => false;
+          const sortName = k => k, ownT = () => "회수·처분", groups = () => ({ rest: [] }), sets = () => ({}), here = () => ({ f: "" }), staleBox = () => null, drawMail = () => {}, plain = () => null, base = () => null, madeSec = () => null, consigned = () => null, open = {}, hasMade = () => false, maker = () => false, byName = () => 0, ftable = () => null;
           const farAll = () => state.foreign ? state.foreign.products : [], listed = k => farAll().filter(p => p.country === k && p.status === "active" && !p.unmarked), lands = () => ["US", "EU"].filter(k => farAll().some(p => p.country === k));
           let out, state; const put = l => { out = flat(l); }, view = null, document = null, live = {};
           """ + code + """
           const draw = (more, products) => { state = Object.assign({ company, products: products || [{ status: "active" }], total: 1, sources: [{ name: "식약처", ok_at: "2026" }], covered: { own: 1, inspection: 1, term: 1, regs: 1, cases: 1 }, lost: {}, changes: [], signals: [] }, more); home(); return out; };
           const at = a => ({ missing: [{ key: "foreign", name: "미국·EU 품목과 FDA 자료", at: a }] });
           const label = P.widen({ sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 }, { foreign: { lists: [{ country: "US", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", unmarked: true, products: [] }] }], signals: { items: [] } } }).foreign;
-          console.log(JSON.stringify([draw(at("fail")), draw(at("wait")), draw(at("new")), draw({}), draw({ foreign: label }, [{ status: "expired" }]), draw({}, [{ status: "expired" }])]));""")
-        fail, wait, new, none, label, ended = got
+          console.log(JSON.stringify([draw(at("fail")), draw(at("wait")), draw(at("new")), draw({}), draw({ foreign: label }, [{ status: "expired" }]), draw({}, [{ status: "expired" }]),
+            (() => { company.country = "US"; const st = P.widen({ sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 0 }, { foreign: { lists: [{ country: "US", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", products: [] }] }], signals: null } }); return draw(Object.assign(st, { total: 0 }), []); })()]));""")
+        fail, wait, new, none, label, ended, nofda = got
+        # 미국 회사인데 FDA 자료를 하나도 받지 못했다 — 조회한 것이 없으니 '해당 사항 없음'도 '조회한 자료 없음'도 적지 않는다
+        self.assertIn("FDA 회수·실사 자료 조회 실패 [다시 불러오기]", nofda)
+        self.assertIn("## 규제 정보 조회 실패", nofda)
+        for word in ("해당 사항 없음", "조회한 자료", " 0"):
+            self.assertNotIn(word, nofda)
         self.assertEqual(len({fail, wait, new, none}), 4)
         what = "미국·EU 품목과 FDA 자료"
         self.assertIn(what + " 조회 실패 [다시 불러오기]", fail)

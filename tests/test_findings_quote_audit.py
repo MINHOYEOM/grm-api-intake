@@ -267,9 +267,24 @@ class ClausePicksReportTest(unittest.TestCase):
             self.assertEqual(code, 1 if fqa.run(docs)[0] or fqa.run(docs)[1] else 0)
             self.assertIn(cid, cp.read_text(encoding="utf-8"))
 
+    def test_quote_gone_from_a_short_body_is_listed(self):
+        import clause_text_page as ctp
+        cid, p = next((c, p) for c, rows in sorted(ctp.load_picks().items()) for p in rows
+                      if p["quote"] in (_finding(DOCS, p["finding_id"]).get("text_orig") or "")
+                      and len(_finding(DOCS, p["finding_id"])["text_orig"]) <= ctp.TOPIC_BODY_MAX)
+        docs = copy.deepcopy(DOCS)
+        _finding(docs, p["finding_id"]).update(text_orig="Short new body.", text_ko="짧은 새 글.")
+        md = fqa.clause_picks_report(docs)
+        self.assertIn("근거 구절이 새 본문에 없는 사례", md)
+        self.assertIn(p["quote"], md)
+        self.assertNotIn("--restamp-picks", md)
+
     def test_workflow_puts_the_list_in_summary_and_pr_body(self):
         wf = (ROOT / ".github" / "workflows" / "grm-findings-docs.yml").read_text(encoding="utf-8")
-        self.assertIn('--clause-report "$RUNNER_TEMP/clause-picks.md"', wf)
+        self.assertIn('--clause-report "$RUNNER_TEMP/clause-picks.md" --restamp-picks', wf)
+        self.assertIn("CASE_PICKS_PATH: web/data/clause_case_picks.json", wf)
+        self.assertEqual(wf.count('"$CASE_PICKS_PATH"'), 2)
+        self.assertLess(wf.index("--restamp-picks"), wf.index("name: Freeze renderer-produced goldens"))
         self.assertIn('cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"', wf)
         self.assertIn('$(cat "$RUNNER_TEMP/clause-picks.md"', wf)
 

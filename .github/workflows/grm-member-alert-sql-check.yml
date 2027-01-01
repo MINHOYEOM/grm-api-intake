@@ -1,0 +1,43 @@
+name: Member alert mail SQL checks
+# 회원 알림 메일의 표와 권한을 격리 PostgreSQL 에 얹어 본다. 실서비스 DB 에는 닿지 않는다(비밀값 없음).
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/221_member_items.sql'
+      - 'web/migrations/222_mfds_permit_store.sql'
+      - 'web/migrations/223_mfds_signal_product.sql'
+      - 'web/migrations/224_member_signal_list.sql'
+      - 'web/migrations/227_member_signal_own_recalls.sql'
+      - 'web/migrations/*_member_alert.sql'
+      - 'web/migrations/rollback/*_member_alert_down.sql'
+      - 'web/migrations/235_member_alert_mail_items.sql'
+      - 'web/migrations/rollback/235_member_alert_mail_items_down.sql'
+      - 'tests/sql/member_alert_items.sql'
+      - 'tests/sql/member_alert.sql'
+      - 'tests/sql/member_alert_with_list.sql'
+      - 'mfds_reeval.py'
+      - 'web/data/mfds_reevaluation_notices.json'
+      - 'web/data/mfds_member_signal_ingredients.json'
+      - '.github/workflows/grm-member-alert-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run the member alert migration in an isolated PostgreSQL database
+        run: |
+          python3 -X utf8 mfds_reeval.py payload > tests/sql/_member_signals_payload.json
+          sudo systemctl start postgresql
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_test
+          up=$(ls web/migrations/*_member_alert.sql)
+          down=$(ls web/migrations/rollback/*_member_alert_down.sql)
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -v down="$down" -d member_alert_test -f tests/sql/member_alert.sql
+          # 실제 목록 함수(227)와 함께 — 빈 DB 하나 더
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_list_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -d member_alert_list_test -f tests/sql/member_alert_with_list.sql
+          # 235(메일의 소식 줄)을 얹고 되돌리기까지 — 빈 DB 하나 더
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_items_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -d member_alert_items_test -f tests/sql/member_alert_items.sql

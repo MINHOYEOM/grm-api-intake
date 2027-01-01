@@ -225,7 +225,46 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             card = card[:card.index("</aside>")]
             self.assertIn("‘483 회신 점검 질문지’ PDF", card, rel)
             self.assertIn("매주 FDA·EU·영국·WHO·캐나다·식약처의 새 지적도 메일로 보냅니다.", card, rel)
-            self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
+            self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 앞쪽이 아니다")
+
+    def test_findings_search_shows_results_first_and_box_after_third_document(self):
+        """[내용부터 2026-12-28 · 대표 승인 시안] 검색 화면은 검색창 → 결과 순서다. 구독 칸은 결과 셋째 문서 뒤 하나,
+        현황·범위 안내는 결과 뒤."""
+        for rel in ("findings/index.html", "en/findings/index.html"):
+            html = (self.out / rel).read_text(encoding="utf-8")
+            main = html[html.index("<main"):html.index("</main>")]
+            res = main.index('id="fnd-results"')
+            end = main.index('id="fnd-pager-bottom"')
+            box = main.index('<aside class="grm-inl')
+            self.assertLess(main.index('id="fnd-tools"'), res, rel)
+            for later in ('id="fnd-dash"', 'id="fnd-coverage-note"'):
+                self.assertGreater(main.index(later), end, f"{rel}: {later} 가 결과보다 앞이다")
+            self.assertTrue(res < box < end, f"{rel}: 구독 칸이 결과 목록 안에 있지 않다")
+            rows = main[res:end].count('class="fnd-rc-row')
+            self.assertGreater(rows, 3, rel)
+            self.assertEqual(main[res:box].count('class="fnd-rc-row'), 3, f"{rel}: 칸이 셋째 문서 뒤가 아니다")
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_findings_js_keeps_the_box_when_results_change(self):
+        """목록을 갈아도 칸은 떼지 않는다(쓰던 이메일·커서가 남는다). 결과가 셋보다 적거나 없으면 결과 끝에 남는다."""
+        import json
+        import subprocess
+        src = (WEB / "assets" / "findings.js").read_text(encoding="utf-8")
+        fns = src[src.index("  function clearResults() {"):src.index("  function showState(which) {")]
+        self.assertNotIn('resultsEl.textContent = "";', src.replace(fns, ""), "구독 칸까지 지우는 비우기가 남았다")
+        fns += "var nearEl=null;" + src[src.index("  function clearNear() {"):src.index("  function lookNear(token) {")]   # clearResults 가 부른다
+        js = """
+var removed=[];
+var resultsEl={childNodes:['s1','BOX','s2'],removeChild:function(n){if(n==='BOX')removed.push(n);this.childNodes=this.childNodes.filter(function(x){return x!==n})},
+ insertBefore:function(n,ref){var a=this.childNodes;a.splice(a.indexOf(ref),0,n)},appendChild:function(n){this.childNodes.push(n)}};
+var subBox='BOX';
+""" + fns + """
+var out=[5,3,2,0].map(function(k){clearResults();var c=[];for(var i=1;i<=k;i++)c.push('d'+i);fillResults(c);return resultsEl.childNodes.join(' ')});
+console.log(JSON.stringify([out,removed]));
+"""
+        r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [["d1 d2 d3 BOX d4 d5", "d1 d2 d3 BOX", "d1 d2 BOX", "BOX"], []])
 
     def test_clause_hub_retired_and_library_links_every_clause_doc(self):
         # [규정·조항 2026-12-22 · 대표 승인 A안] 조항 원문 색인(/clauses/)은 내지 않는다(→ /library/ 301).

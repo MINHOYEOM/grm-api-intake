@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """새로 들어온 지적을 지식그래프에 자동 연결한다(일 1회, 멱등).
 
-1) RPC `grm_link_new_findings(p_days)`(108): 최근 지적의 fei·조항 엣지를 DB 안에서 채운다.
+1) RPC 네 개(LINK_STEPS, `*_since`): 최근 지적의 fei·조항 엣지를 DB 안에서 채운다. 108 `grm_link_new_findings` 가
+   한 번에 부르던 것을 하나씩 부른다 — API 제한 8초가 네 단계의 합이 아니라 단계마다 걸리고, 하나가 멈춰도 나머지는 돈다.
    — 백필과 같은 SQL 한 벌(`*_since`)이라 규칙이 어긋나지 않는다.
 2) 용어 엣지: 한국어 본문이 있는 최근 지적을 읽어 `kg_edges.build_term_edges`(카드/문서 용어 링크와 같은
    엔진, 백필과 같은 코드)로 계산하고, 이미 저장된 것을 뺀 **빠진 연결만** `finding_term` 에 넣는다.
@@ -35,8 +36,10 @@ import requests
 
 import kg_edges
 import kg_fda_std_clause
+import kg_fda_std_near
 import kg_hc_clause
 import kg_product
+import ko_wording_guard
 from grm_cli import BulkWriteRun, normalize_supabase_url, resolve_supabase_service_credentials
 
 ROOT = Path(__file__).resolve().parent
@@ -55,15 +58,51 @@ def _call(fn):
         raise RuntimeError(f"요청 실패: {type(exc).__name__}") from None
 
 
+# [12-29] 108 의 grm_link_new_findings(p_days) 는 이 네 함수를 한 호출로 묶어, 그 합이 8초 제한에 걸리면 전부 되돌려졌다.
+#   같은 함수를 같은 순서로 따로 부른다(모두 service_role 전용, 다시 돌려도 결과가 같다). 앞의 값은 결과 칸 이름.
+LINK_STEPS = (
+    ("fei_filled", "grm_backfill_findings_fei_since"),
+    ("wl_fei_filled", "grm_backfill_wl_fei_since"),
+    ("clause_edges", "grm_backfill_finding_clause_since"),
+    ("clause_mfds_rule", "grm_backfill_finding_clause_mfds_rule_since"),
+)
+STEP_SLOW_S = 5.0  # 한 단계가 이보다 오래 걸리면 8초 제한에 닿기 전에 실행 화면에 경고로 알린다
+
+
 def link_db(base: str, key: str, days: int, timeout: float = 120.0) -> dict[str, Any] | None:
-    """fei·조항 단계. 108 미적용이면 None."""
-    resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/grm_link_new_findings", headers=_headers(key),
-                                       json={"p_days": days}, timeout=timeout))
-    if resp.status_code == 404:
+    """fei·조항 단계를 하나씩 부른다. 하나도 없으면(108 미적용) None.
+
+    한 단계가 실패해도 나머지를 끝까지 부른 뒤, 실패한 단계와 끝난 단계의 결과를 함께 적어 예외로 알린다.
+    없는 함수(404)는 None 으로 남긴다. `seconds` 는 단계마다 걸린 시간.
+    """
+    since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out: dict[str, Any] = {"since": since}
+    seconds: dict[str, float] = {}
+    errors: list[str] = []
+    missing = 0
+    for field, fn in LINK_STEPS:
+        started = time.monotonic()
+        try:
+            resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/{fn}", headers=_headers(key),
+                                               json={"p_since": since}, timeout=timeout))
+            if resp.status_code == 404:
+                missing += 1
+                out[field] = None
+                continue
+            if resp.status_code != 200:
+                raise RuntimeError(f"HTTP {resp.status_code}")
+            out[field] = int(resp.json())
+        except RuntimeError as exc:
+            errors.append(f"{fn} {exc}")
+        seconds[field] = round(time.monotonic() - started, 1)
+        if seconds[field] > STEP_SLOW_S:
+            print(f"::warning::{fn} 이 {seconds[field]:g}초 걸렸습니다(제한 8초).")
+    if missing == len(LINK_STEPS):
         return None
-    if resp.status_code != 200:
-        raise RuntimeError(f"grm_link_new_findings HTTP {resp.status_code}")
-    return resp.json()
+    out["seconds"] = seconds
+    if errors:
+        raise RuntimeError(f"{' · '.join(errors)} (끝난 단계: {json.dumps(out, ensure_ascii=False)})")
+    return out
 
 
 def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) -> int | None:
@@ -182,20 +221,28 @@ TEXT_WINDOW_DAYS = 45
 
 
 def fetch_recent_texts(base: str, key: str, since_iso: str, timeout: float = 120.0) -> list[dict[str, str]]:
-    """창 안에 들어온, 한국어 본문이 있는 지적 [{finding_id, ingested_at, text_ko, text_orig(영문 원문)}]."""
+    """창 안에 들어온, 한국어로 읽을 글이 있는 지적 [{finding_id, ingested_at, text_ko, text_orig(원문)}].
+
+    식약처 글은 원문이 국문이라 finding_text_ko 가 비어도 공개된다(finding_language='KO'). 그때는 원문을 읽는다 —
+    국문 칸은 매일 조금씩 채워지므로 기다리면 그동안 용어로 찾을 수 없다(2026-12-30 공개 글 480건).
+    """
     rows: list[dict[str, str]] = []
     offset = 0
     while True:
         resp = _call(lambda: requests.get(
             f"{base}/rest/v1/findings", headers=_headers(key, Range=f"{offset}-{offset + PAGE - 1}"), timeout=timeout,
-            params={"select": "finding_id,ingested_at,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
-                    "finding_text_ko": "neq.", "order": "finding_id.asc"}))
+            params={"select": "finding_id,ingested_at,finding_language,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
+                    "or": "(finding_text_ko.neq.,finding_language.eq.KO)", "order": "finding_id.asc"}))
         if resp.status_code not in (200, 206):
             raise RuntimeError(f"findings HTTP {resp.status_code}")
         page = resp.json()
-        rows.extend({"finding_id": r["finding_id"], "ingested_at": r.get("ingested_at") or "",
-                     "text_ko": r["finding_text_ko"],
-                     "text_orig": r.get("finding_text") or ""} for r in page)
+        for r in page:
+            orig = r.get("finding_text") or ""
+            text = r.get("finding_text_ko") or (
+                orig if r.get("finding_language") == "KO" and ko_wording_guard.is_korean_source(orig) else "")
+            if text:
+                rows.append({"finding_id": r["finding_id"], "ingested_at": r.get("ingested_at") or "",
+                             "text_ko": text, "text_orig": orig})
         if len(page) < PAGE:
             return rows
         offset += PAGE
@@ -435,6 +482,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[kg-link] 483 표준 관찰문 조항 실패: {exc}", file=sys.stderr)
             except RuntimeError as exc:  # 부가 단계 — RPC 오류는 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] 483 표준 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
+            try:  # 글자가 똑같은 것을 먼저 잇고, 낱말 몇 개만 다른 것을 잇는다
+                print("[kg-link] 483 가까운 관찰문 조항: "
+                      + kg_fda_std_near.run(base, key, since, apply=not a.std_clause_dry_run, bulk=bulk))
+            except kg_fda_std_clause.GateFailed as exc:
+                std_failed = True
+                print(f"[kg-link] 483 가까운 관찰문 조항 실패: {exc}", file=sys.stderr)
+            except RuntimeError as exc:
+                print(f"[kg-link] 483 가까운 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
         if os.environ.get("GRM_KG_HC_CLAUSE") == "1":  # 기본 꺼짐 — 캐나다 C.02.xxx 조항 연결(원문 regulation 필드)
             try:
                 st, n_hc = kg_hc_clause.link_recent(base, key, since, bulk=bulk)

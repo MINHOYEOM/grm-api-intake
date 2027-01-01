@@ -2477,16 +2477,7 @@
      "value": "Human Medicinal Products"
     }
    ],
-   "quotes": [
-    {
-     "original": "An unannounced inspection of the facility was conducted from 15 to 23 June 2026.",
-     "translation": "2026년 6월 15일부터 23일까지 해당 시설에 대한 불시 실사가 실시되었습니다."
-    },
-    {
-     "original": "This inspection was triggered following three Class II recalls of medicinal products supplied to the UK market.",
-     "translation": "이 실사는 영국 시장에 공급된 의약품의 Class II 회수 3건에 따라 착수되었습니다."
-    }
-   ],
+   "quotes": [],
    "evidence_basis": "Intake raw",
    "key_facts": [
     "실사 경위: 2026년 6월 15일부터 23일까지 불시(unannounced) 실사 실시",
@@ -2503,13 +2494,7 @@
     "authority_country": "Medicines and Healthcare products Regulatory Agency (United Kingdom)",
     "product_scope": "Human Medicinal Products",
     "operations": "[ 1.2 ] Non-sterile products; [ 1.2.1 ] Non-Sterile Products (processing operations for the following dosage forms); [ 1.2.1.1 ] Capsules, hard shell; [ 1.2.1.13 ] Tablets; [ 1.5 ] Packaging; [ 1.5.1 ] Primary packaging; [ 1.5.1.1 ] Capsules, hard shell; [ 1.5.1.13 ] Tablets; [ 1.5.2 ] Secondary packing; [ 1.6 ] Quality control testing; [ 1.6.2 ] Microbiological: non-sterility; [ 1.6.3 ] Chemical/Physical",
-    "nature": "An unannounced inspection of the facility was conducted from 15 to 23 June 2026. This inspection was triggered following three Class II recalls of medicinal products supplied to the UK market. Five critical deficiencies were identified, including: - Senior Management had failed to ensure that there was a comprehensively designed and correctly implemented Pharmaceutical Quality System - Lack of adequate and effective procedures and controls to prevent mix-ups and substitution of materials - Failure to ensure that risks of contamination and cross-contamination were assessed and minimised - Deficiencies in the management and investigation of serious quality defects - Generation and retention of unreliable GMP records, compromising data integrity and assurance of product quality",
-    "action": "Withdrawal of current valid GMP certificates: The site does not hold a manufacturing authorisation because it is located in a 3rd country. The MHRA has not issued a GMP certificate for this site. EU Competent Authorities should consider a withdrawal of the current EU GMP certificate.\nProhibition of supply: No further batches to be supplied to the UK market until an inspection confirms adequate corrective and preventative actions have been taken.",
-    "additional": "The inspection scope encompassed manufacturing, packaging, warehousing and QC operations within the non sterile solid dosage facility. Activities relating to semi solid dosage forms were excluded from the scope of this inspection.",
-    "nature_ko": "2026년 6월 15일부터 23일까지 해당 시설에 대한 불시 실사가 수행됐다. 이 실사는 영국 시장에 공급된 의약품의 Class II 회수 3건에 따라 촉발됐다. 다음을 포함해 중대(critical) 결함 5건이 확인됐다. - 최고경영진이 포괄적으로 설계되고 올바르게 이행된 의약품품질시스템(PQS)의 존재를 보장하지 못했다. - 자재의 혼동 및 바뀜(substitution)을 방지하기 위한 적절하고 실효적인 절차와 관리의 부재. - 오염 및 교차오염 위험이 평가되고 최소화되도록 보장하지 못한 실패. - 중대한 품질결함의 관리 및 조사에서의 결함. - 신뢰할 수 없는 GMP 기록의 생성 및 보관으로 데이터 완전성과 제품 품질 보증을 훼손.",
-    "action_ko": "현행 유효 GMP 증명서 철회: 해당 제조소는 제3국에 소재하므로 제조업 허가를 보유하지 않는다. MHRA는 이 제조소에 GMP 증명서를 발행하지 않았다. EU 관할당국은 현행 EU GMP 증명서의 철회를 검토해야 한다.\n공급 금지: 적절한 시정 및 예방조치가 이뤄졌음을 실사로 확인할 때까지 영국 시장에 추가 배치를 공급할 수 없다.",
-    "operations_ko": "[ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(다음 제형의 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.13 ] 정제; [ 1.5 ] 포장; [ 1.5.1 ] 일차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.13 ] 정제; [ 1.5.2 ] 이차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.2 ] 미생물학적 시험: 비무균; [ 1.6.3 ] 화학적/물리적 시험",
-    "additional_ko": "실사 범위는 비무균 고형제 시설 내 제조·포장·창고보관 및 QC 작업을 포괄했다. 반고형제와 관련된 활동은 이번 실사 범위에서 제외됐다."
+    "operations_ko": "[ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(다음 제형의 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.13 ] 정제; [ 1.5 ] 포장; [ 1.5.1 ] 일차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.13 ] 정제; [ 1.5.2 ] 이차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.2 ] 미생물학적 시험: 비무균; [ 1.6.3 ] 화학적/물리적 시험"
    },
    "merged_count": 1,
    "merged_items": [],
@@ -3522,7 +3507,7 @@
    "type_tag": "483",
    "headline_target": "Annovex Pharma Inc",
    "title_issue": "무균구역 설비관리 미흡",
-   "summary": "FDA 가 Annovex Pharma Inc 조제시설을 2026년 7월 3일 실사하고, 무균 조건을 유지하는 데 사용되는 설비의 유지관리 체계가 미흡한 점을 관찰사항으로 지적했다.",
+   "summary": "FDA 가 Annovex Pharma Inc 조제시설을 2026년 5월 27일부터 6월 3일까지 실사하고, 무균 조건을 유지하는 데 사용되는 설비의 유지관리 체계가 미흡한 점을 관찰사항으로 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -3542,7 +3527,7 @@
     },
     {
      "label": "실사일",
-     "value": "07/03/2026"
+     "value": "2026-06-03"
     }
    ],
    "quotes": [],
@@ -3550,7 +3535,7 @@
    "key_facts": [
     "지적: 무균 조건 제어에 사용되는 설비의 유지관리 체계가 미흡",
     "시설 유형: Outsourcing Facility",
-    "실사일: 07/03/2026, 공개일: 2026-07-22"
+    "실사 종료일: 2026-06-03, 공개일: 2026-07-22"
    ],
    "implication": "무균구역에서는 환경 자체뿐 아니라 그 환경을 유지하는 설비의 정기 유지관리 기록이 지적 대상이 된다. 무균 설비를 운영하는 국내 제조소는 예방정비 주기와 실제 수행 기록이 일치하는지 점검해 둘 필요가 있다.",
    "checks": [
@@ -3625,12 +3610,12 @@
    },
    "en": {
     "title_issue": "Maintenance of aseptic area equipment",
-    "summary": "FDA inspected the compounding facility Annovex Pharma Inc on 3 July 2026 and observed that the system for maintaining the equipment used to control aseptic conditions was inadequate.",
+    "summary": "FDA inspected the compounding facility Annovex Pharma Inc from 27 May to 3 June 2026 and observed that the system for maintaining the equipment used to control aseptic conditions was inadequate.",
     "implication": "In an aseptic area it is not only the environment but the maintenance records of the equipment that sustains it that come under citation. Sites running aseptic equipment should check that the preventive maintenance interval matches what was actually done.",
     "key_facts": [
      "Observation: the system for maintaining the equipment used to control aseptic conditions is inadequate",
      "Facility type: outsourcing facility",
-     "Inspected 3 July 2026, published 22 July 2026"
+     "Inspection ended 3 June 2026, published 22 July 2026"
     ],
     "checks": [
      "Agreement between the preventive maintenance interval and the records for aseptic area equipment",
@@ -4508,7 +4493,7 @@
    "type_tag": "483",
    "headline_target": "2seventy bio, Inc.",
    "title_issue": "바이럴벡터 시험소 관찰",
-   "summary": "FDA 가 2seventy bio, Inc. 바이럴벡터 시험소를 2026년 3월 20일 실사하고 Form 483 을 발부했으며, 해당 기록이 2026-07-14 자로 공개됐다.",
+   "summary": "FDA 가 2seventy bio, Inc. 바이럴벡터 시험소를 2025년 3월 17일부터 20일까지 실사하고 Form 483 을 발부했으며, 해당 기록이 2026-07-14 자로 공개됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -4528,14 +4513,14 @@
     },
     {
      "label": "실사일",
-     "value": "03/20/2026"
+     "value": "2025-03-20"
     }
    ],
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
     "시설 유형: Viral Vector Testing Lab",
-    "실사일: 03/20/2026, 공개일: 2026-07-14",
+    "실사 종료일: 2025-03-20, 공개일: 2026-07-14",
     "관찰 1건 — 렌티바이러스 역가시험 표준품 적격성평가 미흡(보고서 3건 상충)"
    ],
    "implication": "바이럴벡터 관련 시험시설도 FDA 실사 범위에 포함되고 있다. 유전자·세포 관련 원부자재 시험을 외부에 의존하는 국내 개발사는 해당 시험소의 규제 대응 이력을 사전에 확인해 둘 필요가 있다.",
@@ -4600,11 +4585,11 @@
    },
    "en": {
     "title_issue": "Observation at a viral vector laboratory",
-    "summary": "FDA inspected the viral vector testing laboratory 2seventy bio, Inc. on 20 March 2026 and issued a Form 483, with the record published in July 2026.",
+    "summary": "FDA inspected the viral vector testing laboratory 2seventy bio, Inc. from 17 to 20 March 2025 and issued a Form 483, with the record published in July 2026.",
     "implication": "Testing facilities working with viral vectors are also within the scope of FDA inspection. Developers relying on external testing of gene and cell therapy materials should check the regulatory history of the laboratory in advance.",
     "key_facts": [
      "Facility type: viral vector testing lab",
-     "Inspected 20 March 2026, published 14 July 2026",
+     "Inspection ended 20 March 2025, published 14 July 2026",
      "One observation - inadequate qualification of the reference standard for the lentivirus titre assay, with three reports in conflict"
     ],
     "checks": [
@@ -9060,7 +9045,7 @@
    ],
    "quotes": [
     {
-     "original": "○ 의약품 등의 판매 질서 규정 위반\n - 의약품 제조업자는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인·의료기관 개설자 또는 의료기관 종사자에게 경제적 이익 등을 제공하여서는 아니 되나,\n - 동 업체는 2016년 1월부터 2018년 12월까지 대표자 신영섭 및 종사자 박재민을 통하여 자사에서 제조(수입)하는 ‘다나칸정50밀리그램(이토프리드염산염)’ 등 32개 품목의 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인을 포함…",
+     "original": "○ 의약품 등의 판매 질서 규정 위반\n - 의약품 제조업자는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인·의료기관 개설자 또는 의료기관 종사자에게 경제적 이익 등을 제공하여서는 아니 되나,\n - 동 업체는 2016년 1월부터 2018년 12월까지 대표자 ○○○ 및 종사자 ○○○을 통하여 자사에서 제조(수입)하는 ‘다나칸정50밀리그램(이토프리드염산염)’ 등 32개 품목의 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인을 포함…",
      "translation": null
     }
    ],
@@ -9079,7 +9064,7 @@
     "key_violations": [
      {
       "citation": "(구)「약사법」제47조제2항",
-      "original": " - 의약품 제조업자는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인·의료기관 개설자 또는 의료기관 종사자에게 경제적 이익 등을 제공하여서는 아니 되나,\n - 동 업체는 2016년 1월부터 2018년 12월까지 대표자 신영섭 및 종사자 박재민을 통하여 자사에서 제조(수입)하는 ‘다나칸정50밀리그램(이토프리드염산염)’ 등 32개 품목의 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인을 포함하여 총 45명에게 총 169,819,544원의 경제적 이익을 제공한 사실이 있음",
+      "original": " - 의약품 제조업자는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인·의료기관 개설자 또는 의료기관 종사자에게 경제적 이익 등을 제공하여서는 아니 되나,\n - 동 업체는 2016년 1월부터 2018년 12월까지 대표자 ○○○ 및 종사자 ○○○을 통하여 자사에서 제조(수입)하는 ‘다나칸정50밀리그램(이토프리드염산염)’ 등 32개 품목의 채택·처방유도·거래유지 등 판매촉진을 목적으로 의료인을 포함하여 총 45명에게 총 169,819,544원의 경제적 이익을 제공한 사실이 있음",
       "description": "의약품 제조업자에게 금지된 판매촉진 목적의 경제적 이익 제공 금지를 위반한 사안이다. 업체는 2016년 1월부터 2018년 12월까지 약 3년에 걸쳐 대표자와 종사자를 통하여 자사 제조(수입) 32개 품목의 채택·처방유도·거래유지를 목적으로 의료인을 포함한 총 45명에게 합계 169,819,544원의 경제적 이익을 제공하였다.",
       "risk": "리베이트가 처방 선택에 개입해 의약품 선택의 임상적 판단을 왜곡하고, 판매질서 위반이 특정 품목이 아닌 32개 품목 전반에 걸친 조직적 영업관행으로 평가되어 회사 전체의 영업 컴플라이언스 신뢰도를 훼손한다."
      },
@@ -9614,7 +9599,7 @@
     "type": "gmp_deficiencies",
     "count": 5,
     "severity_summary": {
-     "기타": 3
+     "기타": 5
     },
     "rows": [
      {
@@ -9626,14 +9611,14 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제3.3호 하목",
       "summary": "품질(보증)부서 책임자(주성분 제조업체 평가 등) 관련 추가자료를 제출할 것",
       "followup": "보완완료"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제14호 나목",
       "summary": "제조관리자 GMP 교육 자료를 제출할 것",
       "followup": "보완완료"

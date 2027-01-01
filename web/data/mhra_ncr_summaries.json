@@ -1,0 +1,38 @@
+{
+  "schema_version": "grm-mhra-ncr-summaries/v1",
+  "note": "MHRA GMP 비준수 성명서를 GRM 이 읽고 새로 쓴 요약(원문 문장·번역 아님). 키 = 문서번호. 정책: source_text_policy.py",
+  "documents": {
+    "Insp GMP 17907/13988-0036": {
+      "ko": "MHRA는 2023년 7월과 2024년 4월 두 차례 실사에서 이 업체의 데이터 완전성, 유통관리, 오염 방지, 포장 변경관리에 중대 결함이 있다고 보고 GMP 비준수 성명서를 냈다. 기존 GMP 인증서는 철회됐고, 성명서가 유효한 동안 중요(critical) 제품 배치만 영국에 공급할 수 있다.",
+      "en": "Two MHRA inspections (July 2023 and April 2024) led to a GMP non-compliance statement citing critical gaps in data integrity, distribution practice, contamination protection and packaging change control. The site's GMP certificates were withdrawn; only batches of critical products can go to the UK while the statement is in force."
+    },
+    "Insp GMP 51747/18953344-0001 NCR": {
+      "ko": "MHRA 실사에서 이 업체의 무균성 보증(무균·멸균 공정이 견고하지도 재현되지도 않아 비무균 제품이 걸러지지 않을 위험)과 오염·분해 관리에 각각 중대 결함이 나왔다. 영국 판매허가 신청은 신청자가 철회했고 영국·EU로 공급된 배치는 없으며, 성명서가 유효한 동안 EU 시장 공급이 금지된다.",
+      "en": "An MHRA inspection found two critical problems: sterility assurance (aseptic and sterilisation processes not robust or repeatable enough to catch non-sterile product) and control of contamination and degradation. The UK marketing application was withdrawn by the applicant, no batches reached the UK or EU, and supply to EU markets is barred while the statement stands."
+    },
+    "Insp GMP 52165/19076958-0001": {
+      "ko": "영국 시장에 공급된 의약품의 Class II 회수 3건을 계기로 2026년 6월 불시 실사를 했고, 중대 결함 5건이 나왔다. 품질시스템, 혼동·바뀜 방지, 오염·교차오염 관리, 중대한 품질결함 조사, 신뢰할 수 없는 GMP 기록이 그 분야다. 실사에서 시정이 확인될 때까지 영국 공급이 금지되고, EU 당국에는 이 제조소의 EU 인증서 철회 검토가 요청됐다.",
+      "en": "Three Class II recalls in the UK triggered an unannounced MHRA inspection in June 2026, which raised five critical deficiencies covering the quality system, mix-up and substitution controls, contamination and cross-contamination risk, investigation of serious quality defects, and unreliable GMP records. Supply to the UK is barred until a re-inspection confirms corrective action; EU authorities were asked to consider withdrawing the site's EU certificate."
+    },
+    "Insp GMP/GDP/IMP 322/14798-0032[H]": {
+      "ko": "2026년 5월 실사에서 중대 결함 2건과 주요 결함 3건이 나왔고, 중대 결함에는 QP(출하 책임자)가 배치마다 판매허가·GMP 적합성을 보증하지 못한 점과 품질시스템·배치 관리 문제가 들어 있다. GMP 인증서는 일부 정지됐고, 성명서가 유효한 동안 중요(critical) 제품 배치만 영국 시장에 공급할 수 있다.",
+      "en": "A May 2026 inspection raised two critical and three major deficiencies; the critical ones include Qualified Persons not assuring each batch against the marketing authorisation and GMP, alongside quality system and batch control failings. The GMP certificate was suspended in part, and only critical-product batches can be supplied to the UK while the statement stands."
+    },
+    "Insp GMP/GDP/IMP 322/14798-0032[I]": {
+      "ko": "같은 2026년 5월 실사(중대 2건·주요 3건)를 근거로 임상시험용의약품 제조 허가 쪽에서도 비준수 성명서가 나왔다. 결함은 의약품 쪽과 같은 품질시스템·배치 관리·QP 보증 문제이고, 임상시험용 MIA(IMP) 인증서는 전부 정지됐다.",
+      "en": "The same May 2026 inspection (two critical, three major deficiencies) also produced a statement for the investigational-medicinal-product licence, citing the same quality system, batch control and QP assurance failures. The IMP manufacturing certificate was suspended in full."
+    },
+    "Insp GMP/IMP 46334/14567004-0007": {
+      "ko": "이 시험소는 GMP에 맞는 품질경영시스템을 운영하지 못했다. 앞선 실사 뒤 두 차례 더 점검했지만 약속한 시정·예방조치(CAPA)를 모두 이행했는지, 이행한 조치가 효과가 있었는지 입증하지 못했다. GMP 인증서는 취소됐고, 판매허가권자는 변경 절차로 이 시험소를 허가에서 빼도록 했다.",
+      "en": "The laboratory did not run a GMP-compliant quality management system: across two follow-up inspections it could not show that all promised CAPAs had been carried out or that those carried out worked. Its GMP certificates were revoked, and companies that list the lab on a licence should remove it through a variation."
+    },
+    "UK GMP 27485 Insp GMP 27485/992430-0002": {
+      "ko": "무균 의약품 제조 승인을 신청하며 받은 최초 실사에서 중대 결함 2건이 나왔다. 하나는 무균성 보증·오염 관리, 다른 하나는 보고된 데이터를 믿을 수 없다는 점으로, 그 탓에 오염된 설비가 실제로 쓰였다. 이 제조소는 무균 제조 승인이 없고 출하된 배치도 없으며, 신청자가 신청을 철회해 인증서 철회·허가 조치·회수는 해당 없음으로 처리됐다.",
+      "en": "An initial inspection for a sterile-manufacturing application found two critical deficiencies: sterility assurance and contamination control, and unreliable reported data, with contaminated equipment in fact having been used. The site holds no sterile-manufacturing authorisation and has released no batches; the applicant withdrew the application, so certificate withdrawal, marketing-authorisation action and recall were marked not applicable."
+    },
+    "UK GMP 34063 Insp GMP 34063/627590-0001 NCR": {
+      "ko": "2019년 12월 실사에서 교차오염을 막고 감지하는 조치가 미흡했고, 신규 원료를 들일 때 공급업체 승인 절차가 기존 제품의 오염 위험을 충분히 따지지 않았으며, 보고된 데이터를 믿을 수 없고, 2014년 GMP 인증서의 제한을 어긴 사실이 확인됐다. 이전 GMP 인증서는 철회됐고 성명서가 유효한 동안 EU 시장 공급이 금지되며, 회원국은 시장에 나간 제품의 위험을 가려 예방적 회수 여부를 판단하도록 안내받았다.",
+      "en": "A December 2019 inspection found weak cross-contamination prevention and detection, a supplier-approval process that did not adequately assess contamination risk from new raw materials, unreliable data, and breach of the restrictions on the site's 2014 GMP certificate. Earlier GMP certificates were withdrawn, EU supply is barred while the statement stands, and member states were told to assess marketed products and consider a precautionary recall."
+    }
+  }
+}

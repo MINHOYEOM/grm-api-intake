@@ -42,19 +42,31 @@ function fetch(u, o) {
   if (u.endsWith('/rpc/mfds_cert_firm_search')) return resp(sc.certStatus || 200, sc.cert || { items: [] }, sc.certMs);
   return resp(404, {});
 }
+// hold: 적합판정 답을 붙들어 두고, 지적 글의 답이 온 뒤에 첫 화면을 본다(시각이 아니라 순서로 견준다).
+let answered, release;
+const got = new Promise(ok => { answered = ok; }), held = new Promise(ok => { release = ok; });
+function gate(u, o) {
+  const cert = String(u).endsWith('/rpc/mfds_cert_firm_search'), list = String(u).endsWith('/rpc/findings_search');
+  return fetch(u, o).then(r => { if (list) answered(); return cert && sc.hold ? held.then(() => r) : r; });
+}
 const window = { GRM_I18N: sc.i18n || undefined, addEventListener() {} };
-const ctx = { window, document, fetch, URLSearchParams, setTimeout, clearTimeout, console, AbortController,
+const ctx = { window, document, fetch: gate, URLSearchParams, setTimeout, clearTimeout, console, AbortController,
   location: { search: '?q=' + encodeURIComponent(sc.q), pathname: '/search/' }, history: { replaceState() {} } };
 vm.createContext(ctx);
+// 화면과 같은 차례로 싣는다: 두 검색이 함께 쓰는 word-match.js → search.js
+vm.runInContext(fs.readFileSync(require('path').join(require('path').dirname(src), 'word-match.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(src, 'utf8'), ctx);
 function links(n) { let r = n.tagName === 'A' ? [{ text: n.textContent, href: n.href }] : [];
   n.children.forEach(c => { r = r.concat(links(c)); }); return r; }
 function snap() { const $ = id => document.getElementById(id);
   return { best: $('sr-best').hidden ? null : $('sr-best').textContent, bestLinks: $('sr-best').hidden ? [] : links($('sr-best')),
-    pills: links($('sr-pills')), note: $('sr-note').hidden ? '' : $('sr-note').textContent,
+    pills: links($('sr-pills')), fix: $('sr-fix').hidden ? '' : $('sr-fix').textContent, note: $('sr-note').hidden ? '' : $('sr-note').textContent,
     hits: $('sr-hits').children.filter(c => c.className === 'sr-hit').length, head: $('sr-hits-h').textContent }; }
-setTimeout(() => { const early = snap();
-  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 150); }, 150);
+let seen = false;
+function look() { if (seen) return; seen = true; const early = snap(); release();
+  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 1500); }
+if (sc.hold) { const stuck = setTimeout(look, 5000); got.then(() => { clearTimeout(stuck); setTimeout(look, 100); }); }
+else setTimeout(look, 150);
 """
 
 AIR = "에어리퀴드코리아(주)"
@@ -107,20 +119,20 @@ class SearchCertFirmsTest(unittest.TestCase):
     def test_ten_existing_answers_stay_and_cert_firm_is_added(self):
         firms = [{"slug": f"a{i}", "n": f"Abc {i:02}", "d": 2, "f": 1, "a": [], "l": "", "m": f"abc {i:02} | abc {i:02}"}
                  for i in range(14)]
-        r = self.run_case("abc", lookup={**LOOKUP, "firms": firms}, cert=CERT_AIR, certMs=300, findings=SOME)
+        r = self.run_case("abc", lookup={**LOOKUP, "firms": firms}, cert=CERT_AIR, hold=True, findings=SOME)
         self.assertEqual(len(r["early"]["pills"]), 10)
         self.assertEqual(r["end"]["pills"][:10], r["early"]["pills"])
         self.assertEqual(len(r["end"]["pills"]), 11)
         self.assertEqual(r["end"]["best"], r["early"]["best"])
 
     def test_late_answer_never_flashes_zero(self):
-        r = self.run_case("에어리퀴드", cert=CERT_AIR, certMs=400)
+        r = self.run_case("에어리퀴드", cert=CERT_AIR, hold=True)
         self.assertNotIn(ZERO, r["early"]["note"])
         self.assertIn("검색 중", r["early"]["note"])
         self.assertIn(AIR, r["end"]["best"])
 
     def test_late_answer_does_not_hold_back_results(self):
-        r = self.run_case("hugel", cert=CERT_HUGEL, certMs=400, findings=SOME)
+        r = self.run_case("hugel", cert=CERT_HUGEL, hold=True, findings=SOME)
         self.assertEqual((r["early"]["hits"], r["end"]["hits"]), (1, 1))
         self.assertIn("Hugel, Inc.", r["early"]["best"])
 

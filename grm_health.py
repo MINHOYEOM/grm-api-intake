@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
+import mfds_person_names
 from grm_common import FDA_BOT_BLOCK, INTAKE_SOURCE_SPECS, KR_EGRESS_PROXY_UNREACHABLE, log
 from source_silence import evaluate_silence, watched_sources
 
@@ -648,6 +649,17 @@ def _evaluate_health(
             warning[:240],
         )
 
+    if count := mfds_person_names.noted_count():     # 공개 이슈로 나간다 — 건수만
+        health.add_warning("mfds-text-needs-reading", "MFDS", f"식약처 문서 {count}건은 사람이 읽어 봐야 함")
+
+    for gap in stats.gmp_deficiency_row_gaps:
+        health.add_warning(
+            "gmp-deficiency-row-gap",
+            "MFDS GMP Inspection",
+            "GMP 실사 지적을 원문보다 적게 읽음",
+            gap[:240],
+        )
+
     for label, cap in stats.collection_caps.items():
         if cap["cap_hit"]:
             health.add_warning("collection-cap-hit", label, cap["cap_warning"])
@@ -657,6 +669,13 @@ def _evaluate_health(
             "mfds-admin-total-count",
             "MFDS Admin",
             stats.mfds_admin_total_count_warning,
+        )
+    if stats.mfds_admin_item_code_warning:
+        health.add_warning(
+            "mfds-admin-item-code-missing",
+            "MFDS Admin",
+            stats.mfds_admin_item_code_warning,
+            "저장된 처분의 코드는 그대로 둔다. 새 처분은 회사·제품 이름으로 허가 제품을 찾는다.",
         )
 
     # [2026-12-26] 본문을 못 읽은 새 EMA 소식 — 상한·차단으로 넘긴 글도 까닭별로 센다.

@@ -56,6 +56,7 @@ from grm_common import (
     SOURCE_FDA_WL, SOURCE_FR, SOURCE_HANDOFF, SOURCE_HC, SOURCE_ICH, SOURCE_ISPE, SOURCE_MFDS,
     SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_PICS, SOURCE_RAPS, SOURCE_RECALL, SOURCE_WHO, log,
 )
+from collect_mfds_gmp_inspection import keep_stored_wording
 from wl_body_text import POSITION_KEYS, main_body
 
 SOURCE_HC_INSPECTION = "Health Canada Inspection"
@@ -156,6 +157,23 @@ def merge_today(stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]
             if k not in today:
                 merged.pop(k, None)
     return merged
+
+
+ADMIN_CODE_LABEL = "품목기준코드: "
+
+
+def keep_admin_item_code(stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
+    """[2026-12-30] 식약처가 품목코드를 보내지 않은 날, 저장된 처분 본문의 코드 줄을 지우지 않는다.
+
+    `ITEM_SEQ`·`ITEM_NAME` 칸은 merge_today 가 지키지만 `admin_body_full` 은 오늘 받은 칸으로 새로 조립한 글이라 코드
+    줄이 빠진 채 들어온다. 저장된 본문에 있던 줄만 되돌린다(코드가 오늘 왔으면 오늘 값 그대로)."""
+    body = today.get("admin_body_full")
+    if _empty(body) or not _empty(_normalize(today.get("ITEM_SEQ"))):
+        return today
+    kept = [ln for ln in str(stored.get("admin_body_full") or "").splitlines() if ln.startswith(ADMIN_CODE_LABEL)]
+    if not kept or ADMIN_CODE_LABEL in str(body):
+        return today
+    return {**today, "admin_body_full": f"{body}\n{kept[-1]}"}
 
 
 def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
@@ -266,6 +284,12 @@ def _decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[
     if not content_fields(source, today):
         return {"kind": "no_body_today"}
     today = hold_lead_backfill(source, stored, today)
+    if source == SOURCE_MFDS:
+        today = keep_admin_item_code(stored, today)
+    if source == SOURCE_MFDS and today.get("gmp_deficiencies"):
+        # 빈칸만 다른 줄은 저장된 글 그대로 — 우리 쪽 빈칸 처리가 바뀐 것이지 원문이 고쳐진 게 아니다.
+        today = {**today, "gmp_deficiencies": keep_stored_wording(
+            stored.get("gmp_deficiencies"), today["gmp_deficiencies"])}
     merged = merge_today(stored, today)
     old_sha, new_sha = content_sha256(source, stored), content_sha256(source, merged)
     if old_sha == new_sha:

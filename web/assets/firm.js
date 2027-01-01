@@ -199,9 +199,20 @@
     return href;
   }
 
+  // [12-30] 이름 칸이 잘못 저장돼 있던 문서(251줄)를 고치면서 업체 키가 바뀐 세 곳 — 옛 주소를 새 이름으로 잇는다.
+  // 나머지 옛 키는 그대로이거나 서버의 별칭이 잇는다(web/data_fixes/firm_name_fei_1228 전수).
+  var MOVED_KEYS = {
+    "1021343": "hospira",
+    "1950222": "meridian medical technologies a pfizer",
+    "&quot;&quot;imprimisrx pharmacy": "imprimisrx pharmacy"
+  };
   function getFirmKeyParam() {
     if (typeof URLSearchParams === "undefined") return "";
-    return (new URLSearchParams(location.search).get("key") || "").trim();
+    var u = new URLSearchParams(location.search), k = (u.get("key") || "").trim();
+    if (!Object.prototype.hasOwnProperty.call(MOVED_KEYS, k)) return k;
+    u.set("key", MOVED_KEYS[k]);
+    try { history.replaceState(null, "", location.pathname + "?" + u.toString() + (location.hash || "")); } catch (e) { /* 주소는 옛것이어도 화면은 새 이름 */ }
+    return MOVED_KEYS[k];
   }
 
   // ── 스탯 스트립 ──────────────────────────────────────────────────────────
@@ -211,6 +222,9 @@
     block.appendChild(el("span", "fp-stat-lbl", label));
     return block;
   }
+
+  // 하루뿐이면 날짜를 한 번만 적는다(2026-12-29).
+  function dateSpan(a, b) { return a === b ? a : a + " ~ " + b; }
 
   function renderStats(totals) {
     statsEl.innerHTML = "";
@@ -223,8 +237,8 @@
     if (docs > 0) {
       statsEl.appendChild(buildStat((Math.round((finds / docs) * 10) / 10).toFixed(1), _t("문서당 지적")));
     }
-    var period = (totals.first_seen || "?") + " ~ " + (totals.last_seen || "?");
-    statsEl.appendChild(buildStat(period, _t("기간")));
+    var period = dateSpan(totals.first_seen || "?", totals.last_seen || "?");
+    statsEl.appendChild(buildStat(period, _t("공개 기간")));
     statsEl.appendChild(buildStat(fmtNum(totals.public_findings), _t("국문 열람 가능")));
   }
 
@@ -235,6 +249,7 @@
   // 종전 링크 동작을 그대로 유지한다(조용한 하위호환 — 프로파일 본기능 무장애).
   var activeCat = null;
   var LAST_DOCS = [];
+  var LAST_HC = {};   // [229] 캐나다 실사 보고서의 시설 이름·도시 {raw_signal_id: {name, city, state}}
   // [P1.5-3] 실사 응답은 프로파일 렌더 **뒤에** 별도 RPC 로 도착한다(063).
   // 도착 전에는 문서만 그리고, 도착하면 같은 목록을 다시 그린다. null = 아직
   // 모름(또는 실패) — 0건과 구분해야 "확인된 기록 없음" 문장을 언제 쓸지 갈린다.
@@ -291,7 +306,7 @@
     // [P1.5-3] 분류 필터는 문서에만 적용된다 — 실사에는 분류가 없어
     // 시간축에서 빠진다. 그 사실을 말하지 않으면 "이 업체는 실사 기록이 없다"로
     // 오독된다(부재 어휘 규율). 실사가 없는 업체에서는 아무 말도 하지 않는다.
-    var inspN = ((LAST_INSP && LAST_INSP.inspections) || []).length;
+    var tally = inspTally(), inspN = tally.total + tally.other;
     if (inspN > 0) {
       filterEl.appendChild(el("span", "fp-filter-side",
         _t("실사 {n}건은 분류가 없어 이 필터에서 제외됩니다", { n: fmtNum(inspN) })));
@@ -637,7 +652,17 @@
     if (src) container.insertBefore(src, container.firstChild);
   }
 
-  function buildDocRow(doc) {
+  // [2026-12-29] 문서 종류 이름 — 저장된 source 는 영문이라 화면에서만 옮긴다. 표에 없는 값은 그대로 둔다.
+  function docName(source) {
+    return source === "FDA 483" ? _t("FDA 483")
+      : source === "FDA Warning Letter" ? _t("FDA 경고서한")
+      : source === "Health Canada Inspection" ? _t("캐나다 실사 보고서")
+      : source === "EU GMP NCR (EudraGMDP)" ? _t("EU GMP 비준수")
+      : source === "MHRA GMP NCR" ? _t("UK GMP 비준수")
+      : source === "MFDS" ? _t("식약처") : source || "";
+  }
+
+  function buildDocRow(doc, place) {
     var row = document.createElement("div");
     row.className = "fp-doc-row";
 
@@ -646,7 +671,13 @@
     main.appendChild(el("span", "fp-doc-date", doc.published_date || ""));
     main.appendChild(el("span", "fp-tl-when", _t("공개")));      // [P1.5-3] 날짜 종류
     main.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
-    if (doc.source) main.appendChild(el("span", "fp-b", doc.source));
+    if (doc.source) main.appendChild(el("span", "fp-b", docName(doc.source)));
+    if (place) {
+      var site = evSiteLine({ site: place }, false, false).firstChild;   // 이력 줄과 같은 '이름 도시, 주'
+      site.style.flex = "0 1 auto";
+      site.style.maxWidth = "calc(100% - 120px)";   // 휴대폰에서 건수와 펼침 표시가 같은 줄에 남게
+      main.appendChild(site);
+    }
 
     var canExpand = (doc.public_obs_cnt || 0) > 0;
     var obsCnt = doc.obs_cnt || 0;
@@ -667,7 +698,7 @@
     if (canExpand) {
       main.appendChild(el("span", "fp-doc-chev", "▸"));
       var loaded = false;
-      makeClickableRow(main, _t("{source} {date} 지적사항 펼치기", { source: doc.source || "", date: doc.published_date || "" }),
+      makeClickableRow(main, _t("{source} {date} 지적사항 펼치기", { source: docName(doc.source), date: doc.published_date || "" }),
         function () {
           var open = row.classList.toggle("open");
           detail.hidden = !open;
@@ -699,7 +730,7 @@
     var out = [];
     (LAST_DOCS || []).forEach(function (d) {
       if (activeCat && !docHasCat(d, activeCat)) return;
-      out.push({ at: d.published_date || "", build: function () { return buildDocRow(d); } });
+      out.push({ at: d.published_date || "", build: function () { return buildDocRow(d, LAST_HC[d.raw_signal_id]); } });
     });
     if (!activeCat) {
       ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
@@ -733,12 +764,61 @@
     return _t("실사 종료");
   }
 
+  // [228 2026-12-28] 이름 견주기 — 시설번호로만 이어진 실사에 'FDA 등록 이름'을 적을지 정한다. 애매하면 적는다.
+  //   같은 이름: 법인 표기·공장 번호·제약 업종어를 떼면 같다 / 한쪽 낱말 묶음이 다른 쪽에 통째로 들어 있다(dba·지점 이름)
+  //             / 붙여 쓴 글자가 한 자(12자 이상은 두 자)까지만 다르다(철자 차이).
+  function nameWords(s) {
+    s = decodeFirmDisplay(s).replace(/&quot;/g, " ").toLowerCase();
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return s.replace(/['’`.]/g, "").replace(/&/g, " and ")
+      .replace(/\b(?:unit|cto|plant|site)\s*[-–—]*\s*(?:no\s*)?(?:\d+|[ivx]+)\b/g, " ")
+      .replace(/[^a-z0-9가-힣]+/g, " ").split(" ").filter(function (w) {
+        return w && !/^(?:inc|incorporated|llc|ltd|limited|co|corp|corporation|company|lp|llp|pllc|pvt|private|plc|pc|gmbh|ag|kg|sa|sas|srl|spa|bv|nv|as|pty|sdn|bhd|the|and|dba|pharma|pharm|pharmaceutical|pharmaceuticals|lab|labs|laboratory|laboratories)$/.test(w);
+      });
+  }
+  function near(a, b) {
+    var max = Math.min(a.length, b.length) >= 12 ? 2 : (Math.min(a.length, b.length) >= 6 ? 1 : 0);
+    if (Math.abs(a.length - b.length) > max) return false;
+    var row = [], i, j;
+    for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var diag = row[0];
+      row[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var up = row[j];
+        row[j] = Math.min(up + 1, row[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+        diag = up;
+      }
+    }
+    return row[b.length] <= max;
+  }
+  function sameFirmName(a, b) {
+    var x = nameWords(a), y = nameWords(b);
+    if (!x.length || !y.length) return false;
+    var s = " " + x.join(" ") + " ", t = " " + y.join(" ") + " ";
+    if (s.indexOf(t) >= 0 || t.indexOf(s) >= 0) return true;
+    var a1 = x.join(""), b1 = y.join(""), cut = a1.length < b1.length ? a1 : b1, long = cut === a1 ? b1 : a1;
+    if (cut.length >= 8 && (long.indexOf(cut) === 0 || long.slice(-cut.length) === cut)) return true;   // 띄어쓰기만 다름
+    return near(a1, b1);
+  }
+  // FDA 실사 자료의 이름은 실사 당시가 아니라 지금 등록된 이름이다 → '당시 이름'이라고 적지 않는다.
+  function otherName(e) {
+    var names = LAST_EVENTS && LAST_EVENTS.names;
+    if (!names || !e || !e.fei || !e.site || !e.site.name) return "";
+    // 483·경고서한 줄의 공장 이름도 실사 자료의 것이다. 이어진 서한(doc)의 이름은 받는 회사라 그대로 둔다.
+    if (!(e.kind === "fda_inspection" ? e.other_name === true : (e.kind === "fda_483" || (e.kind === "fda_warning_letter" && !e.doc)))) return "";
+    return names.concat(LAST_NAME ? [LAST_NAME] : []).some(function (n) { return sameFirmName(n, e.site.name); })
+      ? "" : decodeFirmDisplay(e.site.name);
+  }
+
   function evSiteLine(e, manySites, oneSite) {
+    var other = otherName(e);
+    if (oneSite && other) return el("p", "fh-s", _t("FDA 등록 이름: {name}", { name: other }));
     if (oneSite) return null;   // 제조소 하나를 고른 목록 — 줄마다 같은 제조소를 되풀이하지 않는다
     var s = e.site;
     if (s && (s.name || s.city || s.country)) {
       var p = el("p", "fh-s");
-      var site = el("span", "fp-insp-site", s.name || "");
+      var site = el("span", "fp-insp-site", other ? _t("FDA 등록 이름: {name}", { name: other }) : s.name || "");
       var loc = [s.city, s.state, s.country].filter(Boolean).join(", ");
       if (loc) {
         site.appendChild(document.createTextNode(" "));
@@ -848,7 +928,9 @@
     });
     // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.
     var seen = {};
-    ev.forEach(function (e) { if (e.kind === "fda_inspection") seen[(e.at || "") + "|" + (e.verdict || "")] = true; });
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection" || (e.kind === "fda_483" && e.same_inspection_as)) seen[(e.at || "") + "|" + (e.verdict || "")] = true;
+    });
     ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
       var k = (r.inspection_end_date || "") + "|" + (r.classification_code || "");
       if (seen[k]) return;
@@ -862,8 +944,25 @@
     return { items: items, docById: docById, manySites: manySites };
   }
 
+  // 사건으로 잡히지 않은 문서(캐나다 실사 보고서 등)도 다른 줄과 같은 모양으로 둔다. 모르는 출처는 종전 행.
+  function buildLooseDoc(doc, ctx) {
+    if (docName(doc.source) === (doc.source || "") && doc.source !== "FDA 483" || doc.source === "MFDS") return buildDocRow(doc);
+    var row = el("div", "fh-item"), d = el("div", "fh-d", doc.published_date || ""), b = el("div", "fh-b"), t = el("p", "fh-t");
+    d.appendChild(el("small", null, _t("공개")));
+    t.appendChild(el("span", "fp-tl-kind", doc.source === "FDA 483" ? "483" : _t("문서{s}", { n: 1 })));
+    t.appendChild(document.createTextNode(docName(doc.source)));
+    b.appendChild(t);
+    // [229] 캐나다 보고서는 시설번호가 없지만 원문에 도시가 있다 — 같은 날 여러 도시를 실사한 줄이 똑같아 보이지 않게 적는다.
+    var s = evSiteLine({ site: LAST_HC[doc.raw_signal_id] || null }, ctx.manySites, ctx.oneSite);
+    if (s) b.appendChild(s);
+    b.appendChild(evDocBox(doc, ""));
+    row.appendChild(d);
+    row.appendChild(b);
+    return row;
+  }
+
   function buildHistoryItem(it, ctx) {
-    if (it.doc) return buildDocRow(it.doc);
+    if (it.doc) return buildLooseDoc(it.doc, ctx);
     if (it.insp) return buildInspRow(it.insp);
     if (it.kr) return buildMfdsItem(it, ctx);
     var e = it.e;
@@ -931,6 +1030,30 @@
   function historyMode() {
     if (activeCat) return false;
     return !!((LAST_EVENTS && (LAST_EVENTS.events || []).length) || mfdsEvents().length || mfdsCerts().length);
+  }
+  // 이력에 놓이는 실사(사건 + 사건에 없어 종전 행으로 남은 실사)의 건수. 분류로 좁혀 보는 중에도 같은 수를 말한다.
+  // [228] 등록 이름이 다른 실사는 이 업체의 건수·중대 지적에 넣지 않고 따로 센다(인수한 회사의 결과를 이 업체 것으로 읽지 않게).
+  //       이 화면의 483 이 나온 실사는 이름이 바뀌었어도 이 업체의 실사다.
+  function inspTally() {
+    var out = { total: 0, oai: 0, other: 0, otherOai: 0, first: "", last: "" }, viaDoc = {};
+    historyItems().items.forEach(function (it) {
+      if (it.at && (!out.first || it.at < out.first)) out.first = it.at;
+      if (it.at && (!out.last || it.at > out.last)) out.last = it.at;
+      var code = "", via = it.e && it.e.kind === "fda_483" && it.e.same_inspection_as;
+      if (it.e && it.e.kind === "fda_inspection") code = it.e.verdict || "";
+      else if (it.insp) code = it.insp.classification_code || "";
+      // 실사 사건은 다른 이름 앞에 있고 483 만 이 업체에 온 경우 — 목록이 "FDA 실사"로 그리므로 실사로 센다(같은 실사는 한 번).
+      else if (via) {
+        if (viaDoc[via]) return;
+        viaDoc[via] = true;
+        code = it.e.verdict || "";
+      }
+      else return;
+      if (it.e && !via && !it.kids.length && otherName(it.e)) { out.other += 1; if (code === "OAI") out.otherOai += 1; return; }
+      out.total += 1;
+      if (code === "OAI") out.oai += 1;
+    });
+    return out;
   }
 
   function mfdsItems() {
@@ -1087,11 +1210,6 @@
       // ★영문은 직접 적는다 — 사전의 "적합" 은 FDA 등급 NAI 의 번역(No action)이라 식약처 결과에 쓰면 틀린다.
       if (g.no_findings === true) b.appendChild(el("p", "fh-kr-r", _t("지적 없음")));
       else if (g.passed === true) b.appendChild(el("p", "fh-kr-r", _isEn ? "Compliant" : _t("적합")));
-      if (g.pdf) {
-        var gp = el("p", "fh-kr-r");
-        gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
-        b.appendChild(gp);
-      }
       // 지적이 여럿인 실사는 첫 지적 한 가지만 두 줄로 보이고 건수를 붙인다 — 이어 붙이면 문장이 끊긴 채 넘친다.
       // 나머지 지적은 펼친 칸의 문서 상자(지적 펼치기)에 그대로 있다.
       var gall = mfdsText(g);
@@ -1099,6 +1217,13 @@
       var gdoc = ctx.docById[g.ref || ""];
       var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
         || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
+      // 결과서에 적힌 건수와 저장된 지적 수가 다르면 건수는 비워 두되, 공개된 지적이 있다는 것까지 비우지는 않는다.
+      if (!gt && g.no_findings !== true && g.passed !== true && (gdoc || g.doc || {}).obs_cnt === null) b.appendChild(el("p", "fh-kr-r", _t("지적 있음")));
+      if (g.pdf) {
+        var gp = el("p", "fh-kr-r");
+        gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
+        b.appendChild(gp);
+      }
       if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
       if (gt && gn > 1 && !(gdoc && gdoc.obs_cnt === null)) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
@@ -1330,7 +1455,8 @@
       var x = s.site || {};
       return { key: s.fei, n: s.n, last: s.last,
         name: [x.city, x.state, x.country].filter(Boolean).join(", ") || ("FEI " + s.fei),
-        sub: s.names.join(" / ") + (s.names.length ? " · " : "") + "FEI " + s.fei };
+        // 도시를 모르면 이름 자리에 이미 번호가 있다 — 번호를 두 번 적지 않는다.
+        sub: [s.names.join(" / "), x.city || x.state || x.country ? "FEI " + s.fei : ""].filter(Boolean).join(" · ") };
     });
     var unk = st.unknown ? { key: "?", name: _t("제조소 확인 안 됨"), sub: "", n: st.unknown } : null;
     var all = { key: "", name: siteSel ? _t("전체 제조소 보기") : _t("전체"), sub: "", n: h.items.length };
@@ -1580,6 +1706,7 @@
     renderYears(data.by_year || []);
     renderFilter();
     renderTimeline();
+    loadHcSites();
   }
 
   function rpcEndpoint(name) {
@@ -1724,32 +1851,23 @@
   function renderInspSummary() {
     if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
     if (!inspSubEl) return;
-    var total = 0, oai = 0, sites = 0, first = "", last = "";
-    if (historyMode()) {
-      // 이력에 실제로 놓인 실사(사건 + 사건에 없어 종전 행으로 남은 실사)를 센다. 기간은 실사만이 아니라
-      // **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
-      historyItems().items.forEach(function (it) {
-        if (it.at && (!first || it.at < first)) first = it.at;
-        if (it.at && (!last || it.at > last)) last = it.at;
-        var at = "", code = "";
-        if (it.e && it.e.kind === "fda_inspection") { at = it.e.at || ""; code = it.e.verdict || ""; }
-        else if (it.insp) { at = it.insp.inspection_end_date || ""; code = it.insp.classification_code || ""; }
-        else return;
-        total += 1;
-        if (code === "OAI") oai += 1;
-      });
-      sites = Math.max(Number((LAST_EVENTS && LAST_EVENTS.sites) || 0),
-                       Number((LAST_INSP && LAST_INSP.totals && LAST_INSP.totals.sites) || 0));
+    var total = 0, oai = 0, other = 0, otherOai = 0, first = "", last = "";
+    if (historyMode() || eventRows(LAST_EVENTS).length) {
+      // 기간은 실사만이 아니라 **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
+      var n = inspTally();
+      total = n.total; oai = n.oai; other = n.other; otherOai = n.otherOai; first = n.first; last = n.last;
     } else if (LAST_INSP && LAST_INSP.totals) {
       var t = LAST_INSP.totals;
       total = Number(t.inspections || 0);
       oai = Number(t.oai || 0);
-      sites = Number(t.sites || 0);
       first = t.first_inspection_end_date || "";
       last = t.last_inspection_end_date || "";
     }
     // [203] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
+    // 다른 등록 이름의 실사는 맨 앞에 둔다(이 업체 실사 수 바로 뒤).
     var kr = [];
+    if (other) kr.push(otherOai
+      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (historyMode()) {
       var nR = 0, nA = 0, nG = 0;
       mfdsEvents().forEach(function (e) {
@@ -1773,8 +1891,13 @@
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
-    if (first && last) sub_ += " · " + first + " ~ " + last;
     inspSubEl.textContent = sub_;
+    if (first && last) {
+      inspSubEl.textContent = sub_ + " · ";
+      var span = el("span", null, dateSpan(first, last));
+      span.style.whiteSpace = "nowrap";      // 휴대폰에서 날짜 중간('2018-')에 줄이 갈리지 않게
+      inspSubEl.appendChild(span);
+    }
   }
 
   // [두 화면 맞추기 2026-12-28] 수입경보는 정적 업체 페이지와 같은 자료(assets/firm-alerts.json)로 맞춘다.
@@ -1784,6 +1907,14 @@
     return fetch(assetRoot + "assets/firm-alerts.json").then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { return d && d.schema === "grm-firm-alerts/v1" ? d : null; })
       .catch(function () { return null; });
+  }
+  // [2026-12-28] 같은 회사의 식약처 화면 ↔ FDA 화면. 주소까지 확인한 짝(data/firm_ko_en.json)만 온다 — 이름으로 잇지 않는다.
+  function renderPair(data, firmKey) {
+    var p = data && data.pairs && data.pairs[firmKey];
+    if (!p || !p.key || !watchEl || !watchEl.parentNode) return;
+    var a = el("a", "fp-filter-out", p.to === "mfds" ? _t("식약처 기록") : _t("FDA 기록"));
+    a.href = "?key=" + encodeURIComponent(p.key);
+    watchEl.parentNode.insertBefore(a, watchEl);
   }
   function mergeAlerts(ev, data, firmKey) {
     if (!data || !ev || !Array.isArray(ev.events)) return ev;
@@ -1815,6 +1946,7 @@
   // [202] firm_event_timeline — 실패(미적용 404 포함)하면 LAST_EVENTS 는 null 로 남고 종전 목록 그대로.
   function fetchFirmEvents(firmKey) {
     var alerts = fetchFirmAlerts();
+    alerts.then(function (d) { renderPair(d, firmKey); });
     return _fetchT(rpcEndpoint("firm_event_timeline"), {
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -1841,6 +1973,23 @@
       return r.json();
     }).then(function (d) {
       if (d && Array.isArray(d.records) && d.records.length) { LAST_SITE = d; renderTimeline(); }
+    }).catch(function () { /* 종전 화면 */ });
+  }
+
+  // [229] firm_hc_sites — 캐나다 보고서가 있는 화면만 묻는다. 실패(미적용 404 포함)하면 종전 화면 그대로.
+  function loadHcSites() {
+    var refs = LAST_DOCS.filter(function (d) { return d && d.source === "Health Canada Inspection" && d.raw_signal_id; })
+      .map(function (d) { return d.raw_signal_id; });
+    if (!refs.length) return Promise.resolve();
+    return _fetchT(rpcEndpoint("firm_hc_sites"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_refs: refs.slice(0, 200) }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_hc_sites " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && typeof d === "object" && !Array.isArray(d) && Object.keys(d).length) { LAST_HC = d; renderTimeline(); }
     }).catch(function () { /* 종전 화면 */ });
   }
 

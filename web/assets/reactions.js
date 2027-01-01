@@ -167,6 +167,8 @@
     el.innerHTML = "";
     if (session && session.user) {
       var email = session.user.email || _t("회원"), ini = acctInitial(email);
+      // 이름은 위쪽 메뉴의 /me/ 링크를 따른다 — 회원 마이페이지를 켠 빌드에서 두 곳이 갈라지지 않게.
+      var meNav = document.querySelector('#navmenu a[href$="me/index.html"]'), meName = (meNav && meNav.textContent.trim()) || _t("관심 목록");
       var wrap = document.createElement("div"); wrap.className = "grm-acct";
       wrap.innerHTML =
         '<button type="button" class="grm-acct-btn" aria-haspopup="menu" aria-expanded="false" aria-label="' + _t("계정 메뉴") + '">' +
@@ -180,7 +182,7 @@
         // 13차: /me 가 스크랩 전용에서 개인 홈(스크랩·구름이·관심 업체)으로 넓어져
         // 메뉴 이름도 실제와 맞췄다 — 링크·아이콘·위치는 그대로(새 표면 0).
         '<a class="grm-acct-item" role="menuitem" href="' + esc(cfgRoot) + 'me/index.html">' +
-        '<i class="ti ti-bookmark" aria-hidden="true"></i>' + _t("관심 목록") + '</a>' +
+        '<i class="ti ti-bookmark" aria-hidden="true"></i>' + esc(meName) + '</a>' +
         '<button type="button" class="grm-acct-item grm-acct-out" role="menuitem">' +
         '<i class="ti ti-logout" aria-hidden="true"></i>' + _t("로그아웃") + '</button></div>';
       el.appendChild(wrap);
@@ -583,6 +585,7 @@
   function maybeNudge(user) {
     if (nudgeEl || !SUB_ACTION || !user || !user.email) return;
     if (isAdminEmail(user.email)) return;
+    if (document.documentElement.hasAttribute("data-mc-reg")) return;   // 회사를 등록하는 중 — 보인 것으로도 적지 않는다
     var md = user.user_metadata || {};
     if (md.newsletter_prompted || lsGet(SUB_OK_KEY) || lsGet(NUDGE_KEY)) return;
     if (!NUDGE_STATUS) { showNudge(user); return; }
@@ -971,6 +974,8 @@
           body: "{}"
         }).then(function (r) {
           if (r.ok) {
+            // 마이페이지가 이 브라우저에만 둔 회사 선택·확인함(member-company-local.js)도 지운다
+            try { window.localStorage.removeItem("grm-mc-local:" + session.user.id); } catch (x) {}
             try { sb.auth.signOut({ scope: "local" }); } catch (x) {}
             delPop.querySelector(".grm-login-card").innerHTML =
               '<h3 class="grm-login-title">' + _t("계정이 삭제되었습니다") + '</h3>' +

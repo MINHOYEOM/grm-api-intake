@@ -127,6 +127,33 @@ class ShortKoHeldTest(unittest.TestCase):
             self.assertEqual([h["reason"] for h in res["held"]], ["ko_too_short"])
 
 
+class DemandLostHeldTest(unittest.TestCase):
+    """[2026-12-29] 식약처가 요구한 '~할 것'을 '~하지 않았다'로 단정한 국문은 그 항목만 보류한다."""
+
+    SRC = "시험실 기타 [별표 1] 7.1 시험에서 얻은 모든 기록을 보존할 것"
+
+    def test_statement_is_held_and_demand_passes(self) -> None:
+        held = translate._held_item(_item(self.SRC, "시험에서 얻은 모든 기록을 보존하지 않았다(별표 1 제7.1호, 시험실, 기타)."))
+        self.assertEqual(held["reason"], "ko_demand_lost")
+        for ko in ("시험에서 얻은 모든 기록을 보존할 것(별표 1 제7.1호).", "모든 기록을 보존해야 한다.", "모든 기록의 보존을 요구했다."):
+            self.assertIsNone(translate._held_item(_item(self.SRC, ko)), ko)
+
+    def test_demand_in_the_middle_counts(self) -> None:
+        src = "품질경영 기타 [별표 1] - 절차를 개선할 것 - 교육을 실시할 것. (담당: 의약품안전과)"
+        self.assertTrue(translate.ko_demand_lost(src, "절차가 미흡했고 교육을 실시하지 않았다."))
+        self.assertFalse(translate.ko_demand_lost(src, "절차를 개선할 것. 교육을 실시할 것."))
+
+    def test_other_sources_are_not_touched(self) -> None:
+        self.assertFalse(translate.ko_demand_lost("시설장비 기타 [별표 1] 차압 관리 미흡", "차압 관리가 미흡했다."))
+        self.assertFalse(translate.ko_demand_lost("장비를 사용할 것으로 예상하고 기록하지 않았다", "기록하지 않았다."))
+        self.assertFalse(translate.ko_demand_lost("Records were not kept.", "기록을 보관하지 않았다."))
+
+    def test_daily_brief_tells_the_translator(self) -> None:
+        text = (ROOT / "company" / "translation" / "findings-daily.md").read_text(encoding="utf-8")
+        self.assertIn("원문이 '~할 것'이면 국문도 '~할 것'으로 둔다", text)
+        self.assertIn("ko_demand_lost", text)
+
+
 class EveryAppliedBatchStillPassesTest(unittest.TestCase):
     """지금까지 적용된 번역(translations/applied·outbox 전수)이 새 가드에 막히지 않는다."""
 

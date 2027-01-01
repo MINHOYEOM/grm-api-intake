@@ -74,7 +74,7 @@ insert into public.wl_inspection_statement values
   ('st', '3000000001', '{2025-01-10}', 'FDA inspected your facility, Site A, FEI 3000000001, from January 6 to 10, 2025', 'x'),
   ('st_day', '3000000003', '{2025-01-10}', 'FDA inspected your facility, Site B, FEI 3000000003, from January 6 to 10, 2025', 'x');
 
-do $$ declare bad text; r jsonb; begin
+do $$ declare bad text; begin
   assert (select count(*) from public.wl_inspection_statement where raw_signal_id like 'rawsig-%') = 162, 'seed';
   assert not exists (select 1 from public.wl_inspection_statement where raw_signal_id like 'rawsig-201afd62969f%'), 'excluded letter';
   -- 같은 FEI·같은 날만 이어진다. FEI 가 같고 날짜가 다른 b 는 그대로 끊겨 있다.
@@ -86,6 +86,41 @@ do $$ declare bad text; r jsonb; begin
     from want w full join public.grm_wl_fei_record_plan('-infinity') p on p.raw_signal_id = w.ref where (p.fei, p.reason) is distinct from (w.fei, w.reason);
   assert bad is null, 'plan: ' || bad;
 
+end $$;
+
+-- [228] 본문 비교는 편지 수와 무관하게 (편지, 실사) 짝마다 한 번만 부른다. 220 원래 정의는 편지마다 되풀이했다(12-29 매일 연결 중단).
+--   중첩 반복만 쓰게 해 운영에서 난 실행 순서를 여기서도 만든다. 짝은 8개: in·part·st_day·noday·other·diff 하나씩, two 둘.
+create sequence public.t_calls;
+alter function public.grm_wl_states_inspection(text, date) rename to t_states_real;
+create function public.grm_wl_states_inspection(p_text text, p_day date) returns boolean language plpgsql immutable as $$   -- 원래 함수처럼 immutable 이어야 실행 순서가 같다
+  begin perform nextval('public.t_calls'); return public.t_states_real(p_text, p_day); end $$;
+set enable_hashjoin = off; set enable_mergejoin = off; set enable_material = off;
+create function public.t_count_calls() returns bigint language plpgsql as $$
+  declare a bigint := nextval('public.t_calls'); begin
+    perform count(*) from public.grm_wl_fei_record_plan('-infinity');
+    return nextval('public.t_calls') - a - 1; end $$;
+create table public.t_plan_before as select * from public.grm_wl_fei_record_plan('-infinity');
+do $$ begin assert public.t_count_calls() > 8, 'the old definition repeats: ' || public.t_count_calls(); end $$;
+\ir ../../web/migrations/228_firm_event_same_plant.sql
+do $$ begin
+  assert public.t_count_calls() = 8, 'one call per pair: ' || public.t_count_calls();
+  assert not exists ((select * from public.t_plan_before except all select * from public.grm_wl_fei_record_plan('-infinity'))
+    union all (select * from public.grm_wl_fei_record_plan('-infinity') except all select * from public.t_plan_before)), 'same answer';
+end $$;
+reset enable_hashjoin; reset enable_mergejoin; reset enable_material;
+drop function public.grm_wl_states_inspection(text, date);
+alter function public.t_states_real(text, date) rename to grm_wl_states_inspection;
+
+do $$ declare r jsonb; begin
+  -- 나눠 돌리기: 앞 글자로 나눈 판정을 모으면 한 번에 돌린 판정과 같고, 묶음 밖의 편지는 보지 않는다.
+  assert not exists (
+    (select * from public.grm_wl_fei_record_plan('-infinity')
+     except all select p.* from unnest(array['s', 'i', 'p', 't', 'o', 'd', 'n', 'r']) x, public.grm_wl_fei_record_plan('-infinity', x) p)
+    union all
+    (select p.* from unnest(array['s', 'i', 'p', 't', 'o', 'd', 'n', 'r']) x, public.grm_wl_fei_record_plan('-infinity', x) p
+     except all select * from public.grm_wl_fei_record_plan('-infinity'))), 'split = whole';
+  assert (select string_agg(raw_signal_id, ',') from public.grm_wl_fei_record_plan('-infinity', 'p')) = 'part', 'prefix';
+
   assert public.grm_backfill_wl_fei_by_record('-infinity') = 5 and not exists (select 1 from public.axis_fix_backup), 'dry run';
   -- 매일 연결이 부른다: 창 밖이면 0, 본문이 바뀐 편지는 채운다. 다시 돌리면 0.
   r := public.grm_link_new_findings(7);
@@ -93,12 +128,14 @@ do $$ declare bad text; r jsonb; begin
   insert into public.raw_signal_versions values ('st', 1, now());
   r := public.grm_link_new_findings(7);
   assert (r ->> 'wl_fei_filled')::int = 2, 'daily ' || r::text;
-  assert public.grm_backfill_wl_fei_by_record('-infinity', false) = 3 and public.grm_backfill_wl_fei_by_record('-infinity', false) = 0, 'rest';
+  assert public.grm_backfill_wl_fei_by_record('-infinity', true, 'i') = 2 and public.grm_backfill_wl_fei_by_record('-infinity', false, 'i') = 2
+     and public.grm_backfill_wl_fei_by_record('-infinity', false, 'i') = 0 and public.grm_backfill_wl_fei_by_record('-infinity', false, 'z') = 0, 'one batch';
+  assert public.grm_backfill_wl_fei_by_record('-infinity', false) = 1 and public.grm_backfill_wl_fei_by_record('-infinity', false) = 0, 'rest';
   assert (select fei from public.findings where finding_id = 'diff-2') = '3000000099' and (select fei from public.findings where finding_id = 'diff-1') is null, 'kept';
   assert (select count(*) from public.axis_fix_backup where reason like '220 ok%') = 5, 'backup';
   assert not has_table_privilege('anon', 'public.wl_inspection_statement', 'select')
-     and not has_function_privilege('anon', 'public.grm_wl_fei_record_plan(timestamptz)', 'execute')
-     and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_by_record(timestamptz, boolean)', 'execute')
+     and not has_function_privilege('anon', 'public.grm_wl_fei_record_plan(timestamptz, text)', 'execute')
+     and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_by_record(timestamptz, boolean, text)', 'execute')
      and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_since(timestamptz)', 'execute')
      and not has_function_privilege('anon', 'public.grm_firm_event_wl_links()', 'execute'), 'closed';
 end $$;
@@ -107,7 +144,7 @@ update public.findings set fei = '3000000077' where finding_id = 'in-1';   -- �
 \ir ../../web/migrations/rollback/220_wl_fei_inspection_statement_down.sql
 do $$ begin
   assert (select string_agg(finding_id || '=' || fei, ',' order by finding_id) from public.findings where fei is not null) = 'diff-2=3000000099,in-1=3000000077,part-2=3000000008', 'rolled back';
-  assert to_regclass('public.wl_inspection_statement') is null and to_regprocedure('public.grm_wl_fei_record_plan(timestamptz)') is null, 'dropped';
+  assert to_regclass('public.wl_inspection_statement') is null and to_regprocedure('public.grm_wl_fei_record_plan(timestamptz, text)') is null, 'dropped';
   assert (select count(*) from public.grm_firm_event_wl_links()) = 0 and public.grm_backfill_wl_fei_since('-infinity') = 0, '211 and 217 bodies back';
 end $$;
 select 'wl_fei_inspection_statement: ok' as result;

@@ -55,11 +55,11 @@ class InspectionFrontViewTest(unittest.TestCase):
         card = next(c for c in _assembled("2026_10_12") if c["id"] == "188001")
         v = render._card_view(card)
         ins = v["inspection"]
-        self.assertEqual([c["text"] for c in ins["chips"]], ["치명 1", "주요 7", "기타 14"])
+        self.assertEqual([c["text"] for c in ins["chips"]], ["중대 1", "주요 7", "기타 14"])
         self.assertEqual(ins["statements"], "판정서 4건")
         self.assertEqual(len(ins["items_head"]), 5)
         self.assertEqual(len(ins["items_rest"]), 3)
-        self.assertEqual(ins["actions"], ["GMP 인증서 철회", "임상시험 중지"])
+        self.assertEqual(ins["actions"], ["GMP 인증서 철회"])
         self.assertEqual(v["agency_label"], "Netherlands 규제당국")
         # 목록이 대신하는 서술층은 앞면에서 빠진다(데이터는 그대로).
         self.assertEqual((v["summary"], v["quotes"], v["key_facts"], v["implication"]), ("", [], [], ""))

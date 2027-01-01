@@ -275,10 +275,11 @@ class WorkflowTest(unittest.TestCase):
 
     def test_shards_run_unless_decision_is_exactly_true(self):
         j = self.job("unittest")
-        self.assertIn("    needs: inherit\n    if: ${{ !cancelled() && needs.inherit.outputs.inherit != 'true' }}\n", j)
+        self.assertIn("    needs: [inherit, quick]\n    if: ${{ !cancelled() && needs.inherit.outputs.inherit != 'true' && "
+                      "(github.event_name != 'pull_request' || needs.quick.result == 'success') }}\n", j)
         self.assertIn("    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n", self.job("inherit"))
         self.assertNotIn("write", self.job("inherit"))
-        self.assertIn("needs: [inherit, unittest]\n    if: always()", self.job("test"))
+        self.assertIn("needs: [inherit, quick, unittest]\n    if: always()", self.job("test"))
 
     def test_every_later_job_survives_a_skipped_decision(self):
         """PR 에서는 판정 잡이 건너뛰어진다. 상태 함수가 없는 뒤 잡은 GitHub 이 함께 건너뛴다(automerge-kick 이 멈춘다)."""
@@ -303,7 +304,7 @@ class WorkflowTest(unittest.TestCase):
                  ("skipped", "success", "false", "500", 1), ("skipped", "success", "", "500", 1), ("skipped", "cancelled", "", "", 1)]
         for shards, decided, inherit, basis, want in cases:
             with self.subTest(shards=shards, decided=decided, inherit=inherit, basis=basis):
-                env = "".join(f"{k}='{v}'; " for k, v in dict(SHARDS=shards, DECIDED=decided, INHERIT=inherit, BASIS=basis).items())
+                env = "".join(f"{k}='{v}'; " for k, v in dict(EVENT="push", QUICK="skipped", SHARDS=shards, DECIDED=decided, INHERIT=inherit, BASIS=basis).items())
                 p = subprocess.run(["bash", "-e", "-c", env + "\n" + script], stdin=subprocess.DEVNULL, capture_output=True)
                 self.assertEqual(p.returncode != 0, bool(want), p.stderr)
 

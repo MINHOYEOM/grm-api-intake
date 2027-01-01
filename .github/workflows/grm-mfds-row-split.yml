@@ -1,0 +1,110 @@
+name: GRM MFDS Row Split
+
+# [2026-12-28] 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로 바꾼다(backfill_mfds_row_split.py).
+# 나눌 자리·분류·국문은 docs/specs/mfds_row_split_1228.json 만 쓴다.
+#   · mode=preview(기본) — 아무것도 쓰지 않는다.
+#   · mode=apply — 새 줄을 넣고 모두 공개된 것을 확인한 뒤 옛 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
+#   · mode=rollback — 옛 줄을 다시 보이고 새 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
+# 권하는 순서: preview → 문서 1건 apply → rollback → 다시 apply → 나머지 → GRM Findings Docs 갱신.
+#   · table=restore — 가린 글이 섞여 숨긴 실사 줄은 그대로 두고, 막대 밖에 보이는 지적만 새 줄로 넣는다(backfill_mfds_masked_restore.py).
+#   · table=names — 위반 내용 자리에 처분 이름이 실린 행정처분 8줄을 숨긴다(backfill_mfds_admin_name_hide.py · 넣는 글 없음).
+# 트리거는 workflow_dispatch 뿐이다. 입력은 env 로만 받는다(셸 본문 직접 삽입 금지).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview(기본) = 쓰기 없음 · apply = 나누기 · rollback = 되돌리기'
+        type: choice
+        options: [preview, apply, rollback]
+        default: preview
+      table:
+        description: 'split(기본) = 뭉친 글 나누기 · restore = 가린 글이 섞여 숨긴 실사에서 보이는 지적만 넣기 · names = 처분 이름만 실린 줄 숨기기'
+        type: choice
+        options: [split, restore, names]
+        default: split
+      doc_ids:
+        description: '선택(split·names 만): 문서 id 목록(쉼표). 비우면 표의 나눌 문서 전부.'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mfds-row-split
+  cancel-in-progress: false
+
+jobs:
+  split:
+    name: 식약처 뭉친 글 나누기 (미리보기 기본)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Guard writes to main
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          if [ "${IN_MODE}" != "preview" ] && [ "${REF_NAME}" != "refs/heads/main" ]; then
+            echo "::error::쓰기는 main 에서 띄운 실행만 허용한다(현재 ref: ${REF_NAME})."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run MFDS row split
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_DOC_IDS: ${{ inputs.doc_ids }}
+          IN_TABLE: ${{ inputs.table }}
+        run: |
+          set -euo pipefail
+          if [ "${IN_TABLE}" = "restore" ]; then
+            if [ -n "${IN_DOC_IDS}" ]; then echo "::error::restore 는 문서 목록을 받지 않는다."; exit 1; fi
+            python backfill_mfds_masked_restore.py "--mode=${IN_MODE}" --report-path mfds_row_split_report.json
+            exit $?
+          fi
+          if [ "${IN_TABLE}" = "names" ]; then
+            python backfill_mfds_admin_name_hide.py "--mode=${IN_MODE}" "--doc-ids=${IN_DOC_IDS}" --report-path mfds_row_split_report.json
+            exit $?
+          fi
+          python backfill_mfds_row_split.py "--mode=${IN_MODE}" "--doc-ids=${IN_DOC_IDS}" --report-path mfds_row_split_report.json
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM MFDS Row Split"
+            if [ -f mfds_row_split_report.json ]; then
+              echo '```json'
+              head -c 60000 mfds_row_split_report.json
+              echo '```'
+            else
+              echo "mfds_row_split_report.json 미생성 — 자격증명·조회 실패."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-row-split-report-${{ inputs.table }}-${{ inputs.mode }}
+          path: mfds_row_split_report.json
+          retention-days: 90
+          if-no-files-found: warn

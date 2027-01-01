@@ -176,7 +176,9 @@ class _Store:
             if r["item_seq"] not in failed:
                 self.db[r["item_seq"]] = today
         return {"new": len(rows) - len(failed), "changed": 0, "same": 0, "codes": 0,
-                "n_failed": len(failed), "failed": failed}
+                "n_failed": len(failed), "failed": failed,
+                "failed_why": [{"item_seq": s, "sqlstate": "23514", "constraint": "mfds_permit_item_item_seq_check",
+                                "column": None} for s in failed]}
 
     def seen_since(self, since):
         return sum(1 for d in self.db.values() if d >= since)
@@ -293,6 +295,34 @@ class Run(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertEqual(res["saved"]["failed"], ["198700001"])
         self.assertNotIn("last_ok", store.state["delta"])
+        # 실패 줄은 품목코드와 까닭으로 남는다. 성공한 줄은 그대로 저장된다.
+        self.assertEqual(store.state["delta"]["last_run"]["failed"],
+                         [{"item_seq": "198700001", "sqlstate": "23514",
+                           "constraint": "mfds_permit_item_item_seq_check", "column": None}])
+        self.assertEqual(res["saved"]["new"], 2)
+
+    def test_failed_rows_are_fetched_again_next_delta(self):
+        store = _Store(fail_every={"198700001"})
+        store.state["delta"] = {"last_ok": {"until": "2026-12-25"}}
+        first = _Stub([_items(3)], 3)
+        _run(_args(mode="delta", until="2026-12-28"), first, store)
+        self.assertEqual(store.state["delta"]["last_ok"]["until"], "2026-12-25")   # 실패면 옮기지 않는다
+        store.fail_every = set()
+        again = _Stub([_items(3)], 3)
+        res = _run(_args(mode="delta", until="2026-12-29"), again, store)
+        self.assertTrue(res["ok"])
+        # 다음 판은 같은 지난 성공 끝날에서 다시 시작 → 실패한 줄을 다시 받는다
+        self.assertEqual(again.calls[0]["start_change_date"], first.calls[0]["start_change_date"])
+        self.assertIn("198700001", store.db)
+        self.assertEqual(store.state["delta"]["last_ok"]["until"], "2026-12-29")
+
+    def test_full_with_failed_rows_records_them_and_not_success(self):
+        store = _Store(fail_every={"198700002"})
+        res = _run(_args(mode="full", restart=True, no_record_new=True), _Stub([_items(3)], 3), store)
+        self.assertFalse(res["ok"])
+        self.assertNotIn("last_ok", store.state["full"])
+        self.assertEqual(store.state["full"]["last_run"]["failed"][0]["item_seq"], "198700002")
+        self.assertNotIn("last_ok", store.state.get("delta", {}))
 
     # ---- ③ 받는 동안 밀림 ----
     def test_break3_shifted_pages_caught_by_distinct_count(self):
@@ -458,6 +488,9 @@ class Migration(unittest.TestCase):
         body = body[:body.index("$$;")]
         self.assertIn("exception when others then", body)
         self.assertIn("'n_failed'", body)
+        # 까닭은 SQLSTATE·제약·칸 이름만(값 없음)
+        self.assertIn("get stacked diagnostics e_state = returned_sqlstate, e_cons = constraint_name, e_col = column_name", body)
+        self.assertNotIn("message_text", body)
 
     def test_no_bizrno_or_documents_in_schema(self):
         n = _norm(UP)
@@ -489,6 +522,45 @@ class Workflow(unittest.TestCase):
         self.assertIn("vars.ENABLE_MFDS_PERMIT_SYNC == 'true'", WF)
         self.assertIn("group: mfds-backfill", WF)
         self.assertIn("cancel-in-progress: false", WF)
+
+    def test_monthly_full_stays_out_of_the_intake_hours(self):
+        """예약 전체 대조는 오전 칸(늦게 와도 수집 시간 밖), 그래도 KST 01:17~09:41 에 오면 변경분만 받고 빨갛게 끝난다."""
+        import shutil
+        import subprocess
+        import tempfile
+
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML 없음")
+        wf = yaml.safe_load(WF)
+        crons = [c["cron"] for c in wf[True]["schedule"]]
+        self.assertEqual(crons, ["37 9 * * *", "37 1 3 * *"])
+        run = next(s for s in wf["jobs"]["sync"]["steps"] if s.get("name") == "Run")
+        self.assertIn("github.event.schedule == '37 1 3 * *' && 'full'", run["env"]["GRM_MODE"])   # 칸 이름과 고르는 식이 같은 글
+        self.assertIn('if [ -n "$DEFERRED" ]; then echo "$DEFERRED" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$DEFERRED"; exit 3; fi', run["run"])
+        bash = shutil.which("bash")
+        if not bash:
+            self.skipTest("bash 없음")
+        body = run["run"]
+        guard = body[body.index('DEFERRED=""'):body.index('case "$GRM_PAGE_DELAY"')]
+        got = {}
+        with tempfile.TemporaryDirectory() as d:
+            shim = Path(d) / "date"
+            shim.write_text('#!/bin/sh\ncase "$1" in +%H%M) echo "$FAKE" ;; *) echo "${FAKE%??}:${FAKE#??}" ;; esac\n', encoding="utf-8")
+            shim.chmod(0o755)
+            for event, mode, now in (("schedule", "full", "0316"), ("schedule", "full", "0117"), ("schedule", "full", "0941"),
+                                     ("schedule", "full", "0942"), ("schedule", "full", "1037"), ("schedule", "full", "0116"),
+                                     ("schedule", "delta", "0230"), ("workflow_dispatch", "full", "0316")):
+                env = dict(os.environ, EVENT=event, GRM_MODE=mode, FAKE=now, PATH=d + os.pathsep + os.environ.get("PATH", ""))
+                r = subprocess.run([bash, "-c", guard + 'echo "$GRM_MODE|${DEFERRED:+deferred}"'], env=env, capture_output=True, text=True, timeout=30)
+                got[(event, mode, now)] = r.stdout.strip().splitlines()[-1]
+        self.assertEqual(got, {
+            ("schedule", "full", "0316"): "delta|deferred", ("schedule", "full", "0117"): "delta|deferred",
+            ("schedule", "full", "0941"): "delta|deferred", ("schedule", "full", "0942"): "full|",
+            ("schedule", "full", "1037"): "full|", ("schedule", "full", "0116"): "full|",
+            ("schedule", "delta", "0230"): "delta|",                 # 변경분은 그대로
+            ("workflow_dispatch", "full", "0316"): "full|"})         # 손으로 돌린 것은 막지 않는다
 
     def test_survey_never_applies_and_bizrno_not_logged(self):
         self.assertRegex(WF, r"survey\)\s+ARGS\+=\(--out")

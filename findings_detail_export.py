@@ -22,6 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+import findings_detail_qa as fdq
 import findings_supabase_backfill as fsb
 import grm_findings as gf
 from grm_cli import normalize_supabase_url as _normalize_base_url
@@ -85,8 +86,69 @@ def _detail_after_heading(detail: str, heading: str) -> str | None:
     return detail[m.end():].lstrip()
 
 
+# [2026-12-31] raw 표제 앞에 쪽 머리글 칸이 붙은 관찰("FEINUMBER … Drug Product Manufacturer Your laboratory …").
+# findings 표제는 머리글이 걷혀 있어 짝이 안 맞고, 상세가 있는데도 '저장된 상세 없음'으로 세어졌다. 실측(483 전체)
+# 표제가 finding 표제 전체로 끝나는 관찰은 35행이고 앞에 붙은 것은 모두 머리글·기호였다. 그중 앞부분에 양식 칸
+# 표지가 있는 것만 짝으로 본다(업소 유형 값만 남은 것은 본문과 가를 수 없어 그대로 둔다).
+def _is_form_text(text: str) -> bool:
+    """양식 칸(머리글·서명란) 표지가 있는 글인가(순수 함수) — 품질 검사와 같은 표지."""
+    return bool(fdq.FORM_BLOCK_RE.search(text) or fdq.FORM_OCR_RE.search(text))
+
+
+def _heading_after_form_header(raw_heading: str, heading: str) -> bool:
+    """raw 표제가 '양식 머리글 + finding 표제 전체'인가(순수 함수)."""
+    key, raw_key = _heading_key(heading), _compact(raw_heading)
+    return len(key.split()) >= _MIN_HEAD_WORDS and raw_key.endswith(" " + key) \
+        and _is_form_text(raw_key[:-len(key)])
+
+
+# [2026-12-31] 사람이 원문과 저장 영문을 대조해 "늘어난 것은 되풀이·양식 칸뿐"이라고 확인한 행의 표식.
+# 표식은 그때 본 원문 상세와 저장 영문의 md5 **둘 다** 그대로일 때만 듣는다 — 원문을 다시 읽어 바뀌어도, 저장 영문이
+# 바뀌어(내용이 빠져)도 다시 센다. 표식이 맞아도 원문에 저장 영문에 없는 본문 문장이 있으면 세고 따로 알린다.
+ACCEPTED_PATH = "translations/detail_stale_accepted.json"
+_UNSEEN_GRAM = 4            # 이어진 네 낱말이 저장 영문에 있으면 이미 실린 것
+# 저장 영문에 없는 조각에서 이어진 12낱말 안에 온전한 소문자 낱말이 이만큼 모이면 본문 문장으로 본다. 조각 전체로 세면
+# 심하게 깨진 머리글의 우연한 낱말이 쌓인다. 실측(12-31): 확인한 186행 최대 4 · 내용이 빠진 행 6·10.
+_UNSEEN_WINDOW = 12
+UNSEEN_PROSE_MIN = 5
+UNSEEN_FORM_PROSE_MIN = 10  # 양식 표지가 있는 조각 — 판에 박힌 고지문이 섞인다(확인한 행 최대 9)
+_WHOLE_WORD_RE = re.compile(r"[a-z]{3,}[.,;:)]?")
+
+
+def load_accepted(path: str = ACCEPTED_PATH) -> dict[str, tuple[str, str]]:
+    """확인 표식 → {finding_id: (원문 상세 md5, 저장 영문 md5)}. 파일이 없으면 표식 없음, 형식이 틀리면 예외."""
+    p = Path(path)
+    if not p.is_file():
+        return {}
+    return {str(x["finding_id"]): (str(x["detail_text_md5"]), str(x["stored_detail_md5"]))
+            for x in json.loads(p.read_text(encoding="utf-8"))}
+
+
+def has_unseen_prose(stored: str, raw: str) -> bool:
+    """원문에 저장 영문에 없는 본문 문장이 있나(순수 함수). 낱말이 거의 없는 표 줄은 가리지 못한다."""
+    def norm(t: str) -> str:
+        return re.sub(r"\W+", "", t).lower()
+    known, words = norm(stored), raw.split()
+    seen = [False] * len(words)
+    for i in range(len(words) - _UNSEEN_GRAM + 1):
+        if norm("".join(words[i:i + _UNSEEN_GRAM])) in known:
+            seen[i:i + _UNSEEN_GRAM] = [True] * _UNSEEN_GRAM
+    run: list[str] = []
+    for word, ok in [*zip(words, seen), ("", True)]:
+        if not ok:
+            run.append(word)
+            continue
+        if run:
+            whole, text, run = [bool(_WHOLE_WORD_RE.fullmatch(w)) for w in run], " ".join(run), []
+            count = max(sum(whole[i:i + _UNSEEN_WINDOW]) for i in range(max(1, len(whole) - _UNSEEN_WINDOW + 1)))
+            if count >= UNSEEN_PROSE_MIN and (count >= UNSEEN_FORM_PROSE_MIN or not _is_form_text(text)):
+                return True
+    return False
+
+
 def build_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], *, stale_only: bool = False,
-                prose_growth_only: bool = True) -> tuple[list[dict[str, Any]], dict]:
+                prose_growth_only: bool = True, accepted: dict[str, tuple[str, str]] | None = None
+                ) -> tuple[list[dict[str, Any]], dict]:
     """(대기열 — 최신 먼저, 집계). 순수 함수.
 
     stale_only: 이미 국문이 있는 행 중 **지금 원문 상세가 저장된 detail_text 와 다른 행**만(다시 읽기로 원문이
@@ -95,23 +157,33 @@ def build_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], *, s
     prose_growth_only(stale 에서만, 기본 켬 · 2026-11-26): 원문 상세의 **본문(산문 낱말)이 늘어난 행만** 싣는다.
     쪽 끝 절단 소급(#1966)이 바꾸는 1,511관찰 중 약 770은 서명란 꼬리·가림 표시만 걷힌 행이라 국문을 다시
     만들 이유가 없다. 건너뛴 행은 `junk_only_skipped` 로 따로 센다(조용히 빠지지 않게). 기준은 다시 읽기
-    백필의 복원 계수와 같은 함수(`grm_findings.fda483_prose_grew`)다."""
+    백필의 복원 계수와 같은 함수(`grm_findings.fda483_prose_grew`)다.
+
+    accepted(stale + prose_growth_only 에서만): 사람이 확인한 행의 표식(`load_accepted`). 맞는 행은 싣지 않고
+    `accepted` 로 센다. 표식이 맞는데도 본문이 빠져 있으면 싣고 `accepted_but_unseen` 으로도 센다."""
     by_key: dict[tuple[str, str], list[str]] = defaultdict(list)
     frag_details: dict[str, list[str]] = defaultdict(list)   # 표제가 조각인 관찰의 detail(raw 별)
+    all_obs: dict[str, list[tuple[str, str]]] = defaultdict(list)   # (표제, detail)(raw 별)
     for r in raws:
         raw = r.get("raw_json")
         raw = json.loads(raw) if isinstance(raw, str) else (raw or {})
         for o in raw.get("fda_483_observations") or []:
             if isinstance(o, dict) and str(o.get("detail") or "").strip():
                 by_key[(str(r.get("raw_signal_id")), _heading_key(o.get("deficiency")))].append(str(o["detail"]))
+                all_obs[str(r.get("raw_signal_id"))].append((str(o.get("deficiency") or ""), str(o["detail"])))
                 if _is_fragment_heading(o.get("deficiency")):
                     frag_details[str(r.get("raw_signal_id"))].append(str(o["detail"]))
     queue, stats = [], {"findings": len(findings), "queued": 0, "no_detail": 0, "ambiguous": 0, "unchanged": 0,
-                        "detail_head": 0, "heading_only": 0, "junk_only_skipped": 0}
+                        "detail_head": 0, "heading_only": 0, "junk_only_skipped": 0,
+                        "header_heading": 0, "accepted": 0, "accepted_but_unseen": 0}
     for f in findings:
         hits = by_key.get((str(f.get("raw_signal_id")), _heading_key(f.get("finding_text"))), [])
-        by_detail_head = False
-        if not hits:   # 완전 일치 짝이 없을 때만 — 조각 표제 관찰의 detail 첫머리에서 찾는다(가산)
+        by_detail_head = by_header = False
+        if not hits:   # 완전 일치 짝이 없을 때만 — 표제 앞에 양식 머리글이 붙은 관찰(가산)
+            hits = [d for h, d in all_obs.get(str(f.get("raw_signal_id")), [])
+                    if _heading_after_form_header(h, str(f.get("finding_text") or ""))]
+            by_header = bool(hits)
+        if not hits:   # 그래도 없으면 — 조각 표제 관찰의 detail 첫머리에서 찾는다(가산)
             rests = [x for x in (_detail_after_heading(d, str(f.get("finding_text") or ""))
                                  for d in frag_details.get(str(f.get("raw_signal_id")), [])) if x is not None]
             if len(set(rests)) == 1 and not _HAS_WORD_RE.search(rests[0]):
@@ -131,6 +203,13 @@ def build_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], *, s
         if stale_only and prose_growth_only and not gf.fda483_prose_grew(str(f.get("detail_text") or ""), hits[0]):
             stats["junk_only_skipped"] += 1
             continue
+        if stale_only and prose_growth_only and (accepted or {}).get(str(f["finding_id"])) == (
+                _md5(hits[0]), _md5(f.get("detail_text") or "")):
+            if not has_unseen_prose(str(f.get("detail_text") or ""), hits[0]):
+                stats["accepted"] += 1
+                continue
+            stats["accepted_but_unseen"] += 1
+        stats["header_heading"] += int(by_header)
         stats["detail_head"] += int(by_detail_head)
         queue.append({"finding_id": str(f["finding_id"]), "finding_text_md5": _md5(f.get("finding_text") or ""),
                       "published_date": str(f.get("published_date") or ""), "detail_text": hits[0]})
@@ -162,7 +241,8 @@ def export_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], out
     """대기열 → 묶음 파일 + summary. CLI 와 감시의 `--export-dir` 이 **같은 함수**를 쓴다. ★원문에 사람 이름이 있으니 로컬에만 둔다(아티팩트 금지).
 
     파일에는 finding_id·finding_text_md5·published_date·detail_text(원문)만 담긴다 — 자격 증명·URL 없음."""
-    queue, stats = build_queue(findings, raws, stale_only=mode == "stale", prose_growth_only=not all_changes)
+    queue, stats = build_queue(findings, raws, stale_only=mode == "stale", prose_growth_only=not all_changes,
+                               accepted=load_accepted() if mode == "stale" else None)
     shards = shards or (("R",) if mode == "stale" else SHARDS)
     summary = write_shards(queue, out, shards)
     report = {"mode": mode, "stats": stats, "shards": summary}

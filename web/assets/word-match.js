@@ -475,6 +475,13 @@ window.GRM_WORDS = (function () {
     return out;
   }
 
+  // 뜻을 묻는 말은 찾는 말이 아니다: 'oos 뜻' · '차압 영어로' · 'legible copy meaning' → 앞의 말만 찾는다(본문에 '뜻' 이 없어 0건이었다).
+  var ASK = /^(?:what (?:is|are)(?: an?| the)?|define|definition of|meaning of)\s+|\s+(?:뜻|의미|영어로|의학 ?용어|meaning|definition|full form|pronunciation)(?:\s+in (?:pharma|medical))?[?\s]*$/gi; /* i18n-ignore */
+  function plain(q) {
+    var s = String(q || "").replace(ASK, " ").trim();
+    return compact(s).length >= 2 ? s : q;
+  }
+
   // ── [2026-12-28] 용어·낱말 검색 ─────────────────────────────────────────────
   // 검색어를 낱말로 나누고, 낱말마다 같은 뜻의 국문·영문 표기를 함께 찾는다(국문 글·원문 둘 다). 띄어 쓴 낱말이
   // 여럿이면 같은 글에 모두 있는 것만. 표기 묶음 = 용어사전 이름 + web/data/search_synonyms.json.
@@ -636,13 +643,13 @@ window.GRM_WORDS = (function () {
     return (g[key] = out.concat(box.k).join("|"));
   }
   // 지적 문장 검색이 서버에 나눠 보낼 말: { rx, firms, agency }. rx = 낱말마다 정규식 하나(서버는 소문자로 견준다).
-  // 낱말이 하나뿐이거나 문서 종류·조항 번호가 섞인 검색어는 종전대로 찾는다 → null.
+  // 낱말이 하나뿐이거나 조항 번호가 섞인 검색어는 종전대로 찾는다 → null. 문서 종류는 업체 이름과 함께일 때만 나눈다('regeneron 483').
   function splitWords(lk, q) {
     var p = lk && !IS_CHO.test(q) ? buildPlan(lk, q) : null;
-    if (!p || p.source) return null;
+    if (!p || (p.source && (!p.firms || p.source.indexOf("|") > 0))) return null;
     var hard = p.groups.filter(function (g) { return !g.soft; });
     if (hard.some(function (g) { return g.k; }) || (!p.firms && hard.length < 2)) return null;
-    return { rx: hard.map(function (g) { return groupRx(g).toLowerCase(); }), agency: p.agency,
+    return { rx: hard.map(function (g) { return groupRx(g).toLowerCase(); }), agency: p.agency, source: p.source,
       firms: p.firms ? [].concat.apply([], p.firms.list.map(function (x) { return x.keys; })) : [] };
   }
 
@@ -900,7 +907,7 @@ window.GRM_WORDS = (function () {
     return next(0).catch(function () { return []; });
   }
 
-  return { open: open, read: read, phrases: phrases, splitWords: splitWords, nearWords: nearWords, nearScore: nearScore, nearPick: nearPick, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
+  return { open: open, read: read, phrases: phrases, splitWords: splitWords, plain: plain, nearWords: nearWords, nearScore: nearScore, nearPick: nearPick, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
     compact: compact, bareFirm: bareFirm, spell: spell, koKey: koKey, enWords: enWords, KO_TAIL: KO_TAIL, IS_CHO: IS_CHO, HAN: HAN, TOO_WIDE: TOO_WIDE,
     firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, altsOf: altsOf,
     clauseGroups: clauseGroups, buildPlan: buildPlan, fixLatin: fixLatin, knownWord: knownWord };

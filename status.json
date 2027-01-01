@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T08:10:08Z",
+ "generated_at": "2027-01-01T09:15:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53117098027,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T09:06:51Z",
+    "updatedAt": "2027-01-01T09:13:03Z",
+    "headBranch": "main",
+    "displayTitle": "fix(permit): 247 색인이 부르는 함수를 저장 계정도 실행할 수 있게 (#3030)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53117098027"
+   },
+   {
+    "databaseId": 53116233344,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T08:58:36Z",
+    "updatedAt": "2027-01-01T09:03:27Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (251, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53116233344"
+   },
+   {
+    "databaseId": 53115229027,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-01T08:48:25Z",
+    "updatedAt": "2027-01-01T08:55:13Z",
+    "headBranch": "fix/consign-index-grant-0101",
+    "displayTitle": "fix(permit): 허가 자료 저장이 247 색인 권한 때문에 멈추던 것",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53115229027"
+   },
+   {
     "databaseId": 53110300636,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/findings-one-search-0101",
     "displayTitle": "지적 문장 검색: 단추 하나 없애고 한 번의 검색으로 (초안)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53108395939"
-   },
-   {
-    "databaseId": 53106684750,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T07:25:38Z",
-    "updatedAt": "2027-01-01T07:33:21Z",
-    "headBranch": "claude/findings-one-search-0101",
-    "displayTitle": "지적 문장 검색: 단추 하나 없애고 한 번의 검색으로 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53106684750"
-   },
-   {
-    "databaseId": 53106323695,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T07:22:11Z",
-    "updatedAt": "2027-01-01T07:25:42Z",
-    "headBranch": "claude/findings-one-search-0101",
-    "displayTitle": "지적 문장 검색: 단추 하나 없애고 한 번의 검색으로 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53106323695"
-   },
-   {
-    "databaseId": 53087841719,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T04:21:59Z",
-    "updatedAt": "2027-01-01T04:30:45Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#3028)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53087841719"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53117750326,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T09:13:04Z",
+    "updatedAt": "2027-01-01T09:15:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53117750326"
+   },
+   {
     "databaseId": 53111173302,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52999870527"
-   },
-   {
-    "databaseId": 52997906780,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T16:16:40Z",
-    "updatedAt": "2026-12-31T16:17:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52997906780"
    }
   ],
   "grm-findings-translate-apply.yml": [

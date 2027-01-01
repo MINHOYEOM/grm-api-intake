@@ -719,6 +719,8 @@ grm-api-intake/
 ├─ findings_store.py, findings_views.py
 ├─ findings_supabase.py, findings_supabase_append.py   # Postgres DDL/로드 · 직행 append
 ├─ findings_translate.py, findings_translate_apply_service.py  # 번역 export/apply · CI 반영
+├─ ko_source_check.py    # 영문 원문 대조(숫자·확정 용어·부정문·괄호 영어) — 일일 번역 보류·적용 직전·483 상세 적용이 함께 씀. 용어 표 company/translation/fixed_terms.json
+├─ ko_held_ledger.py     # 공개 전 검사에 걸려 미룬 국문 명단(translations/ko_held.json) — 3일 넘으면 백로그 모니터가 알림
 ├─ ko_wording_guard.py   # 식약처 국문 검사(요구 사라짐·문서에 대한 말) — 일일 번역 보류와 적용 직전이 함께 씀 + 국문 칸이 빈 국문 원문을 화면 자료에 쓰는 public_ko_text
 ├─ mfds_person_names.py  # 식약처 글의 개인 이름 — 행정처분은 ○○○ 로 가림(지적·브리프·심층 분석 입력), 실사·회수는 읽을 문서 건수만 알림
 ├─ findings_outbox_archive.py  # 반영 끝난 outbox 배치 → translations/applied/ (머지 커밋의 반영 체크로 판정)
@@ -958,6 +960,7 @@ grm-api-intake/
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
 │  ├─ detail_edit/                 # 이름만 가리기·상세 비우기 항목(글 번호·지문·위치만, 이름·원문 없음). 배치 적용 뒤 늘 다시 맞춘다
+│  ├─ ko_held.json                # 공개 전 검사에 걸려 미룬 국문 — finding_id·처음 미룬 날·규칙 이름
 │  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)

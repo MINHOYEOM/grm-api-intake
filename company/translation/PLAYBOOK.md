@@ -18,6 +18,7 @@
   written procedures 서면 절차 · assure/ensure 보장(보증 아님, 품질보증은 그대로) · corrective action 시정조치 · CAPA 시정 및 예방조치(CAPA) ·
   objectionable microorganisms 유해 미생물 · expiration date 유효기간 · critical area 중요 구역 ·
   FDA investigator 실사관(조사관 아님) · inspection 실사 · response 회신(답변 아님) · validation 밸리데이션 · In response to this letter, provide → 다음을 제출하라.
+  (기계가 읽는 표는 `company/translation/fixed_terms.json` — 이 목록을 고치면 그 표도 함께 고친다. 시험이 짝을 지킨다.)
 - 영문 "not A and B" 는 "A·B되지 않았다"처럼 묶어서 부정한다. 하나씩 따로 부정하지 않는다.
 - 국문만으로 뜻이 통하는 낱말에는 괄호 영어를 붙이지 않는다. OOS·CAPA·LIMS 같은 약어와 고유명사는 둔다.
 - `(b)(4)` 는 원문에서 꾸미는 말 옆에 그대로 두고, 가려진 말이나 단위(대·개)를 짐작해 채우지 않는다.

@@ -136,6 +136,7 @@
     if (first) { if (first.nextElementSibling && first.nextElementSibling.tagName === "P") first.nextElementSibling.remove(); first.remove(); }
     add(root, [nav, live, view, list]);
     main.insertBefore(root, main.firstChild);
+    document.documentElement.setAttribute("data-mc-page", "");   // 이 화면에는 아래 구독 띠를 띄우지 않는다(member-company.css). 위쪽 구독 단추는 그대로다
   }
 
   // 등록 전에는 탭이 없다. 저장·관심 업체·퀴즈를 열었을 때만 '회사 등록'으로 돌아갈 탭을 둔다.
@@ -154,12 +155,14 @@
   }
 
   // ── 상태 화면 ─────────────────────────────────────────────
-  function waiting(mine) {
-    var p = el("p", { "class": "mc-wait" }, T("불러오는 중", "Loading"));
-    put(p);
+  // 등록한 회사이면 이름을 먼저, 품목 수는 품목이 오는 대로 보인다. 규제 정보를 기다리지 않는다.
+  function waiting(mine, top) {
+    var p = el("p", { "class": "mc-wait" }, T("불러오는 중", "Loading")), n = top ? el("span") : null;
+    put(top ? [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)), el("p", { "class": "mc-meta" }, n, priv()))), p] : p);
     setTimeout(function () {
       if (mine === turn && p.isConnected) { p.textContent = T("응답이 늦어지고 있습니다", "This is taking longer than usual"); live.textContent = p.textContent; }
     }, 8000);
+    return function (act) { if (mine === turn && n && n.isConnected && act) n.textContent = actText(act); };
   }
   // 마지막으로 불러온 때는 시각만 이 브라우저에 둔다(회사·제품은 두지 않는다). 로그아웃하면 지운다.
   function mark(v) { try { if (v === undefined) return localStorage.getItem("grm-mc-at") || ""; if (v) localStorage.setItem("grm-mc-at", v); else localStorage.removeItem("grm-mc-at"); } catch (e) { /* 저장을 막은 브라우저 */ } return ""; }
@@ -173,15 +176,14 @@
     var h = here(), mine = ++turn, tab = TAB_OF[h.v];
     if (moved) { told1 = added; added = ""; }
     drawTabs(tab);
-    document.documentElement.toggleAttribute("data-mc-reg", !company || h.v === "register");   // 등록하는 동안에는 뉴스레터 안내를 띄우지 않는다(오른쪽 위 상자는 reactions.js, 아래 띠는 base.html)
+    document.documentElement.toggleAttribute("data-mc-reg", !company || h.v === "register");   // 등록하는 동안에는 오른쪽 위 뉴스레터 상자도 띄우지 않는다(reactions.js)
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
     view.hidden = !!panels[tab];
     if (panels[tab]) { view.textContent = ""; settle(moved, panels[tab]); return; }
     if (user === undefined || (user && reg === "wait")) { waiting(mine); return; }
     if (user && reg === "error") { failed(loadRegistration); return; }
     if (!user || !company || h.v === "register") { register(); settle(moved, view); return; }
-    waiting(mine);
-    D.load(company).then(function (s) {
+    D.load(company, waiting(mine, h.v === "signals" || h.v === "products")).then(function (s) {
       if (mine !== turn) return;
       state = s; mark(s.loaded); drawTabs(tab);
       s.told = function () { if (state === s && company === s.company) cameLate(); };
@@ -371,7 +373,7 @@
         var sub = c.reps.slice(0, 2).map(function (p, i, l) { return i < l.length - 1 ? [p.name.slice(0, -2), el("span", { "class": "mc-nb" }, p.name.slice(-2) + ","), " "] : p.name; });
         var b = button("mc-ok", now ? T("등록됨", "Added") : T("선택", "Select"), function () { check(c, rows); }, "co|" + c.id, cname(c) + " " + (now ? T("등록됨", "added") : T("선택", "select")));
         b.disabled = !!now;
-        return el("li", null, el("div", null, D.foreign() ? land(c.country || "KR") : null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
+        return el("li", null, el("div", null, D.foreign() ? land(c.country || "KR") : null, ko("b", "", cname(c)), EN && c.name_en && c.name_en !== cname(c) ? el("small", null, c.name_en) : null,
           c.far ? el("small", null, T("해외 허가권자 ", "Licence holder abroad: ") + c.far.join(", ")) : null, former.length ? el("small", null, T("옛 상호 ", "Formerly "), ko("span", "", former.map(function (f) { return cname({ name: f }); }).join(", "))) : null,
           makes(c) ? el("small", null, makes(c)) : null, sub.length ? el("small", { lang: EN && !c.country ? "ko" : null }, sub) : null), el("span", { "class": "mc-r-n" }, holds(c)), b);
       })));
@@ -381,8 +383,8 @@
       var act = c.country ? c.n_permits + c.n_other : c.active == null ? c.total : c.active, former = c.former || [], want = company ? null : optIn("mc-opt-reg"), h = el("h2", { tabindex: "-1" }, ko("span", "", cname(c)));
       var b = button("mc-btn mc-pri", T("등록", "Add"), function () { pick(c, b, want); });
       form.hidden = true; if (sample) sample.hidden = true; err.textContent = "";
-      fresh1(el("section", { "class": "mc-r-ok" }, h, facts([[T("영문 이름", "Company name in English"), EN && c.name_en], [T("허가 국가", "Licensed in"), c.country ? LAND[c.country] : ""],
-        [act || c.country ? T("허가 품목", "Licensed products") : T("공개 자료", "On record"), el("strong", null, act ? T(N(act) + "개", N(act)) : holds(c))], [T("제조", "Manufacturing"), makes(c)],
+      fresh1(el("section", { "class": "mc-r-ok" }, h, facts([[T("영문 이름", "Company name in English"), EN && c.name_en !== cname(c) && c.name_en], [T("허가 국가", "Licensed in"), c.country ? LAND[c.country] : ""],
+        [c.country && c.n_other ? T("품목", "Products") : act || c.country ? T("허가 품목", "Licensed products") : T("공개 자료", "On record"), el("strong", null, act ? T(N(act) + "개", N(act)) : holds(c))], [T("제조", "Manufacturing"), makes(c)],
         [T("대표 품목", "Products include"), c.reps.slice(0, 2).map(function (r) { return r.name; }).join(", ")],
         [T("옛 상호", "Formerly"), former.map(function (f) { return cname({ name: f }); }).join(", ")], [T("해외 허가권자", "Licence holder abroad"), (c.far || []).join(", ")]]),
         want ? want.row : null, el("div", { "class": "mc-r-go" }, b, button("mc-lnk", T("다시 검색", "Search again"), function () {
@@ -568,11 +570,12 @@
     if (on.length) return (listed("US").some(function (p) { return !p.permit_no; }) ? T("품목 ", "Products: ") : T("허가 품목 ", "Licensed products: ")) + on.map(function (k) { return LAND[k] + " " + N(k === "KR" ? act : listed(k).length) + T("개", ""); }).join(", ");
     return ["discontinued", "tentative"].map(function (s) { var n = farAll().filter(function (p) { return p.status === s; }).length; return n ? LAND.US + " " + STATUS[s] + " " + N(n) + T("개", "") : ""; }).filter(Boolean).join(", ");
   }
+  function actText(n) { return T("허가 품목 " + N(n) + "개", cnt(n, "product") + " licensed in Korea"); }
   function head(on) {
     var act = state.products.filter(function (p) { return p.status === "active"; }).length, far = lands().length;
     // 0 은 적지 않는다. 셀 것이 원 포장 표시 없는 라벨뿐이면 그 수를 그 이름으로 적는다.
     var bareUs = farAll().filter(function (p) { return p.country === "US" && p.unmarked; }).length;
-    var t = far && landText(act) || (act ? T("허가 품목 " + N(act) + "개", cnt(act, "product") + " licensed in Korea") : bareUs ? T("미국 라벨 품목 " + N(bareUs) + "개", "US labels: " + N(bareUs)) : T("허가 품목", "Licensed products"));
+    var t = far && landText(act) || (act ? actText(act) : bareUs ? T("미국 라벨 품목 " + N(bareUs) + "개", "US labels: " + N(bareUs)) : T("허가 품목", "Licensed products"));
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
       el("p", { "class": "mc-meta" }, !state.total && !far ? maker() ? el("span", null, makerName()) : null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 조회", "")),
@@ -702,12 +705,12 @@
       var term = sortName("term"), regs = sortName("regs");
       var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
       if (company.country) zero = [];
-      if (state.foreign) zero = zero.concat(lands().indexOf("US") >= 0 ? [[[T("FDA 회수", "FDA recalls"), since() ? el("small", null, since()) : null], ok.us_recall], [KIND.fda, ok.us_firm]].filter(function (x, i) { return !norecord(!i); }) : []);
+      if (state.foreign) zero = zero.concat(fdaOn() ? [[[T("FDA 회수", "FDA recalls"), since() ? el("small", null, since()) : null], ok.us_recall], [KIND.fda, ok.us_firm]].filter(function (x, i) { return !norecord(!i); }) : []);
       // EU 회사는 조회하는 규제 자료가 없고, 미국 회사는 확인 기록이 아직 없을 수 있다. 없다고 적지 않고 품목을 보인다.
       var land = company.country, mineL = land ? listed(land).slice().sort(byName) : [];
       if (land && !zero.length) out.push(any || !mineL.length ? null : sec(T(LAND[land] + " 품목 " + N(mineL.length) + "개", LAND[land] + ": " + cnt(mineL.length, "product")), [ftable(land, mineL.slice(0, 12)), mineL.length > 12 ? link("mc-more", "products", null, T(N(mineL.length - 12) + "개 더 보기", N(mineL.length - 12) + " more")) : null]));
       // 미국 라벨에 제조소로 적혔지만 FDA 회사와 이어지지 않은 곳은 FDA 자료를 맞춰 보지 못했다. 다 본 것처럼 적지 않는다.
-      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : zero.length && !zero.some(function (x) { return x[1]; }) ? T("규제 정보 조회 실패", "Regulatory items not loaded") : missing().length || (lands().indexOf("US") >= 0 ? norecord(true) || norecord(false) : hasMade()) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
+      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : zero.length && !zero.some(function (x) { return x[1]; }) ? T("규제 정보 조회 실패", "Regulatory items not loaded") : missing().length || (fdaOn() ? norecord(true) || norecord(false) : hasMade()) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
         el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 등록 예정", N(x[2]) + " to be added")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("조회 실패", "Not loaded"))); }))));
       if (!state.total) out.push(consigned());
       if (!state.total && !lands().length) out.push(madeSec(6));
@@ -719,6 +722,8 @@
     }
     put(out);
   }
+  // FDA 자료를 맞춰 본 회사인가 — 미국 허가가 있거나, 허가가 없어도 FDA 시설번호로 이어졌다(251)
+  function fdaOn() { return lands().indexOf("US") >= 0 || !!(state.foreign && state.foreign.linked); }
   // 묶음 한 건 — 개정(또는 제조소)마다 날짜, 원문, 걸린 제품을 모두 보인다
   function bundleView(b) {
     var kind = sortOf(b.g);
@@ -918,7 +923,7 @@
     var row = function (t, r) { return el("li", null, t, r ? el("span", { "class": "mc-num" }, r) : null); };
     // 조회 시각이 없는 자료는 조회한 자료에 두지 않는다. 제품이 없는 회사에는 제품이 있어야 뜻이 있는 항목을 적지 않는다.
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
-    var far = state.foreign && lands().indexOf("US") >= 0 ? state.foreign : null, chk = far && far.checks, FDA = { fda_recall: el("span", null, T("FDA 회수", "FDA recalls"), since() ? el("small", { "class": "mc-sb" }, since()) : null), fda_483: T("FDA 483", "FDA 483s"), fda_warning_letter: T("FDA 경고서한", "FDA warning letters"), fda_import_alert: T("FDA 수입경보", "FDA import alerts") };
+    var far = state.foreign && fdaOn() ? state.foreign : null, chk = far && far.checks, FDA = { fda_recall: el("span", null, T("FDA 회수", "FDA recalls"), since() ? el("small", { "class": "mc-sb" }, since()) : null), fda_483: T("FDA 483", "FDA 483s"), fda_warning_letter: T("FDA 경고서한", "FDA warning letters"), fda_import_alert: T("FDA 수입경보", "FDA import alerts") };
     var seenAt = function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.at) ? x.at : stamp(x.at).slice(0, 10); };   // 수입경보는 날짜만 온다. 네 줄의 모양이 같게 모두 한국 날짜로 적는다
     var us = !far ? [] : chk ? chk.filter(function (x) { return !x.late && !far.lost[x.kind]; }).map(function (x) { return row(FDA[x.kind], x.none ? "" : seenAt(x)); }) : [state.covered.us_recall ? row(T("FDA 회수", "FDA recalls"), since()) : null, state.covered.us_firm ? row(T("FDA 483·경고서한", "FDA 483s and warning letters")) : null, state.covered.us_firm ? row(T("FDA 수입경보", "FDA import alerts"), alerted()) : null].filter(Boolean);
     var firm = company.country ? [] : [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", KIND.regs], ["cases", KIND.cases]];
@@ -1283,7 +1288,7 @@
     return (g.kind_code === "fda_recall" ? [g["class"], g.firm] : [g.firm !== g.title ? g.firm : "", siteAt(g), g.found ? T("공개된 지적 " + N(g.found) + "건", cnt(g.found, "published observation")) : ""]).filter(Boolean).join(", ") || null;
   }
   function abroadAt(g) { var n = g.hits.length; return n ? T("미국 품목 " + N(n) + "개", cnt(n, "US product")) : g.level === "site" ? T("시설 단위", "Site") : T("회사 단위", "Company"); }
-  var BY = { ndc: "NDC", permit: T("허가번호", "Application number"), firm_name: T("회사 이름", "Company name"), site: T("회사 이름과 주소", "Company name and address") };
+  var BY = { ndc: "NDC", fei: "FEI", permit: T("허가번호", "Application number"), firm_name: T("회사 이름", "Company name"), site: T("회사 이름과 주소", "Company name and address") };
   function abroadView(g) {
     var s = g.site_at, prods1 = g.hits.map(function (h) { return h.product; }), same = !g.fda || !s.fei ? [] : state.signals.filter(function (x) { return x !== g && x.fda && x.site_at.fei === s.fei; }).sort(newest);
     var src = el("a", { "class": "mc-lnk", href: g.url, target: "_blank", rel: "noopener noreferrer" }, T("원문", "Source"));

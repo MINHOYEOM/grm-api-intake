@@ -75,15 +75,15 @@ select t.ok((select count(*) from jsonb_array_elements(public.member_signal_list
 insert into public.mfds_permit_sync_state (job, state, updated_at) values ('validity', jsonb_build_object('full_on', t.day(1), 'last_ok', now(), 'distinct', 60000), now())
 on conflict (job) do update set state = excluded.state, updated_at = excluded.updated_at;
 insert into public.mfds_permit_item
-select (jsonb_populate_record(null::public.mfds_permit_item, to_jsonb(i) || jsonb_build_object('item_seq', (700000000 + g)::text, 'entp_name', '크기제약', 'entp_key', '크기제약'))).*
+select (jsonb_populate_record(null::public.mfds_permit_item, to_jsonb(i) || jsonb_build_object('item_seq', (950000000 + g)::text, 'entp_name', '크기제약', 'entp_key', '크기제약'))).*
   from public.mfds_permit_item i, generate_series(1, 600) g where i.item_seq = '800000001';
 insert into public.mfds_permit_validity (item_seq, valid_until, valid_until_raw, renew_due, renew_due_raw, first_seen_on, last_seen_on, content_sha)
-select (700000000 + g)::text, t.day(-180 + g % 765)::date + 183, null, t.day(-365 + g % 765)::date, null,
+select (950000000 + g)::text, t.day(-180 + g % 765)::date + 183, null, t.day(-365 + g % 765)::date, null,
        (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity'),
        (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity'), repeat('c', 64)
   from generate_series(1, 60000) g;
 analyze public.mfds_permit_item; analyze public.mfds_permit_validity;
-create temp table big_seqs as select (700000000 + g)::text as s from generate_series(1, 600) g;
+create temp table big_seqs as select (950000000 + g)::text as s from generate_series(1, 600) g;
 -- 함수 본문을 그대로 실행 계획으로 본다(인자만 값으로 바꾼다). 옛 본문(current() 를 거침)은 Function Scan 이 나와야 시험이 뜻이 있다
 create function t.plan(p_src text) returns text language plpgsql as $$
 declare r text; out text := '';
@@ -99,7 +99,7 @@ declare
   now_r text := t.src('public.member_signal_renewals(text[])', 'p_seqs', arr);
   old_r text := replace(replace(now_r, 'from public.mfds_permit_validity v', 'from public.mfds_permit_validity_current() v'),
                         $q$and v.last_seen_on >= (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')$q$, '');
-  now_d text := rtrim(btrim(t.src('public.mfds_permit_item_detail(text)', 'p_item_seq', quote_literal('700000300'))), ';');
+  now_d text := rtrim(btrim(t.src('public.mfds_permit_item_detail(text)', 'p_item_seq', quote_literal('950000300'))), ';');
   t0 timestamptz; ms numeric; n integer;
 begin
   if old_r = now_r then raise exception '실패: 옛 본문을 만들지 못했다'; end if;
@@ -113,14 +113,14 @@ begin
   if n < 100 then raise exception '실패: 기한 줄이 너무 적다 %', n; end if;
   if ms > 500 then raise exception '실패: 기한 줄 %ms', ms; end if;
 end $$;
-select t.ok(public.mfds_permit_item_detail('700000300') -> 'validity' ->> 'renew_due' is not null, '운영 크기에서 상세의 기한');
+select t.ok(public.mfds_permit_item_detail('950000300') -> 'validity' ->> 'renew_due' is not null, '운영 크기에서 상세의 기한');
 -- 판 도중: 다음 판이 600품목 중 300품목만 넣고 아직 닫지 않았다 — 기한 줄·품목 상세가 그대로
 create temp table mid_before as select oid, obj -> 'match' -> 'seqs' as seqs from public.member_signal_renewals((select array_agg(s) from big_seqs));
 select t.ok(public.mfds_permit_validity_upsert((select jsonb_agg(jsonb_build_object('item_seq', v.item_seq, 'valid_until', v.valid_until, 'renew_due', v.renew_due, 'content_sha', v.content_sha))
-                                                  from public.mfds_permit_validity v where v.item_seq between '700000001' and '700000300'), t.day(2)::date) ->> 'same' = '300', '판 도중 넣기');
+                                                  from public.mfds_permit_validity v where v.item_seq between '950000001' and '950000300'), t.day(2)::date) ->> 'same' = '300', '판 도중 넣기');
 select t.ok((select count(*) from mid_before) > 100
             and not exists (select oid, seqs from mid_before except select oid, obj -> 'match' -> 'seqs' from public.member_signal_renewals((select array_agg(s) from big_seqs)))
             and not exists (select oid, obj -> 'match' -> 'seqs' from public.member_signal_renewals((select array_agg(s) from big_seqs)) except select oid, seqs from mid_before)
-            and public.mfds_permit_item_detail('700000100') -> 'validity' is not null and public.mfds_permit_item_detail('700000500') -> 'validity' is not null,
+            and public.mfds_permit_item_detail('950000100') -> 'validity' is not null and public.mfds_permit_item_detail('950000500') -> 'validity' is not null,
             '판 도중(일부만 오늘 날짜)에도 줄이 그대로');
 \echo '245 확인 끝'

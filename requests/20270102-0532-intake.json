@@ -1,0 +1,9 @@
+{
+ "id": "20270102-0532-intake",
+ "outcome": "skipped",
+ "at": "2027-01-01T20:33:03Z",
+ "commit": "7acc801d9b05",
+ "action": "intake",
+ "args": {},
+ "reason": "오늘 성공한 수집 run 53162456903 이 있음"
+}

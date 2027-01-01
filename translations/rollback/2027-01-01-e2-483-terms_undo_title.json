@@ -1652,13 +1652,6 @@
   "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
  },
  {
-  "finding_id": "finding-9f13928cf4968d3900a2c33b",
-  "finding_text": "I: Specific idc-ntifi;cntioo tc;c;ls arc not.",
-  "finding_text_ko": "특정 확인시험이 수행되지 않았다.",
-  "translation_method": "llm_assisted",
-  "expected_ko_md5": "033e9f89c2f5910e20e5ca4936ceb1dd"
- },
- {
   "finding_id": "finding-9f8ad49421ad8199adc4b0f7",
   "finding_text": "Failure to establish and follow adequate written procedures for cleaning and maintenance of equipment to prevent contamination or carryover of materials.",
   "finding_text_ko": "오염 또는 물질의 이월(carryover)을 방지하기 위한 장비 세척 및 유지관리에 관한 적절한 서면 절차를 수립하고 준수하지 않았다.",

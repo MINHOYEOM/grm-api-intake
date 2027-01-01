@@ -462,16 +462,32 @@
    [
     1419,
     1435
+   ],
+   [
+    1731,
+    1740
+   ],
+   [
+    1756,
+    1766
    ]
   ],
-  "new_detail_md5": "a3814c7ca07a3380fe56014c9b92cafc",
+  "new_detail_md5": "0786cf992b4ee1938984a963cfc767e7",
   "spans_ko": [
    [
     948,
     964
+   ],
+   [
+    1210,
+    1219
+   ],
+   [
+    1235,
+    1245
    ]
   ],
-  "new_detail_ko_md5": "c0f914d40c65c5da359efe8e8e66c69a"
+  "new_detail_ko_md5": "8927bfb2ba3430a14336e9c849a93244"
  },
  {
   "op": "mask_names",
@@ -651,43 +667,6 @@
    ]
   ],
   "new_detail_ko_md5": "f525d8ed5745ae639d9bf0acc311ff4c"
- },
- {
-  "op": "mask_names",
-  "finding_id": "finding-badc86c8a17c1c419923e792",
-  "finding_text_md5": "b3082ae0c31c9df827b02ce417d3d92b",
-  "old_detail_md5": "4ced253c332eb7db79d348adabd638c4",
-  "old_detail_ko_md5": "f005babcb7ed8987f93253b3c102d82e",
-  "spans": [
-   [
-    2298,
-    2318
-   ],
-   [
-    3449,
-    3468
-   ],
-   [
-    5816,
-    5835
-   ]
-  ],
-  "new_detail_md5": "674139bac4df2f4b4b05b42faecb33bb",
-  "spans_ko": [
-   [
-    1347,
-    1367
-   ],
-   [
-    2194,
-    2213
-   ],
-   [
-    3832,
-    3851
-   ]
-  ],
-  "new_detail_ko_md5": "e1c92d5b7f79a42c0b048a205b21d8b4"
  },
  {
   "op": "mask_names",

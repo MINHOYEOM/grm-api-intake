@@ -69,6 +69,7 @@ from grm_common import (
     log,
     kr_proxy_circuit_trip,
     probe_kr_egress_proxy,
+    kr_relay_config,
     retry_after_seconds,
 )
 from findings_store import (
@@ -1018,7 +1019,7 @@ class RunConfig:
             findings_supabase_service_key_configured=bool(
                 os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
             ),
-            mfds_http_proxy_configured=bool(os.environ.get("MFDS_HTTP_PROXY", "").strip()),
+            mfds_http_proxy_configured=bool(os.environ.get("MFDS_HTTP_PROXY", "").strip() or kr_relay_config()),
             mfds_enforcement_window_days=max(
                 args.window_days, _env_int("MFDS_ENFORCEMENT_WINDOW_DAYS", 30)),
             handoff_window_days=resolve_handoff_window_days(args.handoff_window_days),
@@ -5945,7 +5946,8 @@ def main() -> int:
         log("WARN", f"KR egress 프록시 도달 불가 — {kr_proxy_detail} "
                     "(MFDS 계열은 직결 폴백에 기댄다 · 프록시 복구는 사람 작업)")
         # 첫 요청부터 30초 타임아웃을 아낀다 — 회로를 미리 연다(쿨다운 뒤 자동 재시도).
-        kr_proxy_circuit_trip("preflight 도달 불가")
+        if kr_relay_config() is None:     # 중계가 켜져 있으면 probe 가 중계 회로를 연다
+            kr_proxy_circuit_trip("preflight 도달 불가")
     elif kr_proxy_status == KR_EGRESS_PROXY_REACHABLE:
         log("INFO", f"KR egress 프록시 도달 확인 — {kr_proxy_detail}")
 

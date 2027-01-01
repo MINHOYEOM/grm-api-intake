@@ -27,7 +27,7 @@ select t.ok(public.mfds_permit_item_detail('950000300') -> 'validity' ->> 'seen_
 select t.ok(not exists (select j from t.ren() j except select j from r_before) and not exists (select j from r_before except select j from t.ren() j)
             and (select count(*) from public.mfds_permit_validity where gone_on is not null) = 1, '한 번 더 실행해도 같다');
 do $$ begin
-  if t.plan(t.src('public.member_signal_renewals(text[])', 'p_seqs', '(select array_agg(s) from big_seqs)')) ~ 'Function Scan' then raise exception '실패: 기한 줄이 표 전체를 훑는다'; end if;
+  if t.plan(t.src('public.member_signal_renewals(text[])', 'p_seqs', 'array(select s from big_seqs)')) ~ 'Function Scan' then raise exception '실패: 기한 줄이 표 전체를 훑는다'; end if;
 end $$;
 
 -- 256 의 하루: 바뀐 것 없는 판 — 쓰는 줄이 없다

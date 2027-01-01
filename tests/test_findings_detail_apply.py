@@ -110,6 +110,12 @@ class QaTest(unittest.TestCase):
         self.assertFalse(any(p.startswith("lot_missing") for p in
                              qa.check(en, bad, strict=True, ocr_dropped=["07022014@43", "43"])))
 
+    def test_medwatch_address_is_body_text_not_form_block(self):
+        self.assertFalse(any(p.startswith("form_block") for p in qa.readability(
+            "이상사례 보고 정보(www.fda.gov/medwatch 및 1-800-FDA-1088)가 라벨에 없다.")))
+        for other in ("www.fda.gov/oc", "www.fda.gov", "www.fda.gov/medwatchx", "www.fda.gov/medwatch/report"):
+            self.assertTrue(any(p.startswith("form_block") for p in qa.readability("아래 " + other + " 참조")), other)
+
     def test_strict_form_block_and_untranslated(self):
         self.assertTrue(any(p.startswith("form_block") for p in qa.readability(
             "귀사는 조사하지 않았다. DISTRICT ADDRESS AND PHONE NUMBER Industry Information: www.fda.gov/oc/industry")))

@@ -1,27 +1,27 @@
 {
   "schema": "grm-glossary-cases/v1",
   "source": "public.findings_search RPC (p_q=q) totals — /findings/?q=q 결과와 동일 함수",
-  "measured_on": "2026-12-25",
+  "measured_on": "2026-12-31",
   "curated_on": "2026-08-04",
   "note": "q 는 사람이 실제 문장을 읽고 정한 값이다. 자동 갱신은 건수만 다시 센다(q 불변).",
   "items": [
     {
       "id": "gmp",
       "q": "GMP",
-      "findings": 2106,
-      "documents": 1530
+      "findings": 2187,
+      "documents": 1515
     },
     {
       "id": "active-ingredient",
       "q": "Active Ingredient",
-      "findings": 903,
-      "documents": 779
+      "findings": 947,
+      "documents": 790
     },
     {
       "id": "api",
       "q": "원료의약품",
-      "findings": 462,
-      "documents": 372,
+      "findings": 506,
+      "documents": 406,
       "note": "'API' 343건 중 29%가 therAPIes·rAPId·업체명 Apicore 등 우연한 포함 — 국문으로 교체"
     },
     {
@@ -33,14 +33,14 @@
     {
       "id": "drug-product",
       "q": "완제의약품",
-      "findings": 897,
-      "documents": 635
+      "findings": 912,
+      "documents": 639
     },
     {
       "id": "batch",
       "q": "Batch",
-      "findings": 3179,
-      "documents": 1884
+      "findings": 3243,
+      "documents": 1891
     },
     {
       "id": "batch-number",
@@ -51,8 +51,8 @@
     {
       "id": "batch-record",
       "q": "Batch Records",
-      "findings": 208,
-      "documents": 192
+      "findings": 216,
+      "documents": 197
     },
     {
       "id": "bulk-product",
@@ -63,32 +63,32 @@
     {
       "id": "intermediate",
       "q": "중간체",
-      "findings": 120,
-      "documents": 86
+      "findings": 123,
+      "documents": 89
     },
     {
       "id": "intermediate-product",
       "q": "중간제품",
-      "findings": 48,
+      "findings": 47,
       "documents": 47
     },
     {
       "id": "finished-product",
       "q": "완제품",
-      "findings": 675,
-      "documents": 605
+      "findings": 697,
+      "documents": 622
     },
     {
       "id": "starting-material",
       "q": "출발물질",
-      "findings": 37,
-      "documents": 34
+      "findings": 42,
+      "documents": 39
     },
     {
       "id": "raw-material",
       "q": "Raw Material",
-      "findings": 911,
-      "documents": 737,
+      "findings": 927,
+      "documents": 746,
       "note": "'원료' 470건 중 50%가 '원료의약품'(API) 문맥 — 두 개념이 섞여 영문으로 교체"
     },
     {
@@ -100,44 +100,44 @@
     {
       "id": "production",
       "q": "생산",
-      "findings": 2652,
-      "documents": 1557
+      "findings": 2798,
+      "documents": 1598
     },
     {
       "id": "packaging",
       "q": "포장",
-      "findings": 2238,
-      "documents": 1746
+      "findings": 2291,
+      "documents": 1762
     },
     {
       "id": "manufacturer",
       "q": "Manufacturer",
-      "findings": 595,
-      "documents": 504
+      "findings": 636,
+      "documents": 527
     },
     {
       "id": "marketing-authorization",
       "q": "품목허가",
-      "findings": 64,
-      "documents": 64
+      "findings": 63,
+      "documents": 63
     },
     {
       "id": "authorized-person",
       "q": "Authorized Person",
-      "findings": 147,
-      "documents": 145
+      "findings": 151,
+      "documents": 149
     },
     {
       "id": "batch-release",
       "q": "Batch Release",
-      "findings": 106,
-      "documents": 99
+      "findings": 108,
+      "documents": 100
     },
     {
       "id": "quarantine",
       "q": "Quarantine",
-      "findings": 134,
-      "documents": 125,
+      "findings": 139,
+      "documents": 126,
       "note": "'격리' 86건 중 49%가 containment(물리적 구획) 번역 — 영문으로 교체"
     },
     {
@@ -149,62 +149,62 @@
     {
       "id": "reworking",
       "q": "재작업",
-      "findings": 44,
-      "documents": 39
+      "findings": 46,
+      "documents": 41
     },
     {
       "id": "recall",
       "q": "Recall",
-      "findings": 1118,
-      "documents": 921
+      "findings": 1143,
+      "documents": 926
     },
     {
       "id": "expiry-date",
       "q": "Expiration Date",
-      "findings": 313,
-      "documents": 300
+      "findings": 316,
+      "documents": 302
     },
     {
       "id": "retest-date",
       "q": "Retest Date",
-      "findings": 198,
-      "documents": 196
+      "findings": 208,
+      "documents": 206
     },
     {
       "id": "acceptance-criteria",
       "q": "Acceptance Criteria",
-      "findings": 114,
-      "documents": 107
+      "findings": 119,
+      "documents": 111
     },
     {
       "id": "specification",
       "q": "Specification",
-      "findings": 3068,
-      "documents": 1903
+      "findings": 3114,
+      "documents": 1907
     },
     {
       "id": "quality-assurance",
       "q": "Quality Assurance",
-      "findings": 323,
-      "documents": 287
+      "findings": 330,
+      "documents": 291
     },
     {
       "id": "quality-control",
       "q": "품질관리",
-      "findings": 1960,
-      "documents": 1545
+      "findings": 1996,
+      "documents": 1557
     },
     {
       "id": "quality-unit",
       "q": "품질부서",
-      "findings": 665,
-      "documents": 532
+      "findings": 683,
+      "documents": 541
     },
     {
       "id": "pharmaceutical-quality-system",
       "q": "Pharmaceutical Quality System",
-      "findings": 58,
-      "documents": 58
+      "findings": 57,
+      "documents": 57
     },
     {
       "id": "quality-manual",
@@ -221,32 +221,32 @@
     {
       "id": "state-of-control",
       "q": "State of Control",
-      "findings": 334,
-      "documents": 283
+      "findings": 340,
+      "documents": 285
     },
     {
       "id": "quality-risk-management",
       "q": "품질위험관리",
-      "findings": 15,
+      "findings": 16,
       "documents": 15
     },
     {
       "id": "risk",
       "q": "위험",
-      "findings": 1739,
-      "documents": 1175
+      "findings": 1818,
+      "documents": 1185
     },
     {
       "id": "hazard",
       "q": "Hazard",
-      "findings": 425,
-      "documents": 362
+      "findings": 447,
+      "documents": 379
     },
     {
       "id": "risk-analysis",
       "q": "위험 분석",
-      "findings": 9,
-      "documents": 8
+      "findings": 10,
+      "documents": 9
     },
     {
       "id": "risk-evaluation",
@@ -257,64 +257,64 @@
     {
       "id": "risk-assessment",
       "q": "Risk Assessment",
-      "findings": 588,
-      "documents": 377
+      "findings": 610,
+      "documents": 384
     },
     {
       "id": "risk-reduction",
       "q": "위험 감소",
-      "findings": 30,
-      "documents": 30
+      "findings": 31,
+      "documents": 31
     },
     {
       "id": "severity",
       "q": "Severity",
-      "findings": 65,
-      "documents": 65
+      "findings": 67,
+      "documents": 67
     },
     {
       "id": "capa",
       "q": "CAPA",
-      "findings": 1110,
-      "documents": 623
+      "findings": 1153,
+      "documents": 622
     },
     {
       "id": "corrective-action",
       "q": "Corrective Action",
-      "findings": 1404,
-      "documents": 948
+      "findings": 1334,
+      "documents": 832
     },
     {
       "id": "preventive-action",
       "q": "Preventive Action",
-      "findings": 716,
-      "documents": 592
+      "findings": 745,
+      "documents": 603
     },
     {
       "id": "root-cause-analysis",
       "q": "root cause",
-      "findings": 472,
-      "documents": 368,
+      "findings": 481,
+      "documents": 373,
       "note": "'RCA' 7건 전부 무관(lorcaserin·Onchocerca 등) — 규제 원문은 'root cause'로 풀어 씀"
     },
     {
       "id": "deviation",
       "q": "Deviation",
-      "findings": 1369,
-      "documents": 1202,
+      "findings": 1352,
+      "documents": 1177,
       "note": "'일탈' 1,004건 중 79%가 본문 없이 카테고리 태그로만 매칭 — 영문으로 교체"
     },
     {
       "id": "change-control",
       "q": "변경관리",
-      "findings": 654,
-      "documents": 637
+      "findings": 667,
+      "documents": 648
     },
     {
       "id": "supplier-qualification",
       "q": "Supplier Qualification",
-      "findings": 80,
-      "documents": 75
+      "findings": 84,
+      "documents": 79
     },
     {
       "id": "outsourced-activities",
@@ -325,8 +325,8 @@
     {
       "id": "contract-manufacturer",
       "q": "Contract Manufacturer",
-      "findings": 54,
-      "documents": 49
+      "findings": 58,
+      "documents": 52
     },
     {
       "id": "product-quality-review",
@@ -337,26 +337,26 @@
     {
       "id": "product-complaint",
       "q": "Product Complaint",
-      "findings": 13,
-      "documents": 13
+      "findings": 14,
+      "documents": 14
     },
     {
       "id": "sop",
       "q": "written procedure",
-      "findings": 1619,
-      "documents": 1177
+      "findings": 1636,
+      "documents": 1181
     },
     {
       "id": "record",
       "q": "기록",
-      "findings": 4166,
-      "documents": 2688
+      "findings": 4393,
+      "documents": 2750
     },
     {
       "id": "raw-data",
       "q": "원자료",
-      "findings": 31,
-      "documents": 28
+      "findings": 36,
+      "documents": 31
     },
     {
       "id": "electronic-record",
@@ -367,56 +367,56 @@
     {
       "id": "data-integrity",
       "q": "데이터 완전성",
-      "findings": 242,
-      "documents": 207
+      "findings": 258,
+      "documents": 217
     },
     {
       "id": "alcoa-plus",
       "q": "ALCOA",
-      "findings": 18,
-      "documents": 16
+      "findings": 20,
+      "documents": 18
     },
     {
       "id": "audit-trail",
       "q": "Audit Trail",
-      "findings": 85,
-      "documents": 74
+      "findings": 87,
+      "documents": 75
     },
     {
       "id": "computerised-system",
       "q": "computerized system",
-      "findings": 563,
-      "documents": 530
+      "findings": 565,
+      "documents": 532
     },
     {
       "id": "validation",
       "q": "Validation",
-      "findings": 1958,
-      "documents": 1467
+      "findings": 1959,
+      "documents": 1446
     },
     {
       "id": "validation-protocol",
       "q": "Validation Protocol",
-      "findings": 77,
-      "documents": 72
+      "findings": 80,
+      "documents": 75
     },
     {
       "id": "validation-report",
       "q": "Validation Report",
-      "findings": 81,
-      "documents": 75
+      "findings": 85,
+      "documents": 79
     },
     {
       "id": "qualification",
       "q": "Qualification",
-      "findings": 1135,
-      "documents": 960
+      "findings": 1149,
+      "documents": 964
     },
     {
       "id": "installation-qualification",
       "q": "설치적격성평가",
-      "findings": 6,
-      "documents": 6
+      "findings": 5,
+      "documents": 5
     },
     {
       "id": "operational-qualification",
@@ -427,56 +427,56 @@
     {
       "id": "performance-qualification",
       "q": "Performance Qualification",
-      "findings": 185,
-      "documents": 183
+      "findings": 186,
+      "documents": 184
     },
     {
       "id": "process-validation",
       "q": "Process Validation",
-      "findings": 297,
-      "documents": 268
+      "findings": 302,
+      "documents": 271
     },
     {
       "id": "revalidation",
       "q": "재밸리데이션",
-      "findings": 227,
-      "documents": 219
+      "findings": 240,
+      "documents": 232
     },
     {
       "id": "cleaning-validation",
       "q": "Cleaning Validation",
-      "findings": 195,
-      "documents": 188
+      "findings": 200,
+      "documents": 192
     },
     {
       "id": "analytical-procedure-validation",
       "q": "method validation",
-      "findings": 75,
-      "documents": 72
+      "findings": 78,
+      "documents": 73
     },
     {
       "id": "calibration",
       "q": "교정",
-      "findings": 740,
-      "documents": 708
+      "findings": 757,
+      "documents": 722
     },
     {
       "id": "worst-case",
       "q": "Worst Case",
-      "findings": 109,
-      "documents": 109
+      "findings": 110,
+      "documents": 110
     },
     {
       "id": "analytical-procedure",
       "q": "test method",
-      "findings": 585,
-      "documents": 525
+      "findings": 594,
+      "documents": 530
     },
     {
       "id": "accuracy",
       "q": "Accuracy",
-      "findings": 619,
-      "documents": 572
+      "findings": 623,
+      "documents": 575
     },
     {
       "id": "precision",
@@ -493,8 +493,8 @@
     {
       "id": "specificity",
       "q": "특이성",
-      "findings": 92,
-      "documents": 91
+      "findings": 91,
+      "documents": 90
     },
     {
       "id": "detection-limit",
@@ -511,56 +511,56 @@
     {
       "id": "assay",
       "q": "Assay",
-      "findings": 284,
-      "documents": 248
+      "findings": 291,
+      "documents": 254
     },
     {
       "id": "identification-test",
       "q": "확인시험",
-      "findings": 682,
-      "documents": 537
+      "findings": 584,
+      "documents": 515
     },
     {
       "id": "impurity",
       "q": "불순물",
-      "findings": 442,
-      "documents": 417
+      "findings": 464,
+      "documents": 432
     },
     {
       "id": "impurity-profile",
       "q": "불순물 프로파일",
-      "findings": 8,
-      "documents": 8
+      "findings": 9,
+      "documents": 9
     },
     {
       "id": "reference-standard",
       "q": "표준품",
-      "findings": 57,
-      "documents": 52
+      "findings": 64,
+      "documents": 58
     },
     {
       "id": "oos",
       "q": "Out-of-Specification",
-      "findings": 541,
-      "documents": 509,
+      "findings": 548,
+      "documents": 516,
       "note": "'OOS' 203건 중 44%가 bOOSt·lOOSe·tattOOS 등 — 전체 표기로 교체"
     },
     {
       "id": "oot",
       "q": "Out-of-Trend",
-      "findings": 80,
-      "documents": 78
+      "findings": 81,
+      "documents": 79
     },
     {
       "id": "stability-testing",
       "q": "Stability Testing",
-      "findings": 369,
-      "documents": 337
+      "findings": 370,
+      "documents": 338
     },
     {
       "id": "cleanroom",
       "q": "Cleanroom",
-      "findings": 237,
+      "findings": 240,
       "documents": 173
     },
     {
@@ -578,68 +578,68 @@
     {
       "id": "bioburden",
       "q": "Bioburden",
-      "findings": 80,
-      "documents": 69
+      "findings": 87,
+      "documents": 76
     },
     {
       "id": "endotoxin",
       "q": "Endotoxin",
-      "findings": 91,
-      "documents": 72
+      "findings": 95,
+      "documents": 75
     },
     {
       "id": "pyrogen",
       "q": "Pyrogen",
-      "findings": 244,
-      "documents": 222
+      "findings": 246,
+      "documents": 223
     },
     {
       "id": "aseptic-processing",
       "q": "Aseptic Processing",
-      "findings": 1854,
-      "documents": 983
+      "findings": 1867,
+      "documents": 987
     },
     {
       "id": "aseptic-process-simulation",
       "q": "Media Fill",
-      "findings": 245,
-      "documents": 210
+      "findings": 252,
+      "documents": 212
     },
     {
       "id": "environmental-monitoring",
       "q": "Environmental Monitoring",
-      "findings": 254,
-      "documents": 211
+      "findings": 264,
+      "documents": 217
     },
     {
       "id": "alert-limit",
       "q": "Alert Limit",
-      "findings": 65,
-      "documents": 65
+      "findings": 61,
+      "documents": 61
     },
     {
       "id": "action-limit",
       "q": "Action Limit",
-      "findings": 64,
-      "documents": 64
+      "findings": 65,
+      "documents": 65
     },
     {
       "id": "hepa-filter",
       "q": "HEPA",
-      "findings": 229,
-      "documents": 205
+      "findings": 238,
+      "documents": 206
     },
     {
       "id": "isolator",
       "q": "Isolator",
-      "findings": 11,
-      "documents": 8
+      "findings": 12,
+      "documents": 9
     },
     {
       "id": "rabs",
       "q": "RABS",
-      "findings": 31,
-      "documents": 29
+      "findings": 32,
+      "documents": 30
     },
     {
       "id": "terminal-sterilization",
@@ -650,26 +650,26 @@
     {
       "id": "sterilization",
       "q": "멸균",
-      "findings": 877,
-      "documents": 685
+      "findings": 889,
+      "documents": 686
     },
     {
       "id": "sterility",
       "q": "무균성",
-      "findings": 237,
-      "documents": 195
+      "findings": 244,
+      "documents": 199
     },
     {
       "id": "sterility-assurance-level",
       "q": "Sterility Assurance Level",
-      "findings": 3,
-      "documents": 3
+      "findings": 4,
+      "documents": 4
     },
     {
       "id": "sterility-test",
       "q": "무균시험",
-      "findings": 165,
-      "documents": 129
+      "findings": 179,
+      "documents": 138
     },
     {
       "id": "contamination-control-strategy",
@@ -680,32 +680,32 @@
     {
       "id": "contamination",
       "q": "오염",
-      "findings": 3700,
-      "documents": 2299
+      "findings": 3771,
+      "documents": 2324
     },
     {
       "id": "cross-contamination",
       "q": "교차오염",
-      "findings": 357,
-      "documents": 330
+      "findings": 370,
+      "documents": 339
     },
     {
       "id": "depyrogenation",
       "q": "Depyrogenation",
-      "findings": 17,
-      "documents": 17
+      "findings": 14,
+      "documents": 14
     },
     {
       "id": "biological-indicator",
       "q": "Biological Indicator",
-      "findings": 20,
-      "documents": 20
+      "findings": 22,
+      "documents": 21
     },
     {
       "id": "disinfection",
       "q": "소독",
-      "findings": 1166,
-      "documents": 938
+      "findings": 1210,
+      "documents": 952
     },
     {
       "id": "line-clearance",
@@ -716,8 +716,8 @@
     {
       "id": "self-inspection",
       "q": "자율점검",
-      "findings": 20,
-      "documents": 20
+      "findings": 27,
+      "documents": 26
     },
     {
       "id": "site-master-file",
@@ -728,14 +728,14 @@
     {
       "id": "reference-sample",
       "q": "시험용 검체",
-      "findings": 3,
-      "documents": 3
+      "findings": 4,
+      "documents": 4
     },
     {
       "id": "retention-sample",
       "q": "reserve sample",
-      "findings": 148,
-      "documents": 131
+      "findings": 150,
+      "documents": 132
     },
     {
       "id": "first-air",
@@ -746,38 +746,38 @@
     {
       "id": "critical-zone",
       "q": "critical area",
-      "findings": 85,
-      "documents": 73
+      "findings": 88,
+      "documents": 75
     },
     {
       "id": "unidirectional-airflow",
       "q": "Unidirectional Airflow",
-      "findings": 88,
-      "documents": 73
+      "findings": 90,
+      "documents": 76
     },
     {
       "id": "airflow-visualization-study",
       "q": "smoke study",
-      "findings": 107,
-      "documents": 93
+      "findings": 59,
+      "documents": 57
     },
     {
       "id": "critical-intervention",
       "q": "Critical Intervention",
-      "findings": 4,
-      "documents": 4
+      "findings": 3,
+      "documents": 3
     },
     {
       "id": "personnel-monitoring",
       "q": "Personnel Monitoring",
-      "findings": 65,
-      "documents": 56
+      "findings": 67,
+      "documents": 59
     },
     {
       "id": "non-viable-particle-monitoring",
       "q": "비생균 입자 모니터링",
-      "findings": 3,
-      "documents": 3
+      "findings": 4,
+      "documents": 4
     },
     {
       "id": "closed-system",
@@ -794,8 +794,8 @@
     {
       "id": "lyophilization",
       "q": "동결건조",
-      "findings": 13,
-      "documents": 12
+      "findings": 20,
+      "documents": 17
     },
     {
       "id": "filter-integrity-test",
@@ -819,14 +819,14 @@
     {
       "id": "metadata",
       "q": "메타데이터",
-      "findings": 8,
-      "documents": 8
+      "findings": 9,
+      "documents": 9
     },
     {
       "id": "data-governance",
       "q": "데이터 거버넌스",
-      "findings": 142,
-      "documents": 140
+      "findings": 143,
+      "documents": 141
     },
     {
       "id": "true-copy",
@@ -837,8 +837,8 @@
     {
       "id": "backup",
       "q": "백업",
-      "findings": 71,
-      "documents": 70
+      "findings": 75,
+      "documents": 74
     },
     {
       "id": "archive",
@@ -849,14 +849,14 @@
     {
       "id": "audit-trail-review",
       "q": "Audit Trail Review",
-      "findings": 10,
+      "findings": 11,
       "documents": 9
     },
     {
       "id": "access-control",
       "q": "Access Control",
-      "findings": 8,
-      "documents": 8
+      "findings": 9,
+      "documents": 9
     },
     {
       "id": "data-migration",
@@ -886,14 +886,14 @@
     {
       "id": "legible",
       "q": "Legible",
-      "findings": 131,
-      "documents": 127
+      "findings": 141,
+      "documents": 133
     },
     {
       "id": "contemporaneous",
       "q": "Contemporaneous",
-      "findings": 178,
-      "documents": 155
+      "findings": 183,
+      "documents": 158
     },
     {
       "id": "original-data",
@@ -904,8 +904,8 @@
     {
       "id": "data-falsification",
       "q": "falsif",
-      "findings": 19,
-      "documents": 19
+      "findings": 20,
+      "documents": 20
     },
     {
       "id": "backdating",
@@ -916,14 +916,14 @@
     {
       "id": "handwritten-record",
       "q": "handwritten",
-      "findings": 10,
-      "documents": 10
+      "findings": 11,
+      "documents": 11
     },
     {
       "id": "detectability",
       "q": "Detectability",
-      "findings": 45,
-      "documents": 45
+      "findings": 46,
+      "documents": 46
     },
     {
       "id": "harm",
@@ -941,75 +941,75 @@
     {
       "id": "laboratory-controls",
       "q": "laboratory controls",
-      "findings": 443,
-      "documents": 432
+      "findings": 444,
+      "documents": 433
     },
     {
       "id": "sampling-plan",
       "q": "sampling plan",
-      "findings": 272,
-      "documents": 264
+      "findings": 273,
+      "documents": 265
     },
     {
       "id": "adverse-event",
       "q": "adverse event",
-      "findings": 167,
-      "documents": 148
+      "findings": 175,
+      "documents": 151
     },
     {
       "id": "quality-system",
       "q": "quality system",
-      "findings": 480,
-      "documents": 426,
+      "findings": 490,
+      "documents": 431,
       "note": "미국 경고서한의 '귀사의 품질시스템이 부적절하다'와 유럽 실사보고의 PQS 지적이 함께 걸린다 — 둘 다 품질시스템 주제라 섞여도 오인이 아니다"
     },
     {
       "id": "container-closure",
       "q": "container closure",
-      "findings": 79,
-      "documents": 75
+      "findings": 81,
+      "documents": 77
     },
     {
       "id": "water-system",
       "q": "water system",
-      "findings": 138,
-      "documents": 119
+      "findings": 141,
+      "documents": 121
     },
     {
       "id": "visual-inspection",
       "q": "visual inspection",
-      "findings": 140,
-      "documents": 122
+      "findings": 143,
+      "documents": 125
     },
     {
       "id": "field-alert",
       "q": "field alert",
-      "findings": 51,
-      "documents": 50
+      "findings": 54,
+      "documents": 53
     },
     {
       "id": "in-process-control",
       "q": "in-process control",
-      "findings": 44,
-      "documents": 44
+      "findings": 43,
+      "documents": 43
     },
     {
       "id": "quality-agreement",
       "q": "quality agreement",
-      "findings": 545,
+      "findings": 547,
       "documents": 536
     },
     {
       "id": "business-operator-recall",
       "q": "영업자 회수",
-      "findings": 425,
-      "documents": 425
+      "findings": 426,
+      "documents": 426
     },
     {
       "id": "master-standard-documents",
       "q": "기준서",
-      "findings": 164,
-      "documents": 158,
+      "findings": 201,
+      "documents": 164,
       "note": "제조관리기준서·품질관리기준서·제품표준서·자사기준서가 모두 '기준서'를 포함해 한 검색어로 잡힌다"
     },
     {
@@ -1021,20 +1021,20 @@
     {
       "id": "preventive-maintenance",
       "q": "preventive maintenance",
-      "findings": 128,
-      "documents": 123
+      "findings": 135,
+      "documents": 130
     },
     {
       "id": "equipment-qualification",
       "q": "equipment qualification",
-      "findings": 44,
-      "documents": 43
+      "findings": 45,
+      "documents": 44
     },
     {
       "id": "laboratory-investigation",
       "q": "laboratory investigation",
-      "findings": 90,
-      "documents": 81
+      "findings": 91,
+      "documents": 82
     },
     {
       "id": "non-conformance",
@@ -1046,21 +1046,21 @@
     {
       "id": "purified-water",
       "q": "purified water",
-      "findings": 53,
-      "documents": 50
+      "findings": 56,
+      "documents": 52
     },
     {
       "id": "labeling-control",
       "q": "labeling control",
-      "findings": 13,
-      "documents": 13,
+      "findings": 12,
+      "documents": 12,
       "note": "8건 전부 21 CFR 211.188(b)(8) 배치기록의 표시자재 관리기록 누락 — 표현이 같은 것은 FDA 지적문 자체가 정형이기 때문"
     },
     {
       "id": "complaint-handling",
       "q": "complaint handling",
-      "findings": 30,
-      "documents": 30
+      "findings": 32,
+      "documents": 32
     },
     {
       "id": "good-documentation-practices",
@@ -1072,8 +1072,8 @@
     {
       "id": "microbial-limits",
       "q": "microbial limit",
-      "findings": 111,
-      "documents": 106,
+      "findings": 113,
+      "documents": 108,
       "note": "단수형으로 검색해 limit·limits 를 함께 잡는다"
     },
     {
@@ -1085,14 +1085,14 @@
     {
       "id": "pest-control",
       "q": "해충",
-      "findings": 95,
-      "documents": 88
+      "findings": 96,
+      "documents": 89
     },
     {
       "id": "master-production-record",
       "q": "master production",
-      "findings": 321,
-      "documents": 312
+      "findings": 325,
+      "documents": 316
     },
     {
       "id": "ongoing-stability-programme",
@@ -1109,38 +1109,38 @@
     {
       "id": "mix-up",
       "q": "mix-up",
-      "findings": 242,
-      "documents": 234
+      "findings": 249,
+      "documents": 241
     },
     {
       "id": "training",
       "q": "교육훈련",
-      "findings": 226,
-      "documents": 224
+      "findings": 229,
+      "documents": 226
     },
     {
       "id": "certificate-of-analysis",
       "q": "시험성적서",
-      "findings": 422,
-      "documents": 394
+      "findings": 446,
+      "documents": 418
     },
     {
       "id": "returned-product",
       "q": "반품",
-      "findings": 146,
-      "documents": 144
+      "findings": 152,
+      "documents": 150
     },
     {
       "id": "pressure-differential",
       "q": "양압",
-      "findings": 108,
-      "documents": 106
+      "findings": 107,
+      "documents": 105
     },
     {
       "id": "sporicidal-agent",
       "q": "sporicidal",
-      "findings": 71,
-      "documents": 69
+      "findings": 72,
+      "documents": 70
     },
     {
       "id": "time-limits-on-production",
@@ -1151,14 +1151,14 @@
     {
       "id": "yield",
       "q": "수율",
-      "findings": 76,
-      "documents": 75
+      "findings": 80,
+      "documents": 79
     },
     {
       "id": "reconciliation",
       "q": "reconciliation",
-      "findings": 115,
-      "documents": 115
+      "findings": 116,
+      "documents": 116
     },
     {
       "id": "equipment-use-log",
@@ -1169,20 +1169,20 @@
     {
       "id": "distribution-record",
       "q": "distribution record",
-      "findings": 58,
-      "documents": 58
+      "findings": 59,
+      "documents": 59
     },
     {
       "id": "adulterated-drug",
       "q": "adulterated",
-      "findings": 349,
-      "documents": 260
+      "findings": 384,
+      "documents": 277
     },
     {
       "id": "colony-forming-unit",
       "q": "CFU",
-      "findings": 73,
-      "documents": 69
+      "findings": 76,
+      "documents": 71
     },
     {
       "id": "hvac",
@@ -1193,13 +1193,13 @@
     {
       "id": "lims",
       "q": "LIMS",
-      "findings": 12,
-      "documents": 11
+      "findings": 13,
+      "documents": 12
     },
     {
       "id": "quality-management-system",
       "q": "Quality Management System",
-      "findings": 77,
+      "findings": 78,
       "documents": 74,
       "note": "대부분 의료기기 실사 지적(QMSR·ISO 13485 문구) — 의약품 PQS 지적과 다른 축이라 별도 용어로 둔다(2026-11-16)"
     },
@@ -1207,7 +1207,7 @@
       "id": "import-alert",
       "q": "Import Alert",
       "findings": 42,
-      "documents": 40,
+      "documents": 41,
       "note": "경고서한 본문에서 FDA가 업체 제품을 수입경보(Import Alert 번호)에 올렸다는 문장 — 같은 뜻(2026-11-17, 3건 확인)"
     },
     {
@@ -1219,8 +1219,8 @@
     {
       "id": "cell-bank",
       "q": "cell bank",
-      "findings": 5,
-      "documents": 5,
+      "findings": 6,
+      "documents": 6,
       "note": "FDA 483·EU 비준수 보고서의 세포은행 보관·이송·사용 기록 지적 — 같은 뜻(2026-12-02, 5건 확인)"
     },
     {
@@ -1233,29 +1233,29 @@
     {
       "id": "process-performance-qualification",
       "q": "PPQ",
-      "findings": 117,
-      "documents": 114,
+      "findings": 118,
+      "documents": 115,
       "note": "PPQ 배치 육안검사 불합격률·PPQ 중 규격 미달·관리 상태 미입증 지적 — 같은 뜻(2026-12-15, 3건 이상 확인)"
     },
     {
       "id": "good-clinical-practice",
       "q": "GCP",
-      "findings": 6,
-      "documents": 6,
+      "findings": 7,
+      "documents": 7,
       "note": "GCP·ICH GCP 재교육 시정조치 언급 — 같은 뜻(2026-12-15, 3건 이상 확인)"
     },
     {
       "id": "form-483",
       "q": "FDA 483",
-      "findings": 226,
-      "documents": 164,
+      "findings": 240,
+      "documents": 169,
       "note": "경고서한·지적서 본문의 Form FDA 483 회신 검토 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "warning-letter",
       "q": "Warning Letter",
-      "findings": 319,
-      "documents": 313,
+      "findings": 248,
+      "documents": 246,
       "note": "이전 경고서한 반복 위반·회신 요구 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1268,29 +1268,29 @@
     {
       "id": "misbranded-drug",
       "q": "허위표시",
-      "findings": 716,
-      "documents": 685,
+      "findings": 762,
+      "documents": 702,
       "note": "'미승인 신약 및 허위표시 위반' 항목 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "unapproved-new-drug",
       "q": "미승인 신약",
-      "findings": 527,
-      "documents": 523,
+      "findings": 522,
+      "documents": 516,
       "note": "승인 신청서 없이 조제·유통한 의약품 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "outsourcing-facility",
       "q": "아웃소싱 시설",
-      "findings": 208,
-      "documents": 165,
+      "findings": 243,
+      "documents": 182,
       "note": "503B 아웃소싱 시설의 CGMP·보고 요건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "statement-of-non-compliance",
       "q": "non-compliance",
-      "findings": 54,
-      "documents": 53,
+      "findings": 52,
+      "documents": 51,
       "note": "EU·UK GMP 부적합 진술서 발급·공급 금지 조치 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1303,36 +1303,36 @@
     {
       "id": "component",
       "q": "components",
-      "findings": 1633,
-      "documents": 1198,
+      "findings": 1665,
+      "documents": 1216,
       "note": "구성성분 입고 확인시험·공급업체 시험성적서 의존 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "excipient",
       "q": "부형제",
-      "findings": 38,
-      "documents": 31,
+      "findings": 41,
+      "documents": 34,
       "note": "부형제 입고·OOS 조사 지적(식약처 포함) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "senior-management",
       "q": "경영진",
-      "findings": 768,
+      "findings": 796,
       "documents": 612,
       "note": "경영진의 감독·포괄적 평가 요구 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "gowning-qualification",
       "q": "gowning",
-      "findings": 107,
-      "documents": 99,
+      "findings": 109,
+      "documents": 101,
       "note": "갱의(gowning) 절차·작업복 착용 지적 — 갱의 적격성평가 카드의 별칭 범위(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "cleanroom-occupancy-state",
       "q": "동적 조건",
-      "findings": 147,
-      "documents": 134,
+      "findings": 150,
+      "documents": 137,
       "note": "동적 조건(작업 시)에서의 연기 시험·청정도 인증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1345,22 +1345,22 @@
     {
       "id": "critical-process-parameter",
       "q": "critical process parameter",
-      "findings": 15,
-      "documents": 15,
+      "findings": 16,
+      "documents": 16,
       "note": "CPP 모니터링·범위 미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "decontamination",
       "q": "decontamination",
-      "findings": 23,
-      "documents": 19,
+      "findings": 25,
+      "documents": 20,
       "note": "무균 구역·설비 오염제거 효과 미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "dead-leg",
       "q": "데드레그",
-      "findings": 16,
-      "documents": 16,
+      "findings": 17,
+      "documents": 17,
       "note": "용수 시스템 데드레그·비순환 배관 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1380,8 +1380,8 @@
     {
       "id": "objectionable-microorganism",
       "q": "objectionable",
-      "findings": 413,
-      "documents": 353,
+      "findings": 425,
+      "documents": 358,
       "note": "비무균 제품의 유해 미생물 시험·예방 절차 부재(211.113(a)·211.165(b)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1401,8 +1401,8 @@
     {
       "id": "drug-registration-listing",
       "q": "drug listing",
-      "findings": 68,
-      "documents": 68,
+      "findings": 66,
+      "documents": 66,
       "note": "FDA 시설 등록·품목 등재 누락·오등재 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1415,43 +1415,43 @@
     {
       "id": "nitrosamine-impurity",
       "q": "니트로사민",
-      "findings": 7,
-      "documents": 7,
+      "findings": 8,
+      "documents": 8,
       "note": "니트로사민류 불순물 초과 검출·영업자 회수, 시험법 미확인 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "swab-rinse-sampling",
       "q": "swab",
-      "findings": 119,
-      "documents": 114,
+      "findings": 122,
+      "documents": 117,
       "note": "세척 밸리데이션 스왑 위치·회수율 지적(일부는 환경 모니터링 표면 스왑) — 같은 계열(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "otc-monograph-drug",
       "q": "over-the-counter",
-      "findings": 407,
-      "documents": 370,
+      "findings": 451,
+      "documents": 395,
       "note": "OTC 의약품(손소독제·외용제 등) 제조소 CGMP·모노그래프 요건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "pharmacy-compounding-503a",
       "q": "503A",
-      "findings": 131,
+      "findings": 139,
       "documents": 123,
       "note": "503A 요건 미충족 조제·비위생 조건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "high-risk-component-testing",
       "q": "diethylene glycol",
-      "findings": 107,
-      "documents": 106,
+      "findings": 113,
+      "documents": 112,
       "note": "글리세린 등 고위험 성분 DEG·EG 미시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "penicillin-beta-lactam-segregation",
       "q": "beta-lactam",
-      "findings": 44,
-      "documents": 43,
+      "findings": 42,
+      "documents": 41,
       "note": "베타락탐·페니실린 분리·격리 미흡 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1471,8 +1471,8 @@
     {
       "id": "biologics-license",
       "q": "biologics license",
-      "findings": 40,
-      "documents": 40,
+      "findings": 69,
+      "documents": 54,
       "note": "허가 없이 생물의약품 유통(PHS Act 351(a)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1492,77 +1492,77 @@
     {
       "id": "new-drug-application",
       "q": "new drug application",
-      "findings": 73,
-      "documents": 73,
+      "findings": 100,
+      "documents": 99,
       "note": "승인된 신약 신청 없이 판매 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "combination-product",
       "q": "combination product",
-      "findings": 10,
-      "documents": 6,
+      "findings": 11,
+      "documents": 7,
       "note": "복합 제품 육안검사·미생물 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "procedure",
       "q": "written procedure",
-      "findings": 1619,
-      "documents": 1177
+      "findings": 1636,
+      "documents": 1181
     },
     {
       "id": "insanitary-conditions",
       "q": "insanitary",
-      "findings": 125,
-      "documents": 86,
+      "findings": 141,
+      "documents": 95,
       "note": "비위생적 조건(501(a)(2)(A)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "cgmp-consultant",
       "q": "CGMP consultant",
-      "findings": 424,
-      "documents": 424,
+      "findings": 425,
+      "documents": 425,
       "note": "경고서한의 CGMP 컨설턴트 권고·컨설턴트 자격 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "hctp",
       "q": "HCT/P",
-      "findings": 89,
-      "documents": 53,
+      "findings": 136,
+      "documents": 73,
       "note": "HCT/P 기증자 적격성·오염 방지 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "investigational-new-drug",
       "q": "investigational new drug",
-      "findings": 37,
-      "documents": 36,
+      "findings": 61,
+      "documents": 59,
       "note": "IND 없이 임상 사용 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "pet-drug",
       "q": "PET drug",
-      "findings": 20,
+      "findings": 22,
       "documents": 12,
       "note": "PET 의약품 21 CFR 212 위반 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "inspection-delay-refusal",
       "q": "delays, denies",
-      "findings": 12,
-      "documents": 12,
+      "findings": 14,
+      "documents": 14,
       "note": "실사 지연·거부·제한(501(j)) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "unexplained-discrepancy",
       "q": "unexplained discrepanc",
-      "findings": 812,
-      "documents": 755,
+      "findings": 820,
+      "documents": 762,
       "note": "211.192 불일치·규격 부적합 조사 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "cleanroom-grade",
       "q": "grade A",
-      "findings": 50,
-      "documents": 45,
+      "findings": 51,
+      "documents": 46,
       "note": "A등급(중요 구역) 개입·모니터링 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1575,22 +1575,22 @@
     {
       "id": "cleaning-hold-time",
       "q": "clean hold",
-      "findings": 9,
-      "documents": 9,
+      "findings": 10,
+      "documents": 10,
       "note": "세척 전후 유지시간 미설정·미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "point-of-use",
       "q": "point of use",
-      "findings": 14,
-      "documents": 14,
+      "findings": 13,
+      "documents": 13,
       "note": "용수 사용 지점 검체채취 누락 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "gmp-certificate",
       "q": "GMP certificate",
-      "findings": 56,
-      "documents": 56,
+      "findings": 52,
+      "documents": 52,
       "note": "GMP 인증서 발급·유효성 관련 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1603,49 +1603,49 @@
     {
       "id": "refused-admission",
       "q": "refused admission",
-      "findings": 257,
-      "documents": 257,
+      "findings": 260,
+      "documents": 260,
       "note": "수입 거부 사례 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "repacker",
       "q": "repackag",
-      "findings": 54,
+      "findings": 56,
       "documents": 38,
       "note": "재포장 시설의 CGMP·등록 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "interstate-commerce",
       "q": "interstate commerce",
-      "findings": 849,
-      "documents": 816,
+      "findings": 1012,
+      "documents": 841,
       "note": "불량·허위표시 의약품의 주 간 거래 투입 금지 인용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "seizure-injunction",
       "q": "injunction",
-      "findings": 293,
-      "documents": 293,
+      "findings": 297,
+      "documents": 297,
       "note": "경고서한의 압류·금지명령 예고와 동의판결 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "carryover",
       "q": "carry-over",
-      "findings": 18,
-      "documents": 18,
+      "findings": 19,
+      "documents": 19,
       "note": "설비 세척·이월 방지 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "good-laboratory-practice",
       "q": "nonclinical",
-      "findings": 21,
+      "findings": 23,
       "documents": 9,
       "note": "비임상시험 시설의 GLP 위반 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "study-director",
       "q": "study director",
-      "findings": 21,
+      "findings": 22,
       "documents": 11,
       "note": "시험책임자 책임 미이행 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
@@ -1659,15 +1659,15 @@
     {
       "id": "grase",
       "q": "generally recognized as safe",
-      "findings": 463,
-      "documents": 462,
+      "findings": 481,
+      "documents": 478,
       "note": "GRASE 아님 → 신약 해당 인용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "principal-display-panel",
       "q": "principal display panel",
-      "findings": 27,
-      "documents": 27,
+      "findings": 29,
+      "documents": 28,
       "note": "주 표시면 표시 누락·허위 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1680,50 +1680,50 @@
     {
       "id": "donor-eligibility",
       "q": "donor eligibility",
-      "findings": 35,
-      "documents": 25,
+      "findings": 50,
+      "documents": 26,
       "note": "공여자 적격성 판정 기록·절차 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "growth-promotion-test",
       "q": "growth promotion",
-      "findings": 30,
-      "documents": 28,
+      "findings": 31,
+      "documents": 29,
       "note": "배지 성장촉진시험 누락·부적합 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "glp-quality-assurance-unit",
       "q": "quality assurance unit",
-      "findings": 25,
-      "documents": 25,
+      "findings": 27,
+      "documents": 27,
       "note": "GLP 품질보증부서 의무 미이행 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "homeopathic-product",
       "q": "homeopathic",
-      "findings": 53,
-      "documents": 43,
+      "findings": 61,
+      "documents": 46,
       "note": "동종요법 표시 제품의 CGMP·미승인 신약 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "mfds-gmp-compliance-certificate",
       "q": "적합판정",
-      "findings": 24,
-      "documents": 24,
+      "findings": 4,
+      "documents": 4,
       "note": "식약처 실사 결과 공개문의 적합판정서 발급 조건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "drug-facts-label",
       "q": "drug facts",
-      "findings": 137,
-      "documents": 136,
+      "findings": 146,
+      "documents": 138,
       "note": "Drug Facts 표시 누락·형식 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "dietary-supplement",
       "q": "dietary supplement",
-      "findings": 52,
-      "documents": 47,
+      "findings": 54,
+      "documents": 49,
       "note": "건강기능식품으로 판매했지만 의약품에 해당 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1750,43 +1750,43 @@
     {
       "id": "strength",
       "q": "strength",
-      "findings": 2387,
-      "documents": 1459,
+      "findings": 2456,
+      "documents": 1472,
       "note": "확인·함량·품질·순도 보증 실패 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "official-compendium",
       "q": "compendial",
-      "findings": 94,
-      "documents": 84,
+      "findings": 95,
+      "documents": 85,
       "note": "공정서 시험법 검증·적용 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "label-and-labeling",
       "q": "labeling",
-      "findings": 1153,
-      "documents": 1029,
+      "findings": 1223,
+      "documents": 1033,
       "note": "표시기재 관리·허위표시 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "adequate-directions-for-use",
       "q": "adequate directions",
-      "findings": 231,
-      "documents": 189,
+      "findings": 252,
+      "documents": 192,
       "note": "적절한 사용 지시 없음 → 허위표시 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "dosage-form",
       "q": "dosage form",
-      "findings": 71,
-      "documents": 61,
+      "findings": 75,
+      "documents": 64,
       "note": "제형별 시험·관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "clean-area",
       "q": "clean area",
-      "findings": 102,
-      "documents": 82,
+      "findings": 103,
+      "documents": 83,
       "note": "청정 구역 운영·이동 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1799,22 +1799,22 @@
     {
       "id": "biological-product",
       "q": "biological product",
-      "findings": 68,
+      "findings": 90,
       "documents": 63,
       "note": "생물의약품 허가·제조 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "prescription-drug",
       "q": "prescription drug",
-      "findings": 341,
-      "documents": 336,
+      "findings": 408,
+      "documents": 342,
       "note": "면허 없는 전문의약품 도매 유통 등 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "intended-use",
       "q": "intended use",
-      "findings": 1238,
-      "documents": 1127,
+      "findings": 1292,
+      "documents": 1156,
       "note": "의도된 용도에 맞는 설비·시스템 밸리데이션 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1827,29 +1827,29 @@
     {
       "id": "process-capability",
       "q": "process capabilit",
-      "findings": 86,
-      "documents": 83,
+      "findings": 87,
+      "documents": 84,
       "note": "규격이 공정능력을 반영하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "sterile-product",
       "q": "sterile product",
-      "findings": 150,
-      "documents": 136,
+      "findings": 149,
+      "documents": 135,
       "note": "무균 제품 제조·시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "extractables-leachables",
       "q": "leachable",
-      "findings": 4,
-      "documents": 4,
+      "findings": 5,
+      "documents": 5,
       "note": "일회용 백 침출물 평가 없음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "local-isolates",
       "q": "isolates",
-      "findings": 14,
-      "documents": 14,
+      "findings": 15,
+      "documents": 15,
       "note": "환경 분리균 동정·경향 관리 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1862,8 +1862,8 @@
     {
       "id": "pic-s",
       "q": "PIC/S",
-      "findings": 20,
-      "documents": 20,
+      "findings": 1,
+      "documents": 1,
       "note": "PIC/S GMP 가이드 근거 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1890,22 +1890,22 @@
     {
       "id": "commercial-distribution",
       "q": "commercial distribution",
-      "findings": 168,
-      "documents": 161,
+      "findings": 171,
+      "documents": 163,
       "note": "PPQ 완료 전 상업 유통 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "responsible-person",
       "q": "responsible person",
-      "findings": 41,
-      "documents": 41,
+      "findings": 42,
+      "documents": 42,
       "note": "책임자의 공여자 적격성 판정·OTC 이상사례 연락처 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "medical-device",
       "q": "medical device",
-      "findings": 13,
-      "documents": 12,
+      "findings": 12,
+      "documents": 11,
       "note": "의료기기 UDI 표시·품질경영시스템 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1918,8 +1918,8 @@
     {
       "id": "product-lifecycle",
       "q": "product lifecycle",
-      "findings": 180,
-      "documents": 177,
+      "findings": 182,
+      "documents": 179,
       "note": "제품 수명주기 내내 관리 상태 유지(공정 밸리데이션) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -1946,29 +1946,29 @@
     {
       "id": "randomization",
       "q": "randomiz",
-      "findings": 41,
-      "documents": 32,
+      "findings": 45,
+      "documents": 34,
       "note": "임상(BIMO) 무작위배정 기준 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "autologous-use",
       "q": "autologous",
-      "findings": 11,
-      "documents": 11,
+      "findings": 18,
+      "documents": 18,
       "note": "자가 세포 제품(CAR-T·SVF) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "homologous-use",
       "q": "homologous use",
-      "findings": 13,
-      "documents": 13,
+      "findings": 35,
+      "documents": 33,
       "note": "HCT/P 상동적 사용 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "minimal-manipulation",
       "q": "minimal manipulation",
-      "findings": 6,
-      "documents": 6,
+      "findings": 24,
+      "documents": 23,
       "note": "HCT/P 최소 조작 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -2016,8 +2016,8 @@
     {
       "id": "unidentified-impurity",
       "q": "unknown impurit",
-      "findings": 8,
-      "documents": 8,
+      "findings": 9,
+      "documents": 9,
       "note": "미확인 불순물 OOS — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
@@ -2044,21 +2044,21 @@
     {
       "id": "process-qualification",
       "q": "process qualification",
-      "findings": 133,
-      "documents": 133,
+      "findings": 135,
+      "documents": 135,
       "note": "공정 적격성평가 미실시·불충분 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "retesting",
       "q": "retesting",
       "findings": 41,
-      "documents": 40,
+      "documents": 39,
       "note": "OOS 뒤 재시험으로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     },
     {
       "id": "resampling",
       "q": "resampl",
-      "findings": 13,
+      "findings": 14,
       "documents": 12,
       "note": "재검체 채취로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }

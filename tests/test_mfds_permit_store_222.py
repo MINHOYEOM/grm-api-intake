@@ -523,6 +523,45 @@ class Workflow(unittest.TestCase):
         self.assertIn("group: mfds-backfill", WF)
         self.assertIn("cancel-in-progress: false", WF)
 
+    def test_monthly_full_stays_out_of_the_intake_hours(self):
+        """예약 전체 대조는 오전 칸(늦게 와도 수집 시간 밖), 그래도 KST 01:17~09:41 에 오면 변경분만 받고 빨갛게 끝난다."""
+        import shutil
+        import subprocess
+        import tempfile
+
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML 없음")
+        wf = yaml.safe_load(WF)
+        crons = [c["cron"] for c in wf[True]["schedule"]]
+        self.assertEqual(crons, ["37 9 * * *", "37 1 3 * *"])
+        run = next(s for s in wf["jobs"]["sync"]["steps"] if s.get("name") == "Run")
+        self.assertIn("github.event.schedule == '37 1 3 * *' && 'full'", run["env"]["GRM_MODE"])   # 칸 이름과 고르는 식이 같은 글
+        self.assertIn('if [ -n "$DEFERRED" ]; then echo "$DEFERRED" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$DEFERRED"; exit 3; fi', run["run"])
+        bash = shutil.which("bash")
+        if not bash:
+            self.skipTest("bash 없음")
+        body = run["run"]
+        guard = body[body.index('DEFERRED=""'):body.index('case "$GRM_PAGE_DELAY"')]
+        got = {}
+        with tempfile.TemporaryDirectory() as d:
+            shim = Path(d) / "date"
+            shim.write_text('#!/bin/sh\ncase "$1" in +%H%M) echo "$FAKE" ;; *) echo "${FAKE%??}:${FAKE#??}" ;; esac\n', encoding="utf-8")
+            shim.chmod(0o755)
+            for event, mode, now in (("schedule", "full", "0316"), ("schedule", "full", "0117"), ("schedule", "full", "0941"),
+                                     ("schedule", "full", "0942"), ("schedule", "full", "1037"), ("schedule", "full", "0116"),
+                                     ("schedule", "delta", "0230"), ("workflow_dispatch", "full", "0316")):
+                env = dict(os.environ, EVENT=event, GRM_MODE=mode, FAKE=now, PATH=d + os.pathsep + os.environ.get("PATH", ""))
+                r = subprocess.run([bash, "-c", guard + 'echo "$GRM_MODE|${DEFERRED:+deferred}"'], env=env, capture_output=True, text=True, timeout=30)
+                got[(event, mode, now)] = r.stdout.strip().splitlines()[-1]
+        self.assertEqual(got, {
+            ("schedule", "full", "0316"): "delta|deferred", ("schedule", "full", "0117"): "delta|deferred",
+            ("schedule", "full", "0941"): "delta|deferred", ("schedule", "full", "0942"): "full|",
+            ("schedule", "full", "1037"): "full|", ("schedule", "full", "0116"): "full|",
+            ("schedule", "delta", "0230"): "delta|",                 # 변경분은 그대로
+            ("workflow_dispatch", "full", "0316"): "full|"})         # 손으로 돌린 것은 막지 않는다
+
     def test_survey_never_applies_and_bizrno_not_logged(self):
         self.assertRegex(WF, r"survey\)\s+ARGS\+=\(--out")
         self.assertNotIn("BIZRNO", WF.upper().replace("# ", ""))

@@ -3436,90 +3436,20 @@ class WebFindingsRenderTest(unittest.TestCase):
         deeplink_block = js_src[js_src.index("function isValidFindingId(id) {"):js_src.index("function render() {")]
         self.assertNotIn("innerHTML", deeplink_block)
 
-    # ── FIND-1 S1: 유사 문구 검색(렉시컬, 018_findings_similar_lexical.sql RPC) ─────────
-    def test_similar_toggle_label_is_honest_lexical_not_semantic(self):
-        """[정직 표기] UI 명칭은 반드시 "유사 문구 검색"이어야 하고, "의미검색"/"시맨틱"
-        표현은 findings.js 어디에도 있으면 안 된다 — trigram+FTS 렉시컬이지 의미 매칭이
-        아니다(018 마이그레이션 주석과 동일 원칙)."""
+    # ── 비슷한 지적: 검색은 한 번 — 결과가 적을 때만 목록 아래에 이어 보인다 ─────────────
+    #    (동작 시험은 tests/test_search_words_shared_1230.py)
+    def test_one_search_no_separate_toggle(self):
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn('btn.textContent = _t("유사 문구 검색");', js_src)
-        self.assertNotIn("의미검색", js_src)
-        self.assertNotIn("시맨틱", js_src)
-
-    def test_similar_toggle_injected_next_to_search_input_no_template_change(self):
-        """[템플릿 최소 변경] 토글은 findings.html 에 자리가 없고(§ 템플릿 무변경),
-        findings.js 가 #fnd-q(검색창) 옆에 런타임 DOM 삽입한다(PR-0 딥링크 배너와
-        동일 관례)."""
         tmpl_src = (WEB_DIR / "templates" / "findings.html").read_text(encoding="utf-8")
-        self.assertNotIn("fnd-similar", tmpl_src)
-        self.assertNotIn("유사 문구 검색", tmpl_src)
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function buildSimilarToggle() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('qInput.parentNode.insertBefore(btn, countEl || null);', fn)
-        self.assertIn('btn.id = "fnd-similar-toggle";', fn)
-        # wire() 가 초기화 시점에 1회 호출한다.
-        wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
-        self.assertIn("buildSimilarToggle();", wire_fn)
+        for gone in ("fnd-similar-toggle", "유사 문구 검색", "의미검색", "시맨틱"):
+            self.assertNotIn(gone, js_src)
+            self.assertNotIn(gone, tmpl_src)
+        self.assertIn('_t("비슷한 지적")', js_src)
+        self.assertIn(".fnd-near{", tmpl_src)
 
-    def test_similar_rpc_call_contract(self):
-        """[RPC 계약] POST {url}/rest/v1/rpc/findings_similar, body={p_query,p_limit}."""
+    def test_original_toggle_needs_both_texts(self):
+        """원문 접기는 두 본문이 다 있을 때만 생긴다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function fetchSimilarItems(q, limit) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('"/rest/v1/rpc/findings_similar"', fn)
-        self.assertIn('method: "POST"', fn)
-        self.assertIn('JSON.stringify({ p_query: q, p_limit: limit })', fn)
-        self.assertIn("apikey: key", fn)
-        self.assertIn('Authorization: "Bearer " + key', fn)
-
-    def test_similar_min_query_length_and_default_limit(self):
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn("var SIMILAR_MIN_QUERY_LEN = 2;", js_src)
-        self.assertIn("var SIMILAR_LIMIT = 20;", js_src)
-        fn = js_src[js_src.index("function runSimilarSearch() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (q.length < SIMILAR_MIN_QUERY_LEN) {", fn)
-        self.assertIn("fetchSimilarItems(q, SIMILAR_LIMIT)", fn)
-
-    def test_similar_silent_fallback_on_failure_and_empty_items(self):
-        """[§5 폴백, 중요] RPC 실패(404 미적용 포함)·빈 items 배열 둘 다 조용히
-        goToPage(1)(기존 키워드 검색, 토글 OFF 상태와 동일 동작)로 귀결돼야 한다 —
-        throw 재발생·console.error·사용자 노출 에러 상태가 없어야 한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function runSimilarSearch() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertNotIn("console.error", fn)
-        self.assertNotIn("showState(\"error\")", fn)
-        empty_branch = fn[fn.index("if (!items.length) {"):]
-        empty_branch = empty_branch[:empty_branch.index("}") + 1]
-        self.assertIn("goToPage(1);", empty_branch)
-        catch_branch = fn[fn.index(".catch(function () {"):]
-        catch_branch = catch_branch[:catch_branch.index("});") + 3]
-        self.assertIn("goToPage(1);", catch_branch)
-        self.assertNotIn("throw", catch_branch)
-
-    def test_similar_reuses_buildcard_no_new_renderer(self):
-        """[§2] 기존 buildCard(row, query) 렌더러를 그대로 재사용해야 한다(신규
-        렌더러 금지) — 문서 그룹핑 없이 finding 단위 카드 목록(서버 정렬 순서 유지,
-        재정렬 없음)."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('buildCard(row, "")', fn)
-        self.assertNotIn("groupByDocument", fn)
-        self.assertNotIn(".sort(", fn)  # 서버 정렬 순서 그대로 — 클라이언트 재정렬 금지
-        self.assertIn("hidePager();", fn)  # 대시보드/페이저와 무관(딥링크 단독렌더와 동형)
-
-    def test_similar_text_field_mapped_without_breaking_original_toggle(self):
-        """[매핑] RPC 의 text(원문/국문 구분 없는 단일 텍스트)는 finding_text_ko 에만
-        채우고 finding_text 는 비운다 — appendOrigAndNote() 가 row.finding_text 없으면
-        조용히 no-op 이라("원문 보기" 접기가 나타나지 않음) 카드가 깨지지 않는다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function mapSimilarItemToRow(item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("finding_text_ko: item.text || \"\",", fn)
-        self.assertIn('finding_text: "",', fn)
         orig_fn = js_src[js_src.index("function appendOrigAndNote(extra, row, query) {"):]
         orig_fn = orig_fn[:orig_fn.index("\n  }\n") + 4]
         # [다국어 3단계] 가드는 `_altText()` 로 옮겼다 — 두 본문이 다 있을 때만 접기를
@@ -3529,104 +3459,35 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_hide_pager_also_hides_sticky_mininav(self):
         """[단독 렌더 모드 공통] hidePager() 는 상/하단 페이저 + sticky 미니 내비
-        (#fnd-pnav, PR#231) 셋을 함께 숨겨야 한다 — pnav 를 빼먹으면 딥링크(PR-0)·
-        유사검색(S1)처럼 페이지 개념이 없는 단독 렌더 모드에서 sticky 툴바에 ‹ ›
-        화살표만 남는다(프리뷰 실측 발견 결함). 두 모드가 공유하는 단일 진입점이라
-        여기서 한 번만 막는다."""
+        (#fnd-pnav, PR#231) 셋을 함께 숨겨야 한다 — pnav 를 빼먹으면 딥링크(PR-0)처럼
+        페이지 개념이 없는 단독 렌더 모드에서 sticky 툴바에 ‹ › 화살표만 남는다(프리뷰
+        실측 발견 결함)."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         fn = js_src[js_src.index("function hidePager() {"):]
         fn = fn[:fn.index("\n  }\n") + 4]
         self.assertIn("if (pagerTopEl) pagerTopEl.hidden = true;", fn)
         self.assertIn("if (pagerBottomEl) pagerBottomEl.hidden = true;", fn)
         self.assertIn("if (pnavEl) pnavEl.hidden = true;", fn)
-        # 두 단독 렌더 모드가 실제로 이 진입점을 쓰는지(계약의 반대편).
-        for mode_fn in ("function renderDeepLinkDoc() {", "function renderSimilarResults(items) {"):
-            body = js_src[js_src.index(mode_fn):]
-            body = body[:body.index("\n  }\n") + 4]
-            self.assertIn("hidePager();", body)
+        # 단독 렌더 모드가 실제로 이 진입점을 쓰는지(계약의 반대편).
+        body = js_src[js_src.index("function renderDeepLinkDoc() {"):]
+        body = body[:body.index("\n  }\n") + 4]
+        self.assertIn("hidePager();", body)
 
-    def test_similar_adapter_keeps_trust_badges(self):
-        """[신뢰도 배지 M13] 어댑터가 evidence_level/review_status 를 넘겨야 유사검색
-        결과에서도 Evidence 등급·"검토 필요" 경계가 목록 모드와 동일하게 보인다 —
-        누락 시 buildCard() 의 두 배지 분기가 조용히 죽는다(컨트롤타워 검수 발견 결함).
-        018 RPC 도 이 두 필드를 반환한다(tests/test_findings_similar_lexical.py 가 고정)."""
+    def test_cards_draw_trust_badges(self):
+        """[신뢰도 배지 M13] buildCard() 가 Evidence 등급·"검토 필요" 경계를 그린다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function mapSimilarItemToRow(item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('evidence_level: item.evidence_level || "",', fn)
-        self.assertIn('review_status: item.review_status || "",', fn)
-        # buildCard() 가 실제로 이 두 필드로 배지를 그리는지(계약의 반대편) 확인.
         card_fn = js_src[js_src.index("  function buildCard(row, query, inDoc) {"):]
         card_fn = card_fn[:card_fn.index("\n  }\n") + 4]
         self.assertIn("EVIDENCE_LABEL[row.evidence_level]", card_fn)
         self.assertIn('if (row.review_status === "needs_review") {', card_fn)
 
-    def test_similar_dup_badge_only_when_dup_findings_gt_1(self):
-        """[중복 배지] dup_findings>1 인 카드에만 "동일 문구 N개 문서"(N=dup_documents)
-        배지를 부착한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function appendSimilarDupBadge(card, item) {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (!item || !(Number(item.dup_findings) > 1)) return;", fn)
-        self.assertIn(
-            'badge.textContent = _t("동일 문구 {n}개 문서", { n: item.dup_documents || 0 });', fn)
-
     def test_similar_deeplink_landing_reuses_pr0_param(self):
-        """[딥링크 연계 §4] 각 결과 카드는 PR-0 딥링크(/findings/?finding_id=<id>)로
+        """[딥링크 연계 §4] '유사 사례' 항목은 PR-0 딥링크(/findings/?finding_id=<id>)로
         해당 문서에 도달할 수 있어야 한다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         fn = js_src[js_src.index("function similarItemDeepLinkUrl(id) {"):]
         fn = fn[:fn.index("\n  }\n") + 4]
         self.assertIn("location.pathname + \"?\" + DEEP_LINK_PARAM + \"=\" + encodeURIComponent(id)", fn)
-        link_fn = js_src[js_src.index("function appendSimilarDeepLink(card, findingId) {"):]
-        link_fn = link_fn[:link_fn.index("\n  }\n") + 4]
-        self.assertIn("similarItemDeepLinkUrl(findingId)", link_fn)
-        render_fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
-        render_fn = render_fn[:render_fn.index("\n  }\n") + 4]
-        self.assertIn("appendSimilarDeepLink(built.card, item.finding_id);", render_fn)
-
-    def test_similar_toggle_off_by_default_normal_path_unaffected(self):
-        """[§7 회귀 0] similarMode 는 기본 false — 토글을 누르지 않으면 기존
-        /findings/ 동작(목록·페이지네이션·대시보드·필터·딥링크)이 완전히 동일해야
-        한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        self.assertIn("var similarMode = false;", js_src)
-        qinput_fn = js_src[js_src.index("if (qInput) {\n      qInput.addEventListener(\"input\""):]
-        qinput_fn = qinput_fn[:qinput_fn.index("\n    }\n") + 6]
-        self.assertIn("if (similarMode) { runSimilarSearch(); return; }", qinput_fn)
-        self.assertIn("goToPage(1);", qinput_fn)
-
-    def test_similar_mode_exits_on_filter_sort_page_interaction(self):
-        """[§6 모드 이탈] 필터·정렬·페이지 조작 시 exitSimilarMode() 가 호출돼 유사검색
-        모드를 끄고 목록 모드로 복귀해야 한다 — exitDeepLinkMode() 와 동일한 진입점
-        전부에 나란히 배선된다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
-        self.assertEqual(wire_fn.count("exitSimilarMode();"), 3,
-                          "셀렉트·국가(056)·정렬 3개 핸들러 모두 exitSimilarMode() 호출해야 함")
-        for fn_name in ("function clearActiveFilter(key) {", "function clearAllFilters() {",
-                         "function toggleCategoryFilter(code) {", "function toggleMonthFilter(month) {",
-                         "function toggleFirmFilter(name) {", "function goToPageFromPager(n) {"):
-            fn = js_src[js_src.index(fn_name):]
-            fn = fn[:fn.index("\n  }\n") + 4]
-            self.assertIn("exitSimilarMode();", fn, f"{fn_name} 이 exitSimilarMode() 를 호출하지 않음")
-
-    def test_similar_mode_is_noop_when_already_off(self):
-        """exitSimilarMode() 는 similarMode 가 이미 false 면 즉시 return — 일반 모드에서
-        필터 조작 시 부작용이 전혀 없어야 한다(exitDeepLinkMode() 와 동형 관례)."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function exitSimilarMode() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("if (!similarMode) return;", fn)
-
-    def test_similar_toggle_click_exits_deeplink_mode(self):
-        """[§7] 딥링크 모드 진입 시 유사검색 모드는 꺼진 상태여야 자연스럽다 — 반대
-        방향으로, 토글 클릭은 exitDeepLinkMode() 를 호출해 딥링크 모드를 정리한다."""
-        js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        fn = js_src[js_src.index("function buildSimilarToggle() {"):]
-        fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("exitDeepLinkMode();", fn)
-        self.assertIn("setSimilarMode(!similarMode);", fn)
 
     def test_similar_pr0_deeplink_contract_untouched(self):
         """[§7 불가침] PR-0 딥링크 계약(syncStateToUrl 의 finding_id 보존·
@@ -3639,12 +3500,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         exit_fn = exit_fn[:exit_fn.index("\n  }\n") + 4]
         self.assertIn("if (!deepLinkParam) return;", exit_fn)
 
-    def test_similar_no_innerhtml_data_injection(self):
-        """S1 신규 함수들도 기존 XSS 계약(innerHTML 데이터 삽입 금지)을 따른다 —
-        전부 createElement/textContent 로만 DOM 을 구성한다."""
+    def test_near_no_innerhtml_data_injection(self):
+        """이어 보이는 칸도 기존 XSS 계약(innerHTML 데이터 삽입 금지)을 따른다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        similar_block = js_src[js_src.index("function mapSimilarItemToRow(item) {"):js_src.index("function render() {")]
-        self.assertNotIn("innerHTML", similar_block)
+        near_block = js_src[js_src.index("function clearNear() {"):js_src.index("function goToPage(n) {")]
+        self.assertNotIn("innerHTML", near_block)
 
     # ── FIND-1 "이 지적과 유사한 사례"(렉시컬, 021_findings_similar_to.sql RPC) ──────────
     # A/B 평가(2026-07-15, 021 마이그레이션 주석)로 임베딩(S2)이 S1 렉시컬을 못 이겨
@@ -3919,13 +3779,12 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_similar_to_reused_across_all_buildcard_render_paths(self):
         """[§4/§5 자연스러운 확산, 신규 렌더러 금지] buildCard() 를 재사용하는 모든 경로
-        (일반 문서 카드·PR-0 딥링크 문서 카드·S1 유사검색 결과)에 신규 렌더러 없이 버튼이
-        자동으로 함께 나타난다 — renderSimilarResults()/buildDocCard() 자체는 무변경이라야
-        한다(둘 다 buildCard(row, ...) 를 그대로 호출)."""
+        (일반 문서 카드·PR-0 딥링크 문서 카드·아래에 이어 보이는 비슷한 지적)에 신규 렌더러 없이
+        버튼이 자동으로 함께 나타난다 — renderNear() 도 buildDocCard() 를 그대로 쓴다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-        render_fn = js_src[js_src.index("function renderSimilarResults(items) {"):]
+        render_fn = js_src[js_src.index("function renderNear(rows, near, q) {"):]
         render_fn = render_fn[:render_fn.index("\n  }\n") + 4]
-        self.assertIn('buildCard(row, "")', render_fn)
+        self.assertIn("buildDocCard(d, q.toLowerCase())", render_fn)
         doc_fn = js_src[js_src.index("function buildDocCard(rows, query) {"):]
         doc_fn = doc_fn[:doc_fn.index("\n  }\n") + 4]
         self.assertEqual(doc_fn.count("buildCard(row, query, true)"), 2)
@@ -4024,14 +3883,6 @@ class WebFindingsInspectorNamesTest(unittest.TestCase):
         self.assertIn('var inspectorSpan = el("span", "fnd-doc-count");', fn)
         # 지적 건수 span 과 동일 클래스를 공유한다(신규 클래스 미도입 확인).
         self.assertEqual(fn.count('"fnd-doc-count"'), 2)
-
-    def test_similar_search_mapping_forwards_inspector_names_defensively(self):
-        """[RPC 매핑부] findings_similar 경로(mapSimilarItemToRow)도 동일한 방어 규칙으로
-        inspector_names 를 정제해 전달한다 — evidence_level/review_status 와 동일한
-        위치·관례(이 경로가 그리는 buildCard() 관측 카드 자체는 이 필드를 화면에 쓰지
-        않지만, 계약 전달은 다른 서지 필드와 동형으로 유지한다)."""
-        fn = self._fn("function mapSimilarItemToRow(item)", end_marker="\n  }\n")
-        self.assertIn("inspector_names: sanitizeInspectorNames(item.inspector_names),", fn)
 
     def test_inspector_names_never_used_for_aggregation_or_click_filter(self):
         """범위 제한 가드 — 실사관 이름을 집계·프로필 페이지·클릭 필터로 확장하지
@@ -18965,7 +18816,7 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         # 본문 전용 모드는 종전 검색으로 가지만, 어느 RPC 호출이든 같은 상태값을 보내야 한다.
         fn = js_function_body(self.js, "function fetchSearch(page)")
         self.assertIn("state.text_only", fn)
-        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts, split)"):
+        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts, split, over)"):
             self.assertIn("p_text_only: !!state.text_only,", js_function_body(self.js, name), name)
 
     def test_release_link_drops_only_the_text_param(self):

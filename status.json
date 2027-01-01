@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:18:10Z",
+ "generated_at": "2027-01-01T10:27:50Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 53124509170,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-01T10:17:16Z",
-    "updatedAt": "2027-01-01T10:17:35Z",
+    "updatedAt": "2027-01-01T10:25:36Z",
     "headBranch": "main",
     "displayTitle": "마이페이지: 회사 이름과 품목 수 먼저 보이기, 아래 구독 띠 숨기기 (#3038)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53124509170"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53125395245,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-01T10:25:38Z",
+    "updatedAt": "2027-01-01T10:26:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53125395245"
+   },
+   {
     "databaseId": 53124540576,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53117750326"
-   },
-   {
-    "databaseId": 53111173302,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T08:09:33Z",
-    "updatedAt": "2027-01-01T08:09:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53111173302"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53125250968,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-01T10:24:16Z",
+    "updatedAt": "2027-01-01T10:25:13Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 빠졌던 글 20건 국문과 판정 6건 (#3041)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53125250968"
+   },
    {
     "databaseId": 53108031359,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454788"
-   },
-   {
-    "databaseId": 52674030726,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T03:49:25Z",
-    "updatedAt": "2026-12-30T04:00:40Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 국문 1,592글의 용어와 말투를 맞춘다 (초안, 합치면 운영 적용) (#2935)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52674030726"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

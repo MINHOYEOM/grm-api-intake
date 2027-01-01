@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T15:51:40Z",
+ "generated_at": "2027-01-01T15:58:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 53160358900,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2027-01-01T15:41:25Z",
-    "updatedAt": "2027-01-01T15:48:12Z",
+    "updatedAt": "2027-01-01T15:54:07Z",
     "headBranch": "data/483-mfds-hc-terms-0101",
     "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53160358900"
@@ -401,11 +401,11 @@
   "grm-newsletter-send.yml": [
    {
     "databaseId": 53161060893,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2027-01-01T15:47:19Z",
-    "updatedAt": "2027-01-01T15:51:42Z",
+    "updatedAt": "2027-01-01T15:52:01Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53161060893"
@@ -458,11 +458,11 @@
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53160328207,
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
     "createdAt": "2027-01-01T15:41:10Z",
-    "updatedAt": "2027-01-01T15:41:10Z",
+    "updatedAt": "2027-01-01T15:52:03Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 483 정형 표제 1,504글과 연기 시험 135글 용어 맞춤 (#3058)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53160328207"

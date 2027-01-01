@@ -92,7 +92,13 @@
       .replace(/[^0-9a-z가-힣]/g, "");
   }
   // 성분 이름 비교 — 글자 포함이 아니라 완전 일치로만 쓴다(이름이 더 긴 다른 성분이 섞이지 않게).
-  function ingrKey(s) { return clean(s).normalize("NFKC").toLowerCase().replace(/[\s·\-]/g, ""); }
+  // 시그널마다 품목 수백 개와 견주므로 같은 이름은 한 번만 다듬는다.
+  var keys = new Map();
+  function ingrKey(s) {
+    var k = keys.get(s);
+    if (k === undefined) keys.set(s, k = clean(s).normalize("NFKC").toLowerCase().replace(/[\s·\-]/g, ""));
+    return k;
+  }
 
   function ymd(s) {
     var m = /^(\d{4})-?(\d{2})-?(\d{2})/.exec(clean(s));
@@ -401,6 +407,7 @@
   }
   var SOURCE = { "원료·품목 규제 공고": ["고시·가이드라인", "Notices and guidelines"] };
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
+  var KO = new Intl.Collator("ko", { numeric: true });   // localeCompare 를 줄마다 부르면 수백 품목에서 느리다
   function signalView(sig, products, note) {
     var hits = [], old = [], blank = [], v = {}, order = { listed: 0, blank: 1 };
     sig = reword(sig);
@@ -411,7 +418,7 @@
       h.product = p; (ended(p) ? old : hits).push(h);
     });
     var at = function (h) { return h.grade in order ? order[h.grade] : 2; };
-    [hits, old].forEach(function (l) { l.sort(function (a, b) { return at(a) - at(b) || a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); }); });
+    [hits, old].forEach(function (l) { l.sort(function (a, b) { return at(a) - at(b) || KO.compare(a.product.name, b.product.name); }); });
     Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
     var paper = docKind(sig); v.doc = paper[0]; v.doc_en = paper[1];
     v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = old;

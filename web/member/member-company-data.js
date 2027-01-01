@@ -463,7 +463,8 @@
     INJECTABLE: "주사제", EMULSION: "유제", LIQUID: "액제", POWDER: "분말", GRANULE: "과립제", LOZENGE: "트로키제", SPRAY: "스프레이제", AEROSOL: "에어로솔제", PASTE: "페이스트제", INHALANT: "흡입제", KIT: "키트" };
   var OFFICIAL = /^https:\/\/(dailymed\.nlm\.nih\.gov|www\.accessdata\.fda\.gov|www\.fda\.gov|www\.ema\.europa\.eu)\//;
   function official(u) { return OFFICIAL.test(u || "") ? u : ""; }
-  function strength(s) { return clean(s).replace(/\/1$/, ""); }
+  // FDA 허가 자료에는 끝의 닫는 괄호가 빠진 함량이 있다("2MG(0.05ML"). 모자란 만큼만 끝에 채운다.
+  function strength(s) { var t = clean(s).replace(/\/1$/, ""), n = t.split("(").length - t.split(")").length; return n > 0 ? t + ")".repeat(n) : t; }
   function usForm(s) {
     var t = clean(s);
     if (!t) return null;
@@ -734,8 +735,19 @@
     byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
+  // 정상 품목의 30% 이상이면서 20개 이상에 걸린 공고. 이것만 걸린 품목은 '규제 정보가 있는 품목'에 들지 않는다.
+  // 공고의 품목 수와 품목 화면은 그대로다. 회수·처분에는 쓰지 않는다.
+  var WIDE = { share: 0.3, least: 20 };
+  function wide(v, active) {
+    if (v.own || /^(recall|action|case)$/.test(v.kind_code || "")) return false;
+    var seen = {}, n = 0;
+    v.hits.forEach(function (h) { if (active[h.seq] && !seen[h.seq]) { seen[h.seq] = true; n++; } });
+    return n >= WIDE.least && n >= Object.keys(active).length * WIDE.share;
+  }
   function recount(state) {
-    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); if (v.visit) v.visit.slug = (state.docs || {})[s.document_id] || ""; return v; });
+    var active = {};
+    state.products.forEach(function (p) { if (p.status === "active") active[p.seq] = true; });
+    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); v.wide = wide(v, active); if (v.visit) v.visit.slug = (state.docs || {})[s.document_id] || ""; return v; });
     state.blank = state.products.filter(function (p) { return p.status === "active" && !p.excipients_known; }).length;
     state.bySeq = {};
     state.signals.forEach(function (s) {

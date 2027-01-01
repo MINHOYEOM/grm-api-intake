@@ -562,6 +562,25 @@ class StateTest(unittest.TestCase):
         got = _pure("console.log(JSON.stringify(" + json.dumps([r[0] for r in rows], ensure_ascii=False) + ".map(x => P.docKind(x)[0])));")
         self.assertEqual(got, [r[1] for r in rows])
 
+    def test_a_notice_on_most_products_does_not_pick_them(self):
+        # 정상 품목의 30% 이상이면서 20개 이상에 걸린 공고만 거르개에서 뺀다. 회수·처분은 빼지 않고, 걸린 품목 수는 그대로다
+        got = _pure("""const go = async (total, n, kind_code, over) => {
+            const rows = Array.from({length: total}, (_, i) => ({item_seq: String(1000 + i), item_name: "예시정" + i, cancel_name: i < total - 5 ? "정상" : "취하"}));
+            const sig = Object.assign({id: "n:1", kind_code, kind: "공고", title: "예시 공고", src: "식약처", url: "https://example.com/1", published: "2026-12-01", auto: kind_code !== "recall" && kind_code !== "action", match: {[kind_code === "case" ? "case_seqs" : "seqs"]: rows.slice(0, n).map(r => r.item_seq)}}, over);
+            globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total, as_of: "", rows}), listSignals: async () => ({sources: [], items: [sig]}), docPages: async () => null};
+            const st = await globalThis.GRM_MEMBER_DATA.load({id: [total, n, kind_code].join(), name: "예시제약", entps: []}), v = st.signals[0];
+            return [v.wide, v.hits.length, Object.keys(st.bySeq).length]; };
+          (async () => console.log(JSON.stringify([await go(105, 30, "notice"), await go(105, 29, "notice"), await go(45, 20, "notice"), await go(45, 19, "notice"), await go(105, 60, "recall"), await go(105, 60, "action"), await go(105, 60, "case")])))();""")
+        self.assertEqual(got, [[True, 30, 30], [False, 29, 29], [True, 20, 20], [False, 19, 19], [False, 60, 60], [False, 60, 60], [False, 60, 60]])
+        # 두 목록 화면이 같은 기준으로 가르고, 줄에는 그 공고도 적는다
+        self.assertEqual(UI.count("return picked(p).length; })"), 2)
+        self.assertEqual(UI.count("return !picked(p).length; })"), 2)
+        self.assertIn("withSig ? [recent(p).map(", UI)
+
+    def test_a_strength_cut_before_its_bracket_is_closed(self):
+        got = _pure("""console.log(JSON.stringify(["2MG(0.05ML", "300MG/2ML (150MG/ML", "300MG/2ML (150MG/ML)", "5 mg/1", "", null].map(globalThis.GRM_MEMBER_DATA.strength)));""")
+        self.assertEqual(got, ["2MG(0.05ML)", "300MG/2ML (150MG/ML)", "300MG/2ML (150MG/ML)", "5 mg", "", ""])
+
     def test_a_permit_shared_with_an_affiliate_is_summed_up_again(self):
         got = _pure("""const it = (key, s, unmarked) => ({ permit_no: "ANDA1", name: "Yesi", unmarked, products: [{ source: "us_ndc", product_key: key, form: "TABLET", ingredients: ["A"], strengths: [s] }] });
           const l = (own, i) => ({ country: "US", holder: "H", own, status: "active", items: [i] });

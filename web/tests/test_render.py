@@ -3174,14 +3174,12 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_deeplink_s1_hidepager_contracts_unchanged_by_025(self):
         """[§7 회귀] 025 이후 서버 canonical search 전환도 PR-0 딥링크(exitDeepLinkMode
-        4회 호출 — SELECT_FACETS 공유 핸들러·국가(056)·정렬·검색어)·S1 토글(exitSimilarMode
-        3회 호출 — SELECT_FACETS·국가(056)·정렬)·hidePager(pnav 포함 은닉) 계약을
-        훼손하지 않았는지 재확인한다(056 이 국가 셀렉트를 추가하며 3→4/2→3 로 갱신 —
-        그 외 수치는 기존과 동일, 회귀 0)."""
+        4회 호출 — SELECT_FACETS 공유 핸들러·국가(056)·정렬·검색어)·hidePager(pnav 포함 은닉)
+        계약을 훼손하지 않았는지 재확인한다. 유사 문구 검색 모드는 없어졌다 — 호출이 남으면 안 된다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         wire_fn = js_src[js_src.index("function wire() {"):js_src.index("function fetchSearch(page)")]
         self.assertEqual(wire_fn.count("exitDeepLinkMode();"), 4)
-        self.assertEqual(wire_fn.count("exitSimilarMode();"), 3)
+        self.assertNotIn("SimilarMode", js_src)
         hidepager_fn = js_src[js_src.index("function hidePager() {"):]
         hidepager_fn = hidepager_fn[:hidepager_fn.index("\n  }\n") + 4]
         self.assertIn("if (pagerTopEl) pagerTopEl.hidden = true;", hidepager_fn)

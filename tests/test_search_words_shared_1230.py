@@ -117,6 +117,39 @@ class SharedWords(unittest.TestCase):
         for gone in ("similarMode", "fnd-similar-toggle", "유사 문구 검색", 'rpc/findings_similar"'):
             self.assertNotIn(gone, src)
 
+    def test_near_box_goes_before_the_subscribe_box_when_few(self) -> None:
+        """3문서 미만이면 구독 칸 앞, 아니면(또는 구독 칸이 없으면) 목록 아래. 구독 칸은 떼지 않고, 새로 찾으면 이어 보인 칸만 사라진다."""
+        code = (self.finding_js("  function clearResults() {", "  function showState(which) {") +
+                "var nearEl=null;" + self.finding_js("  function clearNear() {", "  function lookNear(token) {") +
+                self.finding_js("  function renderNear(rows, near, q)", "  function goToPage(n) {"))
+        o = node("""
+let taken = [];
+class N { constructor(n) { this.n = n; this.childNodes = []; this.parentNode = null; }
+  get nextSibling() { const k = this.parentNode.childNodes; return k[k.indexOf(this) + 1] || null; }
+  insertBefore(x, y) { if (x.parentNode) x.parentNode.removeChild(x); const k = this.childNodes, i = y ? k.indexOf(y) : k.length;
+    if (i < 0) throw new Error('not a child'); k.splice(i, 0, x); x.parentNode = this; }
+  appendChild(x) { this.insertBefore(x, null); }
+  removeChild(x) { taken.push(x.n); this.childNodes.splice(this.childNodes.indexOf(x), 1); x.parentNode = null; }
+  set textContent(v) { this.childNodes.slice().forEach(x => this.removeChild(x)); } }
+const run = (docs, sub) => { taken = [];
+  const wrap = new N('wrap'), list = new N('list'), pager = new N('pager'), box = sub ? new N('sub') : null;
+  wrap.appendChild(list); wrap.appendChild(pager); if (box) list.appendChild(box);
+  const names = x => x.childNodes.map(y => y.n);
+  const f = new Function('resultsEl', 'subBox', 'pagerBottomEl', 'LAST', 'el', '_t', 'buildDocCard', 'settleMore',
+    'var HL_RX=[];' + CODE + ';return { clearResults, fillResults, renderNear };')(list, box, pager, { totals: { documents: docs } },
+    (t, c) => new N(c), x => x, () => ({ card: new N('c'), built: [] }), () => {});
+  const fill = () => { f.clearResults(); f.fillResults(Array.from({ length: docs }, (_, i) => new N('d' + i))); };
+  fill(); f.renderNear([{ raw_signal_id: 1 }], { all: [] }, 'q'); const shown = [names(list), names(wrap)];
+  fill(); return [...shown, names(list), names(wrap), taken.includes('sub')]; };
+process.stdout.write(JSON.stringify([run(0, true), run(2, true), run(3, true), run(4, true), run(1, false)]));
+""".replace("CODE", json.dumps(code)))
+        flat = ["list", "pager"]
+        self.assertEqual(o[0], [["fnd-near", "sub"], flat, ["sub"], flat, False])
+        self.assertEqual(o[1], [["d0", "d1", "fnd-near", "sub"], flat, ["d0", "d1", "sub"], flat, False])
+        self.assertEqual(o[2], [["d0", "d1", "d2", "sub"], flat + ["fnd-near"], ["d0", "d1", "d2", "sub"], flat, False])
+        self.assertEqual(o[3], [["d0", "d1", "d2", "sub", "d3"], flat + ["fnd-near"], ["d0", "d1", "d2", "sub", "d3"], flat, False])
+        self.assertEqual(o[4], [["d0"], flat + ["fnd-near"], ["d0"], flat, False])
+
     def finding_js(self, first: str, last: str) -> str:
         src = (A / "findings.js").read_text(encoding="utf-8")
         return src[src.index(first):src.index(last)]

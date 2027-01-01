@@ -2791,8 +2791,9 @@
       built = built.concat(c.built);
     });
     nearEl.appendChild(list);
-    var last = pagerBottomEl || resultsEl;
-    last.parentNode.insertBefore(nearEl, last.nextSibling);
+    // 일반 결과가 3문서보다 적으면 구독 칸 앞(칸은 '셋째 문서 뒤' 자리 — 떼지 않고 그 앞에 끼운다), 아니면 목록 아래.
+    if (subBox && LAST.totals.documents < 3) resultsEl.insertBefore(nearEl, subBox);
+    else { var last = pagerBottomEl || resultsEl; last.parentNode.insertBefore(nearEl, last.nextSibling); }
     settleMore(built);
   }
 

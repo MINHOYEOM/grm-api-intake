@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -60,13 +61,102 @@ class SharedWords(unittest.TestCase):
         self.assertNotRegex("protective apparel", o[2]["rx"][0])
         self.assertTrue(all(r == r.lower() for x in o[:4] for r in x["rx"]))   # 서버는 소문자로 바꾼 글과 견준다
 
+    # ── 비슷한 지적(결과가 적을 때 이어 보이는 칸) ──
+    def test_near_words_drop_common_words(self) -> None:
+        """흔한 말(작업·시험·기록)은 빼고 핵심 낱말로 찾는다. 셋 이상이면 하나까지 빠져도 된다."""
+        q = ["작업자가 장갑을 소독하지 않고 작업", "장갑 손상 교체 기록", "일탈 조사를 하지 않음", "장갑", "장갑 손상", "시험 기록 절차",
+             "한올바이오파마 장갑", "211.192 장갑 손상"]
+        o = self.words("process.stdout.write(JSON.stringify(" + json.dumps(q) + ".map(q=>{const n=W.nearWords(lk,q);"
+                       "return n&&{g:n.groups,core:n.core.length,all:n.all.length,need:n.need}})))")
+        self.assertEqual([x and (x["core"], x["need"], len(x["g"])) for x in o], [(2, 2, 2), (3, 2, 3), (1, 1, 2), None, None, None, None, None])
+        self.assertRegex("손을 소독한다", o[0]["g"][1])          # '소독하지' 가 아니라 '소독'
+        for g in o[1]["g"]:                                      # 셋 중 둘이면 모든 짝에 걸린다
+            self.assertRegex("장갑을 교체한다", g)
+        self.assertEqual([bool(re.search(g, "장갑을 본다")) for g in o[1]["g"]].count(False), 1)   # 하나만으로는 안 된다
+        self.assertRegex("조사한다", o[2]["g"][1])
+
+    def test_near_score_needs_words_close_in_one_sentence(self) -> None:
+        o = self.words("const n=W.nearWords(lk,'장갑 손상 교체 기록');process.stdout.write(JSON.stringify(["
+                       "'손상된 장갑을 교체한 기록이 없다.','장갑을 교체하지 않았다.','장갑을 꼈다. 필터를 교체했다.',"
+                       "'장갑'+'가'.repeat(80)+' 교체','벽을 청소했다.',''].map(t=>W.nearScore(t,n))))")
+        self.assertEqual(o, [4, 2, 0, 0, 0, 0])
+
+    def near(self, **kw) -> dict:
+        """lookNear 를 실제로 돌린다: 무엇을 물었고 무엇을 그렸나."""
+        js = self.finding_js("  var NEAR_UNDER = 12", "  function renderNear(rows, near, q)")
+        opt = {"docs": [{"findings": [{"finding_id": "a", "t": "손상된 장갑을 교체한 기록"}]}], "findings": 1, "documents": 1, "page": 1,
+               "textOnly": False, "off": False, "late": False, "fail": False, "q": "장갑 손상 교체 기록",
+               "got": ["a|손상된 장갑을 교체한 기록", "b|장갑을 교체하지 않았다", "c|벽을 청소했다", "d|손상된 장갑의 교체 기록이 없었다", "e|장갑을 교체하지 않았다."]}
+        opt.update(kw)
+        return self.words("const o=" + json.dumps(opt) + ",log=[];const f=new Function('W','lk','o','log','setTimeout',"
+                          "'var navToken=1,state={q:o.q,text_only:o.textOnly},currentPage=o.page,RANKED_OFF=o.off,SPLIT_OFF=false,SIMILAR_VARIANT_DICE=0.8,"
+                          "LAST={documents:o.docs,totals:{findings:o.findings,documents:o.documents}};"
+                          "function offerWords(){log.push(\"offer\");return Promise.resolve()}function loadLookup(){return Promise.resolve(lk)}"
+                          "function _bodyText(r){return r.t}function similarDice(a,b){return a.replace(/[.]/g,\"\")===b.replace(/[.]/g,\"\")?1:0}"
+                          "function fetchRanked(p,q,a,s,ov){log.push([p,a.length,s.rx.length,ov]);if(o.late)navToken=2;if(o.fail)return Promise.reject(new Error(\"x\"));"
+                          "return Promise.resolve({documents:o.got.map(function(x){x=x.split(\"|\");return {findings:[{finding_id:x[0],t:x[1]}]}})})}"
+                          "function renderNear(rows){log.push(rows.map(function(r){return r.finding_id}))}'+" + json.dumps(js) +
+                          "+';lookNear(1);');f(W,lk,o,log,(g)=>setTimeout(g,0));setTimeout(()=>process.stdout.write(JSON.stringify(log)),60);")
+
+    def test_near_shows_only_new_matching_findings(self) -> None:
+        ask = [1, 0, 3, {"p_text_only": True, "p_sort": "relevance"}]
+        self.assertEqual(self.near(), [ask, ["d", "b"]])                                  # 위에 나온 a · 무관한 c · 같은 문장 e 는 빠진다
+        self.assertEqual(self.near(docs=[], findings=0, documents=0)[0], "offer")         # 0건이면 권할 말이 먼저
+        self.assertEqual(self.near(got=["c|벽을 청소했다"]), [ask, []])                    # 맞는 글이 없으면 빈 목록(칸 없음)
+        self.assertEqual(self.near(fail=True), [ask])
+        self.assertEqual(self.near(late=True), [ask])                                     # 그사이 다른 검색을 했으면 버린다
+
+    def test_near_is_not_asked_when_not_needed(self) -> None:
+        for kw in ({"documents": 12}, {"page": 2}, {"textOnly": True}, {"off": True}, {"q": ""}, {"q": "장갑"}):
+            self.assertEqual(self.near(**kw), [], kw)
+
+    def test_near_box_is_not_drawn_when_empty(self) -> None:
+        js = self.finding_js("  function renderNear(rows, near, q)", "  function goToPage(n) {")
+        self.assertIn("clearNear();\n    if (!rows.length) return;", js.replace("\r\n", "\n"))
+        src = (A / "findings.js").read_text(encoding="utf-8")
+        for gone in ("similarMode", "fnd-similar-toggle", "유사 문구 검색", 'rpc/findings_similar"'):
+            self.assertNotIn(gone, src)
+
+    def test_near_box_goes_before_the_subscribe_box_when_few(self) -> None:
+        """3문서 미만이면 구독 칸 앞, 아니면(또는 구독 칸이 없으면) 목록 아래. 구독 칸은 떼지 않고, 새로 찾으면 이어 보인 칸만 사라진다."""
+        code = (self.finding_js("  function clearResults() {", "  function showState(which) {") +
+                "var nearEl=null;" + self.finding_js("  function clearNear() {", "  function lookNear(token) {") +
+                self.finding_js("  function renderNear(rows, near, q)", "  function goToPage(n) {"))
+        o = node("""
+let taken = [];
+class N { constructor(n) { this.n = n; this.childNodes = []; this.parentNode = null; }
+  get nextSibling() { const k = this.parentNode.childNodes; return k[k.indexOf(this) + 1] || null; }
+  insertBefore(x, y) { if (x.parentNode) x.parentNode.removeChild(x); const k = this.childNodes, i = y ? k.indexOf(y) : k.length;
+    if (i < 0) throw new Error('not a child'); k.splice(i, 0, x); x.parentNode = this; }
+  appendChild(x) { this.insertBefore(x, null); }
+  removeChild(x) { taken.push(x.n); this.childNodes.splice(this.childNodes.indexOf(x), 1); x.parentNode = null; }
+  set textContent(v) { this.childNodes.slice().forEach(x => this.removeChild(x)); } }
+const run = (docs, sub) => { taken = [];
+  const wrap = new N('wrap'), list = new N('list'), pager = new N('pager'), box = sub ? new N('sub') : null;
+  wrap.appendChild(list); wrap.appendChild(pager); if (box) list.appendChild(box);
+  const names = x => x.childNodes.map(y => y.n);
+  const f = new Function('resultsEl', 'subBox', 'pagerBottomEl', 'LAST', 'el', '_t', 'buildDocCard', 'settleMore',
+    'var HL_RX=[];' + CODE + ';return { clearResults, fillResults, renderNear };')(list, box, pager, { totals: { documents: docs } },
+    (t, c) => new N(c), x => x, () => ({ card: new N('c'), built: [] }), () => {});
+  const fill = () => { f.clearResults(); f.fillResults(Array.from({ length: docs }, (_, i) => new N('d' + i))); };
+  fill(); f.renderNear([{ raw_signal_id: 1 }], { all: [] }, 'q'); const shown = [names(list), names(wrap)];
+  fill(); return [...shown, names(list), names(wrap), taken.includes('sub')]; };
+process.stdout.write(JSON.stringify([run(0, true), run(2, true), run(3, true), run(4, true), run(1, false)]));
+""".replace("CODE", json.dumps(code)))
+        flat = ["list", "pager"]
+        self.assertEqual(o[0], [["fnd-near", "sub"], flat, ["sub"], flat, False])
+        self.assertEqual(o[1], [["d0", "d1", "fnd-near", "sub"], flat, ["d0", "d1", "sub"], flat, False])
+        self.assertEqual(o[2], [["d0", "d1", "d2", "sub"], flat + ["fnd-near"], ["d0", "d1", "d2", "sub"], flat, False])
+        self.assertEqual(o[3], [["d0", "d1", "d2", "sub", "d3"], flat + ["fnd-near"], ["d0", "d1", "d2", "sub", "d3"], flat, False])
+        self.assertEqual(o[4], [["d0"], flat + ["fnd-near"], ["d0"], flat, False])
+
     def finding_js(self, first: str, last: str) -> str:
         src = (A / "findings.js").read_text(encoding="utf-8")
         return src[src.index(first):src.index(last)]
 
     def test_split_words_go_to_the_server_and_fall_back(self) -> None:
         """232 가 아직 없으면(404) 나눈 말을 빼고 다시 묻고, 그다음부터는 보내지 않는다. 다른 실패는 그대로 알린다."""
-        body = self.finding_js("  function askRanked(page, lk, q)", "  function fetchRanked(page, q, alts, split)")
+        body = self.finding_js("  function askRanked(page, lk, q)", "  function fetchRanked(page, q, alts, split, over)")
         o = node("""
 const run = async (status, sp) => { const sent = [];
   const W = { phrases: (lk, q) => ({ q, alts: [], show: [] }), splitWords: () => sp };

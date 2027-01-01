@@ -106,6 +106,47 @@ class RuleTest(unittest.TestCase):
         for ko in ("절차가 수립·준수되지 않는다.", "절차가 수립되어 있지 않고 준수되지 않는다."):
             self.assertEqual(rules(en, ko), [], ko)
 
+    def test_flaws_found_in_the_483_review(self):
+        for en, ko, rule, hold in (
+                ("Repeated from the previous inspection in December 2023.", "2023년 12월 이전 실사에서 반복되었다.", "inspection_time", True),
+                ("Tests were run.", "시험을 했다. (아래 표는 원문이 많이 깨져 있으며 일부만 옮겼다)", "translator_remark", True),
+                ("[redacted] and [redacted] were used.", "[redacted]를 사용했다.", "mask_count", False),
+                ("In 112008 lots were made.", "2008년 1월에 로트를 만들었다.", "unclear_date", False),
+                ("Lots were made.", "로트를 만들었다. ------", "form_leftover", False),
+                ("Your firm failed to implement and validate the process.", "공정을 시행하고 밸리데이션하지 않았다.", "negation_scope", False),
+                ("The Grade A area was used.", "Grade A 구역을 사용했다.", "word:grade", False),
+                ("The floor was cleaned.", "바닥을 세척했다.", "word:cleaning_place", False)):
+            with self.subTest(rule=rule):
+                self.assertIn((rule, hold), [(f["rule"], f["hold"]) for f in c.check(en, ko)])
+                self.assertEqual(rule in [f["rule"] for f in c.held(en, ko)], hold)
+
+    def test_allowed_forms_of_the_same_flaws(self):
+        for en, ko in (("Repeated from the previous inspection in December 2023.", "2023년 12월에 실시한 지난 실사에서 반복되었다."),
+                       ("Lots made before December 2023 were not inspected.", "2023년 12월 이전 실사하지 않은 로트."),
+                       ("The name is illegible.", "이름은 (판독 불가)."),
+                       ("(6)(4) and [redacted] were used.", "[redacted]와 [redacted]를 사용했다."),
+                       ("Failed to implement and validate the process.", "공정을 시행하지도 밸리데이션하지도 않았다."),
+                       ("The Grade A area was used.", "A등급 구역을 사용했다.")):
+            with self.subTest(ko=ko):
+                self.assertEqual(rules(en, ko), [])
+
+    def test_command_lists_held_and_noted_rows(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "b.json")
+            rows = [{"finding_id": "a", "finding_text": "Records were not reviewed.", "finding_text_ko": "기록을 검토했다."},
+                    {"finding_id": "b", "detail_text": "Lots 7 were made.", "detail_text_ko": "로트를 만들었다. -----"}]
+            out = io.StringIO()
+            p.write_text(json.dumps(rows), encoding="utf-8")
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(c.main([str(p)]), 1)
+            self.assertEqual(out.getvalue().splitlines(),
+                             ["a\t막음\tnegation_lost", "b\t표시\tform_leftover (-----)", "막힌 글 1건"])
+            p.write_text(json.dumps(rows[1:]), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(c.main([str(p)]), 0)
+
     def test_korean_source_is_left_to_the_other_guard(self):
         self.assertEqual(c.check("시험 기록 3건을 보존할 것", "시험 기록을 보존할 것"), [])
 

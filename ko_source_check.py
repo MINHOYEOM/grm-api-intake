@@ -6,8 +6,10 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -31,7 +33,7 @@ _KO_WORDS = {"한": 1, "하나": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네
              "여덟": 8, "아홉": 9, "열": 10, "열한": 11, "열두": 12, "스무": 20, "절반": 0.5, "일주일": 7}
 _BIG_EN = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 _BIG_KO = {"십": 10, "백": 100, "천": 1e3, "만": 1e4, "억": 1e8}
-_REDACTED = re.compile(r"\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
+_REDACTED = re.compile(r"\(6\)\s*\(4\)|\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
 _NUM = re.compile(r"\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\.?,? (?:of )?\d)|(?<=\d )\b("
                        + "|".join(m.title() for m in _MONTHS) + r")\b")
@@ -40,7 +42,7 @@ _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\
 @lru_cache(maxsize=1)
 def _table() -> dict[str, Any]:
     table = json.loads(TERMS_PATH.read_text(encoding="utf-8"))
-    for t in table["terms"]:
+    for t in table["terms"] + table["words"]:
         for key in ("en", "ko_bad", "ko_need", "en_ok"):
             if t.get(key):
                 t["_" + key] = re.compile(t[key], re.I if key.startswith("en") else 0)
@@ -184,8 +186,48 @@ def negation_gaps(en: str, ko: str) -> list[str]:
     return out
 
 
+# 가림 표시. 글자가 깨진 도장("(6)(4)"·"Redacted b4")은 국문이 [redacted] 로 살릴 수 있어 상한에만 넣는다.
+_MASK = re.compile(r"\[redacted\]|<redacted[^>]*>|\(\s*b\s*\)\s*\(\s*[4-7]\s*\)", re.I)
+_MASK_BROKEN = re.compile(r"\bredacted\b|\(?[b6]\)?\s?\(?[4-7]\)|\b[b6]\s?\(?4\)?|\(4\)?|4\)|\bb4\b", re.I)
+
+
+def mask_gap(en: str, ko: str) -> str:
+    """가림 표시 수가 어긋나면 '영문→국문' 개수, 아니면 빈 글."""
+    sure, shown = len(_MASK.findall(en)), len(_MASK.findall(ko))
+    loose = len(_MASK_BROKEN.findall(_MASK.sub(" ", en)))
+    return "" if sure <= shown <= sure + loose else f"{sure}→{shown}"
+
+
+# 옮긴이가 원문 상태를 설명한 말. (판독 불가)·(일부 판독 불가) 표기는 괜찮다.
+_REMARK = re.compile(r"원문(?:이|은|에는?|의) [^.]{0,20}(?:깨[져진졌]|손상|읽(?:히지|을 수)|잘[려린렸]|누락)|(?:글자|표)가 [^.]{0,10}깨[져진졌]|번역자|옮긴이|역주")
+_PREV_INSPECTION = re.compile(r"\b(?:previous|last|prior)\s+(?:FDA )?inspection\s+(?:conducted |dated |performed |ending )?(?:in|on|from|of)?\s*(?:"
+                              + "|".join(m.title() for m in _MONTHS) + r"|\d)")
+_KO_BEFORE_INSPECTION = re.compile(r"[월일] 이전(?:의)? 실사")
+_RUN_DATE = re.compile(r"\b(?:in|on|dated|since|from)\s+(?:0?[1-9]|1[0-2])\d{4,6}\b(?![-/])", re.I)
+_RULED_LINE = re.compile(r"[-_=~]{4,}")
+_FORM_WORDS = re.compile(r"DATE\(?S?\)? (?:ISSUED|OF INSPECTION)|FEI NUMBER|SEE REVERSE|EMPLOYEE\(S\)|Drug Products? Manufacturer(?= *(?:$|[A-Z]))")
+_EN_FAIL_AND = re.compile(r"\b(?:not|failed to|failure to|fails to)\s+(?:[a-z]+ly\s+)?[a-z]+,?\s+and\s+[a-z]+", re.I)
+_KO_DO_NOT_DO = re.compile(r"[가-힣]하고 (?:[가-힣·]+ ){0,3}?[가-힣]+(?:하|되)지 (?:않|못)")
+
+
+def extra_gaps(en: str, ko: str) -> list[dict[str, Any]]:
+    """483 재검사에서 나온 흠의 유형(2027-01-01). 막는 것과 표시만 하는 것이 섞여 있다."""
+    out = []
+    for rule, hold, detail in (
+            ("mask_count", False, mask_gap(en, ko)),
+            ("translator_remark", True, (_REMARK.search(ko) or [""])[0]),
+            ("inspection_time", True, (_KO_BEFORE_INSPECTION.search(ko) or [""])[0] if _PREV_INSPECTION.search(en) else ""),
+            ("unclear_date", False, (_RUN_DATE.search(en) or [""])[0] if re.search(r"\d월", ko) else ""),
+            ("form_leftover", False, (_RULED_LINE.search(ko) or _FORM_WORDS.search(ko) or [""])[0]),
+            ("negation_scope", False, (_KO_DO_NOT_DO.search(ko) or [""])[0] if _EN_FAIL_AND.search(en) else "")):
+        if detail:
+            out.append({"rule": rule, "hold": hold, "detail": detail})
+    return out
+
+
 # 영문 원문 한 건의 검사. 결과는 [{rule, hold, detail}] — hold 가 참이면 공개를 미루고, 거짓이면 표시만 한다.
-# rule: num_lost · num_added · negation_lost · negation_half · paren · term:<fixed_terms.json 의 id>
+# 막는 rule: num_lost · num_added · negation_lost · negation_half · paren · translator_remark · inspection_time · term:<id>
+# 표시만: mask_count · unclear_date · form_leftover · negation_scope · word:<id>(PLAYBOOK 2절에 없는 낱말)
 OK_KEY = "ko_check_ok"        # 항목에 붙이는 예외 {rule: 까닭}. 원문과 대조한 별도 실행만 붙인다.
 HELD_REASON = "ko_source_check"
 
@@ -205,6 +247,9 @@ def check(en: str, ko: str, *, numbers: bool = True, ok: Any = None) -> list[dic
             found.append({"rule": "num_added", "hold": True, "detail": ", ".join(added)})
     found += [{"rule": r, "hold": True, "detail": ""} for r in negation_gaps(en, ko)]
     found += [{"rule": "term:" + t["id"], "hold": t["hold"], "detail": t["found"]} for t in term_gaps(en, ko)]
+    found += extra_gaps(en, ko)
+    found += [{"rule": "word:" + t["id"], "hold": False, "detail": t["_ko_bad"].search(ko).group(0)}
+              for t in _table()["words"] if t["_en"].search(en) and t["_ko_bad"].search(ko)]
     paren = paren_english(ko)
     if paren:
         found.append({"rule": "paren", "hold": True, "detail": ", ".join(paren)})
@@ -226,3 +271,30 @@ def held(en: str, ko: str, *, live_ko: str = "", numbers: bool = True, ok: Any =
 def reason_text(found: list[dict[str, Any]]) -> str:
     """로그·보고서용 한 줄. 원문 글은 싣지 않는다 — 규칙 이름과 걸린 낱말·숫자만."""
     return "; ".join(f["rule"] + (f" ({f['detail']})" if f["detail"] else "") for f in found)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """묶음 파일에서 걸린 글을 보여 준다(고치지 않는다). 막힐 것이 있으면 1."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="영문 원문과 국문이 어긋난 글 보기 — 막음과 표시")
+    ap.add_argument("files", nargs="+", help="translations/outbox 또는 detail_outbox 묶음 JSON")
+    args = ap.parse_args(argv)
+    blocked = 0
+    for name in args.files:
+        for item in json.loads(Path(name).read_text(encoding="utf-8")):
+            detail = "detail_text" in item
+            en, ko = (item.get("detail_text"), item.get("detail_text_ko")) if detail else (
+                item.get("finding_text"), item.get("finding_text_ko"))
+            found = check(en, ko, numbers=not detail, ok=item.get(OK_KEY))
+            for hold, label in ((True, "막음"), (False, "표시")):
+                part = [f for f in found if f["hold"] is hold]
+                if part:
+                    blocked += hold
+                    print(f"{item.get('finding_id')}\t{label}\t{reason_text(part)}")
+    print(f"막힌 글 {blocked}건")
+    return 1 if blocked else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

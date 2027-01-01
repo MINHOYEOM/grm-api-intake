@@ -1,6 +1,6 @@
 {
  "schema": "grm-fixed-terms/v1",
- "note": "PLAYBOOK.md 2절 '확정 용어'의 기계가 읽는 표. playbook 은 2절의 글 그대로(시험이 짝을 지킨다). en 이 원문에 있고 ko_bad 가 국문에 있거나 ko_need 가 없으면 걸린다. en_ok 가 원문에 있으면 보지 않는다. hold 가 false 면 표시만 한다.",
+ "note": "PLAYBOOK.md 2절 '확정 용어'의 기계가 읽는 표. playbook 은 2절의 글 그대로(시험이 짝을 지킨다). en 이 원문에 있고 ko_bad 가 국문에 있거나 ko_need 가 없으면 걸린다. en_ok 가 원문에 있으면 보지 않는다. hold 가 false 면 표시만 한다. words 는 2절에 없는 낱말로 늘 표시만 한다.",
  "terms": [
   {"id": "component", "playbook": "component 원료", "en": "\\b(?:drug product |incoming |each )components?\\b|\\bcomponents?, (?:drug product )?containers", "ko_bad": "구성 ?성분|구성 ?요소", "hold": true},
   {"id": "raw_material", "playbook": "raw material 은 FDA 원자재, 캐나다 원료", "en": "\\braw materials?\\b", "ko_need": "원자재|원료", "hold": true},
@@ -24,6 +24,11 @@
   {"id": "response", "playbook": "response 회신(답변 아님)", "en": "\\b(?:your|written|firm'?s) responses?\\b", "ko_bad": "답변", "en_ok": "\\b(?:answer|repl(?:y|ied|ies))", "hold": true},
   {"id": "validation", "playbook": "validation 밸리데이션", "en": "\\b(?:process|method|cleaning) validation\\b", "ko_need": "밸리데이션", "hold": true},
   {"id": "in_response_provide", "playbook": "In response to this letter, provide → 다음을 제출하라", "en": "\\bIn response to this letter,? (?:please )?provide\\b", "ko_need": "제출|제공|제시", "hold": true}
+ ],
+ "words": [
+  {"id": "grade", "en": "\\bGrade [A-D]\\b", "ko_bad": "[Gg]rade [A-D]\\b"},
+  {"id": "api", "en": "\\bAPIs?\\b", "ko_bad": "\\bAPIs?(?![A-Za-z\\)])"},
+  {"id": "cleaning_place", "en": "\\bclean(?:ing|ed)\\b", "ko_bad": "(?:바닥|벽|천장)[을를의과와 ]{1,2}[^.]{0,8}세척"}
  ],
  "paren_english": ["identity", "strength", "quality", "purity", "potency", "batch", "batches", "component", "components", "deviation", "deviations", "discrepancy", "discrepancies", "unexplained discrepancy", "qualification", "validation", "process validation", "cleaning validation", "aseptic processing", "aseptic", "sterile", "sterility", "label", "labeling", "sampling", "sample", "samples", "investigation", "release", "complaint", "complaints", "specification", "specifications", "equipment", "expiration date", "environmental monitoring", "laboratory controls", "laboratory testing", "quality control unit", "quality unit", "written procedures", "acceptance criteria", "inspection", "response", "raw material", "raw materials", "contamination", "cleaning", "corrective action", "misbranding", "stability", "training", "visual inspection"]
 }

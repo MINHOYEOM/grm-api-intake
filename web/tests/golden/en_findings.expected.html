@@ -95,7 +95,7 @@
       </div>
       <div class="fnd-active" id="fnd-active" hidden></div>      <p class="fnd-textonlynote" id="fnd-textonlynote" hidden></p>
       <p class="fnd-langnote" id="fnd-langnote" hidden></p>
-    </section>    <p class="fnd-total">5,468 documents · 26,865 findings · as of 2026-12-30</p><section class="fnd-mine" id="fnd-mine" aria-label="Recently published in my scope" hidden>
+    </section>    <p class="fnd-total">5,470 documents · 26,868 findings · as of 2026-12-31</p><section class="fnd-mine" id="fnd-mine" aria-label="Recently published in my scope" hidden>
       <h2 class="fnd-mine-h">Recently published in my scope</h2>
       <p class="fnd-mine-p" id="fnd-mine-sub"></p>
       <div class="fnd-rc-list" id="fnd-mine-list"></div>
@@ -334,11 +334,10 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
   .fnd-field select{max-width:100%}
   main > .wrap.page-head{padding-top:22px}
   .page-head h1{margin-bottom:8px}
-  /* [내용부터 2026-12-28] 1줄 = 검색창, 2줄 = 필터·유사 문구·이전/다음, 3줄 = 건수. 위쪽 페이지 바는 2줄의 이전/다음과 겹쳐 숨긴다. */
+  /* [내용부터 2026-12-28] 1줄 = 검색창, 2줄 = 필터·이전/다음, 3줄 = 건수. 위쪽 페이지 바는 2줄의 이전/다음과 겹쳐 숨긴다. */
   .fnd-tools{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 10px;align-items:center}
   .fnd-search{display:contents}
   .fnd-search input{grid-area:1/1/2/-1;width:100%}
-  .fnd-search > button[aria-pressed]{grid-area:2/2;justify-self:start;height:38px!important}
   .fnd-filters-toggle{grid-area:2/1;margin:0;white-space:nowrap}
   .fnd-pnav{grid-area:2/3;justify-self:end}
   .fnd-count{grid-column:1/-1;grid-row:3}
@@ -355,6 +354,8 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-offer p{margin:0 0 4px;font-size:13px}
 .fnd-offer button{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:0;padding:8px 10px;min-height:40px;cursor:pointer}
 .fnd-offer button span{color:var(--coral-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fnd-near{margin-top:56px}
+.fnd-near-h{margin:0 0 18px;font-size:18px;font-weight:700;color:var(--ink)}
 .fnd-searchmsg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line-2);border-left:3px solid var(--muted-2);border-radius:var(--rad-s);background:var(--soft);font-size:14px;line-height:1.55;color:var(--body)}
 .fnd-searchmsg[hidden]{display:none}
 .fnd-searchmsg.is-fail{border-left-color:var(--coral-2);color:var(--ink)}

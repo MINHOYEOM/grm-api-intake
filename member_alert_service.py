@@ -34,6 +34,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -131,6 +132,16 @@ def by_signal(todos: list[Todo]) -> list[dict[str, Any]]:
     return [{"signal": s, "kind": k} for s, k in best.items()]
 
 
+def screen_title(s: dict[str, Any]) -> str:
+    """서버가 만든 제목 셋(238)을 화면과 같은 말로 — member-company-data.js reword. 원문 제목은 그대로."""
+    t = str(s.get("title") or "")
+    if s.get("consign"):
+        return re.sub(r"^위탁 제조소 ", "수탁사 ", t)
+    if s.get("kind_code") == "cert":
+        return re.sub(r"적합판정서 만료 예정$", "적합판정서 유효기간 만료", t)
+    return "재심사기간 만료" if s.get("kind_code") == "reexam" and t == "재심사 종료" else t
+
+
 def mail_items(todos: list[Todo], signals: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """메일의 소식 줄 — by_signal 과 같은 규칙(시그널마다 가장 급한 갈래 하나). 기한은 그 갈래의 가장 이른 날짜."""
     meta = {s.get("id"): s for s in signals}
@@ -142,7 +153,7 @@ def mail_items(todos: list[Todo], signals: list[dict[str, Any]]) -> list[dict[st
         s = meta.get(sid) or {}
         if not (s.get("title") or s.get("title_en")):
             continue
-        out.append({"kind": t.kind, "title": s.get("title") or "", "title_en": s.get("title_en") or "",
+        out.append({"kind": t.kind, "title": screen_title(s), "title_en": s.get("title_en") or "",
                     "label": s.get("kind") or "", "label_en": s.get("kind_en") or "",
                     "org": s.get("src") or "", "org_en": s.get("src_en") or "",
                     "date": str(s.get("published") or "")[:10], "due": t.due or str(s.get("due") or "")[:10],

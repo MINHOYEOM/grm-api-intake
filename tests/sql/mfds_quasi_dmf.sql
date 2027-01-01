@@ -99,6 +99,32 @@ select t.ok(not has_table_privilege('anon', 'public.mfds_quasi_item', 'select') 
             and has_function_privilege('authenticated', 'public.mfds_quasi_items_for_firm(text, text, integer, integer)', 'execute')
             and has_function_privilege('authenticated', 'public.mfds_dmf_for_firm(text, integer, integer)', 'execute'), '권한');
 
+-- 저장 계정(service_role)으로 실제로 넣고·고치고·판을 닫는다. 색인·제약이 부르는 함수나 표 권한이 빠지면 여기서 42501 로 멈춘다(247 색인, 2027-01-01 38품목)
+select jsonb_build_array(t.q('900000001', '가상치약 새이름', '(주)가상생활', '0001'), t.q('900000009', '새치약', '(주)가상생활', '0001'))::text as q_rows,
+       jsonb_build_array(t.d('DMF-9', '(주)가상생활', '새성분', '2025-01-01'))::text as d_rows \gset
+begin;
+set local role service_role;
+select public.mfds_quasi_item_upsert(:'q_rows'::jsonb, current_date) ->> 'n_failed' as q_failed,
+       public.mfds_dmf_upsert(:'d_rows'::jsonb, current_date) ->> 'n_failed' as d_failed \gset
+update public.mfds_quasi_item set item_name = item_name || ' ', content_sha = repeat('d', 64) where item_seq = '900000002';
+update public.mfds_dmf set ingr_name = ingr_name || ' ' where dmf_no = 'DMF-9';
+select (select count(*) from public.mfds_quasi_item where last_seen_on = current_date) as q_seen,
+       (select count(*) from public.mfds_dmf where last_seen_on = current_date) as d_seen \gset
+select public.mfds_quasi_dmf_finish('quasi', current_date, :q_seen, :q_seen) ->> 'distinct' as q_fin,
+       public.mfds_quasi_dmf_finish('dmf', current_date, :d_seen, :d_seen) ->> 'distinct' as d_fin \gset
+select length(public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활'))::text) > 0 and length(public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활'))::text) > 0 as s_read \gset
+rollback;
+select t.ok(:'q_failed' = '0' and :'d_failed' = '0' and :'q_fin' = :'q_seen' and :'d_fin' = :'d_seen' and :'s_read', '저장 계정으로 넣기·고치기·판 닫기·읽기');
+-- 251 표의 색인·제약이 부르는 함수는 모두 저장 계정이 실행할 수 있다(지금은 열 색인·정규식 검사뿐이라 부르는 함수가 없다. 뒤에 함수 색인을 더해도 걸리게)
+select t.ok(not exists (select 1 from pg_depend d
+  join pg_class c on d.classid = 'pg_class'::regclass and c.oid = d.objid
+  join pg_index i on i.indexrelid = c.oid
+  where i.indrelid in ('public.mfds_quasi_item'::regclass, 'public.mfds_dmf'::regclass) and d.refclassid = 'pg_proc'::regclass
+    and not has_function_privilege('service_role', d.refobjid, 'execute'))
+  and not exists (select 1 from pg_depend d join pg_constraint k on d.classid = 'pg_constraint'::regclass and k.oid = d.objid
+  where k.conrelid in ('public.mfds_quasi_item'::regclass, 'public.mfds_dmf'::regclass) and d.refclassid = 'pg_proc'::regclass
+    and not has_function_privilege('service_role', d.refobjid, 'execute')), '색인·제약이 부르는 함수는 저장 계정이 실행할 수 있다');
+
 -- 두 번 올려도 같다, 되돌리면 표·함수·판 상태가 사라진다
 \ir ../../web/migrations/251_mfds_quasi_dmf.sql
 select t.ok((select count(*) from public.mfds_quasi_item) = 4 and (select count(*) from public.mfds_dmf) = 4, '두 번 올려도 자료가 남는다');

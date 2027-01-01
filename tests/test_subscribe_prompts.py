@@ -252,6 +252,7 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
         src = (WEB / "assets" / "findings.js").read_text(encoding="utf-8")
         fns = src[src.index("  function clearResults() {"):src.index("  function showState(which) {")]
         self.assertNotIn('resultsEl.textContent = "";', src.replace(fns, ""), "구독 칸까지 지우는 비우기가 남았다")
+        fns += "var nearEl=null;" + src[src.index("  function clearNear() {"):src.index("  function lookNear(token) {")]   # clearResults 가 부른다
         js = """
 var removed=[];
 var resultsEl={childNodes:['s1','BOX','s2'],removeChild:function(n){if(n==='BOX')removed.push(n);this.childNodes=this.childNodes.filter(function(x){return x!==n})},

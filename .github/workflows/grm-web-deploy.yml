@@ -308,7 +308,13 @@ jobs:
           assert not listed
           home = sorted(p.relative_to(dist).as_posix() for p in pages if "member-home.js" in p.read_text(encoding="utf-8"))
           assert home == ["en/index.html", "index.html"], home
-          for p in ("", "en/"):
-              assert (dist / p / "company" / "index.html").is_file()
-              assert f"grm-solutions.com/{p}company/</loc>" in (dist / "sitemap.xml").read_text(encoding="utf-8")
+          # 옛 소개 화면 /company/ 는 등록 화면 /me/ 로 넘긴다
+          rules = (dist / "_redirects").read_text(encoding="utf-8").splitlines()
+          for p in ("", "/en"):
+              assert not (dist / p.strip("/") / "company").exists()
+              assert f"{p}/company/ {p}/me/ 301" in rules
+              assert (dist / p.strip("/") / "me" / "index.html").is_file()
+          assert not [p for p in pages if "company/index.html" in p.read_text(encoding="utf-8")]
+          assert "/company/" not in (dist / "llms.txt").read_text(encoding="utf-8")
+          assert not [p.name for p in dist.glob("sitemap*.xml") if ".com/company/" in p.read_text(encoding="utf-8") or "/en/company/" in p.read_text(encoding="utf-8")]
           PY

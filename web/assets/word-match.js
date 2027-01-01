@@ -646,6 +646,60 @@ window.GRM_WORDS = (function () {
       firms: p.firms ? [].concat.apply([], p.firms.list.map(function (x) { return x.keys; })) : [] };
   }
 
+  // ── 비슷한 지적 ── 지적 문장 검색에서 결과가 적을 때 한 번 더 찾는 말.
+  // 어느 지적에나 나오는 말(NEAR_WIDE)을 빼고 남은 핵심 낱말로 찾는다. 셋 이상이면 하나가 빠진 글까지.
+  // groups = 서버에 보낼 정규식(p_groups, 모두 맞아야 한다) · need = 한 문장에 있어야 하는 핵심 낱말 수. 더 찾을 말이 없으면 null.
+  var NEAR_SKIP = /^(?:하지|않고|않음|않은|않는|않아|안|못|없이|없음|없는|없다|못함|못한|안함|되지|있음|있는|있다|했다|한|및|등|위한|대한|관련|not|no|without|did|does|do|was|were|is|are|be|been|the|an?|of|and|or|to|in|on|for|with|from|by|at)$/i; /* i18n-ignore */
+  var NEAR_WIDE = /^(?:작업|작업자|직원|담당자|인원|시험|검사|조사|절차|기록|기록서|시험기록|기준|기준서|근거|방법|관리|보고|보고서|분석|방지|주기|제조|생산|공정|제품|의약품|품질|설비|시설|장비|문서|자료|검토|평가|계획|시스템|결과|원인|발생|사용|실시|수행|적용|업체|회사|공장|미검토|미작성|operators?|employees?|personnel|staff|tests?|testing|inspections?|investigat(?:ions?|ed?)|procedures?|records?|documents?|documentation|data|criteria|limits?|justification|methods?|controls?|reports?|analysis|prevent|manufacturing|production|process|products?|drugs?|quality|equipment|facility|review(?:ed)?|evaluation|systems?|results?|causes?|used?|performed|conducted|company|firm|missing)$/i; /* i18n-ignore */
+  function nearWords(lk, q) {
+    var p = lk && !IS_CHO.test(q) ? buildPlan(lk, q) : null;
+    if (!p || p.source || p.agency || p.firms || p.groups.some(function (g) { return g.k; })) return null;
+    var seen = {}, core = [], wide = [], asked = {}, sp = splitWords(lk, q);
+    p.groups.forEach(function (g) {
+      if (g.soft || NEAR_SKIP.test(g.w)) return;
+      var w = g.w.replace(/(?:하지|되지|하고|하여|하는|하게)$/, ""); /* i18n-ignore */
+      if (w !== g.w && w.length >= 2) g = wordGroup(lk.ix, w);      // '소독하지 않고' → 소독
+      var rx = groupRx(g).toLowerCase();
+      if (!seen[rx]) { seen[rx] = 1; (NEAR_WIDE.test(w) ? wide : core).push(rx); }
+    });
+    core = core.slice(0, 4);
+    var n = core.length, need = n > 2 ? n - 1 : n, groups = core;
+    if (!n || (n === 1 && p.groups.length < 2)) return null;
+    if (n === 1) groups = [core[0], wide.length ? wide.join("|") : core[0]];   // 서버는 묶음이 둘은 되어야 나눠 찾는다
+    if (n > 2) {                                                             // 둘씩 짝지어 모두 맞음 = 하나까지 빠져도 됨
+      groups = [];
+      core.forEach(function (a, i) { core.slice(i + 1).forEach(function (b) { groups.push(a + "|" + b); }); });
+    }
+    (sp ? sp.rx : []).forEach(function (x) { asked[x] = 1; });
+    if (sp && n <= 2 && sp.rx.every(function (x) { return groups.indexOf(x) >= 0; }) && groups.every(function (x) { return asked[x]; })) return null;   // 방금 찾은 것과 같은 말
+    return { groups: groups, core: core, all: core.concat(wide), need: need };
+  }
+  // 화면에 보이는 글에서 핵심 낱말이 한 문장 안에 가까이(한글 60자·영문 120자) 모였는가 → 그 문장에 든 낱말 수, 아니면 0.
+  function nearScore(text, near) {
+    var re = near.re || (near.re = near.all.map(function (x) { return new RegExp(x, "g"); }));
+    var far = _HANGUL.test(text) ? 60 : 120, best = 0;
+    String(text || "").toLowerCase().split(/[.;?!]\s|\n/).forEach(function (line) {
+      var at = [], words = 0;
+      re.forEach(function (r, i) {
+        var m, n = 0;
+        r.lastIndex = 0;
+        while ((m = r.exec(line)) && m[0] && n < 20) { n++; if (i < near.core.length) at.push([m.index, m.index + m[0].length, i]); }
+        if (n) words++;
+      });
+      if (words <= best) return;
+      at.sort(function (a, b) { return a[0] - b[0]; });
+      var close = at.some(function (a, i) {
+        for (var got = {}, k = 0, j = i; j < at.length && at[j][1] - a[0] <= far; j++) {
+          if (!got[at[j][2]]) { got[at[j][2]] = 1; k++; }
+          if (k >= near.need) return true;
+        }
+        return false;
+      });
+      if (close) best = words;
+    });
+    return best;
+  }
+
   function termNames(t) { return [t.n].concat(String(t.m || "").split(" | ")); }
   // 같은 뜻의 표기 — 용어는 동의어와 사례 검색어, 업체는 회사 꼴을 뺀 이름, 조항은 번호만.
   function altsOf(e, lk, q) {
@@ -820,7 +874,7 @@ window.GRM_WORDS = (function () {
     return next(0).catch(function () { return []; });
   }
 
-  return { open: open, read: read, phrases: phrases, splitWords: splitWords, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
+  return { open: open, read: read, phrases: phrases, splitWords: splitWords, nearWords: nearWords, nearScore: nearScore, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
     compact: compact, bareFirm: bareFirm, spell: spell, koKey: koKey, enWords: enWords, KO_TAIL: KO_TAIL, IS_CHO: IS_CHO, HAN: HAN, TOO_WIDE: TOO_WIDE,
     firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, altsOf: altsOf,
     clauseGroups: clauseGroups, buildPlan: buildPlan, fixLatin: fixLatin, knownWord: knownWord };

@@ -1,0 +1,91 @@
+name: GRM EMA 신호 권고와 재검토 (회원 시그널)
+
+# 매주 EMA 의 신호 권고 목록을 한 번 보고, 새 회의의 권고 PDF 만 읽어 표(242)에 넣는다. 회원 화면의 '참고 규제'가 이 표를 읽는다.
+# 재검토(referral) 새 결론과, 규칙으로 싣지 못한 권고·국문을 채울 권고는 이슈로만 간다.
+# ★기본 꺼짐: 저장소 변수 ENABLE_EMA_SIGNALS = 'true' 일 때만 예약이 돈다. migration 242 가 먼저다.
+# ★EMA 요청 사이는 26초. 429 를 비롯한 오류가 오면 그날은 멈춘다. 확인 시각이 그대로 남아 9일이 지나면 화면이 '확인하지 못함'으로 적는다.
+on:
+  schedule:
+    - cron: '53 2 * * 3'   # 수요일 11:53 KST. 니트로사민 표(11:23)와 겹치지 않게
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'true = 표에 넣고 이슈에 적는다(기본은 읽기만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grm-ema-signals
+  cancel-in-progress: false
+
+jobs:
+  load:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_EMA_SIGNALS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: write
+    # 이름을 허가 자료 전체와 견준다. 운영 DB 를 무겁게 쓰는 일과 한 줄로 선다.
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Read the EMA recommendations
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        run: |
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
+          TITLE="EMA 신호 권고와 재검토: 확인 필요"
+          # 공개 저장소라 누구나 글을 쓸 수 있다. 이 작업이 쓴 글만 '이미 알린 것'으로 본다. 닫은 이슈에 적은 것도 다시 알리지 않는다.
+          gh issue list --state all --limit 50 --search "\"${TITLE}\" in:title author:app/github-actions" --json number,state,title \
+            --jq "[.[] | select(.title == \"${TITLE}\")]" > issues.json || exit 2
+          : > told.txt
+          for n in $(jq -r '.[].number' issues.json); do
+            gh issue view "$n" --json body,comments --jq '.body, (.comments[] | select(.author.login == "github-actions") | .body)' >> told.txt || exit 2
+          done
+          args=(--told told.txt --markdown new.md)
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          python ema_signals.py "${args[@]}" > out.json 2> err.txt
+          rc=$?
+          cat out.json err.txt
+          {
+            echo "### EMA 신호 권고와 재검토 (apply: $APPLY · exit: $rc)"
+            cat new.md 2>/dev/null
+            echo '```json'
+            cat out.json err.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # 끝까지 못 읽은 날에도 읽은 만큼의 확인거리는 적는다
+          if [ "$APPLY" = "true" ] && [ -s new.md ]; then
+            NUM=$(jq -r '[.[] | select(.state == "OPEN")][0].number // empty' issues.json) || exit 2
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body-file new.md || rc=2
+            else
+              gh issue create --title "$TITLE" --body-file new.md || rc=2
+            fi
+          fi
+          exit $rc
+
+  failure-issue:
+    needs: load
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.load.result }}

@@ -13,7 +13,9 @@
 2. 이름으로 잇는 것은 **같은 업체의 허가 제품 이름과 전체가 같을 때만** 한다. 허가일자는 후보가 여럿일 때
    고르는 데만 쓴다 — 원문의 허가번호·허가일자에는 복사 실수가 있다(네 품목이 모두 제858호로 적힌 처분).
 3. 후보가 여럿 남으면 고르지 않고 모두 `check` 로 둔다. 못 이은 이름도 버리지 않고 남긴다.
-4. '등 77품목'처럼 원문이 목록을 줄였으면 `incomplete` 로 표시한다.
+4. '등 77품목'처럼 원문이 목록을 줄였으면 `incomplete` 로 표시한다. 처분명이 품목코드보다 많은 제품을 적었을 때도
+   그렇다 — 코드에 없는 이름은 이름 언급으로 더한다.
+5. 원천의 품목코드가 허가 자료에서 다른 업체 것이면 그 연결은 `check` 로 둔다(상호 변경·양도·수탁일 수 있어 버리지 않는다).
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ import unicodedata
 from dataclasses import dataclass, field, replace
 from typing import Any, Iterable
 
-RULE_VERSION = "mfds-signal-products/v1"
+RULE_VERSION = "mfds-signal-products/v3"
 
 SCOPE_ITEMS = "items"          # 이름이 나온 품목
 SCOPE_FORM = "dosage_form"     # 그 제형 전체
@@ -46,13 +48,15 @@ _CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 _QUOTES = "‘’'“”\"`´"
 _OPEN, _CLOSE = "([{<", ")]}>"
 
-_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：])")
-_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
+_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：]|"
+                        r"\(\s*(?:대상|해당)\s*원료의약품\s*\)|(?<!\()(?:해당|대상)\s*원료의약품\s*[:：])")
+# '해당 원료의약품 제조업무정지 …: 이름(제…호)' 도 이름이 적힌 품목 처분이다(v3)
+_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목|(?:해당|대상)\s*원료의약품).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
                              r"과징금[^:：\n]{0,60}(?:부과|처분)[^:：\n]{0,10}[:：]")
 # 콜론 없이 바로 번호 목록이 이어지는 꼴: '해당품목 판매업무정지 3개월(기간)\n\n 1. …'
-_SANCTION_NUMBERED = re.compile(r"해당\s*품목[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
+_SANCTION_NUMBERED = re.compile(r"해당\s*(?:품목|원료의약품)[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
 # 이름이 앞에 오는 꼴: 'A(제…호) 및 B(제…호)에 대하여 해당품목 …'
-_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*품목")
+_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*(?:품목|원료의약품)")
 _BLOCK_END = re.compile(r"\n\s*(?:[○ㅇ￮※<]|-\s|\*\s*(?!\())|[○￮※]|$")
 _FINE = re.compile(r"과징금\s*산정\)\s*([^=\n]+?)\s*=")
 _META = re.compile(r"[(\[<]\s*(?:허가번호|허가일자|등록번호|원료의약품\s*등록|제\s*\d{5,})")
@@ -62,6 +66,7 @@ _CONSIGNOR_TAG = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\(\s*제조번호[^)]*\))?\s*\[\s*위탁자\s*[:：]\s*([^\]\n]+)\]")
 _CONSIGNOR_FROM = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\([^)]*\))?\s*(?:을|를)?\s*([^\s,]{2,30}?)(?:으로부터|로부터)\s*(?:제조를?\s*)?위탁\s*받아")
+_QUOTED = re.compile(r"[‘'“]([^‘’'“”\n]{2,80})[’'”‘]")     # 닫는 따옴표를 잘못 쓴 원문이 있다
 _FORM_NAME = (
     re.compile(r"해당\s*제형\s*\(([^()\n]+)\)"),
     re.compile(r"(?:\(\s*대상\s*제형\s*\)|해당\s*제형\s*[:：])\s*([^\n]+)"),
@@ -92,11 +97,12 @@ class SignalProducts:
     mentions: list[Mention]
     declared_count: int = 0        # 원문이 '등 N품목'이라고 밝힌 수(없으면 0)
     links: list[Link] = field(default_factory=list)
+    uncoded_names: int = 0         # 품목코드가 있는 처분에서 처분명에만 나온 제품 이름 수
 
     @property
     def incomplete(self) -> bool:
         named = sum(1 for m in self.mentions if m.role == ROLE_HOLDER)
-        return self.declared_count > named
+        return self.declared_count > named or self.uncoded_names > 0
 
 
 def _nfkc(s: str) -> str:
@@ -113,7 +119,7 @@ def firm_key(name: str) -> str:
 def _unit(s: str) -> str:
     s = _nfkc(s).lower()
     s = re.sub(r"\s+", "", s)
-    s = s.replace("밀리그람", "밀리그램").replace("그람", "그램").replace("캅셀", "캡슐")
+    s = s.replace("밀리그람", "밀리그램").replace("그람", "그램").replace("캅셀", "캡슐").replace("패취", "패치")
     s = re.sub(r"(?<=\d)mg", "밀리그램", s)
     s = re.sub(r"(?<=\d)ml", "밀리리터", s)
     s = re.sub(r"/ml", "/밀리리터", s)
@@ -184,6 +190,8 @@ def _clean_name(raw: str) -> tuple[str, str]:
     """이름 한 조각 → (제품 이름, 허가일자)."""
     m = _META.search(raw)
     name, tail = (raw[:m.start()], raw[m.start():]) if m else (raw, "")
+    # '의약품 ‘가나정’에 대하여', '의약품(한약재) ‘가나녹용’' — 따옴표 앞의 갈래 말은 이름이 아니다
+    name = re.sub(rf"^\s*(?:의약품|의약외품)(?:\s*\([^()]*\))?(?:\s*수입\s*품목)?\s*(?=[{re.escape(_QUOTES)}])", "", name)
     name = re.sub(rf"^[\s\-*·:：{re.escape(_QUOTES)}]+|[\s.\-*{re.escape(_QUOTES)}]+$", "", name)
     more = _MORE.search(name)
     if more:
@@ -220,7 +228,7 @@ def scopes_of(disposition: str, body: str = "") -> list[str]:
         out.append(SCOPE_FIRM)
     if re.search(r"해당\s*제형|대상\s*제형", d):
         out.append(SCOPE_FORM)
-    if re.search(r"(?:해당|대상)\s*품목", d):
+    if re.search(r"(?:해당|대상)\s*\*?\s*(?:품목|원료의약품)", d):
         out.append(SCOPE_ITEMS)
     return out or [SCOPE_OTHER]
 
@@ -269,8 +277,42 @@ def consignors_of(body: str) -> list[Mention]:
     return out
 
 
+def quoted_names(body: str) -> list[dict[str, str]]:
+    """처분 사유에 따옴표로 적힌 이름들. 위탁사가 함께 적혔으면 firm 도 낸다(240).
+
+    기준서 제목처럼 제품이 아닌 것도 섞인다. 허가 제품 이름과 전체가 같은지는 받는 쪽(mfds_signal_stop_replace)이 본다.
+    """
+    firms = {m.text: m.firm for m in consignors_of(body)}
+    out: dict[str, dict[str, str]] = {}
+    for m in _QUOTED.finditer(body or ""):
+        name, _ = _clean_name(m.group(1))
+        if _looks_like_product(name) and "문서번호" not in name:
+            out[name] = {"name": name, **({"firm": firms[name]} if name in firms else {})}
+    return list(out.values())
+
+
 def _text(raw: dict[str, Any], key: str) -> str:
     return str(raw.get(key) or "").strip()
+
+
+def _same_product(a: str, b: str) -> bool:
+    """처분명의 이름과 품목명이 같은 제품인가. 괄호(성분·수출명)를 뺀 이름 전체가 같을 때만."""
+    ka = product_key(a)
+    return bool(ka) and ka == product_key(b)
+
+
+def _uncoded_in_disposition(disposition: str, item_names: list[str], code_count: int) -> list[tuple[str, str]]:
+    """품목코드가 있는 처분에서, 처분명이 코드보다 많은 제품을 적었을 때 품목명에 없는 이름들."""
+    named: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for name, date in _named_in_disposition(disposition):
+        key = product_full_key(name)
+        if _looks_like_product(name) and key not in seen:
+            seen.add(key)
+            named.append((name, date))
+    if len(named) <= code_count:
+        return []
+    return [(n, d) for n, d in named if not any(_same_product(n, x) for x in item_names)]
 
 
 def extract(kind: str, raw: dict[str, Any]) -> SignalProducts:
@@ -286,12 +328,16 @@ def extract(kind: str, raw: dict[str, Any]) -> SignalProducts:
     disposition, body = _text(raw, "ADM_DISPS_NAME"), _text(raw, "EXPOSE_CONT")
     scopes = scopes_of(disposition, body)
     mentions: list[Mention] = []
+    uncoded = 0
     if codes:
         names = split_names(_text(raw, "ITEM_NAME"))
         paired = names if len(names) == len(codes) else [""] * len(codes)
         if len(codes) == 1:
             paired = [_text(raw, "ITEM_NAME")]
         mentions = [Mention(text=n, firm=firm, item_seq=c) for c, n in zip(codes, paired)]
+        extra = _uncoded_in_disposition(disposition, names, len(codes))
+        mentions += [Mention(text=n, firm=firm, permit_date=d) for n, d in extra]
+        uncoded = len(extra)
     elif SCOPE_ITEMS in scopes or SCOPE_OTHER in scopes:
         seen: set[str] = set()
         for name, date in _named_in_disposition(disposition):
@@ -303,7 +349,7 @@ def extract(kind: str, raw: dict[str, Any]) -> SignalProducts:
     declared = 0 if codes else sum(int(n) for n in _MORE.findall(disposition))
     if SCOPE_OTHER in scopes and mentions:
         scopes = [SCOPE_ITEMS]
-    return SignalProducts(scopes, forms_of(disposition), mentions, declared)
+    return SignalProducts(scopes, forms_of(disposition), mentions, declared, uncoded_names=uncoded)
 
 
 @dataclass(frozen=True)
@@ -320,9 +366,13 @@ class PermitIndex:
     def __init__(self, permits: Iterable[Permit]) -> None:
         self._by_firm: dict[str, list[Permit]] = {}
         self.codes: set[str] = set()
+        self.firm_of_code: dict[str, str] = {}
         for p in permits:
+            if p.item_seq in self.codes:
+                continue
             self._by_firm.setdefault(firm_key(p.firm), []).append(p)
             self.codes.add(p.item_seq)
+            self.firm_of_code[p.item_seq] = firm_key(p.firm)
 
     def find(self, mention: Mention) -> tuple[list[str], str]:
         pool = self._by_firm.get(firm_key(mention.firm), [])
@@ -341,13 +391,21 @@ class PermitIndex:
         return codes, BASIS_NAME if len(codes) == 1 else BASIS_CHECK
 
 
+def _code_basis(m: Mention, index: PermitIndex) -> str:
+    """원천 코드의 근거. 허가 자료에서 그 코드가 다른 업체 것이면 사람이 확인한다."""
+    holder = index.firm_of_code.get(m.item_seq)
+    if holder is not None and m.firm and holder != firm_key(m.firm):
+        return BASIS_CHECK
+    return BASIS_CODE
+
+
 def link(found: SignalProducts, index: PermitIndex) -> SignalProducts:
     """언급마다 품목코드를 붙인다. 코드가 원천에 있으면 이름을 보지 않는다."""
     links: list[Link] = []
     taken: set[str] = set()
     for m in found.mentions:
         if m.item_seq:
-            pairs = [(m.item_seq, BASIS_CODE)]
+            pairs = [(m.item_seq, _code_basis(m, index))]
         else:
             codes, basis = index.find(m)
             pairs = [(c, basis) for c in codes] or [("", BASIS_NONE)]

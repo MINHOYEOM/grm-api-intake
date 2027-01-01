@@ -933,10 +933,9 @@ class ReceiverVariableNamingConventionTest(unittest.TestCase):
     buildDocHead(rows) 의 `var head = rows[0];`·buildCard(row, query) 의 파라미터명 --
     전부 row/head 이며 _RECEIVER_NAMES 안에 있다.
 
-    ★잔여 사각지대(정직하게): findings_similar/findings_similar_to RPC(018/021/022, 026~030
+    ★잔여 사각지대(정직하게): findings_similar_to RPC(021/022, 026~030
     findings_search/findings_document 와 무관한 별도 마이그레이션) 소비부는 `item` 이라는
-    이름을 쓴다(mapSimilarItemToRow(item)/buildSimilarToItem(item)/renderSimilarResults 의
-    `items.forEach(function (item) {...})`). 이 RPC 는 이 가드의 대상이 아니라서 위반으로
+    이름을 쓴다(buildSimilarToItem(item)). 이 RPC 는 이 가드의 대상이 아니라서 위반으로
     잡지 않지만, "item" 자체는 파서 whitelist 밖이다 -- 만약 향후 findings_search 결과가
     "item" 이라는 이름으로 흐르게 리팩터링되면 이 교차검증도 파서도 그 사실을 모른 채
     통과한다(자동 탐지 불가능한 구조적 한계)."""

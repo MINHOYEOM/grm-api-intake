@@ -619,6 +619,7 @@ class CollectionStats:
     mfds_admin_error: bool = False
     mfds_admin_error_msg: str = ""
     mfds_admin_total_count_warning: str = ""
+    mfds_admin_item_code_warning: str = ""
     mfds_reconcile_health: dict[str, dict[str, Any]] = field(default_factory=dict)
     mfds_gmp_cert_fetched: int = 0
     mfds_gmp_cert_inserted: int = 0
@@ -650,6 +651,7 @@ class CollectionStats:
     gmp_deficiency_table_extracted: int = 0
     gmp_deficiency_table_failed: int = 0
     gmp_deficiency_table_warnings: list[str] = field(default_factory=list)
+    gmp_deficiency_row_gaps: list[str] = field(default_factory=list)   # 원문보다 적게 읽은 결과서
     # ── P1: ICH (직접 모니터링) ────────────────────────────────────────────
     ich_fetched: int = 0
     ich_inserted: int = 0
@@ -4910,6 +4912,25 @@ _SOURCE_TOKEN_TO_NOTION = {
 }
 
 
+def ran_source_keys(enabled: dict[str, bool]) -> list[str]:
+    """켜진 원천 가운데 health row 가 있는 것(= 이 실행이 부른 수집기). 오류 여부는 row 의 error 가 따로 말한다."""
+    rows = {spec.prefix for spec in INTAKE_SOURCE_SPECS}
+    return sorted(k for k, on in enabled.items() if on and k in rows)
+
+
+def _listing_partial(stats: CollectionStats) -> dict[str, bool]:
+    """FDA 목록을 끝까지 읽지 못했는가. record_fda_checks.py 가 '확인을 마친 시각'을 올릴지 정할 때 본다(가산 키).
+    회수는 원천이 말한 건수와 받은 건수가 맞아야 한다(중간에 빈 쪽·404 로 끊긴 것을 잡는다)."""
+    recall = stats.collection_caps.get("OpenFDA 회수") or {}
+    total = recall.get("source_total")
+    return {
+        "recall": bool(stats.recall_truncated or recall.get("cap_hit") or total is None
+                       or int(recall.get("fetched") or 0) < total),
+        "wl": bool(stats.wl_listing_truncated),
+        "fda483": bool(stats.fda483_source_degraded),
+    }
+
+
 def _health_payload(
     *,
     health: HealthCheckResult,
@@ -4929,6 +4950,7 @@ def _health_payload(
     handoff_error_msg: str,
     handoff_window_days: int = 0,
     aged_unconsumed_new: int = 0,
+    ran_sources: tuple[str, ...] | list[str] = (),
 ) -> dict[str, Any]:
     return {
         "schema_version": "grm-health/v1",
@@ -4940,10 +4962,14 @@ def _health_payload(
         "dry_run": dry_run,
         "requested_sources": requested_sources,
         "active_sources": sorted(active),
+        # 실제로 돈 원천(health row key). active_sources 는 --sources 토큰뿐이라 ENABLE_* 로 켠 식약처 원천이 빠진다 —
+        # 그 뜻은 바꾸지 않고 칸을 더한다(12-30: 회원 화면의 회수·처분·실사가 늘 '확인하지 못함'이었다).
+        "ran_sources": sorted(ran_sources),
         "flags": flags,
         "health": health.to_dict(),
         "sources": _source_health_rows(stats),
         "collection_caps": dict(stats.collection_caps),
+        "listing_partial": _listing_partial(stats),
         "collect_backlog": dict(stats.collect_backlog),
         "mfds_reconcile_health": stats.mfds_reconcile_health,
         "ema_news_body": dict(stats.ema_news_body),
@@ -5337,6 +5363,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 _record_cap(stats, "식약처 행정처분", mfds_admin.LAST_HEALTH, (enf_start, end))
                 stats.mfds_admin_total_count_warning = mfds_admin.LAST_HEALTH.get(
                     "total_count_warning", "")
+                stats.mfds_admin_item_code_warning = mfds_admin.LAST_HEALTH.get("item_code_warning", "")
                 stats.mfds_reconcile_health["mfds_admin"] = dict(
                     mfds_admin.LAST_HEALTH, window_start=enf_start.isoformat(),
                     window_end=end.isoformat(), failed=bool(mfds_admin_err),
@@ -5426,6 +5453,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.gmp_deficiency_table_extracted = int(deficiency_table_health.get("extracted") or 0)
         stats.gmp_deficiency_table_failed = int(deficiency_table_health.get("failed") or 0)
         stats.gmp_deficiency_table_warnings = list(deficiency_table_health.get("warnings") or [])
+        stats.gmp_deficiency_row_gaps = list(deficiency_table_health.get("row_gaps") or [])
         if stats.gmp_deficiency_table_failed:
             log("WARN", "MFDS GMP 지적 표 추출 degrade "
                         f"{stats.gmp_deficiency_table_failed}건(요약카드 유지): "
@@ -6432,6 +6460,19 @@ def main() -> int:
         handoff_error_msg=handoff_error_msg,
         handoff_window_days=handoff_window_days,
         aged_unconsumed_new=aged_unconsumed_new,
+        ran_sources=ran_source_keys(source_enabled_map(
+            active=active, enable_search=enable_search,
+            enable_mfds=enable_mfds, enable_mfds_law=enable_mfds_law,
+            enable_mfds_recall=enable_mfds_recall,
+            enable_mfds_admin=enable_mfds_admin,
+            enable_mfds_gmp_cert=enable_mfds_gmp_cert,
+            enable_mfds_safety_letter=enable_mfds_safety_letter,
+            enable_mfds_gmp_inspection=enable_mfds_gmp_inspection,
+            enable_ich=enable_ich, enable_who=enable_who, enable_hc=enable_hc,
+            enable_fda483=enable_fda483, enable_ispe=enable_ispe,
+            enable_eu_gmp_ncr=enable_eu_gmp_ncr,
+            enable_mhra_gmp_ncr=enable_mhra_gmp_ncr,
+        )),
     )
     _write_health_json(health_json_path, health_payload)
 

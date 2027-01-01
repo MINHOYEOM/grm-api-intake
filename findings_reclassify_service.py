@@ -53,6 +53,7 @@ from typing import Any
 
 import requests
 
+import findings_extractors
 import findings_supabase_backfill as fsb
 import grm_findings as gf
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
@@ -62,7 +63,7 @@ DEFAULT_TIMEOUT_SECONDS = fsb.DEFAULT_TIMEOUT_SECONDS
 _MAX_ATTEMPTS = 2  # initial try + 1 retry, for 5xx/timeout only
 _DEFAULT_PAGE_SIZE = 1000
 
-_SELECT_COLUMNS = "finding_id,source,document_type,finding_text,category_code,category_label_ko,taxonomy_version"
+_SELECT_COLUMNS = "finding_id,raw_signal_id,source,document_type,finding_text,category_code,category_label_ko,taxonomy_version"
 
 # ★적재 시 분류 입력이 finding_text 가 아닌 소스(2026-10-12 #1015 오경보의 진범).
 #   · FDA Warning Letter: 표시문은 6000자인데 분류는 옛 480자 절단본으로 한다 — 뒷부분 FDA
@@ -87,7 +88,10 @@ def _new_category(row: dict[str, Any]) -> str | None:
     """이 행의 새 분류. 여기서 다시 분류하지 않는 행이면 None."""
     text, document_type = str(row.get("finding_text") or ""), str(row.get("document_type") or "")
     if not _ingest_owned(row):
-        return gf.classify_finding_category(text, document_type)
+        regulation = str(row.get("regulation") or "")
+        if not regulation and gf.clause_dependent_categories(text, document_type):
+            return None  # 조항에 따라 갈리는 글인데 조항을 못 찾았다. 짐작으로 옮기지 않는다
+        return gf.classify_finding_category(text, document_type, regulation)
     if (row.get("source") != "MFDS" or document_type not in _MFDS_LAST_STEP_DOCUMENTS
             or row.get("category_code") != "other_quality_system"):
         return None
@@ -110,6 +114,10 @@ _REVIEWED_KEEP: dict[str, str] = {
     # 483 87315: 공급자 성적서(CoA) 검증 안 함 — 공급자 관리. 'sterile and endotoxin free' 는
     # 성적서 항목. 분류기는 aseptic_sterility_assurance.
     "finding-e5eefc76a97ad321aeae8a68": "material_supplier_control",
+    # 2026-12-30 — 483: 상세가 무균 제조실과 갱의실이 비닐 커튼으로만 나뉜 문제다. 분류기는 표제의
+    # 'contamination' 만 보고 contamination_control. 표제가 같은 다른 글(공개 19건)은 페니실린류 분리 같은
+    # 교차오염 지적이 대부분이라, 규칙을 바꾸지 않고 이 행만 적는다.
+    "finding-9a79899391d4c69cbabf0b8c": "aseptic_sterility_assurance",
 }
 
 
@@ -162,6 +170,31 @@ def fetch_findings_for_reclassification(
         base, service_key, "findings",
         select=_SELECT_COLUMNS, page_size=page_size, order="finding_id.asc",
     )
+
+
+_REGULATION_BATCH = 40
+
+
+def attach_hc_regulations(base_url: str, service_key: str, rows: list[dict[str, Any]]) -> None:
+    """원문 조항에 따라 분류가 갈리는 캐나다 지적에만 raw_signals 의 조항을 row["regulation"] 으로 붙인다.
+    읽기에 실패하면 올려 보낸다(못 읽은 채 진행하지 않는다)."""
+    base = _normalize_base_url(base_url)
+    if base is None:
+        raise ValueError("findings_reclassify_service: SUPABASE_URL must start with https://")
+    pending = [row for row in rows if row.get("raw_signal_id") and gf.clause_dependent_categories(
+        str(row.get("finding_text") or ""), str(row.get("document_type") or ""))]
+    signal_ids = sorted({str(row["raw_signal_id"]) for row in pending})
+    found: dict[str, str] = {}
+    for start in range(0, len(signal_ids), _REGULATION_BATCH):
+        batch = signal_ids[start:start + _REGULATION_BATCH]
+        for raw_signal in fsb._fetch_all_pages(
+            base, service_key, "raw_signals", select="raw_signal_id,raw_json",
+            page_size=_REGULATION_BATCH, order="raw_signal_id.asc",
+            extra_params={"raw_signal_id": f"in.({','.join(batch)})"},
+        ):
+            found.update(findings_extractors.hc_regulations_by_finding_id(raw_signal))
+    for row in pending:
+        row["regulation"] = found.get(str(row.get("finding_id") or ""), "")
 
 
 def plan_reclassification(
@@ -298,6 +331,7 @@ def run_reclassify(
         "taxonomy_version": gf.TAXONOMY_VERSION,
         "rows_scanned": 0,
         "ingest_owned_skipped": 0,
+        "clause_missing_skipped": 0,
         "reviewed_keep_skipped": 0,
         "applied_candidate_keep_skipped": 0,
         "changes_planned": 0,
@@ -319,6 +353,7 @@ def run_reclassify(
 
     try:
         rows = fetch_findings_for_reclassification(base, service_key)
+        attach_hc_regulations(base, service_key, rows)
     except (RuntimeError, ValueError) as exc:
         report["errors"].append(str(exc))
         return report
@@ -332,6 +367,8 @@ def run_reclassify(
     report["rows_scanned"] = len(rows)
     report["ingest_owned_skipped"] = sum(
         1 for row in rows if _ingest_owned(row) and _new_category(row) is None)
+    report["clause_missing_skipped"] = sum(
+        1 for row in rows if not _ingest_owned(row) and _new_category(row) is None)
     report["reviewed_keep_skipped"] = sum(
         1 for row in rows
         if _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) == str(row.get("category_code") or ""))

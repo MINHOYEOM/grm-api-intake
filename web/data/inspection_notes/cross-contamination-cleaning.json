@@ -13,7 +13,7 @@
       "quotes": [
         { "finding_id": "finding-bf6f4d1180221604d7e2e752", "raw_signal_id": "rawsig-6acae14e0539115d9210e402", "document_id": "03dfb7e91f6b", "source": "FDA Warning Letter",
           "firm": "Woodbine Products Company Inc.", "date": "2026-08-04",
-          "quote_ko": "귀사는 또한 OTC 의약품 제조에 사용하는 비전용(non-dedicated) 장비의 세척 공정을 밸리데이션하지 않았다.",
+          "quote_ko": "귀사는 또한 OTC 의약품 제조에 사용하는 비전용 설비의 세척 공정을 밸리데이션하지 않았다.",
           "quote_en": "Your firm also failed to validate your cleaning processes for non-dedicated equipment used to manufacture your OTC drug products." },
         { "finding_id": "finding-c24891dfe9e11456dacd1734", "raw_signal_id": "rawsig-16bad582f190444b0d378313", "document_id": "fda483-195384", "source": "FDA 483",
           "firm": "Paxeuticals LLC", "date": "2026-10-27",

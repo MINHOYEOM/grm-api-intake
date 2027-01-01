@@ -61,7 +61,7 @@ import grm_findings as gf
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
 
-_SELECT_COLUMNS = "finding_id,finding_text,category_code,source,scope_status"
+_SELECT_COLUMNS = "finding_id,finding_text,category_code,source,document_type,scope_status"
 _DEFAULT_PAGE_SIZE = 1000
 # 리포트에 싣는 원문 조각의 최대 길이. 이슈 본문은 공개 저장소에 남으므로 전문을 싣지 않는다.
 _SNIPPET = 140
@@ -81,6 +81,12 @@ def normalize_twin_key(text: str) -> str:
     문자 오인식("quaJity")은 키가 달라져 수렴하지 않는다 -- known_limitation.
     """
     return _NON_ALNUM_RE.sub("", str(text or "").lower())
+
+
+def _clause_explains(row: dict[str, Any]) -> bool:
+    """글이 같아도 원문 조항에 따라 갈리는 캐나다 지적이고, 저장된 분류가 그 갈래 안에 있는가."""
+    return str(row.get("category_code") or "") in gf.clause_dependent_categories(
+        str(row.get("finding_text") or ""), str(row.get("document_type") or ""))
 
 
 def fetch_findings(base_url: str, service_key: str, *, page_size: int = _DEFAULT_PAGE_SIZE) -> list[dict[str, Any]]:
@@ -109,7 +115,7 @@ def find_twin_disagreements(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for key, members in clusters.items():
         categories = Counter(str(m.get("category_code") or "") for m in members)
-        if len(categories) < 2:
+        if len(categories) < 2 or all(_clause_explains(m) for m in members):
             continue
         ranked = categories.most_common()
         minority_codes = {code for code, _ in ranked[1:]}
@@ -139,7 +145,7 @@ def find_classifier_drift(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for row in rows:
         stored = str(row.get("category_code") or "")
         current = gf.classify_finding_category(str(row.get("finding_text") or ""))
-        if current == stored:
+        if current == stored or _clause_explains(row):
             continue
         out.append({
             "finding_id": str(row.get("finding_id") or ""),

@@ -40,6 +40,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from grm_http_policy import FDA_PUBLISHED_SOURCE_CHECK_DELAY_SECONDS
@@ -200,8 +201,22 @@ def _db_creds() -> "tuple[str, str] | None":
     return (base, key) if base and key else None
 
 
+def _added_after_publish(ingested_at: Any, published: str) -> bool:
+    """지적이 발행일(KST) **다음 날 이후** 들어왔는가. 날짜를 못 읽으면 False(= 발행 때 있던 것으로 본다)."""
+    try:
+        day = datetime.strptime(str(published)[:10], "%Y_%m_%d").date()
+        at = datetime.fromisoformat(str(ingested_at).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if at.tzinfo is None:
+        return False
+    return at.astimezone(timezone(timedelta(hours=9))).date() > day
+
+
 def _db_scope_counts(state: dict[str, dict[str, Any]]) -> "dict[str, dict[str, int]] | None":
     """카드별 DB findings 분포 `{card_id: {"total": n, "ok": n}}`. 자격증명 없으면 None.
+
+    `ok_late` = 공개분(`ok`) 가운데 발행 다음 날 이후 들어온 수 — 발행 때 카드가 보여줄 수 없던 것.
 
     대응 키가 유형마다 다르다 — 483 은 `document_id` 가 카드 id 와 같고(`fda483-193645`),
     WL 은 `document_id` 가 불투명 해시라 **`evidence_url` 로 맞춘다**(카드의 official_url).
@@ -214,36 +229,37 @@ def _db_scope_counts(state: dict[str, dict[str, Any]]) -> "dict[str, dict[str, i
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     url = f"{base}/rest/v1/findings"
 
-    def _tally(rows: "list[dict[str, Any]]", bucket: dict[str, int]) -> None:
+    def _tally(rows: "list[dict[str, Any]]", bucket: dict[str, int], published: str) -> None:
         for r in rows:
             bucket["total"] += 1
             st = r.get("scope_status") or ""
             if st == "ok":
                 bucket["ok"] += 1
+                bucket["ok_late"] += _added_after_publish(r.get("ingested_at"), published)
             elif st in ("non_pharma", "fragment"):
                 bucket[st] += 1      # 비공개 사유 분포
 
-    out: dict[str, dict[str, int]] = {cid: {"total": 0, "ok": 0, "non_pharma": 0, "fragment": 0}
+    out: dict[str, dict[str, int]] = {cid: {"total": 0, "ok": 0, "ok_late": 0, "non_pharma": 0, "fragment": 0}
                                       for cid in state}
     ids_483 = [cid for cid, i in state.items() if i["kind"] == "483"]
     # 483: id 는 `fda483-\d+` 라 예약문자가 없어 in.() 에 그대로 넣어도 안전하다.
     for chunk in (ids_483[i:i + 100] for i in range(0, len(ids_483), 100)):
-        params = {"select": "document_id,scope_status",
+        params = {"select": "document_id,scope_status,ingested_at",
                   "document_id": f"in.({','.join(chunk)})"}
         resp = requests.get(url, params=params, headers=headers, timeout=30)
         resp.raise_for_status()
         for row in resp.json() or []:
-            bucket = out.get(str(row.get("document_id") or ""))
-            if bucket is not None:
-                _tally([row], bucket)
+            cid = str(row.get("document_id") or "")
+            if cid in out:
+                _tally([row], out[cid], state[cid]["date"])
     # WL: URL 은 쉼표·괄호를 담을 수 있어 in.() 에 넣지 않고 카드당 eq. 로 조회한다
     # (주당 몇 건 규모라 요청 수가 문제되지 않는다).
     for cid, info in state.items():
         if info["kind"] == "wl" and info["url"]:
-            params = {"select": "scope_status", "evidence_url": f"eq.{info['url']}"}
+            params = {"select": "scope_status,ingested_at", "evidence_url": f"eq.{info['url']}"}
             resp = requests.get(url, params=params, headers=headers, timeout=30)
             resp.raise_for_status()
-            _tally(resp.json() or [], out[cid])
+            _tally(resp.json() or [], out[cid], info["date"])
     return out
 
 
@@ -280,6 +296,12 @@ def classify(row: dict[str, Any]) -> str:
             # DB scope 는 'ok' 지만 조립기 범위 판정(is_out_of_scope_483)이 기기·생식 시설 등으로
             # 의도대로 뺀 483 — 카드가 적게 보인 게 맞다(이슈 #1214 오탐 4건).
             return "scope-excluded"
+        if row.get("source_read") and 0 < found <= shown and ok - (row.get("db_ok_late") or 0) <= shown:
+            # ★[added-later 2026-12-31, #2909 7a424b61205a] 원문을 다시 읽어 센 위반항목을 카드가 전부 보여주고,
+            # 넘치는 지적은 모두 **발행 뒤에** 들어온 것(서한의 번호 없는 절에서 나중에 더 뽑은 허위표시 6건).
+            # 발행이 빠뜨린 것이 아니다. 셋 중 하나라도 아니면(원문 못 읽음·카드가 원문보다 적음·발행 전부터
+            # 있던 지적이 안 보임) 종전대로 publish-gap 이다.
+            return "added-later"
         return "publish-gap"        # 뽑았고 공개 대상인데 카드가 덜 보여줬다
     if found <= shown:
         return "ok"
@@ -313,6 +335,7 @@ def verify(weeks: int) -> "tuple[list[dict[str, Any]], list[dict[str, Any]]]":
                "obs_headers": hdr,
                "db_total": counts["total"] if counts else None,
                "db_ok": counts["ok"] if counts else None,
+               "db_ok_late": counts.get("ok_late", 0) if counts else None,
                "db_non_pharma": counts["non_pharma"] if counts else None,
                "db_fragment": counts["fragment"] if counts else None}
         # 조립기가 범위 밖으로 뺀 483 은 발행 격차가 아니다. 격차 후보일 때만 판정한다
@@ -375,6 +398,12 @@ def format_report(mismatches: list[dict[str, Any]],
                  "등 — 추출 실패 아님, 불일치로 세지 않음). 건수 차이가 크면 원문을 직접 확인: "
                  + ", ".join(f"`{r['id']}`(카드 {r['shown']}·DB {r['db_total']}·원문 {r['found']})"
                              for r in drift[:12]) + ("…" if len(drift) > 12 else ""))
+    later = [r for r in (rows or []) if r.get("verdict") == "added-later"]
+    if later:
+        tail += (f"\n\n참고: {len(later)}개 카드는 원문의 위반항목을 전부 보여주며, DB 에만 더 있는 지적은 발행 뒤에 "
+                 "추가된 것입니다(불일치로 세지 않음). 카드에도 넣을지는 사람이 정합니다: "
+                 + ", ".join(f"`{r['id']}`(카드 {r['shown']}·원문 {r['found']}·DB 공개 {r['db_ok']}, 발행 뒤 "
+                             f"{r['db_ok_late']})" for r in later[:12]) + ("…" if len(later) > 12 else ""))
     unread = [r for r in (rows or []) if r.get("source_read") is False]
     if unread:
         tail += f"\n\n참고: 원문 판독 불가 {len(unread)}장(`?`). 확인 가능한 카드·DB 건수로 대조했습니다."

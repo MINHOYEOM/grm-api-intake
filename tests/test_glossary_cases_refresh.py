@@ -10,6 +10,7 @@ _post_findings_search 의 HTTP 는 glossary_cases_refresh.requests.post 를 목�
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import glossary_cases_refresh as gcr
@@ -450,6 +451,34 @@ class EnglishRefreshTest(unittest.TestCase):
             {"items": []}, fetch, run_date="2026-09-05", fail_abort_pct=101.0)
         self.assertEqual(asked, ["Good Manufacturing Practice"])
         self.assertEqual(payload["excluded"][0]["reason"], "조회 실패")
+
+
+class GentleTest(unittest.TestCase):
+    """[2027-01-01 운영 DB 멈춤] 검색 사이에 쉬고, DB 가 답하지 않으면 그만 부른다."""
+
+    def test_rests_between_calls_and_stops_after_failures_in_a_row(self):
+        answers = [(1, 1, ""), (None, None, "timeout"), (2, 1, "")] + [(None, None, "http_522")] * 50
+        asked, slept = [], []
+
+        def fetch(q):
+            asked.append(q)
+            return answers[len(asked) - 1]
+        call = gcr.gentle(fetch, sleep=slept.append)
+        got = [call(str(i)) for i in range(40)]
+        self.assertEqual(len(asked), 3 + gcr._STOP_AFTER_FAILURES)
+        self.assertEqual(slept, [gcr._PAUSE_SECONDS] * (len(asked) - 1))
+        self.assertEqual({e for _f, _d, e in got[len(asked):]}, {gcr.STOPPED})
+
+    def test_stopped_items_count_as_failures_so_nothing_is_written(self):
+        payload = {"items": [{"id": str(i), "q": str(i), "findings": 5, "documents": 2} for i in range(30)]}
+        new, report = gcr.run_refresh(payload, gcr.gentle(lambda _q: (None, None, "timeout"), sleep=lambda _s: None))
+        self.assertIsNone(new)
+        self.assertTrue(report["aborted"])
+
+    def test_both_languages_use_it(self):
+        src = Path(gcr.__file__).read_text(encoding="utf-8")
+        self.assertEqual(src.count("gentle(_fetch)"), 2)
+        self.assertEqual(src.count("time.sleep(_RETRY_WAIT_SECONDS)"), 2)
 
 
 

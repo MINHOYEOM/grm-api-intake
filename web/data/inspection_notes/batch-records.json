@@ -71,7 +71,7 @@
       "quotes": [
         { "finding_id": "finding-07a9c9cd8b0f13aaf1d99898", "raw_signal_id": "rawsig-c2b5812e41eebcf74d5a09e5", "document_id": "2e8995939a7a", "source": "FDA Warning Letter",
           "firm": "Cosmobeauti Laboratories & Manufacturing Inc.", "date": "2023-08-29",
-          "quote_ko": "실사 중 귀사의 규제 컨설턴트는 FDA 실사관에게 귀하와 컨설턴트 두 사람이 OTC 의약품의 제조기록 검토 단계를 소급 기재(backdating)했다고 말했다.",
+          "quote_ko": "실사 중 귀사의 규제 컨설턴트는 FDA 실사관에게 귀하와 컨설턴트 두 사람이 OTC 의약품의 제조기록 검토 단계를 소급 기재했다고 말했다.",
           "quote_en": "During the inspection, your regulatory consultant told FDA investigators that you both backdated review steps on batch production records for your OTC drug products." },
         { "finding_id": "finding-2717f2309d0467dcce02af9c", "raw_signal_id": "rawsig-0ada76b0fc650cb821fa4ede", "document_id": "fda483-195549", "source": "FDA 483",
           "firm": "Andelyn Biosciences, Inc.", "date": "2026-10-30",

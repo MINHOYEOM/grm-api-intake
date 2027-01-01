@@ -101,7 +101,7 @@ def check_page(case: unittest.TestCase, kind: str, rel: str, page: str) -> None:
         # [회신 평가 2026-12-27] FDA 의 회신 평가를 끝에 모은 문서는 건수가 '지적 n건 · 회신 평가 m건' 이다.
         # 평가 칸이 있는 문서에서만 그렇게 적고, m 은 화면의 평가 줄 수이며, 복사 문안도 같은 말이다.
         ev = re.search(r'<section class="fd-ev" id="reply-eval">(.*?)</section>', page, re.S)
-        chip = re.search(r'<span class="fd-chip">((?:\d+ findings?|지적 \d+건)'
+        chip = re.search(r'<span class="fd-n">((?:\d+ findings?|지적 \d+건)'
                          + (r" · (?:(\d+) response assessments?|회신 평가 (\d+)건)" if ev else "") + r")</span>", page)
         case.assertIsNotNone(chip, rel)
         if ev:

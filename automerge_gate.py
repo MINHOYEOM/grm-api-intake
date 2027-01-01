@@ -23,8 +23,9 @@
 
 필수 검사: `test`(GRM CI 집계 잡)는 늘 필요하다. `build-deploy`(GRM Web Deploy)는 그 워크플로가
 `web/**` 경로에서만 돌기 때문에, PR 이 `web/` 아래를 바꿀 때만 필수다. 그 밖의 검사도 실패나
-진행 중인 것이 하나라도 있으면 머지하지 않는다. 같은 이름의 검사가 여러 번 돌았으면 가장 최근
-것(id 가 가장 큰 것)만 본다. 이 워크플로 자신의 잡(`automerge` 로 시작)은 세지 않는다.
+진행 중인 것이 하나라도 있으면 머지하지 않는다. **같은 워크플로의** 같은 이름 검사가 여러 번 돌았으면
+가장 최근 것(id 가 가장 큰 것)만 본다. 다른 워크플로의 같은 이름은 따로 센다 — SQL 시험 워크플로들이 잡 이름
+`sql` 을 함께 쓴다. 이 워크플로 자신의 잡(`automerge` 로 시작)은 세지 않는다.
 
 CLI: `python automerge_gate.py --repo OWNER/NAME --pr N [--expected-sha SHA] [--dry-run]`
 `gh` CLI 로 PR·검사를 읽고 판정대로 머지·코멘트한다. 표준 라이브러리만 쓴다.
@@ -84,23 +85,36 @@ def is_publish_pr(pr: dict, files: list[str]) -> tuple[bool, str]:
     return False, ""
 
 
-def latest_checks(check_runs: list[dict]) -> dict[str, dict]:
-    """이름별 가장 최근 체크런(id 최대). 이 워크플로 자신의 잡은 뺀다."""
-    out: dict[str, dict] = {}
+def attach_workflow(check_runs: list[dict], suite_paths: dict[int, str]) -> list[dict]:
+    """체크런마다 `workflow` 를 붙인다 — 워크플로 파일 경로, 모르면 check suite 번호.
+
+    suite 는 실행마다 새로 생기므로 suite 만 열쇠로 쓰면 다시 돌려 초록이 된 뒤에도 옛 실패가 남는다. 경로를
+    모를 때만 suite 로 갈라 센다(실패가 가려지지 않는 쪽).
+    """
+    return [{**r, "workflow": suite_paths.get(r.get("suite")) or f"suite {r.get('suite')}"} for r in check_runs]
+
+
+def latest_checks(check_runs: list[dict]) -> dict[tuple[str, str], dict]:
+    """(워크플로, 이름)별 가장 최근 체크런(id 최대). 이 워크플로 자신의 잡은 뺀다."""
+    out: dict[tuple[str, str], dict] = {}
     for run in check_runs:
         name = run.get("name") or ""
         if name.startswith(SELF_CHECK_PREFIX):
             continue
-        if name not in out or (run.get("id") or 0) > (out[name].get("id") or 0):
-            out[name] = run
+        key = (run.get("workflow") or "", name)
+        if key not in out or (run.get("id") or 0) > (out[key].get("id") or 0):
+            out[key] = run
     return out
 
 
-def summarize_checks(check_runs: list[dict], statuses: list[dict]) -> tuple[list[str], list[str], dict[str, dict]]:
-    """(실패 이름들, 진행 중 이름들, 이름별 최신 체크런)."""
+def summarize_checks(check_runs: list[dict], statuses: list[dict]) -> tuple[list[str], list[str], list[dict]]:
+    """(실패 이름들, 진행 중 이름들, 워크플로·이름별 최신 체크런)."""
     latest = latest_checks(check_runs)
     failed, pending = [], []
-    for name, run in sorted(latest.items()):
+    names = [name for _, name in latest]
+    for (workflow, name), run in sorted(latest.items()):
+        if names.count(name) > 1:            # 이름이 겹치면 어느 워크플로인지 적는다
+            name = f"{name}({workflow.rsplit('/', 1)[-1]})"
         if run.get("status") != "completed":
             pending.append(name)
         elif (run.get("conclusion") or "") not in OK_CONCLUSIONS:
@@ -111,7 +125,7 @@ def summarize_checks(check_runs: list[dict], statuses: list[dict]) -> tuple[list
             failed.append(f"{ctx}={state}")
         elif state != "success":
             pending.append(ctx)
-    return failed, pending, latest
+    return failed, pending, list(latest.values())
 
 
 def required_checks(files: list[str]) -> tuple[str, ...]:
@@ -148,15 +162,15 @@ def evaluate(pr: dict, files: list[str], check_runs: list[dict], statuses: list[
         return Decision("reject", "checks_failed",
                         "검사가 실패해 자동 머지하지 않습니다: " + ", ".join(failed)
                         + ". 고쳐서 새 커밋을 올리면 라벨은 그대로이므로 초록이 될 때 다시 머지를 시도합니다.")
-    missing = [n for n in required_checks(files) if n not in latest]
+    required = {n: [r.get("conclusion") for r in latest if r.get("name") == n] for n in required_checks(files)}
+    missing = [n for n, got in required.items() if not got]
     if pending or missing:
         return Decision("wait", "checks_pending",
                         "검사 대기: " + ", ".join(pending + [f"{n}(미도착)" for n in missing]))
-    not_green = [n for n in required_checks(files) if latest[n].get("conclusion") != "success"]
+    not_green = [f"{n}={c}" for n, got in required.items() for c in got if c != "success"]
     if not_green:
         return Decision("reject", "required_not_success",
-                        "필수 검사가 success 가 아님: " + ", ".join(
-                            f"{n}={latest[n].get('conclusion')}" for n in not_green))
+                        "필수 검사가 success 가 아님: " + ", ".join(not_green))
     mergeable = (pr.get("mergeable") or "UNKNOWN").upper()
     state = (pr.get("mergeStateStatus") or "").upper()
     if mergeable == "CONFLICTING" or state == "DIRTY":
@@ -188,7 +202,15 @@ def fetch(repo: str, pr_number: int) -> tuple[dict, list[str], list[dict], list[
     files = [f["filename"] for f in _gh_lines(
         ["api", f"repos/{repo}/pulls/{pr_number}/files", "--paginate", "--jq", ".[] | {filename}"])]
     runs = _gh_lines(["api", f"repos/{repo}/commits/{sha}/check-runs?per_page=100", "--paginate",
-                      "--jq", ".check_runs[] | {id, name, status, conclusion}"])
+                      "--jq", ".check_runs[] | {id, name, status, conclusion, suite: .check_suite.id}"])
+    try:
+        paths = {r["suite"]: r["path"] for r in _gh_lines(
+            ["api", f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100", "--paginate",
+             "--jq", ".workflow_runs[] | {suite: .check_suite_id, path}"])}
+    except subprocess.CalledProcessError as exc:
+        paths = {}
+        print(f"워크플로 목록을 읽지 못해 check suite 별로 판정한다: {(exc.stderr or '').strip()[:200]}")
+    runs = attach_workflow(runs, paths)
     statuses = _gh_lines(["api", f"repos/{repo}/commits/{sha}/status", "--jq",
                           ".statuses[] | {context, state}"])
     return pr, files, runs, statuses

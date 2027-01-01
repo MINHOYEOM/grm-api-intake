@@ -228,6 +228,29 @@ class WindowResolveTest(unittest.TestCase):
         keys, left = fc.window_resolutions([full, blank], {}, self.WIN)
         self.assertEqual((keys, left), ([], {"window:2026-12-03..2026-12-03": ["fda483-2"]}))
 
+    def _raw(self, doc, **change):
+        """12-03 실제 꼴 — 값이 None 이면 그 칸을 비운다."""
+        row = self._on("2026-12-03", doc)
+        raw = {k: v for k, v in {**json.loads(row["raw_json"]), "fda483_excerpt": "E", **change}.items() if v is not None}
+        return {**row, "raw_json": json.dumps(raw)}
+
+    def test_gaps_the_page_cap_did_not_cause_do_not_hold_the_window(self):
+        no_name = self._raw("fda483-196617", fda483_inspectors=None)
+        body_only = self._raw("fda483-196704", fda483_body_full=None)      # 발췌·관찰은 읽혀 있다
+        keys, left = fc.window_resolutions([no_name, body_only], {}, self.WIN)
+        self.assertEqual(([k["item_key"] for k in keys], left), (["window:2026-12-03..2026-12-03"], {}))
+        # 그 빈칸은 사라지지 않는다 — 483 칸 결손으로 그대로 센다.
+        agg = fc.measure([no_name, body_only], {})["fda483"]
+        self.assertEqual((agg[fc.INCOMPLETE], agg["by_field"]), (2, {"fda483_body_full": 1, "inspectors": 1}))
+
+    def test_unread_text_holds_the_window(self):
+        for change in ({"fda_483_observations": None},                                          # 관찰이 없다
+                       {"fda483_body_full": None, "fda483_excerpt": None},                       # 글이 하나도 없다
+                       {"fda_483_observations": None, "fda483_body_full": None, "fda483_excerpt": None,
+                        "fda483_inspectors": None, "fda483_text_status": "scan-ocr-budget"}):    # 상한에 걸린 그대로
+            keys, left = fc.window_resolutions([self._raw("fda483-1"), self._raw("fda483-2", **change)], {}, self.WIN)
+            self.assertEqual((keys, left), ([], {"window:2026-12-03..2026-12-03": ["fda483-2"]}), change)
+
     def test_no_document_or_other_source_never_closes(self):
         self.assertEqual(fc.window_resolutions([self._on("2026-12-04", "fda483-3")], {}, self.WIN), ([], {}))
         wl = [{**self.WIN[0], "source": "wl"}]

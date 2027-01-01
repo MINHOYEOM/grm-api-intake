@@ -48,7 +48,9 @@ CFR_MAP = [("212.20(d) 부적합 조사·시정", "21 CFR 211.192"),
 LIMITS = {"headline_line": 15.5, "row_text": 40, "pair_resp": 24, "pair_why": 74, "item_title": 14, "item_text": 62,
           "db_comment": 70, "ns": 74, "question": 40, "quote_ko": 70, "quote_en": 170,
           # 본문 첫 문장 — 링크드인 모바일 피드는 약 22자 두 줄에서 '…더 보기'로 접는다. 그 안에 핵심이 끝나야 한다.
-          "lead_first": 44}
+          "lead_first": 44,
+          # 본문 첫 줄 제목(`caption.title`, 2026-12-31) — 업체명 + 소재지 + 무슨 일. 같은 두 줄 접힘 안에 든다.
+          "title": 44}
 
 # 후킹 규칙(STYLE.md §13) — 피드에서 멈추게 하는 두 자리: 표지 헤드라인과 본문 첫 문장.
 _LABEL_END = re.compile(r"(?:미흡|부족|결함|위반|실패|거부|문제|미비|부재|소홀|논란|우려)[.!]?$")
@@ -117,14 +119,16 @@ def db_similar(findings: dict, card: dict, *, n_cases: int = 3, topic: str = "�
             b483_before += 1
     repeat = sum(1 for k in firms if sum(1 for x in by_firm[k] if _is_wl(x)) > 1)
     cfr_rows = []
+    self_slug = str(card.get("id") or "-")  # 해부하는 서한 자신은 ‘같은 조항이 인용된 경고서한’에 세지 않는다
     for label, prefix in cfr_map:
-        hit = [d for d in wls if any(r.startswith(prefix) for f in d.get("findings") or [] for r in f.get("cfr_refs") or [])]
+        hit = [d for d in wls if str(d.get("slug") or "") != self_slug and any(r.startswith(prefix) for f in d.get("findings") or [] for r in f.get("cfr_refs") or [])]
         cfr_rows.append(dict(label=label, cfr=prefix, n=len(hit), recent=sum(1 for d in hit if str(d["published_date"]) >= "2025-01-01")))
     pet = [d for d in wls if any("21 CFR 212" in r for f in d.get("findings") or [] for r in f.get("cfr_refs") or [])
            and not (tgt and tgt in str(d.get("firm_name")).lower())]
     # 문장 패턴(FACETS)은 11-02 환경모니터링 서한용이다 — 다른 주제에 돌리면 엉뚱한 '닮은 사례'가 나온다.
     cases, tiers, id_n = similar_cases(wls, tgt, n_cases) if topic == "환경모니터링" else ([], dict(both=0, pattern=0, clause=0), 0)
-    return dict(topic=topic, measured_on=findings.get("measured_on") or "", wl_total=len(wls), em_n=len(em), em_years=dict(sorted(years.items())),
+    return dict(topic=topic, measured_on=findings.get("measured_on") or "", wl_total=len(wls),
+                since=min((str(d["published_date"])[:4] for d in wls), default=""), em_n=len(em), em_years=dict(sorted(years.items())),
                 em_firms=len(firms), em_483_before=b483_before, em_repeat=repeat, cfr_rows=cfr_rows, pet_other=len(pet),
                 cases=cases, tiers=tiers, pool=tiers["both"] + tiers["pattern"], id_n=id_n)
 
@@ -242,7 +246,7 @@ def db_for(findings: dict, card: dict, slots: dict) -> dict[str, Any]:
 
 
 def db_numbers(db: dict) -> set[str]:
-    blob = " ".join(str(v) for v in (db["measured_on"], db["wl_total"], db["em_n"], db["em_firms"], db["em_483_before"],
+    blob = " ".join(str(v) for v in (db["measured_on"], db["since"], db["wl_total"], db["em_n"], db["em_firms"], db["em_483_before"],
                                      db["em_repeat"], db["pet_other"], db["pool"], db["id_n"], *db["tiers"].values(),
                                      *db["em_years"].keys(), *db["em_years"].values(), *(c["year"] for c in db["cases"])))
     for r in db["cfr_rows"]:
@@ -278,7 +282,7 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
     texts += [(f"s06.not_stated[{i}]", x.get("text") or "") for i, x in enumerate(s6.get("not_stated") or [])]
     texts += [("s06.question", s6.get("question") or "")]
     cap = slots.get("caption") or {}
-    texts += [(f"caption.{k}", cap.get(k) or "") for k in ("lead", "claims", "contrast", "requests", "similar", "not_stated")]
+    texts += [(f"caption.{k}", cap.get(k) or "") for k in ("title", "lead", "claims", "contrast", "requests", "similar", "not_stated")]
     for path, t in texts:
         m = la._AI_TELL_RE.search(t or "")
         if m:
@@ -333,6 +337,15 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
         _ev_ok(f"s02.rows[{i}]", r.get("evidence"), r.get("text") or "")
         if not _ns(r.get("cite")):
             probs.append(f"s02.rows[{i}].cite 비어 있음")
+        q = r.get("quote") or {}
+        if q:  # 카드 번역이 어색하거나 문장이 끊길 때 영어 원문에서 다시 옮긴 문장 — 원문은 글자 그대로여야 한다
+            orig, ko = la._norm(q.get("orig")), la._norm(q.get("ko"))
+            if not orig or orig not in src:
+                probs.append(f"s02.rows[{i}].quote.orig: 서한 원문에 그대로 없다 — {orig[:40]}…")
+            if not re.search(r"다\.$", ko):
+                probs.append(f"s02.rows[{i}].quote.ko: 끝난 문장이어야 한다(…다.)")
+            if la._nums(ko) - la._nums(orig):
+                probs.append(f"s02.rows[{i}].quote.ko: 원문에 없는 숫자 {sorted(la._nums(ko) - la._nums(orig))}")
 
     pairs = s3.get("pairs") or []
     if not 3 <= len(pairs) <= 5:
@@ -360,6 +373,7 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
         probs.append("s06.question 은 질문형(?)이어야 한다")
 
     probs += hook_problems(card, slots)
+    probs += title_problems(card, slots, cap.get("title"))
 
     blob = json.dumps(slots, ensure_ascii=False).lower()
     probs += firm_name_problems(card, slots, blob)
@@ -420,17 +434,6 @@ def hook_problems(card: dict, slots: dict) -> list[str]:
 
 # ── 덱 ───────────────────────────────────────────────────────────────────────────────────────
 
-def db_lines(db: dict, polite: bool = False) -> list[str]:
-    """DB 값으로만 만드는 문장(템플릿) — LLM 이 쓰지 않는다. polite=True 는 본문(합쇼체), 아니면 카드(짧은 평서)."""
-    yrs = sorted(db["em_years"])
-    tp = db.get("topic") or "환경모니터링"
-    if polite:
-        return [f"참고로 ‘{tp}’ 태그로 묶인 경고서한은 {db['em_n']}건({yrs[0]}~{yrs[-1]}년), {db['em_firms']}개 업체입니다.",
-                f"이 중 {db['em_483_before']}곳은 서한 전에 483이 먼저 게시됐고, {db['em_repeat']}곳은 서한을 두 번 이상 받았습니다(업체명 일치 기준이라 최소값입니다)."]
-    return [f"태그 기준 집계: ‘{tp}’ 경고서한 {db['em_n']}건({yrs[0]}~{yrs[-1]}년), {db['em_firms']}개 업체.",
-            f"이 중 {db['em_483_before']}곳은 서한 전에 483이 먼저 게시됐고, {db['em_repeat']}곳은 서한 2건 이상. 업체명 일치 기준이라 최소값."]
-
-
 MAP_NOTE = "대응 조항 기준: PET 의약품 규정(21 CFR 212)을 같은 취지의 일반 cGMP(21 CFR 211) 조항으로 바꿔 센 값입니다."
 
 
@@ -451,7 +454,7 @@ def case_lines(db: dict, polite: bool = False, no_match_note: str = _NO_ID) -> l
     out = []
     if polite:
         for c in db["cases"]:
-            out.append(f"{c['alias']}({c['year']}년, {c['cfr']}, {c['label']}): {_case_facets(c)} — grm-solutions.com/findings/doc/{c['slug']}/")
+            out.append(f"{c['alias']}({c['year']}년, {c['cfr']}): {_case_facets(c)} — grm-solutions.com/findings/doc/{c['slug']}/")
     if db["id_n"] == 0 and db["cases"] and no_match_note:
         out.append(no_match_note.replace("찾지 못했다. 그래서", "찾지 못했습니다. 그래서").replace("표시한다.", "표시했습니다.") if polite else _NO_ID)
     return out
@@ -478,18 +481,6 @@ def _pick_fact(text: str) -> str:
     return re.sub(r"\s*\([^)]*$", "", cut).rstrip(" ,") + "…"  # 닫히지 않은 괄호(영문 병기 등)는 통째로 뺀다
 
 
-def _firm_history(findings: dict, slug: str) -> str:
-    docs = findings.get("documents") or []
-    key = next((d.get("firm_key") for d in docs if d.get("slug") == slug), None)
-    mine = [d for d in docs if key and d.get("firm_key") == key]
-    wl = sorted(str(d["published_date"]) for d in mine if _is_wl(d))
-    b483 = sorted(str(d["published_date"]) for d in mine if d.get("source") == "FDA 483")
-    line = f"이 업체 DB 이력: 483 {len(b483)}건 · 경고서한 {len(wl)}건"
-    if wl and b483 and b483[0] < wl[0]:
-        line += " (483이 서한보다 먼저 게시)"
-    return line
-
-
 def _rule(sim: dict, q: int) -> tuple[str, re.Pattern]:
     """지적 q 의 라벨 규칙: 슬롯(sim['rules'])이 있으면 그것, 없으면 이 서한용 기본값. 규칙이 없는 지적은 ‘주제만’."""
     r = (sim.get("rules") or {}).get(str(q))
@@ -503,7 +494,8 @@ def _rule(sim: dict, q: int) -> tuple[str, re.Pattern]:
 
 def site_cases(sim: dict | None, findings: dict) -> list[dict]:
     """사이트 ‘유사 사례’ 엔진(findings_similar RPC)이 대상 서한의 지적마다 돌려준 결과를 그대로 쓴다 — 점수는 사이트 것이다.
-    우리가 더하는 것은 닮은 정도 라벨(코드 규칙)·업체 익명 처리·그 업체의 DB 이력(센 값)이다.
+    우리가 더하는 것은 닮은 정도 라벨(코드 규칙)·업체 익명 처리다. 라벨은 고르는 데만 쓰고 카드·본문에
+    보이지 않는다(2026-12-31). 그래서 주제만 겹치는 후보(topic)는 싣지 않는다 — 라벨 없이 두면 닮은 사례로 읽힌다.
     지적마다 (라벨, 같은 라벨이면 경고서한 먼저, 점수) 순으로 한 건을 고르고, 같은 업체는 한 번만 쓴다."""
     if not sim or not sim.get("items"):
         return []
@@ -534,7 +526,7 @@ def site_cases(sim: dict | None, findings: dict) -> list[dict]:
             key = (rank[lv], "Warning" not in it["source"], -float(it["score"]))
             if best is None or key < best[0]:
                 best = (key, lv, it)
-        if best:
+        if best and best[1] != "topic":
             used.add(best[2]["firm"])
             picked.append((q, best[1], best[2]))
     targets = sim.get("targets") or []
@@ -543,8 +535,7 @@ def site_cases(sim: dict | None, findings: dict) -> list[dict]:
         slug, full = by_fid.get(it["finding_id"], ("", ""))
         rows.append(dict(q=q, finding_id=it["finding_id"], target=targets[q - 1] if q <= len(targets) else "", alias=f"업체 {'ABCDEFG'[n]}", level=lv, label=SITE_LEVELS[lv],
                          year=str(it["date"])[:4], agency="경고서한" if "Warning" in it["source"] else "483", score=float(it["score"]),
-                         text=it["text"], fact=_pick_fact(full or it["text"]), slug=str(slug or ""),
-                         history=_firm_history(findings, str(slug or ""))))
+                         text=it["text"], fact=_pick_fact(full or it["text"]), slug=str(slug or "")))
     return rows
 
 
@@ -595,7 +586,7 @@ def fetch_similar(slots: dict, *, url: str, key: str, rpc=_rpc) -> dict | None:
             items.append(dict(q=q, finding_id=x["finding_id"], score=x.get("score") or 0, source=x.get("source") or "",
                               firm=x.get("firm_name") or "", date=str(x.get("published_date") or ""), text=x.get("text") or ""))
     if not items:
-        print("::warning::유사 사례 결과 없음 — 05 카드를 뺀다", file=sys.stderr)
+        print("::warning::유사 사례 결과 없음 — 05 에 조항별 건수 표만 싣는다", file=sys.stderr)
         return None
     return dict(source="findings_similar RPC", captured_on=_dt.date.today().isoformat(), card_id=str(slots.get("card_id") or ""),
                 targets=targets, rules=rules, items=items, failed_findings=failed)
@@ -627,7 +618,7 @@ def load_similar(slots: dict, pub: str, *, url: str, key: str, fetch=fetch_simil
 def site_lines(rows: list[dict]) -> list[str]:
     """유사 사례 한 건 = 세 줄(머리 · 원문 한 조각 · 주소). 주소는 반드시 자기 줄 — 문장 끝·괄호에 붙으면
     링크드인이 링크를 덜 걸거나 마침표·괄호까지 주소로 먹는다(2026-11-16 대표 지적)."""
-    return [f"{r['alias']} · {r['year']}년 {r['agency']} · {r['label']}\n‘{r['target']}’ — {r['fact']}\ngrm-solutions.com/findings/doc/{r['slug']}/"
+    return [f"{r['alias']} · {r['year']}년 {r['agency']}\n‘{r['target']}’ — {r['fact']}\ngrm-solutions.com/findings/doc/{r['slug']}/"
             for r in rows if r["slug"]]
 
 
@@ -637,6 +628,21 @@ _URL_IN_LINE = re.compile(r"\s*[—(]?\s*((?:https://)?grm-solutions\.com/\S*?)\
 
 # 영어 문장 끝: 소문자·숫자·닫는 괄호/따옴표 뒤 마침표·물음표 + 공백 + 대문자/따옴표('211.113(b)' 같은 조항 마침표는 걸리지 않는다)
 _SENT_END_EN = re.compile(r"(?<=[a-z0-9)\]”’\"'][.?!])\s+(?=[A-Z“‘\"0-9])")
+
+
+def title_problems(card: dict, slots: dict, title: Any, prefix: str = "") -> list[str]:
+    """본문 첫 줄 제목(선택 칸 `caption.title`) — 누가 무엇을 했는지 한 줄. 이름을 밝히는 편에서만 쓰고 서한 표기 그대로 넣는다.
+    이 칸이 있으면 `caption_layout` 이 첫 단락 바로 아래에 전체 해설 링크를 둔다. 없으면 종전 배치 그대로."""
+    t = la._norm(title)
+    if not t:
+        return []
+    out: list[str] = []
+    official = named_firm(card, slots)
+    if not official or official not in t:
+        out.append(f"{prefix}caption.title: 서한 표기 그대로의 업체 이름이 있어야 한다(name_firm 편만)")
+    if lc.text_width(t) > LIMITS["title"]:
+        out.append(f"{prefix}caption.title: 너무 길다({lc.text_width(t):.0f} > {LIMITS['title']:g})")
+    return out
 
 
 def _cap_lines(text: str, lang: str = "ko") -> list[str]:
@@ -673,25 +679,32 @@ def _url_own_line(text: str) -> str:
 
 def caption_layout(lead: str, claims: str, contrast: str, requests: str, similar_block: list[str],
                    term_names: list[str], not_stated: str, caption_url: str, lang: str = "ko",
-                   sub_url: str = "") -> str:
+                   sub_url: str = "", title: str = "") -> str:
     """링크드인 본문 배치(코드 고정) — 첫 단락은 소제목 없이 사건, 그다음 ■ 소제목 단락.
+    `title` 이 있으면 맨 윗줄에 제목을 두고 전체 해설 링크를 첫 단락 바로 아래로 올린다(없으면 링크는 종전처럼 뒤쪽).
     문장은 한 줄에 하나, 주소는 자기 줄, 단락 사이는 빈 줄 하나."""
     def sec(title: str, lines: list[str]) -> str:
         body = list(lines)
         while body and not body[-1]:
             body.pop()
+        while body and not body[0]:  # 머리 문장(caption.similar)을 비운 편
+            body.pop(0)
         return "\n".join([f"■ {title}", *body]) if any(body) else ""
     H = CAP_HEADS[lang]
     ns = re.sub(H["ns_prefix"], "", la._norm(not_stated or ""))
+    title = la._norm(title or "")
+    url_sec = sec(H["url"], [caption_url])
     parts = [
+        title,
         "\n".join(_cap_lines(lead, lang)),
+        url_sec if title else "",
         sec(H["claims"], _cap_lines(claims, lang)),
         sec(H["contrast"], _cap_lines(contrast, lang)),
         sec(H["requests"], _cap_lines(requests, lang)),
         sec(H["similar"], similar_block),
         sec(H["terms"], [" · ".join(term_names), H["glossary"]] if term_names else []),
         sec(H["not_stated"], _cap_lines(ns, lang)),
-        sec(H["url"], [caption_url]),
+        "" if title else url_sec,
         # [구독 유입 2026-11-17 대책 4] 맨 끝 구독 단락 — fit_caption 이 이것까지 세어 2,900자 상한을 지킨다.
         sec(H["sub"], [H["sub_line"], sub_url]) if sub_url else "",
     ]
@@ -767,18 +780,19 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     terms = glossary_terms(glossary if glossary is not None else _load_glossary(), ctx["term_ids"])
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
-             quote=dict(cv.get("quote") or {}), line=cv.get("line") or "", ft_right=src_note, ai=ai),
+             quote=dict(cv.get("quote") or {}), line=cv.get("line") or "", ft_right=src_note, ai=ai,
+             who=bool(slots["caption"].get("title"))),
         dict(kind="g_find", corner="지적 내용", heading=s2["heading"], rows=s2["rows"], ft_right=src_note, ai=ai),
         dict(kind="g_reply", corner="회신 평가", heading=s3["heading"], sub=s3["sub"], pairs=s3["pairs"],
              repeat=(s3.get("repeat") or {}).get("text") or "", repeat_label=(s3.get("repeat") or {}).get("label") or "반복 위반",
              ft_right=src_note, ai=ai),
         dict(kind="g_req", corner="시정 요구", heading=s4["heading"], sub=f"서한이 요구한 항목 {len(items)}건",
              items=[(it["title"], it["text"]) for it in s4["items"]], deadline=la._deadline(card), ft_right=src_note, ai=ai),
-        *([dict(kind="g_site", corner="유사 사례", heading=s5["heading"], rows=site, ft_right="사이트 유사 사례 검색 결과 · 정도 라벨은 코드 규칙", ai=ai)] if site else []),
-        dict(kind="g_sim", corner="DB 연관" if site else "유사 사례", heading="DB로 본 반복과 선행" if site else s5["heading"], db=db,
-             lines=(db_lines(db) if site else case_lines(db, no_match_note=ctx["no_match_note"]) + db_lines(db)), comment=s5["comment"], terms=terms,
-             keywords=ctx["keywords"], cfr_rows=db["cfr_rows"], map_header=ctx["map_header"],
-             ft_right=f"지적사항 DB {db['measured_on']} 기준 · 직접 센 숫자", ai=ai),
+        # 유사 사례와 조항별 건수를 한 장에(2026-12-31). 사례가 없으면 건수 표만 싣는다.
+        dict(kind="g_site", corner="유사 사례", heading=s5["heading"], rows=site, db=db, map_header=ctx["map_header"], ft_right="GRM 지적사항 DB", ai=ai)
+        if site else
+        dict(kind="g_sim", corner="유사 사례" if db["cases"] else "같은 조항", heading=s5["heading"] if db["cases"] else LABELS["ko"]["same"], db=db,
+             lines=case_lines(db, no_match_note=ctx["no_match_note"]), map_header=ctx["map_header"], ft_right="GRM 지적사항 DB", ai=ai),
         dict(kind="g_end", corner="서한에 없는 것", heading=s6["heading"], not_stated=s6["not_stated"],
              question=s6["question"], ft_right="원문 링크는 브리프 페이지에서 확인", ai=ai),
     ]
@@ -790,12 +804,12 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     def make(rows: list[dict]) -> str:
         cases = site_lines(rows) if site else case_lines(db, polite=True, no_match_note=ctx["no_match_note"])
         similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *[x for x in [ctx["method"], *db_lines(db, polite=True), ctx["map_note"]] if x]]
+                         "", *[x for x in [ctx["method"], ctx["map_note"]] if x]]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         text = caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,
                               [n for n, _ in terms], cap["not_stated"], caption_url,
-                              sub_url=lc.subscribe_url(base_url, "ko", "linkedin_weekly", date=pub))
+                              sub_url=lc.subscribe_url(base_url, "ko", "linkedin_weekly", date=pub), title=cap.get("title") or "")
         # 캡션 본문 속 글자 주소(`grm-solutions.com/...`)에도 같은 표식 — 링크드인이 링크로 걸어 주지만 표식이 없어 '직접'에 섞였다.
         return utm.tag_bare_site_urls(text, "linkedin_weekly", date=pub)
     ko = fit_caption(make, site)
@@ -888,6 +902,8 @@ CSS = """
 .g-cover h1{font-size:92px;margin:6px 0 0}
 .g-chip{align-self:flex-start;padding:9px 24px;border-radius:9999px;border:2.5px solid #1A1815;font-size:24px;font-weight:700;margin-bottom:36px}
 .g-cs{margin:28px 0 0;font-size:30px;color:#3D3D3A}
+.g-cs.who{font-size:35px;font-weight:700;color:#A14B30;word-break:keep-all}
+.g-page .ft span:first-child{white-space:nowrap}.g-page .ft .long{font-size:18px;white-space:nowrap}
 .g-dots{margin-top:52px}
 .g-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:14px;max-width:940px}
 .g-grid i{display:block;aspect-ratio:1;border-radius:50%;border:3px solid #B8AFA0}
@@ -923,6 +939,7 @@ CSS = """
 .g-map .mh{font-size:17px;font-weight:800;color:#6C6A64;border-bottom:2px solid #141413}
 .g-cs3 em.lv{display:inline-block;font-style:normal;font-size:16px;font-weight:800;border-radius:5px;padding:1px 9px;margin:0 8px 3px 0;color:#fff;background:#6C6A64}
 .g-cs3 em.both{background:#C2603F}.g-cs3 em.pattern{background:#1A1815}.g-cs3 em.fact{background:#C2603F}.g-cs3 em.situation{background:#1A1815}.g-cs3 small.t{color:#A14B30;font-weight:700;margin-bottom:2px}.g-site div{padding:16px 18px;font-size:25px;line-height:1.5}.g-site small.h{color:#3D3D3A;font-size:18px;margin-top:4px}.g-site{gap:12px}
+.g-st2{margin:20px 0 0;font-size:28px;font-weight:800}.g-st2+.g-map.big{margin-top:10px;font-size:25px}.g-st2+.g-map.big div{grid-template-columns:2.4fr .8fr .8fr;padding:5px 2px;align-items:baseline}.g-st2+.g-map.big small{display:inline;margin-left:14px;font-size:19px}.g-st2+.g-map.big .mh{font-size:19px}
 .g-chips{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:8px;font-size:17px}
 .g-chips i{font-style:normal;border:1.5px solid #8A8478;border-radius:99px;padding:2px 12px;color:#3D3D3A}
 .g-chips u{text-decoration:none;background:#EFE9DE;border-radius:99px;padding:2px 12px;font-weight:700}
@@ -946,11 +963,11 @@ _KEY_SPAN = {"o": "서한 원문", "h": "GRM 해설", "n": "서한에 없음"}
 LABELS = {
     "ko": dict(key=_KEY_SPAN, quote="서한 원문", resp="회사 회신", why="FDA: 부적절한 이유", repeat="반복 위반",
                req="요구 {n}/{m}", due="회신 기한: ", target="이번 서한의 지적: ", map_head="인용 조항",
-               col_wl="경고서한", col_recent="2025년 이후", n_unit="{n}건", basis="근거: ", ask="우리 현장에 던질 질문"),
+               same="같은 조항이 인용된 경고서한", col_since="{y}년 이후", col_recent="2025년 이후", n_unit="{n}건", ask="우리 현장에 던질 질문"),
     "en": dict(key={"o": "Letter text", "h": "GRM note", "n": "Not in the letter"}, quote="From the letter",
                resp="Firm's response", why="FDA: why it falls short", repeat="Repeat violation",
                req="Request {n}/{m}", due="Response due: ", target="This letter: ", map_head="Cited sections",
-               col_wl="Warning letters", col_recent="Since 2025", n_unit="{n}", basis="Basis: ",
+               same="Warning letters citing the same sections", col_since="Since {y}", col_recent="Since 2025", n_unit="{n}",
                ask="A question for your site"),
 }
 _KEY_OF = {"g_find": "oh", "g_reply": "oh", "g_req": "oh", "g_site": "h", "g_sim": "h", "g_end": "nh"}  # 그 카드에 실제로 있는 종류만 표시
@@ -961,6 +978,27 @@ def _key(kind: str, lang: str = "ko") -> str:
     return '<div class="g-key">' + "".join(f'<span class="{c}">{ks[c]}</span>' for c in _KEY_OF.get(kind, "oh")) + "</div>"
 
 
+FT_LONG = 33.0  # text_width — 이보다 긴 바닥글 오른쪽 글은 작은 글자
+
+
+def _masked(text: Any) -> str:
+    """브리프 번역의 ‘[가림]’ 은 우리 표기다 — 카드에는 서한에 적힌 대로 (b)(4) 로 보인다."""
+    return str(text or "").replace("[가림]", "(b)(4)")
+
+
+def _cfr_table(s: dict, L: dict) -> str:
+    """이번 서한이 인용한 조항별 경고서한 수. 세는 기간을 머리줄에 적는다."""
+    db = s["db"]
+    if not db["cfr_rows"]:
+        return ""
+    title = f'<div class="g-st2">{_e(L["same"])}</div>' if s["kind"] == "g_site" else ""
+    head = (f'<div class="mh"><span>{_e(s.get("map_header") or L["map_head"])}</span><span>{_e(L["col_since"].format(y=db["since"]))}</span>'
+            f'<span>{L["col_recent"]}</span></div>')
+    return f'{title}<div class="g-map big">{head}' + "".join(
+        f'<div><span>{_e(r["label"])}<small>{_e(r["cfr"])}</small></span><span>{L["n_unit"].format(n=r["n"])}</span><span>{L["n_unit"].format(n=r["recent"])}</span></div>'
+        for r in db["cfr_rows"]) + "</div>"
+
+
 def _slide_html(s: dict, lang: str = "ko") -> str:
     k = s["kind"]
     L = LABELS[lang]
@@ -969,13 +1007,13 @@ def _slide_html(s: dict, lang: str = "ko") -> str:
         d, q = s.get("dots") or {}, s.get("quote") or {}
         p.append(f'<div class="g-chip">{_e(s["chip"])}</div>')
         p.append(lc._h1(s["h1"], 92))
-        p.append(f'<p class="g-cs">{_e(s["sub"])}</p>')
+        p.append(f'<p class="g-cs{" who" if s.get("who") else ""}">{_e(s["sub"])}</p>')
         line = f'<div class="g-line">{_e(s["line"])}</div>' if s.get("line") else ""
         if d:
             grid = "".join(f'<i class="{"m" if n < d["marked"] else ""}"></i>' for n in range(d["total"]))
             p.append(f'<div class="g-dots"><div class="g-grid">{grid}</div><div class="g-dcap">{_e(d["caption"])}</div>{line}</div>')
         else:  # 분모가 없는 서한 — 서한 원문 한 줄(영어 그대로 + 우리 번역)이 표지 그림이다
-            ko_line = f'<div class="ko">{_e(q.get("ko"))}</div>' if q.get("ko") else ""
+            ko_line = f'<div class="ko">{_e(_masked(q.get("ko")))}</div>' if q.get("ko") else ""
             p.append(f'<div class="g-quote"><small>{L["quote"]}</small><blockquote lang="en">“{_e(q.get("en"))}”</blockquote>'
                      f'{ko_line}{line}</div>')
     else:
@@ -985,7 +1023,7 @@ def _slide_html(s: dict, lang: str = "ko") -> str:
         if k == "g_find":
             p.append('<div class="g-fr">' + "".join(
                 f'<div class="g-f"><span class="c">{_e(r["cite"])}</span><div class="t">{_e(r["text"])}</div>'
-                f'<div class="e">{_e(la._ev_list(r["evidence"])[0])}</div></div>' for r in s["rows"]) + "</div>")
+                f'<div class="e">{_e(_masked((r.get("quote") or {}).get("ko") or la._ev_list(r["evidence"])[0]))}</div></div>' for r in s["rows"]) + "</div>")
         elif k == "g_reply":
             p.append(f'<div class="g-sub">{_e(s["sub"])}</div>')
             p.append('<div class="g-rp">' + "".join(
@@ -1002,38 +1040,31 @@ def _slide_html(s: dict, lang: str = "ko") -> str:
         elif k == "g_site":
             p.append('<div class="g-cs3 g-site">' + "".join(
                 f'<div><b>{_e(r["alias"])}<small>{_e(r["year"])} · FDA {_e(r["agency"])}</small></b>'
-                f'<span><small class="t">{L["target"]}{_e(r["target"])}</small><em class="lv {r["level"]}">{_e(r["label"])}</em>{_e(r["fact"])}'
-                f'<small class="h">{_e(r["history"])}</small>'
+                f'<span><small class="t">{L["target"]}{_e(r["target"])}</small>{_e(_masked(r["fact"]))}'
                 f'<small class="u">grm-solutions.com{"/en" if lang == "en" else ""}/findings/doc/{_e(r["slug"])}/</small></span></div>' for r in s["rows"]) + "</div>")
+            p.append(_cfr_table(s, L))
         elif k == "g_sim":
             db = s["db"]
-            if not db.get("site"):
+            if db["cases"]:
                 p.append('<div class="g-cs3">' + "".join(
                 f'<div><b>{_e(c["alias"])}<small>{_e(c["year"])} · {_e(c["agency"])}<br>{_e(c["cfr"])}</small></b>'
-                f'<span><em class="lv {c["level"]}">{_e(c["label"])}</em>{_e(_case_facets(c))}'
+                f'<span>{_e(_case_facets(c))}'
                 f'<small class="u">grm-solutions.com/findings/doc/{_e(c["slug"])}/</small></span></div>'
                 for c in db["cases"]) + "</div>")
-            big = bool(db.get("site"))  # DB 연관 카드는 내용이 적어 글을 키운다(억지로 채우지 않고 읽기 편하게)
-            ln_style = ' style="font-size:29px;margin:14px 0"' if big else ""
-            p.extend(f'<div class="g-ln"{ln_style}>{_e(x)}</div>' for x in s["lines"])
-            if s.get("keywords") or s.get("terms"):
-                p.append('<div class="g-chips">' + "".join(f'<i>{_e(k_)}</i>' for k_ in s.get("keywords") or [])
-                         + "".join(f'<u>{_e(n)}</u>' for n, _ in s.get("terms") or []) + '</div>')
-            if db["cfr_rows"]:
-                p.append(f'<div class="g-map{" big" if big else ""}"><div class="mh"><span>{_e(s.get("map_header") or L["map_head"])}</span><span>{L["col_wl"]}</span><span>{L["col_recent"]}</span></div>' + "".join(
-                    f'<div><span>{_e(r["label"])}<small>{_e(r["cfr"])}</small></span><span>{L["n_unit"].format(n=r["n"])}</span><span>{L["n_unit"].format(n=r["recent"])}</span></div>'
-                    for r in db["cfr_rows"]) + '</div>')
-            p.append(f'<div class="g-cm">{_e(s["comment"])}</div>')
+            p.extend(f'<div class="g-ln">{_e(x)}</div>' for x in s["lines"])
+            p.append(_cfr_table(s, L))
         elif k == "g_end":
             for x in s["not_stated"]:
-                p.append(f'<div class="g-ns">{_e(x["text"])}<small>{L["basis"]}{_e(x["basis"])}</small></div>')
+                p.append(f'<div class="g-ns">{_e(x["text"])}</div>')
             p.append(f'<div class="g-qq"><small>{L["ask"]}</small>{_e(s["question"])}</div>')
     ai = f'<div class="ai">{_e(s["ai"])}</div>' if s.get("ai") else ""
+    # 업체 이름이 길면 바닥글이 두 줄로 꺾이고 사이트 주소까지 갈라졌다(2026-12-28 a1) — 긴 것만 글자를 줄여 한 줄로
+    long_ = ' class="long"' if lc.text_width(s.get("ft_right", "")) > FT_LONG else ""
     cls = " g-cover g-page" if k == "g_cover" else " g-page"
     return (f'<section class="slide{cls}"><div class="hd"><div class="brand">{lc.OWL_SVG}<span class="w"><b>GRM</b>'
             f'<span>Global Regulatory Monitor</span></span></div><div class="pg">{s["idx"]:02d} / {s["total"]:02d}</div></div>'
             f'<div class="main">{"".join(p)}</div>'
-            f'<div class="ft"><span>grm-solutions.com</span><span>{_e(s.get("ft_right", ""))}</span></div>{ai}</section>')
+            f'<div class="ft"><span>grm-solutions.com</span><span{long_}>{_e(s.get("ft_right", ""))}</span></div>{ai}</section>')
 
 
 def render_html(deck: dict, *, font_links: bool = True) -> str:

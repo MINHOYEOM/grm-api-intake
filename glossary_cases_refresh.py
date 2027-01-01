@@ -54,6 +54,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable
@@ -98,6 +99,11 @@ DEFAULT_GLOSSARY_PATH = Path("web/data/glossary.json")
 
 _HTTP_TIMEOUT_SECONDS = 15
 _MAX_ATTEMPTS = 2  # initial try + 1 retry, for 5xx/timeout only
+# [2027-01-01 운영 DB 멈춤] 1초짜리 검색 700여 번을 쉬지 않고 불렀고, DB 가 멈춘 뒤에도 40분을 더 두드렸다.
+_RETRY_WAIT_SECONDS = 5.0    # 다시 부르기 전에 쉬는 초
+_PAUSE_SECONDS = 0.5         # 검색어 사이에 쉬는 초
+_STOP_AFTER_FAILURES = 3     # 잇달아 이만큼 실패하면 나머지는 부르지 않는다
+STOPPED = "stopped_after_failures"
 
 DEFAULT_LARGE_CHANGE_PCT = 50.0
 DEFAULT_FAIL_ABORT_PCT = 20.0
@@ -145,6 +151,7 @@ def _post_findings_search(
             resp = requests.post(url, headers=headers, json=body, timeout=timeout)
         except requests.exceptions.Timeout:
             if attempt < _MAX_ATTEMPTS:
+                time.sleep(_RETRY_WAIT_SECONDS)
                 continue
             return 0, None, "timeout"
         except requests.exceptions.RequestException as exc:
@@ -152,6 +159,7 @@ def _post_findings_search(
 
         if resp.status_code >= 500:
             if attempt < _MAX_ATTEMPTS:
+                time.sleep(_RETRY_WAIT_SECONDS)
                 continue
             return resp.status_code, None, f"http_{resp.status_code}"
         if resp.status_code >= 400:
@@ -164,6 +172,22 @@ def _post_findings_search(
         return resp.status_code, data, ""
 
     return 0, None, "retry_exhausted"  # unreachable safety net
+
+
+def gentle(fetch: FetchFn, *, sleep: Callable[[float], None] = time.sleep) -> FetchFn:
+    """검색 사이에 쉬고, 잇달아 실패하면 더 부르지 않는 fetch. 부르지 않은 항목은 실패(STOPPED)로 세어 중단 게이트가 본다."""
+    state = {"called": False, "bad": 0}
+
+    def call(q: str) -> tuple[int | None, int | None, str]:
+        if state["bad"] >= _STOP_AFTER_FAILURES:
+            return None, None, STOPPED
+        if state["called"]:
+            sleep(_PAUSE_SECONDS)
+        state["called"] = True
+        got = fetch(q)
+        state["bad"] = state["bad"] + 1 if got[2] else 0
+        return got
+    return call
 
 
 def _int(value: Any) -> int | None:
@@ -675,13 +699,13 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.orig_lang == "en":
             new_payload, report = run_english_refresh(
-                terms, payload, _fetch,
+                terms, payload, gentle(_fetch),
                 large_change_pct=args.large_change_pct,
                 fail_abort_pct=args.fail_abort_pct,
             )
         else:
             new_payload, report = run_refresh(
-                payload, _fetch,
+                payload, gentle(_fetch),
                 large_change_pct=args.large_change_pct,
                 fail_abort_pct=args.fail_abort_pct,
             )

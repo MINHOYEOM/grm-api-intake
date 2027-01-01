@@ -297,6 +297,19 @@ def another(pattern):
         self.assertEqual(findings, [(3, r"\d", r'"\d+"')])
 
 
+def _shadowed(tree):
+    """같은 자리에 같은 이름의 class·def 가 또 있으면 앞의 것은 돌지 않는다. [(이름, 앞 줄, 뒤 줄)]"""
+    out = []
+    for scope in [tree, *(n for n in ast.walk(tree) if isinstance(n, ast.ClassDef))]:
+        seen = {}
+        for node in scope.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                if node.name in seen:
+                    out.append((node.name, seen[node.name], node.lineno))
+                seen[node.name] = node.lineno
+    return out
+
+
 class PythonStringLintTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -322,6 +335,16 @@ class PythonStringLintTest(unittest.TestCase):
             else:
                 new.append(f"{path}:{line}: {escapes} in {literal!r}")
         self.assertFalse(new, "\nNew unsafe string literals:\n" + "\n".join(new))
+
+    def test_no_test_is_shadowed_by_a_later_one(self):
+        self.assertEqual(_shadowed(ast.parse("class A:\n def t(s): 1\n def t(s): 2\nclass B:\n def t(s): 1\nclass A: pass")),
+                         [("A", 1, 6), ("t", 2, 3)])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            found = [f"{path}:{late}: {name} 이(가) {early}행에도 있다 — 앞의 것은 돌지 않는다"
+                     for path in _python_paths() if Path(path).name.startswith("test_") and (ROOT / path).is_file()
+                     for name, early, late in _shadowed(ast.parse((ROOT / path).read_bytes()))]
+        self.assertEqual(found, [])
 
     def test_cli_stdout_encoding(self):
         existing = sorted(self.stdout_findings.keys() & STDOUT_BASELINE)

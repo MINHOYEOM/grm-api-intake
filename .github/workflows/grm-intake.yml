@@ -166,8 +166,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # [2026-12-29] 늦게 온 예약: 예약 보완기나 사람이 띄운 본 수집이 오늘 이미 성공했으면 수집 잡을 통째로 건너뛴다(초록).
+  # 건너뛰면 소스별 기록·경보·이슈 단계가 하나도 돌지 않는다. 판정은 schedule_catchup.already_collected.
+  # 확인에 실패하거나 사람이 다시 돌리면(run_attempt > 1) 그대로 수집한다.
+  gate:
+    name: 이미 수집됨 확인
+    if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: schedule_catchup.py
+          sparse-checkout-cone-mode: false
+      - name: 오늘 본 수집이 이미 성공했는지
+        id: check
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 schedule_catchup.py --intake-gate "$GITHUB_RUN_ID"
+
   collect:
     name: Collect sources into Supabase
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     # [2026-07-27] 20 → 35. FDA 483 스캔본 OCR(실측 ≈2.2s/쪽·예산 200쪽 ≈ 7분)과 PDF 상한
     # 40 → 60 상향이 이 job 안에서 돌기 때문. 예산·상한 둘 다 env 로 닫혀 있어 상한선이 있다.
@@ -479,6 +505,15 @@ jobs:
         run: |
           python3 company/ops/intake_counts.py "${GRM_HEALTH_JSON:-grm-health.json}" _intake_counts || echo "::warning::소스별 건수 기록 실패 — 수집 결과에는 영향 없음"
 
+      # [250] 회원 화면의 FDA 483·경고서한·회수 확인 시각. 자료별로 목록을 끝까지 읽고 저장까지 된 때만 올린다.
+      - name: FDA 자료 확인 시각 (health → 회원 화면)
+        if: ${{ !cancelled() && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python record_fda_checks.py "${GRM_HEALTH_JSON:-grm-health.json}" --apply || echo "::warning::FDA 확인 시각 기록 실패 — 앞의 시각을 그대로 둔다"
+
       - name: Upload intake counts
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -509,6 +544,23 @@ jobs:
           path: _raw_update/
           if-no-files-found: ignore
           retention-days: 30
+
+      # 수집이 다시 되면 실패 이슈를 닫는다 — 안 닫으면 운영 센터에 '자료 수집이 실패했습니다'가 계속 남는다.
+      - name: Close failure issues on recovery
+        if: success() && !inputs.dry_run && (inputs.sources == null || inputs.sources == '')
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: 'grm-intake,automation-failure', per_page: 50,
+            });
+            for (const issue of open.filter((i) => !i.pull_request && i.title.startsWith('GRM Intake 실패 — '))) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                body: `수집이 다시 성공했습니다: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+            }
 
       - name: Open issue on failure
         if: failure() && github.event_name == 'schedule'

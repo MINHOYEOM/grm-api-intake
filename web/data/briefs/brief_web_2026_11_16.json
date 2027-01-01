@@ -393,7 +393,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 11,
+    "count": 16,
     "observations": [
      {
       "number": "1",
@@ -429,11 +429,25 @@
       "detail_ko": "이 시험은 중국약전 방법에 따라 수행되는 것으로 보고되었다. 이 방법이 USP <467> 방법과 동등한지 판단할 수 있는 정보가 없다. 또한 시험에 사용하는 장비로 최소한 직선성과 특이성을 확인하여 중국약전 방법을 적격성 평가했는지 판단할 수 있는 정보도 없다. 아울러 (판독 불가)가 공정에 사용되지만 중간체와 완제품 모두 이 용매에 대해 시험하지 않는다."
      },
      {
+      "number": "6",
+      "deficiency": "The incoming [illegible] solvent used in the process is not tested for purity/potency.",
+      "detail": "",
+      "deficiency_ko": "공정에 쓰는 입고 (판독 불가) 용매의 순도/역가를 시험하지 않는다.",
+      "detail_ko": ""
+     },
+     {
       "number": "7",
-      "deficiency": "The Crude product used to produce the finished product is produced byg@ different suppliers.",
-      "detail": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12. 8. ree type apparatuses used te) a the product in the ‘a [redacted] step,’ generate noticeably different 4. despile,)4. apparatuses being essentially the same. No investigation or experiment has been done to determine why the 4,4 from these apparatuses look different. j i",
+      "deficiency": "The Crude product used to produce the finished product is produced by [illegible] different suppliers.",
+      "detail": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.e., standard solution, water, and [redacted]) used when the test is performed; for example, Crude supplier’s lot #[illegible] tested on 3/20/12.",
       "deficiency_ko": "완제품 생산에 사용하는 조제품(Crude product)은 (판독 불가)개의 서로 다른 공급업체가 생산한다.",
-      "detail_ko": "보고에 따르면 이 공급업체들은 조제품을 시험할 능력이 없어 제품이 시험되지 않은 채 입고된다. 해당 업체(QKP)가 조제품을 시험한다. 그러나 역가 시험 기록을 검토한 결과, 시험 시 사용한 시약과 용액(즉, 표준액, 물, [비공개])의 로트 번호와 사용기한을 추적할 수 있는 자료가 없었다. 예를 들어 3/20/12에 시험한 조제품 공급업체 로트 #(판독 불가)가 그렇다. 8. '(판독 불가) 단계'에서 제품을 (판독 불가)하는 데 사용하는 (판독 불가) 형식 장치들은 본질적으로 같은 장치인데도 눈에 띄게 다른 (판독 불가)를 만들어 낸다. 이 장치들에서 나온 (판독 불가)가 왜 다르게 보이는지 확인하기 위한 조사나 실험이 수행되지 않았다."
+      "detail_ko": "보고에 따르면 이 공급업체들은 조제품을 시험할 능력이 없어 제품이 시험되지 않은 채 입고된다. 해당 업체(QKP)가 조제품을 시험한다. 그러나 역가 시험 기록을 검토한 결과, 시험 시 사용한 시약과 용액(즉, 표준액, 물, [비공개])의 로트 번호와 사용기한을 추적할 수 있는 자료가 없었다. 예를 들어 3/20/12에 시험한 조제품 공급업체 로트 #(판독 불가)가 그렇다."
+     },
+     {
+      "number": "8",
+      "deficiency": "[illegible] type apparatuses used to [illegible] the product in the ‘[illegible] step,’ generate noticeably different [illegible] despite [illegible] apparatuses being essentially the same.",
+      "detail": "No investigation or experiment has been done to determine why the [illegible] from these apparatuses look different.",
+      "deficiency_ko": "'(판독 불가) 단계'에서 제품을 (판독 불가)하는 데 사용하는 (판독 불가) 형식 장치들은 본질적으로 같은 장치인데도 눈에 띄게 다른 (판독 불가)를 만들어 낸다.",
+      "detail_ko": "이 장치들에서 나온 (판독 불가)가 왜 다르게 보이는지 확인하기 위한 조사나 실험이 수행되지 않았다."
      },
      {
       "number": "9",
@@ -444,17 +458,31 @@
      },
      {
       "number": "10",
-      "deficiency": "The BPR does not document the duration of the, _—step of the 4) 4 during production; for example, at | | ?",
-      "detail": "OO) j thei stage’ the iS i 1]. Anentry in pagew of the BPR for the 4 processing step documents that 9 ofthe aes were collected and measured. However. while auestioning this BPR entry itwasreported that the operator measures the amount of The measurement is done oe The actual steps as to how the operator came up with the 4 value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure. i",
+      "deficiency": "The BPR does not document the duration of the [illegible] step of the [illegible] during production; for example, at [illegible]",
+      "detail": "[illegible]",
       "deficiency_ko": "제조기록서에 생산 중 (판독 불가)의 (판독 불가) 단계 소요 시간이 기록되지 않는다. 예를 들어 (판독 불가) 시점이다.",
-      "detail_ko": "(판독 불가) 단계에서 (판독 불가). 11. (판독 불가) 처리 단계에 대한 제조기록서 (판독 불가)쪽의 기재 사항에는 (판독 불가) 중 (판독 불가)개를 채취하여 측정했다고 기록되어 있다. 그러나 이 제조기록서 기재 사항에 대해 질문하자, 작업자가 (판독 불가)의 양을 측정한다고 보고되었다. 측정은 (판독 불가) 방식으로 이루어진다. 작업자가 제조기록서에 기록된 (판독 불가) 값을 어떻게 산출했는지에 대한 실제 절차는 제조기록서에 기록되어 있지 않고 작업 지시 절차서에도 설명되어 있지 않다."
+      "detail_ko": "(판독 불가)"
+     },
+     {
+      "number": "11",
+      "deficiency": "An entry in page [illegible] of the BPR for the [illegible] processing step documents that [illegible] of the [illegible] were collected and measured.",
+      "detail": "However, while questioning this BPR entry it was reported that the operator measures the amount of [illegible]. The measurement is done [illegible]. The actual steps as to how the operator came up with the [illegible] value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
+      "deficiency_ko": "(판독 불가) 처리 단계에 대한 제조기록서 (판독 불가)쪽의 기재 사항에는 (판독 불가) 중 (판독 불가)개를 채취하여 측정했다고 기록되어 있다.",
+      "detail_ko": "그러나 이 제조기록서 기재 사항에 대해 질문하자, 작업자가 (판독 불가)의 양을 측정한다고 보고되었다. 측정은 (판독 불가) 방식으로 이루어진다. 작업자가 제조기록서에 기록된 (판독 불가) 값을 어떻게 산출했는지에 대한 실제 절차는 제조기록서에 기록되어 있지 않고 작업 지시 절차서에도 설명되어 있지 않다."
      },
      {
       "number": "12",
       "deficiency": "SOP 10-103 requires QA to check and sample products that are returned to the site.",
-      "detail": "However, there is no data to show that QA checked the amount of batch 4) returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory. ini —— Food and Drug Administration, CDER/OC/DMPQ/ICT, HFD-325 j January 21-25, 2013 10903 New Hampshire Avenue, Building 51, Room 4218 \\ 1117-77ac sons Silver Spring, MD 20993 PH: +1 301 276-8261 ATTN: [FDA contact] NUMER,: 3006512854 industry Information: www.fda.gov/oc/industry NAME AND TITLE OFINDIVIDUALTO WHOM REPORTISISSUED=———C——OSS—~—~<“‘<=<; OC! PS LNA ENS PIE Ae To: [recipient], President and General Manager Uy a a ‘ail Mee en ee esaner ee Qingdao Kangyuan Pharmaceutical Co., LUD 43 Yinghai Industrial Area, Jiaozhou City CITY.STATEAND ZIPCODE — TYPE OFESTABLISHMENT INSPECTED a Qindao, Shandong, China 266300 APt Producer 13, A physical inspection of thegs water system revealed the following: Oo Oe type valves Were MOUNLEC) in the water distribution line installed. after the Watley a storage tank. These 4oy valves were installed in such a way that may not allow for complete drainage. 7 All valves observed at the use water use points are they, valve type. The was a water leak al the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+      "detail": "However, there is no data to show that QA checked the amount of batch [illegible] returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory.",
       "deficiency_ko": "SOP 10-103은 제조소로 반품된 제품을 품질보증부서가 확인하고 검체를 채취하도록 요구한다.",
-      "detail_ko": "그러나 2/28/11과 3/16/11에 각각 해당 업체로 반품된 배치 (판독 불가)의 수량을 품질보증부서가 확인했음을 보여 주는 자료가 없다. 이 제품은 제품 원가가 너무 높아 미국에서 반품된 것으로 보고되었다. 이 제품은 창고 직원이 인수하여 출하 가능 재고로 되돌렸다. 13. (판독 불가) 정제수 시스템을 육안 점검한 결과 다음이 확인되었다. (판독 불가) 저장 탱크 뒤 정제수 분배 배관에 (판독 불가) 형식 밸브가 설치되어 있었다. 이 밸브들은 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 사용처에서 관찰된 모든 밸브는 (판독 불가) 형식이었다. [비공개] 뒤 압력계와 배관의 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다."
+      "detail_ko": "그러나 2/28/11과 3/16/11에 각각 해당 업체로 반품된 배치 (판독 불가)의 수량을 품질보증부서가 확인했음을 보여 주는 자료가 없다. 이 제품은 제품 원가가 너무 높아 미국에서 반품된 것으로 보고되었다. 이 제품은 창고 직원이 인수하여 출하 가능 재고로 되돌렸다."
+     },
+     {
+      "number": "13",
+      "deficiency": "A physical inspection of the [illegible] water system revealed the following:",
+      "detail": "[illegible] type valves were mounted in the water distribution line installed after the [illegible] storage tank. These [illegible] valves were installed in such a way that may not allow for complete drainage. All valves observed at the water use points are the [illegible] valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted]. No TOC test is performed.",
+      "deficiency_ko": "(판독 불가) 정제수 시스템을 육안 점검한 결과 다음이 확인되었다.",
+      "detail_ko": "(판독 불가) 저장 탱크 뒤 정제수 분배 배관에 (판독 불가) 형식 밸브가 설치되어 있었다. 이 밸브들은 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 사용처에서 관찰된 모든 밸브는 (판독 불가) 형식이었다. [비공개] 뒤 압력계와 배관의 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다."
      },
      {
       "number": "14",
@@ -466,9 +494,16 @@
      {
       "number": "15",
       "deficiency": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room.",
-      "detail": "Reportedly, this scale is used to weigh gm used in the product formulation and recorded in the BPR. 16, There were several undated loose pages ofpartially completed batch production records for processing stages Oa steps) in a drawer of a desk in the office used by production operators and management.; a, ae \"|",
+      "detail": "Reportedly, this scale is used to weigh [illegible] used in the product formulation and recorded in the BPR.",
       "deficiency_ko": "원료 칭량·분배실에서 발견된 저울에 식별 표시, 교정 기록, 사용 일지가 없었다.",
-      "detail_ko": "보고에 따르면 이 저울은 제품 처방에 사용하는 (판독 불가)를 칭량하는 데 쓰이며 제조기록서에 기록된다. 16. 생산 작업자와 관리자가 사용하는 사무실 책상 서랍에서 처리 단계 (판독 불가)에 대한, 일부만 작성된 날짜 없는 제조기록서 낱장이 여러 장 발견되었다."
+      "detail_ko": "보고에 따르면 이 저울은 제품 처방에 사용하는 (판독 불가)를 칭량하는 데 쓰이며 제조기록서에 기록된다."
+     },
+     {
+      "number": "16",
+      "deficiency": "There were several undated loose pages of partially completed batch production records for processing stages [illegible] in a drawer of a desk in the office used by production operators and management.",
+      "detail": "",
+      "deficiency_ko": "생산 작업자와 관리자가 사용하는 사무실 책상 서랍에서 처리 단계 (판독 불가)에 대한, 일부만 작성된 날짜 없는 제조기록서 낱장이 여러 장 발견되었다.",
+      "detail_ko": ""
      }
     ],
     "inspectors": [
@@ -540,7 +575,7 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 11
+      "n": 16
      }
     ],
     "items": [
@@ -575,10 +610,22 @@
       "text": "위탁시험기관이 완제품 중 (판독 불가) 검출을 위한 잔류용매 시험을 수행한다."
      },
      {
+      "no": "6",
+      "sev": "observation",
+      "orig": "The incoming [illegible] solvent used in the process is not tested for purity/potency.",
+      "text": "공정에 쓰는 입고 (판독 불가) 용매의 순도/역가를 시험하지 않는다."
+     },
+     {
       "no": "7",
       "sev": "observation",
-      "orig": "The Crude product used to produce the finished product is produced byg@ different suppliers.",
+      "orig": "The Crude product used to produce the finished product is produced by [illegible] different suppliers.",
       "text": "완제품 생산에 사용하는 조제품(Crude product)은 (판독 불가)개의 서로 다른 공급업체가 생산한다."
+     },
+     {
+      "no": "8",
+      "sev": "observation",
+      "orig": "[illegible] type apparatuses used to [illegible] the product in the ‘[illegible] step,’ generate noticeably different [illegible] despite [illegible] apparatuses being essentially the same.",
+      "text": "'(판독 불가) 단계'에서 제품을 (판독 불가)하는 데 사용하는 (판독 불가) 형식 장치들은 본질적으로 같은 장치인데도 눈에 띄게 다른 (판독 불가)를 만들어 낸다."
      },
      {
       "no": "9",
@@ -589,14 +636,26 @@
      {
       "no": "10",
       "sev": "observation",
-      "orig": "The BPR does not document the duration of the, _—step of the 4) 4 during production; for example, at | | ?",
+      "orig": "The BPR does not document the duration of the [illegible] step of the [illegible] during production; for example, at [illegible]",
       "text": "제조기록서에 생산 중 (판독 불가)의 (판독 불가) 단계 소요 시간이 기록되지 않는다. 예를 들어 (판독 불가) 시점이다."
+     },
+     {
+      "no": "11",
+      "sev": "observation",
+      "orig": "An entry in page [illegible] of the BPR for the [illegible] processing step documents that [illegible] of the [illegible] were collected and measured.",
+      "text": "(판독 불가) 처리 단계에 대한 제조기록서 (판독 불가)쪽의 기재 사항에는 (판독 불가) 중 (판독 불가)개를 채취하여 측정했다고 기록되어 있다."
      },
      {
       "no": "12",
       "sev": "observation",
       "orig": "SOP 10-103 requires QA to check and sample products that are returned to the site.",
       "text": "SOP 10-103은 제조소로 반품된 제품을 품질보증부서가 확인하고 검체를 채취하도록 요구한다."
+     },
+     {
+      "no": "13",
+      "sev": "observation",
+      "orig": "A physical inspection of the [illegible] water system revealed the following:",
+      "text": "(판독 불가) 정제수 시스템을 육안 점검한 결과 다음이 확인되었다."
      },
      {
       "no": "14",
@@ -609,6 +668,12 @@
       "sev": "observation",
       "orig": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room.",
       "text": "원료 칭량·분배실에서 발견된 저울에 식별 표시, 교정 기록, 사용 일지가 없었다."
+     },
+     {
+      "no": "16",
+      "sev": "observation",
+      "orig": "There were several undated loose pages of partially completed batch production records for processing stages [illegible] in a drawer of a desk in the office used by production operators and management.",
+      "text": "생산 작업자와 관리자가 사용하는 사무실 책상 서랍에서 처리 단계 (판독 불가)에 대한, 일부만 작성된 날짜 없는 제조기록서 낱장이 여러 장 발견되었다."
      }
     ],
     "actions": []
@@ -630,7 +695,7 @@
    "type_tag": "483",
    "headline_target": "Qingdao Kangyuan Pharmaceutical Co., LTD",
    "title_issue": "불순물 연구 회신 미이행·저울 관리 미흡",
-   "summary": "FDA가 중국 소재 원료의약품(API) 제조소 Qingdao Kangyuan Pharmaceutical Co., LTD 실사(2016-04-18~22) 후 Form 483을 발행했다. 이전 실사 지적의 불순물 연구 미완료, 공조설비(HVAC) 적격성, 용수 계통 모니터링, 저울 교정·배치 관리가 지적됐다.",
+   "summary": "FDA가 중국 소재 원료의약품(API) 제조소 Qingdao Kangyuan Pharmaceutical Co., LTD 실사(2016-04-18~22) 후 Form 483(관찰사항 11건)을 발행했다. 이전 실사 지적의 불순물 연구 미완료, 공조설비(HVAC) 적격성, 용수 계통 모니터링, 저울 교정·배치 관리가 지적됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -669,8 +734,36 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 6,
+    "count": 11,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "During the previous inspection on 1/25/2013, it was found that no study protocol had been generated for impurity profile characterization of [redacted].",
+      "detail": "It had been stated in the firm’s response of 3/1/2013 that a draft protocol would be submitted to the FDA in 1-2 months. During the current inspection, although your firm presented some draft data (not in English), but your firm did not produce a conclusive impurity summary results in English. Further, your firm stated that as of date, no response has been submitted to the FDA as the impurity studies are still in-progress.",
+      "deficiency_ko": "2013-01-25 이전 실사에서 [가림]의 불순물 프로파일 특성 규명 연구 계획서를 만들지 않은 것이 확인됐다.",
+      "detail_ko": "회사는 2013-03-01 회신에서 1~2개월 안에 계획서 초안을 FDA에 제출하겠다고 했다. 이번 실사에서 회사는 일부 초안 자료(영문 아님)를 제시했으나 결론이 난 불순물 요약 결과를 영문으로 내놓지 못했다. 또한 불순물 연구가 아직 진행 중이어서 지금까지 FDA에 회신을 제출하지 않았다고 밝혔다."
+     },
+     {
+      "number": "2",
+      "deficiency": "[Illegible] previous inspection on 1/25/2013, it was found that the [illegible] from the [redacted] were noticeably different [illegible].",
+      "detail": "According to your firm’s response, these different [illegible] are within range and do not impact the product quality. According to our conversation, you have added another [illegible] but none of these [redacted] have been qualified to assure that its [illegible] is accurate, precise, linear, and robust.",
+      "deficiency_ko": "2013-01-25 이전 실사에서 [가림]에서 나온 (판독 불가)가 눈에 띄게 다른 것이 확인됐다.",
+      "detail_ko": "회사 회신은 이 차이가 범위 안이고 제품 품질에 영향이 없다고 했다. 면담에 따르면 회사는 (판독 불가)를 하나 더 추가했으나, 이 [가림] 가운데 어느 것도 (판독 불가)가 정확하고 정밀하며 직선성과 견고성을 갖추었는지 보증하도록 적격성평가를 하지 않았다."
+     },
+     {
+      "number": "3",
+      "deficiency": "During our walkthrough of the Building [redacted] which is used for [redacted] API production, your firm explained that the HVAC, ID #SC-KTJ-12-01, for clean rooms [illegible] powered off during non-operation.",
+      "detail": "It was further explained that the HVAC power is turned on for [illegible] during non-operation. Since the HVAC system is [illegible] and was last re-qualified on 7/12/2015, no data was presented as to its qualification status when the system is powered off and only powered on for [redacted] during non-operation.",
+      "deficiency_ko": "[가림] 원료의약품 생산에 쓰는 [가림] 건물을 둘러볼 때, 회사는 청정실 공조설비(SC-KTJ-12-01)를 비가동 시간에 끈다고 설명했다.",
+      "detail_ko": "회사는 비가동 시간에 공조설비 전원을 (판독 불가) 동안 켠다고도 설명했다. 공조설비는 2015-07-12 마지막으로 재적격성평가를 받았으나, 비가동 시간에 전원을 끄고 [가림] 동안만 켜는 상태의 적격성 자료는 제시되지 않았다."
+     },
+     {
+      "number": "4",
+      "deficiency": "The firm explained that the [illegible] used during [illegible] step is replaced according to the manufacturer [illegible].",
+      "detail": "Since the qualification of the [illegible], none of the [redacted] replacement frequencies are specified in the maintenance schedule and it is unclear how the replacement will occur in the batch record instructions.",
+      "deficiency_ko": "회사는 (판독 불가) 단계에 쓰는 (판독 불가)를 제조사 (판독 불가)에 따라 교체한다고 설명했다.",
+      "detail_ko": "적격성평가 이후 [가림] 교체 주기가 유지보수 일정에 정해져 있지 않고, 배치기록서 지시에서도 교체를 어떻게 하는지 분명하지 않다."
+     },
      {
       "number": "5",
       "deficiency": "Th of the ater system is not monitored and now® are installed throughout the system.",
@@ -708,9 +801,16 @@
      {
       "number": "10",
       "deficiency": "The written procedure, Gauge and Calibration Management, SOP 03-103, version 02, effective date 7/20/15, did not include adequate instructions regarding where a balance should be placed for weighing and measuring operations.",
-      "detail": "This procedure only states to place the instrument in a clean and dry environment. The procedure also does not have instructions regarding re-calibration ofa balance after it is moved. Observation 1. On 4/20/16, during the walkthrough ofthe buildin [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
+      "detail": "This procedure only states to place the instrument in a clean and dry environment. The procedure also does not have instructions regarding re-calibration of a balance after it is moved.",
       "deficiency_ko": "서면 절차서 「계측기 및 교정 관리」 SOP 03-103 버전 02(시행일 2015-07-20)에는 칭량·측정 작업을 위해 저울을 어디에 설치해야 하는지에 대한 적절한 지침이 없었다.",
-      "detail_ko": "이 절차서는 기기를 청결하고 건조한 환경에 두라고만 규정한다. 또한 저울을 이동한 뒤의 재교정에 관한 지침도 없다. Observation 1. 2016-04-20 (판독 불가) 작업장 건물을 둘러보는 동안 건물 외부에 설치된 (판독 불가) 스테이션을 관찰했으며, 여기에는 (판독 불가)이(가) 없었다."
+      "detail_ko": "이 절차서는 기기를 청결하고 건조한 환경에 두라고만 규정한다. 또한 저울을 이동한 뒤의 재교정에 관한 지침도 없다."
+     },
+     {
+      "number": "11",
+      "deficiency": "On 4/20/16, during the walkthrough of the building [redacted] Workshop, we observed [redacted] stations situated on the exterior of the building which contained no [redacted].",
+      "detail": "",
+      "deficiency_ko": "2016-04-20 (판독 불가) 작업장 건물을 둘러보는 동안 건물 외부에 설치된 (판독 불가) 스테이션을 관찰했으며, 여기에는 (판독 불가)이(가) 없었다.",
+      "detail_ko": ""
      }
     ]
    },
@@ -760,7 +860,7 @@
    "hook_line": "입고 원료 칭량용 저울과 표준분동이 창고 바닥에 놓여 있었음",
    "en": {
     "title_issue": "Unmet impurity study commitment",
-    "summary": "FDA issued a Form 483 after inspecting API manufacturer Qingdao Kangyuan Pharmaceutical Co., LTD in China (2016-04-18 to 22). It cited unfinished impurity studies from a prior inspection, HVAC qualification, water system monitoring and balance calibration and placement.",
+    "summary": "FDA issued a Form 483 with 11 observations after inspecting API manufacturer Qingdao Kangyuan Pharmaceutical Co., LTD in China (2016-04-18 to 22). It cited unfinished impurity studies from a prior inspection, HVAC qualification, water system monitoring and balance calibration and placement.",
     "implication": "FDA noted that the balance record form did not capture the actual weight of each material and was itself found on the floor next to the balance. Calibration procedure SOP 03-103 gave no instructions on balance placement or re-calibration after a balance is moved.",
     "key_facts": [
      "Observation 1: A prior inspection on 2013-01-25 found no impurity profile study protocol; the firm's 2013-03-01 response promised a draft protocol in 1-2 months, yet it presented no conclusive impurity summary in English and had submitted no response to FDA.",
@@ -780,10 +880,34 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 6
+      "n": 11
      }
     ],
     "items": [
+     {
+      "no": "1",
+      "sev": "observation",
+      "orig": "During the previous inspection on 1/25/2013, it was found that no study protocol had been generated for impurity profile characterization of [redacted].",
+      "text": "2013-01-25 이전 실사에서 [가림]의 불순물 프로파일 특성 규명 연구 계획서를 만들지 않은 것이 확인됐다."
+     },
+     {
+      "no": "2",
+      "sev": "observation",
+      "orig": "[Illegible] previous inspection on 1/25/2013, it was found that the [illegible] from the [redacted] were noticeably different [illegible].",
+      "text": "2013-01-25 이전 실사에서 [가림]에서 나온 (판독 불가)가 눈에 띄게 다른 것이 확인됐다."
+     },
+     {
+      "no": "3",
+      "sev": "observation",
+      "orig": "During our walkthrough of the Building [redacted] which is used for [redacted] API production, your firm explained that the HVAC, ID #SC-KTJ-12-01, for clean rooms [illegible] powered off during non-operation.",
+      "text": "[가림] 원료의약품 생산에 쓰는 [가림] 건물을 둘러볼 때, 회사는 청정실 공조설비(SC-KTJ-12-01)를 비가동 시간에 끈다고 설명했다."
+     },
+     {
+      "no": "4",
+      "sev": "observation",
+      "orig": "The firm explained that the [illegible] used during [illegible] step is replaced according to the manufacturer [illegible].",
+      "text": "회사는 (판독 불가) 단계에 쓰는 (판독 불가)를 제조사 (판독 불가)에 따라 교체한다고 설명했다."
+     },
      {
       "no": "5",
       "sev": "observation",
@@ -819,6 +943,12 @@
       "sev": "observation",
       "orig": "The written procedure, Gauge and Calibration Management, SOP 03-103, version 02, effective date 7/20/15, did not include adequate instructions regarding where a balance should be placed for weighing and measuring operations.",
       "text": "서면 절차서 「계측기 및 교정 관리」 SOP 03-103 버전 02(시행일 2015-07-20)에는 칭량·측정 작업을 위해 저울을 어디에 설치해야 하는지에 대한 적절한 지침이 없었다."
+     },
+     {
+      "no": "11",
+      "sev": "observation",
+      "orig": "On 4/20/16, during the walkthrough of the building [redacted] Workshop, we observed [redacted] stations situated on the exterior of the building which contained no [redacted].",
+      "text": "2016-04-20 (판독 불가) 작업장 건물을 둘러보는 동안 건물 외부에 설치된 (판독 불가) 스테이션을 관찰했으며, 여기에는 (판독 불가)이(가) 없었다."
      }
     ],
     "actions": []
@@ -4671,14 +4801,42 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 5,
     "observations": [
      {
+      "number": "1",
+      "deficiency": "All automatic mechanical, or electronic equipment, used in the manufacture, processing, packing, and holding of your drug product is not checked according to a written program designed to assure proper performance.",
+      "detail": "Specifically, your master validation plan does not specify duties and responsibilities for validation activities conducted on contractual basis by outside service providers.",
+      "deficiency_ko": "의약품의 제조·가공·포장·보관에 쓰는 모든 자동 기계 장비와 전자 장비를, 적절한 성능을 보증하도록 설계된 서면 프로그램에 따라 점검하지 않는다.",
+      "detail_ko": "구체적으로, 회사의 밸리데이션 종합계획서는 외부 용역업체가 계약에 따라 수행하는 밸리데이션 활동의 업무와 책임을 정하지 않았다."
+     },
+     {
+      "number": "2",
+      "deficiency": "Input to and output from computer related systems was not adequately checked for accuracy.",
+      "detail": "Specifically, a) [redacted] and [redacted] system's alarm messages appearing on associated computer display screens following acceptance test set up an execution were not being documented as they actually appeared on the display screen for comparison to the validation acceptance tests expected results. b) After the quality unit added new LIMS functions for QC analysts to enter data into LIMS, without testing and training, the new function was made available to the analysts and was failed for the first time use: (1) On October 30, 2015, for the first time to enter the results of bacterial endotoxin test for [redacted] sterile [illegible] into LIMS, [redacted], a conformed data, was entered into LIMS but LIMS returned it as \"non conformance\". (2) On November [illegible], 2016, for the first time to enter the results of bacterial endotoxin test (BET) for a stopper into LIMS, \"[redacted] EU/Stopper\", a conformed data, was entered into LIMS but LIMS returned it as \"non conformance.\"",
+      "deficiency_ko": "컴퓨터 관련 시스템의 입력과 출력이 정확한지 충분히 점검하지 않았다.",
+      "detail_ko": "구체적으로, a) 인수 시험을 설정하고 실행한 뒤 관련 컴퓨터 화면에 나타나는 [가림] 및 [가림] 시스템의 경보 메시지를, 밸리데이션 인수 시험의 예상 결과와 비교할 수 있도록 화면에 실제로 나타난 그대로 기록하지 않았다. b) 품질부서가 QC 시험자가 LIMS에 데이터를 입력하는 새 기능을 LIMS에 추가한 뒤, 시험과 교육 없이 시험자에게 새 기능을 쓰게 했고, 처음 사용할 때 오류가 났다. (1) 2015년 10월 30일, [가림] 멸균 (판독 불가)의 세균 엔도톡신 시험 결과를 LIMS에 처음 입력하면서 적합 데이터인 [가림]을 입력했으나 LIMS는 이를 \"부적합\"으로 표시했다. (2) 2016년 11월 (판독 불가)일, 마개의 세균 엔도톡신 시험(BET) 결과를 LIMS에 처음 입력하면서 적합 데이터인 \"[가림] EU/Stopper\"를 입력했으나 LIMS는 이를 \"부적합\"으로 표시했다."
+     },
+     {
+      "number": "3",
+      "deficiency": "Batch control records do not include complete information relating to the control of each batch.",
+      "detail": "Specifically, the light intensity readings from your luxmeters measuring light intensity at your visual inspection tables were being documented in the batch records without being corrected for the deviations from the standards to which they were calibrated.",
+      "deficiency_ko": "배치 관리 기록에 각 배치의 관리에 관한 완전한 정보가 들어 있지 않다.",
+      "detail_ko": "구체적으로, 육안검사대의 조도를 재는 조도계의 측정값을, 교정에 쓴 표준과의 편차를 보정하지 않은 채 배치기록서에 기록했다."
+     },
+     {
       "number": "4",
-      "deficiency": "removedfollowing a discussion ofthe conditions surrounding the incident describes in the original FDA-483.",
-      "detail": "5. Employees engaged in the manufacture of a drug product lack the training required to perform their assigned functions. Specifically, on October 20, 2016, an environmental surface sample yielded\\g) >fu/25 cm? in a Grade C area, which was out of the action limit of cfu/25 cm? for a Grade C area. After investigation, the root cause was determined as a human error, not properly following the gowning procedure. However, no re-training or any other actions were taken to prevent the reoccurrence of this kind of error.",
+      "deficiency": "[Observation 4] removed following a discussion of the conditions surrounding the incident described in the original FDA-483.",
+      "detail": "",
       "deficiency_ko": "(관찰 4는) 원래 FDA-483에 기술된 사건의 정황에 대한 논의 후 삭제되었다.",
-      "detail_ko": "5. 의약품 제조에 종사하는 직원이 배정된 업무를 수행하는 데 필요한 교육을 받지 않았다. 구체적으로, 2016-10-20 C등급 구역의 환경 표면 검체에서 (판독 불가) cfu/25 cm²가 검출되어 C등급 구역의 조치기준 (판독 불가) cfu/25 cm²를 벗어났다. 조사 후 근본원인은 착의 절차를 제대로 따르지 않은 인적 오류로 판정되었다. 그러나 이러한 오류의 재발을 방지하기 위한 재교육이나 다른 어떤 조치도 취해지지 않았다."
+      "detail_ko": ""
+     },
+     {
+      "number": "5",
+      "deficiency": "Employees engaged in the manufacture of a drug product lack the training required to perform their assigned functions.",
+      "detail": "Specifically, on October 20, 2016, an environmental surface sample yielded [redacted] cfu/25 cm² in a Grade C area, which was out of the action limit of [redacted] cfu/25 cm² for a Grade C area. After investigation, the root cause was determined as a human error, not properly following the gowning procedure. However, no re-training or any other actions were taken to prevent the reoccurrence of this kind of error.",
+      "deficiency_ko": "의약품 제조에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육을 받지 않았다.",
+      "detail_ko": "구체적으로, 2016년 10월 20일 Grade C 구역의 환경 표면 검체에서 [가림] cfu/25 cm²가 나와 Grade C 구역의 조치 기준 [가림] cfu/25 cm²를 벗어났다. 조사 결과 근본원인은 갱의 절차를 제대로 따르지 않은 인적 오류로 판정되었다. 그러나 이런 오류의 재발을 막기 위한 재교육이나 다른 조치는 하지 않았다."
      }
     ]
    },
@@ -4748,15 +4906,39 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 1
+      "n": 5
      }
     ],
     "items": [
      {
+      "no": "1",
+      "sev": "observation",
+      "orig": "All automatic mechanical, or electronic equipment, used in the manufacture, processing, packing, and holding of your drug product is not checked according to a written program designed to assure proper performance.",
+      "text": "의약품의 제조·가공·포장·보관에 쓰는 모든 자동 기계 장비와 전자 장비를, 적절한 성능을 보증하도록 설계된 서면 프로그램에 따라 점검하지 않는다."
+     },
+     {
+      "no": "2",
+      "sev": "observation",
+      "orig": "Input to and output from computer related systems was not adequately checked for accuracy.",
+      "text": "컴퓨터 관련 시스템의 입력과 출력이 정확한지 충분히 점검하지 않았다."
+     },
+     {
+      "no": "3",
+      "sev": "observation",
+      "orig": "Batch control records do not include complete information relating to the control of each batch.",
+      "text": "배치 관리 기록에 각 배치의 관리에 관한 완전한 정보가 들어 있지 않다."
+     },
+     {
       "no": "4",
       "sev": "observation",
-      "orig": "removedfollowing a discussion ofthe conditions surrounding the incident describes in the original FDA-483.",
+      "orig": "[Observation 4] removed following a discussion of the conditions surrounding the incident described in the original FDA-483.",
       "text": "(관찰 4는) 원래 FDA-483에 기술된 사건의 정황에 대한 논의 후 삭제되었다."
+     },
+     {
+      "no": "5",
+      "sev": "observation",
+      "orig": "Employees engaged in the manufacture of a drug product lack the training required to perform their assigned functions.",
+      "text": "의약품 제조에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육을 받지 않았다."
      }
     ],
     "actions": []
@@ -5169,8 +5351,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 2,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Personnel monitoring is inadequate.",
+      "detail": "Specifically, following Grade A critical RABS setup operations, [redacted] for the introduction of packaged and bagged sterile components into the filling line prior to RABS [redacted] sanitization, air operators are not monitored via finger dab plates for those Grade A operations in Sterile [redacted] and Sterile [redacted].",
+      "deficiency_ko": "인원 모니터링이 미흡하다.",
+      "detail_ko": "구체적으로, Grade A 중요 RABS 셋업 작업을 한 뒤 RABS [가림] 소독 전에 포장·봉입된 멸균 부품을 충전 라인에 반입하기 위한 [가림], Sterile [가림] 및 Sterile [가림]에서 수행하는 이러한 Grade A 작업에 대해 \"air\" 작업원을 핑거 플레이트로 모니터링하지 않는다."
+     },
      {
       "number": "2",
       "deficiency": "Indirect product contact surfaces used in aseptic drug productdiljing operations are not always sterile.",
@@ -5235,10 +5424,16 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 1
+      "n": 2
      }
     ],
     "items": [
+     {
+      "no": "1",
+      "sev": "observation",
+      "orig": "Personnel monitoring is inadequate.",
+      "text": "인원 모니터링이 미흡하다."
+     },
      {
       "no": "2",
       "sev": "observation",
@@ -6262,7 +6457,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 6,
+    "count": 5,
     "observations": [
      {
       "number": "1",
@@ -6274,16 +6469,9 @@
      {
       "number": "2",
       "deficiency": "The firm did not have adequate information in their source documents for complete reconstruction of study activities.",
-      "detail": "a. Analytical staff could not locate the current storage location of lot 012024004103 ofplasma. The plasma was transferred from the clinical department to the analytical department on 8/Nov/2024 for use as blank biological matrix for method development/validation. The Biological Matrix Consumption Record documented that the plasma was stored in Freezer INS/ANA/505 on 8/Nov/2024. Freezer INS/ANA/S05 is no longer present at the facility. b. Disposal of samples from study (Analytical aliquot) was documented on 07/Aug/2023 in the sample disposal record. However, the samples were documented as disposed on 17/Oct/2024 in CREDBio. c. The unique identifier of a lot of whole blood used as blank biological matrix for method development RRL- ANA-MD-1336 was documented incorrectly. Lot No. 012025000575 of whole blood (300 ml) was transferred from the clinical department to the analytical department on 2/Mar/2025. The volunteer consent form for blank biological matrix donation lists the unique identifier as 012025000575. However, the Biological Matrix Consumption Record and the documentation for RRL-ANA-MD-1336 document the lot No. as 012025000515. d. CredBio and the logbook for freezer INS/ANA/507 documented that period 1, period 2, and period 3 samples from study JO were stored on shelfA4 of the freezer. However, when sample custodians attempted to retrieve the samples, period 2 samples were not located on shelf A4, but were instead on shelf AS. e. The Sample Disposal Records from in vitro study ee contained multiple discrepancies. i. Samples from Donor [ [redacted] } cell 10, aliquot 1 were documented as disposed of on a Biological Sample Disposal Record dated 14/May/2025. However, an additional form for in vitro sample disposal dated 18/Jun/2025 documents the disposal of samples from Donors), aliquot 1, including Donor [redacted] cell 10, aliquot 1. The freezer logbook for INS/ANA/259 also documented disposal of samples from Donor |} cells 1-22, aliquot 1 on 18/Jun/2025.",
+      "detail": "a. Analytical staff could not locate the current storage location of lot 012024004103 of plasma. The plasma was transferred from the clinical department to the analytical department on 8/Nov/2024 for use as blank biological matrix for method development/validation. The Biological Matrix Consumption Record documented that the plasma was stored in Freezer INS/ANA/505 on 8/Nov/2024. Freezer INS/ANA/505 is no longer present at the facility. b. Disposal of samples from study [illegible] (Analytical aliquot) was documented on 07/Aug/2023 in the sample disposal record. However, the samples were documented as disposed on 17/Oct/2024 in CREDBio. c. The unique identifier of a lot of whole blood used as blank biological matrix for method development RRL- ANA-MD-1336 was documented incorrectly. Lot No. 012025000575 of whole blood (300 ml) was transferred from the clinical department to the analytical department on 2/Mar/2025. The volunteer consent form for blank biological matrix donation lists the unique identifier as 012025000575. However, the Biological Matrix Consumption Record and the documentation for RRL-ANA-MD-1336 document the lot No. as 012025000515. d. CredBio and the logbook for freezer INS/ANA/507 documented that period 1, period 2, and period 3 samples from study [illegible] were stored on shelf A4 of the freezer. However, when sample custodians attempted to retrieve the samples, period 2 samples were not located on shelf A4, but were instead on shelf A5. e. The Sample Disposal Records from in vitro study [illegible] contained multiple discrepancies. i. Samples from Donor [redacted] cell 10, aliquot 1 were documented as disposed of on a Biological Sample Disposal Record dated 14/May/2025. However, an additional form for in vitro sample disposal dated 18/Jun/2025 documents the disposal of samples from Donors [illegible], aliquot 1, including Donor [redacted] cell 10, aliquot 1. The freezer logbook for INS/ANA/259 also documented disposal of samples from Donor [illegible] cells 1-22, aliquot 1 on 18/Jun/2025. ii. The in vitro sample disposal record dated 14/May/2025 documents that the samples were retrieved for disposal from freezer number INS/ANA/269. The samples are also documented as being retrieved and discarded of from freezer INS/ANA/259 on 14/May/2025. INS/ANA/269 is not a valid Raptim Research freezer identification number. iii. There were 308 samples collected per donor (14 samples per cell, 22 cells) in study [illegible]. The Biological Sample Disposal Record dated 14/May/2025 documents that 14 samples were discarded for Donor [illegible] cell 10, aliquot 1. The INS/ANA/259 freezer log documents that the total number of samples discarded for Donor [redacted] is 292 which indicates that 16 samples were previously discarded instead of 14 samples. iv. The In vitro Sample Disposal Record dated 17/Jun/2025 documents that 2380 samples were discarded for Donors [illegible], aliquot 1. The logbook for freezer INS/ANA/259 documents that 2378 samples were discarded for Donors [redacted], aliquot 1. f. There was a discrepancy in the biological matrix consumption record for the pooled plasma from study [illegible] (lot 120324, [redacted]). Pooled plasma was prepared on 12/Mar/2024, but the lot ID, matrix type, anticoagulant, number of containers, and freezer ID for that lot were documented on 12/Mar/2023. g. The biological matrix consumption record and CREDBio entry for pooled plasma lot 120324 from study [illegible] documented the presence of 3 vials (vial 01 containing 100 mL; vial 02, containing 35 mL; and vial 03 containing 35 mL) in freezer INS/ANA/835 on shelf A3. However, vial 01 could not be located in the freezer. h. There was a discrepancy in the pooled plasma lot 100124 [illegible] retrieval information between the biological matrix consumption record and CREDBio. Consumption records document storage of 6 pooled plasma containers in freezer ANA/INS/506, and retrieval of 3 containers on 22/Jan/2024. However, CREDBio documents transfer of the containers to freezer ANA/INS/512 on 20/Jan/2024. This information was never updated in the biological matrix consumption record. i. Sample discard records were not stored or archived adequately. For example, for multiple studies conducted in 2022, 2023 and 2024, sample discard records were not archived in the respective archive binder for that year. Instead, they were found in a binder with records for 2025.",
       "deficiency_ko": "해당 업체의 원천 문서에 시험 활동을 완전히 재구성할 수 있는 충분한 정보가 없었다.",
-      "detail_ko": "a. 분석 담당자는 혈장 로트 012024004103의 현재 보관 위치를 찾지 못했다. 이 혈장은 시험법 개발/밸리데이션용 공(blank) 생체 매트릭스로 쓰기 위해 8/Nov/2024 임상 부서에서 분석 부서로 이관되었다. 생체 매트릭스 사용 기록에는 8/Nov/2024 이 혈장이 냉동고 INS/ANA/505에 보관된 것으로 기록되었다. 냉동고 INS/ANA/505는 더 이상 시설에 없다. b. 시험 (비공개)(분석용 분취) 검체의 폐기는 시료 폐기 기록에 07/Aug/2023로 기록되었다. 그러나 CREDBio에는 이 검체가 17/Oct/2024 폐기된 것으로 기록되었다. c. 시험법 개발 RRL-ANA-MD-1336에 공 생체 매트릭스로 사용된 전혈 로트의 고유 식별번호가 잘못 기록되었다. 전혈 로트 번호 012025000575(300 mL)가 2/Mar/2025 임상 부서에서 분석 부서로 이관되었다. 공 생체 매트릭스 기증 자원자 동의서에는 고유 식별번호가 012025000575로 기재되어 있다. 그러나 생체 매트릭스 사용 기록과 RRL-ANA-MD-1336 문서에는 로트 번호가 012025000515로 기록되었다. d. CREDBio와 냉동고 INS/ANA/507 기록대장에는 시험 (판독 불가)의 1기, 2기, 3기 검체가 냉동고 선반 A4에 보관된 것으로 기록되었다. 그러나 시료 관리자가 검체를 꺼내려 했을 때 2기 검체는 선반 A4가 아니라 선반 A5에 있었다. e. 체외 시험 (비공개)의 시료 폐기 기록에는 여러 불일치가 있었다. i. 공여자 (비공개) 셀 10, 분취 1의 검체는 14/May/2025자 생체시료 폐기 기록에 폐기된 것으로 기록되었다. 그러나 18/Jun/2025자 체외 시료 폐기 추가 양식에는 공여자 (비공개) 셀 10, 분취 1을 포함한 공여자 (비공개), 분취 1 검체의 폐기가 기록되어 있다. 냉동고 INS/ANA/259 기록대장에도 18/Jun/2025 공여자 (비공개) 셀 1-22, 분취 1 검체의 폐기가 기록되어 있다."
-     },
-     {
-      "number": "11",
-      "deficiency": "The in vitro sample disposal record dated 14/May/2025 documents that the samples were retrieved for disposal from freezer number INS/ANA/269.",
-      "detail": "The samples are also documented as being retrieved and discarded of from freezer INS/ANA/259 on 14/May/2025. INS/ANA/269 is not a valid Raptim Research freezer identification number. ili. There were 308 samples collected per donor (14 samples per cell, 22 cells) in study Te. The Biological Sample Disposal Record dated 14/May/2025 documents that 14 samples were discarded for Donor 3} cell 10, aliquot 1. The INS/ANA/259 freezer log documents that the total number of samples discarded for Donor [redacted] } is 292 which indicates that 16 samples were previously discarded instead of 14 samples. Contract Research Organization iv. The In vitro Sample Disposal Record dated 17/Jun/2025 documents that 2380 samples were discarded for Donors0). aliquot 1. The logbook for freezer INS/ANA/259 documents that 2378 samples were discarded for Donors— [redacted], aliquot 1. f. There was a discrepancy in the biological matrix consumption record for the pooled plasma from study Oe (lot 120324, [redacted]. Pooled plasma was prepared on 12/Mar/2024, but the lot ID, matrix type, anticoagulant, number of containers, and freezer ID for that lot were documented on 12/Mar/2023. g. The biological matrix consumption record and CREDBio entry for pooled plasma lot 120324 from studyDyes documented the presence of 3 vials (vial 01 containing 100 mL; vial 02, containing 35 mL; and vial 03 containing 35 mL) in freezer INS/ANA/835 on shelf A3. However, vial 01 could not be located in the freezer. h. There was a discrepancy in the pooled plasma lot 100124 4 retrieval information between the biological matrix consumption record and CREDBio. Consumption records document storage of 6 pooled plasma containers in freezer ANA/INS/506, and retrieval of 3 containers on 22/Jan/2024. However, CREDBio documents transfer of the containers to freezer ANA/INS/512 on 20/Jan/2024. This information was never updated in the biological matrix consumption record. i. Sample discard records were not stored or archived adequately. For example, for multiple studies conducted in 2022, 2023 and 2024, sample discard records were not archived in the respective archive binder for that year. Instead, they were found in a binder with records for 2025.",
-      "deficiency_ko": "14/May/2025자 체외 시료 폐기 기록에는 검체를 냉동고 번호 INS/ANA/269에서 꺼내 폐기한 것으로 기록되어 있다.",
-      "detail_ko": "이 검체는 14/May/2025 냉동고 INS/ANA/259에서 꺼내 폐기된 것으로도 기록되어 있다. INS/ANA/269는 유효한 Raptim Research 냉동고 식별번호가 아니다. iii. 시험 (비공개)에서는 공여자당 308개 검체(셀당 14개, 22개 셀)가 채취되었다. 14/May/2025자 생체시료 폐기 기록에는 공여자 (비공개) 셀 10, 분취 1에 대해 14개 검체가 폐기된 것으로 기록되어 있다. 냉동고 INS/ANA/259 기록에는 공여자 (비공개)에 대해 폐기된 검체 총수가 292개로 기록되어 있어, 이전에 14개가 아니라 16개가 폐기되었음을 나타낸다. iv. 17/Jun/2025자 체외 시료 폐기 기록에는 공여자 (비공개), 분취 1에 대해 2380개 검체가 폐기된 것으로 기록되어 있다. 냉동고 INS/ANA/259 기록대장에는 공여자 (비공개), 분취 1에 대해 2378개 검체가 폐기된 것으로 기록되어 있다. f. 시험 (판독 불가)의 혼합 혈장(로트 120324, (비공개))에 대한 생체 매트릭스 사용 기록에 불일치가 있었다. 혼합 혈장은 12/Mar/2024에 조제되었으나, 그 로트의 로트 ID, 매트릭스 종류, 항응고제, 용기 수, 냉동고 ID는 12/Mar/2023로 기록되었다. g. 시험 (판독 불가)의 혼합 혈장 로트 120324에 대한 생체 매트릭스 사용 기록과 CREDBio 입력에는 냉동고 INS/ANA/835 선반 A3에 바이알 3개(바이알 01 100 mL, 바이알 02 35 mL, 바이알 03 35 mL)가 있는 것으로 기록되었다. 그러나 바이알 01은 냉동고에서 찾을 수 없었다. h. 혼합 혈장 로트 100124 (판독 불가)의 반출 정보가 생체 매트릭스 사용 기록과 CREDBio 사이에서 일치하지 않았다. 사용 기록에는 혼합 혈장 용기 6개가 냉동고 ANA/INS/506에 보관되고 22/Jan/2024 용기 3개가 반출된 것으로 기록되어 있다. 그러나 CREDBio에는 20/Jan/2024 용기들이 냉동고 ANA/INS/512로 이관된 것으로 기록되어 있다. 이 정보는 생체 매트릭스 사용 기록에 끝내 반영되지 않았다. i. 시료 폐기 기록이 적절히 보관·보존되지 않았다. 예를 들어, 2022년, 2023년, 2024년에 수행된 여러 시험의 시료 폐기 기록이 해당 연도 보존 바인더에 보관되지 않았다. 대신 2025년 기록이 담긴 바인더에서 발견되었다."
+      "detail_ko": "a. 분석 담당자는 혈장 로트 012024004103의 현재 보관 위치를 찾지 못했다. 이 혈장은 시험법 개발/밸리데이션용 공(blank) 생체 매트릭스로 쓰기 위해 8/Nov/2024 임상 부서에서 분석 부서로 이관되었다. 생체 매트릭스 사용 기록에는 8/Nov/2024 이 혈장이 냉동고 INS/ANA/505에 보관된 것으로 기록되었다. 냉동고 INS/ANA/505는 더 이상 시설에 없다. b. 시험 (판독 불가)(분석용 분취) 검체의 폐기는 시료 폐기 기록에 07/Aug/2023로 기록되었다. 그러나 CREDBio에는 이 검체가 17/Oct/2024 폐기된 것으로 기록되었다. c. 시험법 개발 RRL-ANA-MD-1336에 공 생체 매트릭스로 사용된 전혈 로트의 고유 식별번호가 잘못 기록되었다. 전혈 로트 번호 012025000575(300 mL)가 2/Mar/2025 임상 부서에서 분석 부서로 이관되었다. 공 생체 매트릭스 기증 자원자 동의서에는 고유 식별번호가 012025000575로 기재되어 있다. 그러나 생체 매트릭스 사용 기록과 RRL-ANA-MD-1336 문서에는 로트 번호가 012025000515로 기록되었다. d. CREDBio와 냉동고 INS/ANA/507 기록대장에는 시험 (판독 불가)의 1기, 2기, 3기 검체가 냉동고 선반 A4에 보관된 것으로 기록되었다. 그러나 시료 관리자가 검체를 꺼내려 했을 때 2기 검체는 선반 A4가 아니라 선반 A5에 있었다. e. 체외 시험 (판독 불가)의 시료 폐기 기록에는 여러 불일치가 있었다. i. 공여자 (비공개) 셀 10, 분취 1의 검체는 14/May/2025자 생체시료 폐기 기록에 폐기된 것으로 기록되었다. 그러나 18/Jun/2025자 체외 시료 폐기 추가 양식에는 공여자 (비공개) 셀 10, 분취 1을 포함한 공여자 (판독 불가), 분취 1 검체의 폐기가 기록되어 있다. 냉동고 INS/ANA/259 기록대장에도 18/Jun/2025 공여자 (판독 불가) 셀 1-22, 분취 1 검체의 폐기가 기록되어 있다. ii. 14/May/2025자 체외 시료 폐기 기록에는 검체를 냉동고 번호 INS/ANA/269에서 꺼내 폐기한 것으로 기록되어 있다. 이 검체는 14/May/2025 냉동고 INS/ANA/259에서 꺼내 폐기된 것으로도 기록되어 있다. INS/ANA/269는 유효한 Raptim Research 냉동고 식별번호가 아니다. iii. 시험 (판독 불가)에서는 공여자당 308개 검체(셀당 14개, 22개 셀)가 채취되었다. 14/May/2025자 생체시료 폐기 기록에는 공여자 (판독 불가) 셀 10, 분취 1에 대해 14개 검체가 폐기된 것으로 기록되어 있다. 냉동고 INS/ANA/259 기록에는 공여자 (비공개)에 대해 폐기된 검체 총수가 292개로 기록되어 있어, 이전에 14개가 아니라 16개가 폐기되었음을 나타낸다. iv. 17/Jun/2025자 체외 시료 폐기 기록에는 공여자 (판독 불가), 분취 1에 대해 2380개 검체가 폐기된 것으로 기록되어 있다. 냉동고 INS/ANA/259 기록대장에는 공여자 (비공개), 분취 1에 대해 2378개 검체가 폐기된 것으로 기록되어 있다. f. 시험 (판독 불가)의 혼합 혈장(로트 120324, (비공개))에 대한 생체 매트릭스 사용 기록에 불일치가 있었다. 혼합 혈장은 12/Mar/2024에 조제되었으나, 그 로트의 로트 ID, 매트릭스 종류, 항응고제, 용기 수, 냉동고 ID는 12/Mar/2023로 기록되었다. g. 시험 (판독 불가)의 혼합 혈장 로트 120324에 대한 생체 매트릭스 사용 기록과 CREDBio 입력에는 냉동고 INS/ANA/835 선반 A3에 바이알 3개(바이알 01 100 mL, 바이알 02 35 mL, 바이알 03 35 mL)가 있는 것으로 기록되었다. 그러나 바이알 01은 냉동고에서 찾을 수 없었다. h. 혼합 혈장 로트 100124 (판독 불가)의 반출 정보가 생체 매트릭스 사용 기록과 CREDBio 사이에서 일치하지 않았다. 사용 기록에는 혼합 혈장 용기 6개가 냉동고 ANA/INS/506에 보관되고 22/Jan/2024 용기 3개가 반출된 것으로 기록되어 있다. 그러나 CREDBio에는 20/Jan/2024 용기들이 냉동고 ANA/INS/512로 이관된 것으로 기록되어 있다. 이 정보는 생체 매트릭스 사용 기록에 끝내 반영되지 않았다. i. 시료 폐기 기록이 적절히 보관·보존되지 않았다. 예를 들어, 2022년, 2023년, 2024년에 수행된 여러 시험의 시료 폐기 기록이 해당 연도 보존 바인더에 보관되지 않았다. 대신 2025년 기록이 담긴 바인더에서 발견되었다."
      },
      {
       "number": "3",
@@ -6377,7 +6565,7 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 6
+      "n": 5
      }
     ],
     "items": [
@@ -6392,12 +6580,6 @@
       "sev": "observation",
       "orig": "The firm did not have adequate information in their source documents for complete reconstruction of study activities.",
       "text": "해당 업체의 원천 문서에 시험 활동을 완전히 재구성할 수 있는 충분한 정보가 없었다."
-     },
-     {
-      "no": "11",
-      "sev": "observation",
-      "orig": "The in vitro sample disposal record dated 14/May/2025 documents that the samples were retrieved for disposal from freezer number INS/ANA/269.",
-      "text": "14/May/2025자 체외 시료 폐기 기록에는 검체를 냉동고 번호 INS/ANA/269에서 꺼내 폐기한 것으로 기록되어 있다."
      },
      {
       "no": "3",
@@ -6997,14 +7179,35 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 4,
     "observations": [
      {
+      "number": "1",
+      "deficiency": "Equipment and utensils are not cleaned at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+      "detail": "Specifically, Your firm’s cleaning validation studies and cleaning procedures for non-dedicated equipment, including [redacted] equipment, are inadequate. A. On March 16, 2026, residues were observed in the [redacted] ducts of [redacted] that had been documented as cleaned and released for use. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on March 13, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple active pharmaceutical ingredients (APIs) from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on March 11, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple APIs from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on January 15, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple APIs from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. [redacted] are used in the manufacture of U.S. drug products. These units were not examined during the inspection; however, the associated cleaning validation studies and cleaning procedures do not include evaluation or cleaning of [redacted] ducts. Your firm’s swab results identified multiple, different APIs in these [redacted]. B. On March 16, 2026, residues were observed in the [redacted] ducts, and chambers of [redacted] equipment that had been documented as cleaned and released for use. [redacted] non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned on December 31, 2025, and verified on January 1, 2026; however, [redacted] residues were observed within the [redacted] equipment. Your firm’s swab results identified multiple APIs from previously manufactured drug products within [redacted] including: [redacted]. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on January 29, 2026; however, [redacted] residues were observed within the [redacted] equipment. Your firm’s swab results identified multiple APIs from previously manufactured drug products within [redacted] including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] ducts. The cleaning procedure for [redacted] does not specify to clean the [redacted] ducts. [redacted] equipment [redacted] are used in the manufacture of U.S. drug products. These units were not examined during the inspection; however, the associated cleaning validation studies and cleaning procedures do not include evaluation or cleaning of [redacted] ducts. Your firm’s swab results identified multiple, different APIs in these [redacted] equipment.",
+      "deficiency_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다.",
+      "detail_ko": "구체적으로, [가림] 설비를 포함한 비전용 설비에 대한 회사의 세척 밸리데이션 연구와 세척 절차는 부적절하다. A. 2026년 3월 16일, 세척되어 사용 승인된 것으로 기록된 [가림]의 [가림] 덕트에서 잔류물이 관찰되었다. 이 [가림]는 비전용이며 다음 의약품의 상업 생산에 사용한다: [가림]는 2026년 3월 13일에 세척 및 확인된 것으로 기록되었으나, [가림] 덕트에서 [가림] 잔류물이 관찰되었다. 회사의 스왑 결과에서는 [가림] 덕트 안에서 이전에 제조한 의약품의 여러 원료의약품(API)이 확인되었으며, 여기에는 [가림]가 포함되었다. [가림]의 세척 밸리데이션은 [가림] 덕트를 평가하지 않는다. [가림]의 세척 절차는 이 부위를 세척하도록 명시하지 않는다. 이 [가림]는 비전용이며 다음 의약품의 상업 생산에 사용한다: [가림]는 2026년 3월 11일에 세척 및 확인된 것으로 기록되었으나, [가림] 덕트에서 [가림] 잔류물이 관찰되었다. 회사의 스왑 결과에서는 [가림] 덕트 안에서 이전에 제조한 의약품의 여러 API가 확인되었으며, 여기에는 [가림]가 포함되었다. [가림]의 세척 밸리데이션은 [가림] 덕트를 평가하지 않는다. [가림]의 세척 절차는 이 부위를 세척하도록 명시하지 않는다. 이 [가림]는 비전용이며 다음 의약품의 상업 생산에 사용한다: [가림]는 2026년 1월 15일에 세척 및 확인된 것으로 기록되었으나, [가림] 덕트에서 [가림] 잔류물이 관찰되었다. 회사의 스왑 결과에서는 [가림] 덕트 안에서 이전에 제조한 의약품의 여러 API가 확인되었으며, 여기에는 [가림]가 포함되었다. [가림]의 세척 밸리데이션은 [가림] 덕트를 평가하지 않는다. [가림]의 세척 절차는 이 부위를 세척하도록 명시하지 않는다. [가림]는 미국 의약품의 제조에 사용한다. 이 장치들은 실사 중에 조사하지 않았으나, 관련 세척 밸리데이션 연구와 세척 절차에는 [가림] 덕트의 평가나 세척이 포함되어 있지 않다. 회사의 스왑 결과에서는 이 [가림]에서 서로 다른 여러 API가 확인되었다. B. 2026년 3월 16일, 세척되어 사용 승인된 것으로 기록된 [가림] 설비의 [가림] 덕트와 챔버에서 잔류물이 관찰되었다. [가림]는 비전용이며 다음 의약품의 상업 생산에 사용한다: [가림]는 2025년 12월 31일에 세척되고 2026년 1월 1일에 확인된 것으로 기록되었으나, [가림] 설비 안에서 [가림] 잔류물이 관찰되었다. 회사의 스왑 결과에서는 [가림] 안에서 이전에 제조한 의약품의 여러 API가 확인되었으며, 여기에는 [가림]가 포함되었다. 이 [가림]는 비전용이며 다음 의약품의 상업 생산에 사용한다: [가림]는 2026년 1월 29일에 세척 및 확인된 것으로 기록되었으나, [가림] 설비 안에서 [가림] 잔류물이 관찰되었다. 회사의 스왑 결과에서는 [가림] 안에서 이전에 제조한 의약품의 여러 API가 확인되었으며, 여기에는 [가림]가 포함되었다. [가림]의 세척 밸리데이션은 [가림] 덕트를 평가하지 않는다. [가림]의 세척 절차는 [가림] 덕트를 세척하도록 명시하지 않는다. [가림] 설비 [가림]는 미국 의약품의 제조에 사용한다. 이 장치들은 실사 중에 조사하지 않았으나, 관련 세척 밸리데이션 연구와 세척 절차에는 [가림] 덕트의 평가나 세척이 포함되어 있지 않다. 회사의 스왑 결과에서는 이 [가림] 설비에서 서로 다른 여러 API가 확인되었다."
+     },
+     {
+      "number": "2",
+      "deficiency": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+      "detail": "Specifically, A. Your firm failed to adequately investigate repeated OOS dissolution results for [illegible] at the [redacted] sampling time point from 2021 through 2026 as effective corrective and preventative actions (CAPAs) were not implemented to prevent recurrence. For example: Deviation COM-IR-21017 (March 2021): Initiated for OOS dissolution result of [redacted] % (specification: [redacted] %) at [illegible] for batch [redacted]. The investigation attributed the OOS to a combination of different lots of [redacted] impacting [redacted] content and the use of [redacted] from a new vendor. The CAPA did not address the identified root cause. Deviation COM-IR-21088 (November 2021): Initiated for OOS dissolution result of [redacted] % at the [redacted] for [redacted]. The investigation attributed the OOS to [illegible]. The CAPA did not address the identified root cause. Deviation COM-IR-22092 (November 2022): Initiated for OOS dissolution results of [redacted] % and [redacted] at the [illegible] for batches [redacted] respectively. The investigation identified high [redacted] [illegible] in [redacted] as the root cause. The CAPA included revising the formulation. Deviation COM-IR-22110 (December 2022): Initiated following the formulation revision. OOS dissolution results [illegible] % at the [illegible] were observed for batches [illegible]. The investigation attributed the [illegible] results to the inability of the revised formulation to mitigate the impact of high [redacted] content of [redacted]. The CAPA included reverting to the previous formulation. Deviation COM-IR-23014 (April 2023): Initiated for OOS dissolution result of [redacted] at the [redacted] for batch [illegible]. The investigation attributed the result to high [redacted] content of [redacted]. The CAPA included [illegible] the [redacted] content range and adjusting processing parameters. Deviation COM-IR-23027 (July 2023): Initiated for OOS dissolution result of [redacted] % at the [redacted] for [illegible]. The investigation did not identify a definitive root cause. Your firm ceased production of [illegible] from [redacted] [illegible] to evaluate the manufacturing process and subsequently revalidated the process in [redacted]. However, following revalidation, similar OOS dissolution results continued to occur at the same sampling [illegible] point: Deviation 1377906 (November 2024): Initiated for OOS dissolution result of [illegible] at the [redacted] for batch [redacted]. The investigation did not identify a definitive root cause. Deviation 1519593 (January 2026): Initiated for OOS dissolution result of [redacted] at the [redacted] for batch [illegible]. The investigation did not identify a definitive root cause. B. Your firm failed to adequately investigate the presence of foreign matter identified during manufacturing operations. Investigations did not include appropriate identification testing and did not evaluate all potential sources of contamination. For example: 1. Deviation COM-IR-23056: Prior to [redacted] of [illegible] Tablets, [illegible] batches [redacted], an operator observed [redacted] particles in the bulk material. No analytical identification testing was performed to determine the identity of the particles. Your firm attributed the material based on visual examination. These batches were manufactured using the [illegible]; however, the investigation did not include evaluation of the [redacted] duct of [redacted] as a potential source of the foreign material. No other batches were evaluated as part of the investigation. 2. Deviation COM-IR-22013: A QC analyst observed [redacted] foreign matter in [illegible] Capsules, [illegible], batch [redacted]. No analytical identification testing was performed to determine the identity of the foreign material. Your firm attributed the material based on visual examination. No other batches were evaluated as part of the investigation. Batch [redacted] was released.",
+      "deficiency_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+      "detail_ko": "구체적으로, 회사는 재발을 방지할 효과적인 시정 및 예방조치(CAPA)를 시행하지 않아, 2021년부터 2026년까지 (판독 불가)의 [가림] 검체채취 시점에서 반복된 OOS 용출 결과를 적절히 조사하지 않았다. 예를 들면 다음과 같다.\n일탈 COM-IR-21017 (2021년 3월): 배치 [가림]의 (판독 불가) 시점 OOS 용출 결과 [가림] %(규격: [가림] %)에 대해 개시했다. 조사에서는 OOS의 원인을 [가림] 함량에 영향을 주는 [가림]의 서로 다른 로트 조합과 신규 공급업체의 [가림] 사용으로 돌렸다. CAPA는 확인된 근본 원인을 다루지 않았다.\n일탈 COM-IR-21088 (2021년 11월): [가림]의 [가림] 시점 OOS 용출 결과 [가림] %에 대해 개시했다. 조사에서는 OOS의 원인을 (판독 불가)(으)로 돌렸다. CAPA는 확인된 근본 원인을 다루지 않았다.\n일탈 COM-IR-22092 (2022년 11월): 배치 [가림] 및 [가림] 각각의 (판독 불가) 시점 OOS 용출 결과 [가림] % 및 [가림]에 대해 개시했다. 조사에서는 [가림] 내의 높은 [가림] (판독 불가)을(를) 근본 원인으로 확인했다. CAPA에는 제형 변경이 포함되었다.\n일탈 COM-IR-22110 (2022년 12월): 제형 변경 후 개시했다. 배치에서 (판독 불가) 시점의 OOS 용출 결과가 관찰되었다. 조사에서는 (판독 불가) 결과의 원인을 변경한 제형이 [가림]의 높은 [가림] 함량의 영향을 완화하지 못한 데 있다고 보았다. CAPA에는 이전 제형으로 되돌리는 것이 포함되었다.\n일탈 COM-IR-23014 (2023년 4월): 배치 (판독 불가)의 [가림] 시점 OOS 용출 결과 [가림]에 대해 개시했다. 조사에서는 결과의 원인을 [가림]의 높은 [가림] 함량으로 돌렸다. CAPA에는 [가림] 함량 범위를 (판독 불가)하고 공정 파라미터를 조정하는 것이 포함되었다.\n일탈 COM-IR-23027 (2023년 7월): [가림]의 [가림] 시점 OOS 용출 결과 [가림] %에 대해 개시했다. 조사에서는 확정적인 근본 원인을 확인하지 못했다.\n회사는 제조 공정을 평가하기 위해 [가림]의 생산을 중단했고, 이후 [가림]에 공정을 재밸리데이션했다. 그러나 재밸리데이션 후에도 동일한 검체채취 시점에서 유사한 OOS 용출 결과가 계속 발생했다.\n일탈 1377906 (2024년 11월): 배치 [가림]의 [가림] 시점 OOS 용출 결과에 대해 개시했다. 조사에서는 확정적인 근본 원인을 확인하지 못했다.\n일탈 1519593 (2026년 1월): 배치 (판독 불가)의 [가림] 시점 OOS 용출 결과 [가림]에 대해 개시했다. 조사에서는 확정적인 근본 원인을 확인하지 못했다.\nB. 회사는 제조 작업 중 확인된 이물의 존재를 적절히 조사하지 않았다. 조사에는 적절한 확인(동정)시험이 포함되지 않았고, 모든 잠재적 오염원을 평가하지 않았다. 예를 들면 다음과 같다.\n1. 일탈 COM-IR-23056\n(판독 불가) 정제 (판독 불가) 배치 [가림]의 [가림] 전에, 작업자가 벌크 물질에서 [가림] 입자를 관찰했다. 입자의 정체를 확인하기 위한 분석적 확인시험은 수행하지 않았다. 회사는 육안 검사를 근거로 해당 물질을 특정했다. 이 배치들은 (판독 불가)을(를) 사용해 제조했으나, 조사에는 [가림]의 [가림] 관로를 이물의 잠재적 원인으로 평가하는 것이 포함되지 않았다. 조사의 일환으로 다른 배치를 평가하지 않았다.\n2. 일탈 COM-IR-22013: QC 시험자가 (판독 불가) 캡슐 (판독 불가), 배치 [가림]에서 [가림] 이물을 관찰했다. 이물의 정체를 확인하기 위한 분석적 확인시험은 수행하지 않았다. 회사는 육안 검사를 근거로 해당 물질을 특정했다. 조사의 일환으로 다른 배치를 평가하지 않았다. 배치 [가림]은(는) 출하되었다."
+     },
+     {
+      "number": "3",
+      "deficiency": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+      "detail": "Specifically, your firm has not established adequate controls for the [redacted] Capsule Check Weigher [illegible] computerized system used to verify capsule fill weight. The [redacted] Capsule Filling and Closing Machine [redacted] is used to fill capsules; however, capsule fill weight is adjusted [redacted] through the [illegible] and is not captured, controlled, or monitored by the [redacted] system. The [redacted] system is used to verify capsule fill weight and automatically rejects capsules outside of the recipe range. Operators have the ability to modify recipe parameters within the [redacted] system. For example, during review of recipes for [illegible] Capsules, [redacted] mg, recipe versions were observed that exceeded the validated target fill weight range. During routine operations, your firm does not review the raw electronic capsule weight data generated by the [redacted] for each batch. Additionally, your firm does not review the audit trail generated by the [redacted] for each batch. Operators have the ability to create and deleted recipes within the [redacted] system. Approximately [redacted] deleted recipes were observed. Metadata associated with these deleted recipes could not be accessed; therefore, the content and use of these deleted recipes could not be evaluated. Your firm has not performed any review of these deleted recipes. Your audit trail review procedure (SOP-2491) requires that audit trails for the [redacted] system be reviewed [redacted] and specifies that the review include parameter setting changes, deletion, or modification of records, and deletion or modification of recipes or settings.",
+      "deficiency_ko": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다.",
+      "detail_ko": "구체적으로, 회사는 캡슐 충전 중량을 확인하는 데 사용하는 [가림] Capsule Check Weigher (판독 불가) 컴퓨터화 시스템에 대해 적절한 관리 방법을 수립하지 않았다. 캡슐 충전에는 [가림] 캡슐 충전·밀봉기 [가림]을(를) 사용한다. 그러나 캡슐 충전 중량은 (판독 불가)를 통해 [가림] 조정하며, [가림] 시스템은 이 조정을 수집·제어·모니터링하지 않는다. [가림] 시스템은 캡슐 충전 중량을 확인하고 레시피 범위를 벗어난 캡슐을 자동으로 배제하는 데 사용한다. 작업자는 [가림] 시스템 안에서 레시피 파라미터를 수정할 수 있다. 예를 들어, (판독 불가) 캡슐 [가림] mg의 레시피를 검토하는 동안, 밸리데이션된 목표 충전 중량 범위를 초과한 레시피 버전이 관찰되었다. 일상 작업 중에 회사는 각 배치에 대해 [가림]이(가) 생성한 캡슐 중량의 전자 원자료를 검토하지 않는다. 또한 회사는 각 배치에 대해 [가림]이(가) 생성한 감사추적기록을 검토하지 않는다. 작업자는 [가림] 시스템 안에서 레시피를 생성하고 삭제할 수 있다. 약 [가림]개의 삭제된 레시피가 관찰되었다. 이 삭제된 레시피와 관련된 메타데이터에 접근할 수 없었으므로, 삭제된 레시피의 내용과 사용을 평가할 수 없었다. 회사는 이 삭제된 레시피를 전혀 검토하지 않았다. 회사의 감사추적 검토 절차(SOP-2491)는 [가림] 시스템의 감사추적기록을 [가림] 검토하도록 요구하며, 검토에 파라미터 설정 변경, 기록의 삭제 또는 수정, 레시피나 설정의 삭제 또는 수정을 포함하도록 명시한다."
+     },
+     {
       "number": "4",
-      "deficiency": "e responsibilities and procedures applicable to the quality control unit are not fully followed.",
-      "detail": "Specifically, your firm’s management ofmanufacturing materials is inadequate. On March 17, 2026, in the Manufacturing Department Holding Area for Disposal, an unlabeled bag containing approximately [redacted] of tablets was observed. There was no information to identify the product, associated batch number, or reason for disposal. Additionally, a separate bag containing tablets was observed with a partially completed label; however, the label did not identify the individual who disposed of the material or the individual who approved the disposal. Both bags were staged for disposal in a drum; however, the associated rejection record for the drum did not include any documentation accounting for these materials. “our procedure governing disposal of manufacturing materials (1SOP-0301) requires that rejected materials be appropriately labeled with the item name, batch number, process step, weight, disposing personnel, and verifying personnel. The procedure further requires that materials designated for destruction be labeled and documented on he rejection record.",
+      "deficiency": "The responsibilities and procedures applicable to the quality control unit are not fully followed.",
+      "detail": "Specifically, your firm’s management of manufacturing materials is inadequate. On March 17, 2026, in the Manufacturing Department Holding Area for Disposal, an unlabeled bag containing approximately [redacted] of tablets was observed. There was no information to identify the product, associated batch number, or reason for disposal. Additionally, a separate bag containing tablets was observed with a partially completed label; however, the label did not identify the individual who disposed of the material or the individual who approved the disposal. Both bags were staged for disposal in a drum; however, the associated rejection record for the drum did not include any documentation accounting for these materials. Your procedure governing disposal of manufacturing materials ([illegible]SOP-0301) requires that rejected materials be appropriately labeled with the item name, batch number, process step, weight, disposing personnel, and verifying personnel. The procedure further requires that materials designated for destruction be labeled and documented on the rejection record.",
       "deficiency_ko": "품질관리부서에 적용되는 책임과 절차가 완전히 준수되지 않는다.",
-      "detail_ko": "구체적으로, 회사의 제조 자재 관리가 부적절하다. 2026년 3월 17일, 제조부서 폐기 대기 구역에서 약 (비공개) 분량의 정제가 든 표시 없는 봉투가 관찰되었다. 제품, 관련 배치번호, 폐기 사유를 식별할 수 있는 정보가 없었다. 또한 정제가 든 별도의 봉투에는 일부만 작성된 표시가 붙어 있었으나, 표시에 자재를 폐기한 사람이나 폐기를 승인한 사람이 기재되어 있지 않았다. 두 봉투 모두 드럼에 담겨 폐기 대기 중이었으나, 해당 드럼의 폐기 기록에는 이 자재들에 대한 어떠한 기록도 포함되어 있지 않았다. 제조 자재 폐기를 규정하는 회사 절차서(1SOP-0301)는 부적합 자재에 품목명, 배치번호, 공정 단계, 중량, 폐기자, 확인자를 적절히 표시하도록 요구한다. 또한 이 절차서는 폐기 대상 자재를 표시하고 폐기 기록에 기록하도록 요구한다."
+      "detail_ko": "구체적으로, 회사의 제조 자재 관리가 부적절하다. 2026년 3월 17일, 제조부서 폐기 대기 구역에서 약 (비공개) 분량의 정제가 든 표시 없는 봉투가 관찰되었다. 제품, 관련 배치번호, 폐기 사유를 식별할 수 있는 정보가 없었다. 또한 정제가 든 별도의 봉투에는 일부만 작성된 표시가 붙어 있었으나, 표시에 자재를 폐기한 사람이나 폐기를 승인한 사람이 기재되어 있지 않았다. 두 봉투 모두 드럼에 담겨 폐기 대기 중이었으나, 해당 드럼의 폐기 기록에는 이 자재들에 대한 어떠한 기록도 포함되어 있지 않았다. 제조 자재 폐기를 규정하는 회사 절차서((판독 불가)SOP-0301)는 부적합 자재에 품목명, 배치번호, 공정 단계, 중량, 폐기자, 확인자를 적절히 표시하도록 요구한다. 또한 이 절차서는 폐기 대상 자재를 표시하고 폐기 기록에 기록하도록 요구한다."
      }
     ],
     "inspectors": [
@@ -7082,14 +7285,32 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 1
+      "n": 4
      }
     ],
     "items": [
      {
+      "no": "1",
+      "sev": "observation",
+      "orig": "Equipment and utensils are not cleaned at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+      "text": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다."
+     },
+     {
+      "no": "2",
+      "sev": "observation",
+      "orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+      "text": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다."
+     },
+     {
+      "no": "3",
+      "sev": "observation",
+      "orig": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+      "text": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다."
+     },
+     {
       "no": "4",
       "sev": "observation",
-      "orig": "e responsibilities and procedures applicable to the quality control unit are not fully followed.",
+      "orig": "The responsibilities and procedures applicable to the quality control unit are not fully followed.",
       "text": "품질관리부서에 적용되는 책임과 절차가 완전히 준수되지 않는다."
      }
     ],
@@ -11151,8 +11372,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Pendopharm Division of Pharmascience Inc.",
-   "title_issue": "불순물 기준일탈 회수",
-   "summary": "Pendopharm의 PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐이 불순물 기준일탈로 회수됐다(Type II).",
+   "title_issue": "불순물 기준일탈 우려 회수",
+   "summary": "Pendopharm의 PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐이 불순물(N-니트로소-N-데스메틸 디펜히드라민)이 규격을 벗어났을 우려로 회수됐다(Type II).",
    "facts": [
     {
      "label": "발행일",
@@ -11187,7 +11408,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 제품 품질 — 불순물 기준일탈(Out-of-specification (Impurity))",
+    "사유: 제품 품질 — 불순물(N-니트로소-N-데스메틸 디펜히드라민)이 규격을 벗어날 수 있음",
     "제품·범위: PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐",
     "등급: Type II",
     "조치: 해당 제품인지 확인하고, 사용 중단 전이나 건강 문제가 있으면 의료인과 상담하도록 안내"
@@ -11212,19 +11433,19 @@
      "official": "pending"
     }
    },
-   "hook_line": "디펜히드라민 캡슐 불순물 기준일탈로 회수",
+   "hook_line": "디펜히드라민 캡슐, 니트로사민 불순물 규격 초과 우려로 회수",
    "en": {
-    "title_issue": "Recall over impurity out of specification",
-    "summary": "Pendopharm's PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules were recalled over an out-of-specification impurity result (Type II).",
+    "title_issue": "Recall for possible impurity OOS",
+    "summary": "Pendopharm's PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules were recalled because an impurity, N-nitroso-N-desmethyl diphenhydramine, may be out of specification (Type II).",
     "implication": "",
     "key_facts": [
-     "Reason: Product quality — out-of-specification (impurity)",
+     "Reason: product quality — an impurity (N-nitroso-N-desmethyl diphenhydramine) may be out of specification",
      "Product and scope: PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules",
      "Class: Type II",
      "Action: Consumers are told to verify whether their product is affected and consult a healthcare provider before stopping use or for any health concerns"
     ],
     "checks": [],
-    "hook_line": "Diphenhydramine capsules recalled over an out-of-specification impurity"
+    "hook_line": "Diphenhydramine capsules recalled over a nitrosamine impurity that may be out of specification"
    },
    "card_weight": "standard"
   },

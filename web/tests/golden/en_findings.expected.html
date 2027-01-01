@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="/assets/grm.css?v=73d2ca29">
-<link rel="stylesheet" href="/assets/pet.css?v=4eb979f5">
+<link rel="stylesheet" href="/assets/grm.css?v=@HASH@">
+<link rel="stylesheet" href="/assets/pet.css?v=@HASH@">
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/findings/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/findings/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/findings/" />
-<script src="/assets/i18n-en.js?v=78adaca4" defer></script>
+<script src="/assets/i18n-en.js?v=@HASH@" defer></script>
 <style>
   .grm-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 11px;text-decoration:none;white-space:nowrap}
   .grm-lang:hover{border-color:var(--coral);color:var(--coral)}
@@ -68,7 +68,6 @@
 @media(max-width:700px){.ft-tabs{gap:20px;margin-bottom:20px}.ft-tabs a{font-size:14.5px}}
 </style>
 </div><div class="wrap page-head">
-    <span class="kick reveal" style="animation-delay:.02s">Findings</span>
     <h1 class="reveal" style="animation-delay:.08s">Finding search</h1><p class="reveal" style="animation-delay:.14s">Search what regulators worldwide cited at pharmaceutical sites, in the original wording.</p>
   </div>
   <div class="wrap">
@@ -96,10 +95,42 @@
       </div>
       <div class="fnd-active" id="fnd-active" hidden></div>      <p class="fnd-textonlynote" id="fnd-textonlynote" hidden></p>
       <p class="fnd-langnote" id="fnd-langnote" hidden></p>
-    </section>    <p class="fnd-total">5,471 documents · 26,930 findings · as of 2026-12-28</p><section class="fnd-mine" id="fnd-mine" aria-label="Recently published in my scope" hidden>
+    </section>    <p class="fnd-total">5,470 documents · 26,868 findings · as of 2026-12-31</p><section class="fnd-mine" id="fnd-mine" aria-label="Recently published in my scope" hidden>
       <h2 class="fnd-mine-h">Recently published in my scope</h2>
       <p class="fnd-mine-p" id="fnd-mine-sub"></p>
       <div class="fnd-rc-list" id="fnd-mine-list"></div>
+    </section>
+
+    <section aria-label="Search results">
+      <div class="fnd-state" id="fnd-loading">Loading…</div>
+      <div class="fnd-state fnd-state-error" id="fnd-error" hidden>Could not load the data.</div>
+      <div class="fnd-state" id="fnd-empty" hidden>No results.</div><nav class="fnd-pager" id="fnd-pager-top" aria-label="Search result pages" hidden></nav>      <div id="fnd-results" class="fnd-results">        <p class="fnd-static-note">24 most recent documents — search or filter for live results</p>
+        <div class="fnd-rc-list">          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/137530cbc9e1/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-22</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">S.S.S. Company - International</span><span class="fnd-rc-cats">Material and supplier control · Deviation, CAPA, and investigation · Quality unit oversight</span></span><span class="fnd-rc-snippet">Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appr…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-197442/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-22</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-11-13</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Molecular PharmaGroup LLC</span><span class="fnd-rc-cats">Process validation · Other quality system · Quality unit oversight · Aseptic processing and sterility assurance · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, puri…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/7a424b61205a/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-15</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Westwood Laboratories, LLC</span><span class="fnd-rc-cats">Laboratory and QC controls · Labeling and packaging · Deviation, CAPA, and investigation · Computer system validation</span></span><span class="fnd-rc-snippet">Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedur…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/a276828639d6/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-15</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">OL Pharma Tech LLC</span><span class="fnd-rc-cats">Laboratory and QC controls · Material and supplier control · Quality unit oversight · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedur…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/4ab0607cc164/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-08</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">AgelessRX</span><span class="fnd-rc-cats">Labeling and packaging · Other quality system</span></span><span class="fnd-rc-snippet">Your website claims that the compounded GLP-1 drug products you offer are sourced from an “FDA-registered facility.” Outsourcing facilities are the only compoun…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/64f52a413635/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-08</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Lan Luo, M.D., FACC</span><span class="fnd-rc-cats">Other quality system · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">The investigational plan for Protocol (b)(4) required subjects to meet all inclusion criteria to be eligible for study participation, including but not limited…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/a6c2ae972017/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Cohesion Biotec Private Limited</span><span class="fnd-rc-cats">Laboratory and QC controls · Process validation</span></span><span class="fnd-rc-snippet">Your firm failed to validate or verify the suitability of analytical methods. Based on the records and information you provided, you did not demonstrate that yo…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196565/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-06-12</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">SOFIE Co dba Sofie</span><span class="fnd-rc-cats">Process validation · Quality unit oversight · Training and personnel · Material and supplier control</span></span><span class="fnd-rc-snippet">Your firm lacks adequate production and process controls to ensure the consistent production of a PET drug that meets the applicable standards of identity, stre…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196566/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-06-15</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Neutraderm, Inc.</span><span class="fnd-rc-cats">Other quality system · Equipment and facility · Deviation, CAPA, and investigation · Quality unit oversight · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">Failure to issue authentic Certificates of Analysis for each batch of API.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196567/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-06-16</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Xttrium Laboratories, Inc.</span><span class="fnd-rc-cats">Contamination control · Equipment and facility · Laboratory and QC controls · Quality unit oversight · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">(QUALITY SYSTEM) Procedures designed to prevent objectionable microorganisms in drug substance and drug products not required to be sterile are not followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196568/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-03-13</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">TCI Co., Ltd - BioCosme PABP BRANCH</span><span class="fnd-rc-cats">Quality unit oversight · Laboratory and QC controls · Documentation and records · Stability and storage · Material and supplier control · Process validation · Equipment and facility</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not fully followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196569/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2025-07-21</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Bora Pharmaceuticals Laboratories, Inc.</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Quality unit oversight · Complaint and recall handling · Documentation and records · Process validation</span></span><span class="fnd-rc-snippet">There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196570/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2024-09-06</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Granules India Limited</span><span class="fnd-rc-cats">Quality unit oversight · Material and supplier control · Equipment and facility · Deviation, CAPA, and investigation · Process validation</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196592/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-07-31</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Aizant Drug Research Solutions Private Ltd.</span><span class="fnd-rc-cats">Equipment and facility · Material and supplier control</span></span><span class="fnd-rc-snippet">Buildings used in the manufacturing and processing of a drug product are not maintained in a good state of repair.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196593/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-08-12</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Steril-Gene Life Sciences</span><span class="fnd-rc-cats">Material and supplier control · Process validation · Laboratory and QC controls · Computer system validation · Aseptic processing and sterility assurance · Equipment and facility · Documentation and records · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Written procedures are not followed for the testing of components.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196607/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-06-30</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Micro Labs Limited</span><span class="fnd-rc-cats">Equipment and facility · Material and supplier control · Aseptic processing and sterility assurance · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196615/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-04-21</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">American Regent, Inc.</span><span class="fnd-rc-cats">Quality unit oversight · Deviation, CAPA, and investigation · Complaint and recall handling · Aseptic processing and sterility assurance · Equipment and facility · Process validation · Computer system validation</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not in writing.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196617/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2025-10-14</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Medline Industries, LP</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Other quality system · Equipment and facility · Material and supplier control</span></span><span class="fnd-rc-snippet">Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196683/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-03-12</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">CGR Products MN, LLC</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Process validation</span></span><span class="fnd-rc-snippet">Corrective action procedures defining the requirements for reviewing the effectiveness of corrective action taken have not been adequately documented.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196694/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-04-03</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">KweHealth LLC</span><span class="fnd-rc-cats">Equipment and facility · Other quality system</span></span><span class="fnd-rc-snippet">Documentation of equipment maintenance, cleaning, sanitization, and calibration was not maintained.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196698/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-05-12</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Emergent BioSolutions Canada Inc.</span><span class="fnd-rc-cats">Quality unit oversight · Equipment and facility · Process validation · Laboratory and QC controls · Computer system validation · Deviation, CAPA, and investigation · Training and personnel</span></span><span class="fnd-rc-snippet">The quality control unit lacks authority to review production records to assure that no errors have occurred and fully investigate errors that have occurred.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196700/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-05-19</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Patheon Manufacturing Services LLC</span><span class="fnd-rc-cats">Computer system validation · Aseptic processing and sterility assurance · Process validation</span></span><span class="fnd-rc-snippet">Failure to maintain a backup file of data entered into the computer or related system.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196702/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2026-04-14</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Ultragenyx Pharmaceutical Inc.</span><span class="fnd-rc-cats">Other quality system · Process validation</span></span><span class="fnd-rc-snippet">Acceptance criteria for the ofthe are not adequate.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196709/">
+            <span class="fnd-rc-head"><span class="fnd-rc-date">Published 2026-12-01</span><span class="fnd-rc-date fnd-rc-insp">Inspected 2024-03-19</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Vetter Pharma-Fertigung GmbH &amp; Co. KG</span><span class="fnd-rc-cats">Other quality system · Aseptic processing and sterility assurance · Labeling and packaging</span></span><span class="fnd-rc-snippet">The visual inspection program foras deficient.</span>          </a>        </div>      </div>
+      <nav class="fnd-pager" id="fnd-pager-bottom" aria-label="Search result pages" hidden></nav>
     </section><section class="fnd-dash" id="fnd-dash" aria-label="Findings dashboard" hidden>
       <div class="fnd-dash-stats" id="fnd-dash-stats"></div>
       <button class="fnd-dash-toggle" id="fnd-dash-toggle" type="button" aria-expanded="false" aria-controls="fnd-dash-grid">Details<i class="ti ti-chevron-down" aria-hidden="true"></i></button>
@@ -118,38 +149,6 @@
         </div>
       </div>
     </section><div class="imp" id="fnd-coverage-note" hidden><p id="fnd-coverage-text"></p></div>
-
-    <section aria-label="Search results">
-      <div class="fnd-state" id="fnd-loading">Loading…</div>
-      <div class="fnd-state fnd-state-error" id="fnd-error" hidden>Could not load the data.</div>
-      <div class="fnd-state" id="fnd-empty" hidden>No results.</div><nav class="fnd-pager" id="fnd-pager-top" aria-label="Search result pages" hidden></nav><div id="fnd-results" class="fnd-results">        <p class="fnd-static-note">24 most recent documents — search or filter for live results</p>
-        <div class="fnd-rc-list">          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/137530cbc9e1/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-22</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">S.S.S. Company - International</span><span class="fnd-rc-cats">Material and supplier control · Deviation, CAPA, and investigation · Quality unit oversight</span></span><span class="fnd-rc-snippet">Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appr…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-197442/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-22</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Molecular PharmaGroup LLC</span><span class="fnd-rc-cats">Process validation · Other quality system · Quality unit oversight · Aseptic processing and sterility assurance · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, puri…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/7a424b61205a/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-15</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Westwood Laboratories, LLC</span><span class="fnd-rc-cats">Laboratory and QC controls · Labeling and packaging · Deviation, CAPA, and investigation · Computer system validation</span></span><span class="fnd-rc-snippet">Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedur…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/a276828639d6/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-15</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">OL Pharma Tech LLC</span><span class="fnd-rc-cats">Laboratory and QC controls · Material and supplier control · Quality unit oversight · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedur…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/4ab0607cc164/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-08</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">AgelessRX</span><span class="fnd-rc-cats">Labeling and packaging · Other quality system</span></span><span class="fnd-rc-snippet">Your website claims that the compounded GLP-1 drug products you offer are sourced from an “FDA-registered facility.” Outsourcing facilities are the only compoun…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/64f52a413635/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-08</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Lan Luo, M.D., FACC</span><span class="fnd-rc-cats">Other quality system · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">The investigational plan for Protocol (b)(4) required subjects to meet all inclusion criteria to be eligible for study participation, including but not limited…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/a6c2ae972017/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA Warning Letter</span><span class="fnd-rc-firm">Cohesion Biotec Private Limited</span><span class="fnd-rc-cats">Laboratory and QC controls · Process validation</span></span><span class="fnd-rc-snippet">Your firm failed to validate or verify the suitability of analytical methods. Based on the records and information you provided, you did not demonstrate that yo…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196565/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">SOFIE Co dba Sofie</span><span class="fnd-rc-cats">Process validation · Quality unit oversight · Training and personnel · Material and supplier control</span></span><span class="fnd-rc-snippet">Your firm lacks adequate production and process controls to ensure the consistent production of a PET drug that meets the applicable standards of identity, stre…</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196566/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Neutraderm, Inc.</span><span class="fnd-rc-cats">Other quality system · Equipment and facility · Deviation, CAPA, and investigation · Quality unit oversight · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">Failure to issue authentic Certificates of Analysis for each batch of API.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196567/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Xttrium Laboratories, Inc.</span><span class="fnd-rc-cats">Contamination control · Equipment and facility · Laboratory and QC controls · Quality unit oversight · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">(QUALITY SYSTEM) Procedures designed to prevent objectionable microorganisms in drug substance and drug products not required to be sterile are not followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196568/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">TCI Co., Ltd - BioCosme PABP BRANCH</span><span class="fnd-rc-cats">Quality unit oversight · Laboratory and QC controls · Documentation and records · Stability and storage · Material and supplier control · Process validation · Equipment and facility</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not fully followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196569/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Bora Pharmaceuticals Laboratories, Inc.</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Quality unit oversight · Complaint and recall handling · Documentation and records · Process validation</span></span><span class="fnd-rc-snippet">There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196570/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Granules India Limited</span><span class="fnd-rc-cats">Quality unit oversight · Material and supplier control · Equipment and facility · Deviation, CAPA, and investigation · Process validation</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196592/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Aizant Drug Research Solutions Private Ltd.</span><span class="fnd-rc-cats">Equipment and facility · Material and supplier control</span></span><span class="fnd-rc-snippet">Buildings used in the manufacturing and processing of a drug product are not maintained in a good state of repair.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196593/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Steril-Gene Life Sciences</span><span class="fnd-rc-cats">Material and supplier control · Process validation · Laboratory and QC controls · Computer system validation · Aseptic processing and sterility assurance · Equipment and facility · Documentation and records · Deviation, CAPA, and investigation</span></span><span class="fnd-rc-snippet">Written procedures are not followed for the testing of components.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196607/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Micro Labs Limited</span><span class="fnd-rc-cats">Equipment and facility · Material and supplier control · Aseptic processing and sterility assurance · Laboratory and QC controls</span></span><span class="fnd-rc-snippet">Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196615/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">American Regent, Inc.</span><span class="fnd-rc-cats">Quality unit oversight · Deviation, CAPA, and investigation · Complaint and recall handling · Aseptic processing and sterility assurance · Equipment and facility · Process validation · Computer system validation</span></span><span class="fnd-rc-snippet">The responsibilities and procedures applicable to the quality control unit are not in writing.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196617/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Medline Industries, LP</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Other quality system · Equipment and facility · Material and supplier control</span></span><span class="fnd-rc-snippet">Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196683/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">CGR Products MN, LLC</span><span class="fnd-rc-cats">Deviation, CAPA, and investigation · Process validation</span></span><span class="fnd-rc-snippet">Corrective action procedures defining the requirements for reviewing the effectiveness of corrective action taken have not been adequately documented.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196694/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">KweHealth LLC</span><span class="fnd-rc-cats">Equipment and facility · Other quality system</span></span><span class="fnd-rc-snippet">Documentation of equipment maintenance, cleaning, sanitization, and calibration was not maintained.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196698/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Emergent BioSolutions Canada Inc.</span><span class="fnd-rc-cats">Quality unit oversight · Equipment and facility · Process validation · Laboratory and QC controls · Computer system validation · Deviation, CAPA, and investigation · Training and personnel</span></span><span class="fnd-rc-snippet">The quality control unit lacks authority to review production records to assure that no errors have occurred and fully investigate errors that have occurred.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196700/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Patheon Manufacturing Services LLC</span><span class="fnd-rc-cats">Computer system validation · Aseptic processing and sterility assurance · Process validation</span></span><span class="fnd-rc-snippet">Failure to maintain a backup file of data entered into the computer or related system.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196702/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Ultragenyx Pharmaceutical Inc.</span><span class="fnd-rc-cats">Other quality system · Process validation</span></span><span class="fnd-rc-snippet">Acceptance criteria for the ofthe are not adequate.</span>          </a>          <a class="fnd-rc-row fnd-static-item" href="../findings/doc/fda483-196709/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">2026-12-01</span><span class="fnd-rc-src">FDA 483</span><span class="fnd-rc-firm">Vetter Pharma-Fertigung GmbH &amp; Co. KG</span><span class="fnd-rc-cats">Other quality system · Aseptic processing and sterility assurance · Labeling and packaging</span></span><span class="fnd-rc-snippet">The visual inspection program foras deficient.</span>          </a>        </div>      </div>
-      <nav class="fnd-pager" id="fnd-pager-bottom" aria-label="Search result pages" hidden></nav>
-    </section>
   </div>
 <div class="wrap" id="ogl-canada" lang="en" style="padding-top:28px;padding-bottom:0"><p style="margin:0;font-size:13px;line-height:1.65;color:var(--muted)">Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open Government Licence – Canada</a>.</p></div>
 </main>
@@ -163,13 +162,14 @@ main{word-break:keep-all;overflow-wrap:anywhere}
    balance 가 아니라 pretty: balance 는 두 줄 길이를 맞추려고 한 줄로 들어갈 문장도 굳이
    쪼갠다. */
 .page-head p{max-width:none;text-wrap:pretty}
+main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 /* [탭 3묶음] 건수 한 줄·내 범위의 최근 공개 */
 .fnd-total{font-size:12.5px;color:var(--muted);margin:-6px 2px 18px}
 .fnd-mine{margin:0 0 26px}
 .fnd-mine-h{font-family:var(--serif);font-size:17px;color:var(--ink);margin:0;font-weight:600}
 .fnd-mine-p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:6px 0 10px}
 /* FIND-1 M7 — 대시보드 밴드. [M14] 통짜 탄색 박스 → 캔버스+보더(경량 카드). */
-.fnd-dash{background:var(--canvas);border:1px solid var(--line-2);border-radius:var(--rad);padding:20px 22px;margin:0 0 22px}
+.fnd-dash{background:var(--canvas);border:1px solid var(--line-2);border-radius:var(--rad);padding:20px 22px;margin:34px 0 22px}
 /* [M14] 스탯 줄 → 스탯 블록(큰 숫자+라벨, 가로 나열, 좌측 정렬). */
 .fnd-dash-stats{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin-bottom:18px}
 .fnd-dash-stat{display:flex;flex-direction:column}
@@ -312,6 +312,9 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .fnd-langnote[hidden]{display:none}
 .fnd-langnote-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--coral-2);background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fnd-langnote-btn:hover{color:var(--coral)}
+/* [2026-12-29] 'Advanced filters'·'Most relevant' 이 길어 끝 두 칸을 넓힌다(종전 비율이면 단추가 줄 밖으로 18px). */
+.fnd-filters{grid-template-columns:minmax(0,1.7fr) minmax(0,2.23fr) minmax(0,1.26fr) minmax(0,1.72fr) minmax(0,1.75fr) minmax(0,1.62fr)}
+.fnd-adv-toggle{padding:0 8px}
 .fnd-active-clearall:hover{color:var(--coral)}
 /* [M2c] 1행이 좁아지면 열 수를 줄여 접는다 — 7개를 억지로 한 줄에 눌러 담으면 셀렉트가
    글자를 자른다. 4열/3열 모두 트랙이 균등해 옛 flex-wrap 처럼 마지막 항목만 덩그러니
@@ -329,19 +332,30 @@ main{word-break:keep-all;overflow-wrap:anywhere}
   .fnd-filters.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
   .fnd-adv{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fnd-field select{max-width:100%}
-  .fnd-search{flex-wrap:wrap}
-  .fnd-count{flex:1 0 100%;margin-top:6px}
-  /* 돋보기 아이콘은 .fnd-search(position:relative) 기준 top:50% 로 놓여 있었다. 이 폭에서
-     컨테이너가 줄바꿈되면(입력 44 + 유사문구 토글 34 + 결과 카운트 = 132px 실측) 그
-     '50%' 는 입력창이 아니라 **묶음 전체**의 중앙이라, 아이콘이 입력창을 벗어나 토글 줄로
-     내려간다(375px 실측: 입력 612~656 · 아이콘 669~687). 기준점을 컨테이너 중앙에서
-     **첫 줄(=입력창 44px)의 중앙**으로 못박는다(translateY(-50%)는 그대로 두고 top 만
-     교체) — 토글이 같은 줄에 오든 아래로 접히든 값이 변하지 않는다. 데스크톱은 컨테이너가
-     한 줄(44px)이라 50% 가 곧 22px 이었다: 같은 자리, 계산만 폭 무관하게 바뀐다. */
-  .fnd-search i{top:22px}
+  main > .wrap.page-head{padding-top:22px}
+  .page-head h1{margin-bottom:8px}
+  /* [내용부터 2026-12-28] 1줄 = 검색창, 2줄 = 필터·이전/다음, 3줄 = 건수. 위쪽 페이지 바는 2줄의 이전/다음과 겹쳐 숨긴다. */
+  .fnd-tools{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 10px;align-items:center}
+  .fnd-search{display:contents}
+  .fnd-search input{grid-area:1/1/2/-1;width:100%}
+  .fnd-filters-toggle{grid-area:2/1;margin:0;white-space:nowrap}
+  .fnd-pnav{grid-area:2/3;justify-self:end}
+  .fnd-count{grid-column:1/-1;grid-row:3}
+  .fnd-filters,.fnd-active,.fnd-textonlynote{grid-column:1/-1}
+  #fnd-pager-top{display:none}  .fnd-langnote{grid-column:1/-1}
+  .fnd-count{grid-column:1/-1;padding-right:84px;white-space:normal}
+  .fnd-pnav{grid-area:3/1/auto/-1}  /* 돋보기는 묶음이 풀린 이 폭에서 기준점이 없어 숨긴다(입력창 안내 글자가 같은 말을 한다). */
+  .fnd-search i{display:none}
+  .fnd-search input{padding-left:16px}
 }
 .fnd-state{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px}
 .fnd-state-error{color:var(--coral-2)}
+.fnd-offer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fnd-offer p{margin:0 0 4px;font-size:13px}
+.fnd-offer button{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:0;padding:8px 10px;min-height:40px;cursor:pointer}
+.fnd-offer button span{color:var(--coral-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fnd-near{margin-top:56px}
+.fnd-near-h{margin:0 0 18px;font-size:18px;font-weight:700;color:var(--ink)}
 .fnd-searchmsg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line-2);border-left:3px solid var(--muted-2);border-radius:var(--rad-s);background:var(--soft);font-size:14px;line-height:1.55;color:var(--body)}
 .fnd-searchmsg[hidden]{display:none}
 .fnd-searchmsg.is-fail{border-left-color:var(--coral-2);color:var(--ink)}
@@ -357,6 +371,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
   .wrap:has(#fnd-loading:not([hidden])) #fnd-dash[hidden],
   .wrap:has(#fnd-error:not([hidden])) #fnd-dash[hidden]{min-height:229px}
 }.fnd-results{display:flex;flex-direction:column;gap:14px}
+.fnd-results .grm-inl{margin:26px 0}
 /* [검색엔진 인덱싱] #fnd-results 정적 초안(최근 문서 24건) — findings_browse.html 의
    "최근 공개된 문서" `.fnd-rc-*` 컴포넌트를 그대로 옮긴다(신규 시각 언어 0, grm.css
    무접촉 — 이 페이지 자체 스코프 <style> 안이라 §요구사항과 합치). */
@@ -366,7 +381,8 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .fnd-rc-row:last-child{border-bottom:1px solid var(--line)}
 .fnd-rc-row:hover .fnd-rc-firm{color:var(--coral-2)}
 .fnd-rc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.fnd-rc-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fnd-rc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
+.fnd-rc-insp{color:var(--ink)}
 .fnd-rc-src{font-size:11.5px;font-weight:600;color:var(--body-s);background:var(--strong);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:2px 7px}
 .fnd-rc-firm{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
 .fnd-rc-cats{font-size:12px;color:var(--muted);word-break:keep-all}
@@ -393,8 +409,9 @@ main{word-break:keep-all;overflow-wrap:anywhere}
    자기 flex-wrap 은 이미 있었으므로, 줄어들 수 있게만 해 주면 children 이 줄을 바꾼다.
    ★min-width:0 이 핵심이다 — 이게 없으면 flex 항목은 min-content 아래로 안 줄어든다. */
 .fnd-doc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
-.fnd-doc-date{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.fnd-doc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted);font-weight:500}
 .fnd-doc-count{font-size:11.5px;color:var(--muted);font-weight:600}
+.fnd-doc-count.fnd-doc-insp{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink);font-weight:500}
 .fnd-doc-page{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--coral-2);text-decoration:none}
 .fnd-doc-page:hover,.fnd-doc-page:focus-visible{color:var(--coral);text-decoration:underline}
 .fnd-doc-page .ti{font-size:11px}
@@ -413,7 +430,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 /* [M14] 배지 통일: height 22px, font-size 11.5px, padding 0 8px. */
 .fnd-b{display:inline-flex;align-items:center;height:22px;font-size:11.5px;font-weight:600;line-height:1;border-radius:var(--rad-s);padding:0 8px;border:1px solid var(--line-2);background:var(--strong);color:var(--body-s)}
 /* [M14] date 는 배지가 아니라 우측 여백 텍스트 — margin-left:auto 로 head 우측에 고정. */
-.fnd-b.date{margin-left:auto;height:auto;font-family:var(--mono);font-size:12px;background:transparent;border:0;padding:0;color:var(--muted);font-weight:500}
+.fnd-b.date{margin-left:auto;height:auto;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;background:transparent;border:0;padding:0;color:var(--muted);font-weight:500}
 /* M13a — 증거등급(A)은 "신뢰 높음" 신호라 coral(경고색)과 분리한다: 중립 강조(--strong/--ink)로
    또렷하게, 검토상태(needs-review)만 coral-tint 를 "주의" 신호로 전용한다. */
 .fnd-b.ev-a{background:var(--strong);color:var(--ink);border-color:var(--line-2);font-weight:700}
@@ -623,9 +640,10 @@ if(_nt&&_nm){
   }catch(e){}
 })();
 </script>
-<script src="/assets/pet.js?v=4433fce6" defer></script>
-<script src="/assets/site-promo.js?v=1edaf5e4" defer></script>
-<script src="../../assets/findings.js?v=bf2b632e" defer></script>
+<script src="/assets/pet.js?v=@HASH@" defer></script>
+<script src="/assets/site-promo.js?v=@HASH@" defer></script>
+<script src="../../assets/word-match.js?v=@HASH@" defer></script>
+<script src="../../assets/findings.js?v=@HASH@" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center;flex-wrap:wrap}
 body.grm-has-share .grm-card-actions{display:flex}

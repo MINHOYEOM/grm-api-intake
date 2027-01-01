@@ -24,7 +24,19 @@ HEAVY = {
     "grm-clause-outcome-refresh.yml": "refresh",
     "grm-fda-citation-firms-refresh.yml": "refresh",
     "grm-cfr-refs-fix.yml": "fix",
+    "grm-mfds-signal-products.yml": "link",
+    "grm-product-change-candidates.yml": "link",
+    "grm-ema-nitrosamines.yml": "load",
+    "grm-ema-signals.yml": "load",
+    "grm-mhra-signals.yml": "load",
+    "grm-foreign-permit-sync.yml": "load",
+    "grm-foreign-maker-sync.yml": "load",
+    "grm-mfds-validity-sync.yml": "sync",
+    "grm-source-reconcile.yml": "reconcile",
+    "grm-glossary-cases.yml": "refresh",
 }
+# 한 워크플로에서 줄을 서는 두 번째 잡
+ALSO = {"grm-source-reconcile.yml": "content"}
 
 
 def _text(name: str) -> str:
@@ -61,13 +73,15 @@ def _name(name: str) -> str:
 
 class HeavyQueue(unittest.TestCase):
     def test_heavy_jobs_share_one_queue_without_cancelling(self):
-        for name, job in HEAVY.items():
+        for name, job in [*HEAVY.items(), *ALSO.items()]:
             self.assertEqual(_concurrency(_block(_block(_text(name), "jobs", 0), job, 2), 4),
                              {"group": "grm-db-heavy", "cancel-in-progress": "false", "queue": "max"}, name)
 
     def test_nobody_joins_the_group_with_other_settings(self):
         users = {p.name for p in WF.glob("*.yml") if re.search(r"group:\s*[\"']?grm-db-heavy", p.read_text(encoding="utf-8"))}
         self.assertEqual(users, set(HEAVY))
+        for name in HEAVY:
+            self.assertEqual(len(re.findall(r"(?m)^\s+group:\s*[\"']?grm-db-heavy", _text(name))), 1 + (name in ALSO), name)
 
     def test_push_applies_never_lose_a_batch_while_waiting(self):
         for name in ("grm-findings-translate-apply.yml", "grm-findings-detail-apply.yml"):

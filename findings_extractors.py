@@ -13,7 +13,9 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import mfds_person_names
 import ncr_deficiencies
+import source_text_policy
 from wl_body_text import main_body
 from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
@@ -880,6 +882,8 @@ def _from_eu_gmp_ncr(
     PDF(pdf_archived_url), 부재 시 EudraGMDP 검색 페이지 폴백. `grm_classify_483_scope` 우회는
     자동(트리거가 source='FDA 483'/'FDA Warning Letter' 만 분기 → EU NCR 은 scope_status 기본 'ok').
     """
+    if source_text_policy.is_withheld_source(raw_signal.get("source")):
+        return []                       # MHRA 행은 `_from_mhra_gmp_ncr` 만 — 공개 글을 요약으로 만든다(2026-12-29)
     nature = _compact(raw.get("ncr_nature"))
     if not nature:
         return []
@@ -937,19 +941,27 @@ def _from_mhra_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "mhra_detail_url", "mhra_search_url",
         fallback=MHRA_GMP_NCR_SEARCH_URL)
-    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
-    if split:
-        return split
-    return [gf.finding_from_raw_signal(
+    # [2026-12-29 · MHRA 이용 조건] 공개 글에는 MHRA 위반내용 원문을 싣지 않는다(source_text_policy.py). 그래서
+    # 결함별로 나누지 않고(나눈 조각이 원문 문장이다) 문서당 한 건만 만든다. 분류와 finding_id 는 원문으로
+    # 정해 종전 행과 같게 둔다(id 는 본문 해시 — 바뀌면 같은 문서가 두 행이 된다). 공개 글만 요약으로 바꾼다.
+    f = gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
+        category_code=gf.classify_finding_category(finding_text),   # 종전 EU 추출기 경로와 같은 분류
         ordinal=1,
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "EN"),
         confidence=0.9,
         review_status="accepted",
-    )]
+    )
+    facts = {"issue_date": str(raw.get("issue_date") or row.get("published_date") or ""),
+             "country": str(raw.get("country") or ""), "action": action}
+    did = str(raw.get("report_no") or row.get("document_id") or raw_signal.get("document_id") or "")
+    f["finding_text"] = source_text_policy.public_text(did, "en", **facts)
+    f["finding_text_ko"] = source_text_policy.public_text(did, "ko", **facts)
+    f["translation_method"] = "manual"
+    return [f]
 
 
 def _from_hc_inspection(
@@ -971,14 +983,15 @@ def _from_hc_inspection(
          오염된다(WL 정형문이 분류를 뒤집던 것과 같은 계열 -- _legacy_cap_for_classify 참조).
     조항 자체는 raw_json 에 그대로 남으므로 잃지 않는다. 캐나다 조항(C.02.xxx)을 taxonomy 로
     옮기는 조항맵은 도입하지 않기로 판정됐다(최빈 C.02.015 한 조항에 품질부서/불만조사/시험실이
-    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다).
+    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다). 예외는 하나다: 글이 "기록 유지관리가
+    미흡하다"뿐이라 무엇의 기록인지 알 수 없을 때 분류기가 조항을 참고한다(그래서 regulation 을 넘긴다).
 
     review_status 는 넘기지 않는다 = 기본값 accepted. 공식 API 에서 조항 태그까지 붙어 오는
     구조화된 관찰이라 483 과 성격이 같고, needs_review 로 만들면 영구 적체한다 --
     findings_review_promote_service._TARGET_SOURCES 는 FDA WL/483/MFDS 뿐이라 이 소스는
     자동승격 대상이 아니다.
     """
-    observations = _dicts(raw.get("hc_inspection_observations"))
+    observations = _hc_observations(raw)
     if not observations:
         return []
 
@@ -988,10 +1001,7 @@ def _from_hc_inspection(
     evidence_url = _evidence_url(
         raw_signal, raw, "report_card_url", "url", fallback=HC_INSPECTION_SEARCH_URL)
     out: list[dict[str, Any]] = []
-    for index, observation in enumerate(observations, start=1):
-        summary = _hc_observation_summary(observation)
-        if not summary:
-            continue
+    for ordinal, summary, regulation in observations:
         # ★"No deficiencies were recorded." 는 지적이 아니라 '지적 없음' 표기다(12-15 실측 151건이
         #   공개 지적으로 올라가 있었다). 문장 전체가 그 표기일 때만 건너뛴다. 실사 기록(raw_json·
         #   observation_count)은 그대로 남는다 — 지우는 게 아니라 지적으로 만들지 않을 뿐이다.
@@ -1000,13 +1010,39 @@ def _from_hc_inspection(
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=summary,
-            ordinal=_positive_int(observation.get("no"), default=index),
+            ordinal=ordinal,
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "EN"),
             confidence=0.9,
+            regulation=regulation,
         ))
     return out
+
+
+def _hc_observations(raw: dict[str, Any]) -> list[tuple[int, str, str]]:
+    """관찰별 (번호, 요약, 조항). 요약이 빈 관찰은 뺀다."""
+    out: list[tuple[int, str, str]] = []
+    for index, observation in enumerate(_dicts(raw.get("hc_inspection_observations")), start=1):
+        summary = _hc_observation_summary(observation)
+        if summary:
+            out.append((_positive_int(observation.get("no"), default=index), summary,
+                        _compact(observation.get("regulation"))))
+    return out
+
+
+def hc_regulations_by_finding_id(raw_signal: dict[str, Any]) -> dict[str, str]:
+    """캐나다 실사 raw_signals 한 행 → {finding_id: 원문 조항}. 저장된 지적을 다시 분류할 때 쓴다."""
+    raw = raw_signal.get("raw_json")
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return {}
+    if not isinstance(raw, dict):
+        return {}
+    return {gf.finding_id_for(raw_signal.get("raw_signal_id"), ordinal, summary): regulation
+            for ordinal, summary, regulation in _hc_observations(raw) if regulation}
 
 
 def _hc_observation_summary(observation: dict[str, Any]) -> str:
@@ -1054,6 +1090,8 @@ _GMP_LABEL_TOKENS = frozenset((
 ))
 # 정형문·라벨·기호·숫자를 걷어낸 뒤 남아야 하는 최소 실질 글자 수.
 _GMP_MIN_SUBSTANTIVE_CHARS = 12
+# 표의 요약 칸만 볼 때의 최소 실질 글자 수('차압 관리 미흡' = 6). 가린 표시·기호·한 글자는 0 이다.
+_GMP_MIN_SUMMARY_CHARS = 6
 
 
 def _gmp_substantive_residual(text: str) -> str:
@@ -1089,6 +1127,24 @@ def _gmp_substantive_residual(text: str) -> str:
 def _gmp_is_boilerplate(text: str) -> bool:
     """지적 내용이 없는 서식/장식뿐인 텍스트인가."""
     return len(_gmp_substantive_residual(text)) < _GMP_MIN_SUBSTANTIVE_CHARS
+
+
+# 요약 칸 **전체가** 이 말일 때만 내용이 아니다('시험 기록 없음' 은 지적이다).
+_GMP_NO_CONTENT_RE = re.compile(
+    r"(?:해당|특이|지적|보완|이상)*(?:사항|내용)?없(?:음|습니다|다)"
+    r"|(?:지적|보완|사항|요약|분류|분야|구분|근거|법령)+")
+
+
+def _gmp_row_is_boilerplate(text: str, summary: str) -> bool:
+    """표에서 읽은 줄에 지적 내용이 없는가.
+
+    글자 수 하한은 산문 발췌용이다. 표는 요약 칸이 따로 있어 '차압 관리 미흡' 처럼 짧은
+    문장도 지적임이 분명하므로, 요약 칸에 한글 내용이 있으면 길이로 버리지 않는다.
+    """
+    content = _gmp_substantive_residual(summary)
+    if not content or _GMP_NO_CONTENT_RE.fullmatch(re.sub(r"[^A-Za-z가-힣]", "", summary)):
+        return True
+    return not re.search(r"[가-힣]{2}", content) and _gmp_is_boilerplate(text)
 
 
 def _from_mfds_gmp(
@@ -1142,15 +1198,19 @@ def _from_mfds_gmp_table(
         if not text:
             continue
         # 표 경로에도 빈 셀만 남은 행이 온다(실측: summary 가 'b' / '-' 인 1글자 finding 2건).
-        # 같은 실질내용 기준을 적용한다 — 표에서 왔다는 사실이 내용을 보장하지 않는다.
-        if _gmp_is_boilerplate(text):
+        # 표에서 왔다는 사실이 내용을 보장하지 않으므로 요약 칸을 따로 본다.
+        if _gmp_row_is_boilerplate(text, _gmp_summary_text(item)):
+            continue
+        # 식약처가 지적 문장을 '*****' 로 바꿔 배포한 줄. 근거 법령이 남아 있어 위 기준은
+        # 통과하지만 지적 내용이 없다. `ordinal` 은 표의 줄 순서라 걸러도 뒤 번호는 그대로다.
+        if not re.search(r"[0-9A-Za-z가-힣]", _gmp_summary_text(item)):
             continue
         legal_basis = _compact(item.get("legal_basis") or item.get("basis") or item.get("law_ref"))
         refs = [legal_basis] if legal_basis else _extract_mfds_refs(text)
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=text,
-            ordinal=index,
+            ordinal=gmp_row_ordinal(item, index),
             category_code=_classify_gmp_summary(_gmp_summary_text(item), "gmp-inspection"),
             evidence_level="A",
             evidence_url=evidence_url,
@@ -1160,6 +1220,11 @@ def _from_mfds_gmp_table(
             review_status="accepted",
         ))
     return out
+
+
+# collect_mfds_admin_action._body 가 위반내용 뒤에 붙이는 줄의 이름.
+_ADMIN_BODY_LABEL_RE = re.compile(
+    r"(?:처분명|적용법령|최종처분일자|공개종료일자|업체주소|업체번호|사업자등록번호|품목기준코드)\s*:")
 
 
 def _from_mfds_admin_action(
@@ -1174,6 +1239,7 @@ def _from_mfds_admin_action(
     # 의 IntakeItem.type_or_class="admin-action" 이 row_json 에 "type_or_class" 로 실리지만,
     # raw 필드 자체(ADM_DISPS_SEQ + EXPOSE_CONT/admin_body_full)가 이 소스의 더 안정적인
     # 지문이다 -- collect_mfds_admin_action.py _document_id/_body 와 동일 필드).
+    raw = mfds_person_names.mask_admin_raw(raw)      # 글을 내기 직전 — 원자료는 그대로
     adm_seq = _compact(raw.get("ADM_DISPS_SEQ"))
     expose_cont = _compact(raw.get("EXPOSE_CONT"))
     admin_body_full_raw = str(raw.get("admin_body_full") or "")
@@ -1184,8 +1250,10 @@ def _from_mfds_admin_action(
     # 첫 줄만 취할 때는 개행이 살아있는 원본에서 잘라야 한다 -- _compact() 는 개행도
     # 공백 하나로 접어버려 "첫 줄" 경계 자체가 사라진다(admin_body_full 은 위반상세/
     # 처분명/적용법령이 개행으로 구분된 다단락 텍스트, collect_mfds_admin_action._body).
+    # [2026-12-29] 위반내용이 비면 첫 줄이 '처분명: …'이다. 처분 이름은 지적이 아니므로 내지 않는다 — 위반내용이
+    # 채워지면(raw_update·recollect_mfds_admin_violation) 그때 지적이 나온다.
     finding_text = expose_cont or _compact(admin_body_full_raw.split("\n", 1)[0])
-    if not finding_text:
+    if not finding_text or (not expose_cont and _ADMIN_BODY_LABEL_RE.match(finding_text)):
         return []
 
     bef_apply_law = _compact(raw.get("BEF_APPLY_LAW"))
@@ -1707,7 +1775,10 @@ _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
 # [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
-_WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
+# [2026-12-31] 회신 평가 목록의 항목은 'Regarding your …'·'Your responses …'·'In response to …' 로 시작한다. 앞이 닫는 따옴표·대괄호·각주
+# 번호·표의 날짜로 끝나면 앞 항목에 통째로 붙었다(저장 서한 1,446통 중 6통).
+_WL_NUMBERED_NEXT_HEAD_RE = re.compile(
+    r"(?:Procedures\s+to\s+ensure|Regarding\s+(?:your|our|the)|Your|You\s+have|In\s+(?:your\s+)?response)\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
 # 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
 # 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
@@ -1769,11 +1840,18 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
     return [] if _wl_numbers_all_quoted(text, anchors) else anchors
 
 
+# [2026-12-29] 'OOS No. 14. The scope …'·'FD&C Red No. 3. We recommend …'·'SOP …, Rev. 00. However …' 의 수는 앞말에 딸린 번호다.
+# 항목 번호로 읽어 그 자리에서 글이 끊겼다(저장 서한 1,446통 중 3통).
+_WL_REFERENCE_NUMBER_PREV_RE = re.compile(r"\b(?:Nos?|Rev)\. $")
+
+
 def _wl_numbered_candidates(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     last_number = 0
     for match in _WL_NUMBERED_ITEM_RE.finditer(text):
         start = match.start()
+        if _WL_REFERENCE_NUMBER_PREV_RE.search(text[max(0, start - 6):start]):
+            continue
         number = int(match.group(1))
         if start == 0 or text[max(0, start - 2):start] in _WL_NUMBERED_BOUNDARY_OK:
             anchors.append((start, match.end()))
@@ -2019,6 +2097,17 @@ def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
     return anchors if len(anchors) >= 2 else []
 
 
+# [2026-12-29] 번호가 1 부터 다시 시작하는 서한은 그 앞에 다음 목록의 제목이나 공장 이름이 마침표 없이 온다('… download ). Ultra Seal
+# Corporation 1. Your firm …'). 앞 지적의 끝에 붙어 있었다(저장 서한 중 2통 3건). 문장이 끝난 뒤 첫 글자가 대문자인 낱말만 이어질 때만 뗀다.
+_WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
+# 번호가 이어지는 중간에도 절 제목이 낀다("2. … should be included. Finished Drug Product CGMP Violations 3. Your firm …"). 회사·제품 이름과
+# 헷갈리지 않게 Violations·Deviations 로 끝나는 제목만 뗀다. "III. Conclusion" 은 맺음말을 자른 뒤 절 번호만 남는다.
+_WL_MID_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){1,8}(?:Violations|Deviations) $")
+# [2026-12-31] 조제업체 서한의 절은 글자로 센다("… comprehensive evaluation. E. Conclusion"). 문장이 끝난 자리(각주 번호 뒤 포함)에서만
+# 떼므로 "hepatitis E." 는 그대로다.
+_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?:(?<=[.?!)] )(?:[IVX]{1,5}|[A-H])|(?<=[.?!] \d )[A-H])\.\s*$")
+
+
 def _split_wl_violation_blocks(text: str) -> list[str]:
     """(우선순위 degrade) 번호 리스트 -> 섹션 헤딩 -> [] (호출부가 통짜 1건으로 되돌린다).
 
@@ -2032,7 +2121,13 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     blocks = []
     for index, (_label_start, content_start) in enumerate(anchors):
         end = anchors[index + 1][0] if index + 1 < len(anchors) else len(text)
-        blocks.append(text[content_start:end])
+        block = text[content_start:end]
+        if re.match(r"1\. ", text[end:]):
+            block = _WL_NEXT_LIST_TITLE_RE.sub("", block)
+        if re.match(r"\d{1,2}\. ", text[end:]):
+            block = _WL_MID_LIST_TITLE_RE.sub("", block)
+        block = _WL_TRAILING_SECTION_NUMBER_RE.sub("", block)
+        blocks.append(block)
     return blocks
 
 
@@ -2391,6 +2486,77 @@ def _evidence_url(
         if text and not gf.evidence_url_quality_error(text):
             return text
     return fallback
+
+
+def gmp_row_ordinal(item: dict[str, Any], position: int) -> int:
+    """지적 번호를 만드는 순번. 줄에 적어 둔 `ordinal` 이 있으면 그것, 없으면 목록에서의 자리(1부터)."""
+    value = item.get("ordinal")
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else position
+
+
+def carry_gmp_ordinals(
+    anchors: list[tuple[int, str, dict[str, Any]]], rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[tuple[int, int]], list[int]]:
+    """다시 읽은 지적 줄에 옛 순번을 물려준다 → (줄, [(옛 자리, 새 자리)] 글이 달라진 짝, 짝 없는 옛 자리).
+
+    [2026-12-28] 지적 번호는 순번과 글로 만든다. 빠졌던 첫 쪽 줄이 앞에 끼면 자리가 밀려 이미 공개된 지적의 번호가
+    모두 바뀌므로, 같은 지적은 옛 순번을 그대로 쓰고 새 줄은 옛 순번이 끝난 다음부터 받는다. anchors = (순번, 글, 줄).
+    같은 지적인지는 **지적 문장**으로 정한다. 분야·중대도는 병합 칸이라 비었다가 나중에 채워지므로 보지 않는다. 띄어쓰기와
+    기호도 보지 않는다(갈린 낱말을 나중에 붙이고, 깨진 기호를 나중에 고친다). 같은 문장이
+    여럿이면 근거 조항까지 같은 것끼리 먼저, 그다음은 차례대로 하나씩 짝짓는다. 쪽 경계에서 갈렸던 지적은 네 칸이 모두 옛 칸으로
+    시작하고 짝이 서로 하나뿐일 때만 같은 지적으로 본다. 순번이 모두 자리와 같으면 `ordinal` 을 적지 않는다.
+    """
+    fields = ("area", "severity", "legal_basis", "summary")
+
+    def tight(value: Any) -> str:
+        text = re.sub(r"\s+", "", str(value or ""))
+        return re.sub(r"[\W_]+", "", text) or text       # 기호뿐인 칸('****')은 그대로 견준다
+
+    texts, sentences = [_gmp_table_text(r) for r in rows], [tight(_gmp_summary_text(r)) for r in rows]
+    basis = [tight(r.get("legal_basis")) for r in rows]
+
+    def same(i: int, j: int, with_basis: bool) -> bool:
+        _n, text, old = anchors[i]
+        if not old:                         # 줄 없이 글만 아는 옛 지적: 글이 같거나 그 문장으로 끝난다
+            return (tight(text) == tight(texts[j]) if with_basis
+                    else len(sentences[j]) >= _GMP_MIN_SUMMARY_CHARS and tight(text).endswith(sentences[j]))
+        if tight(_gmp_summary_text(old)) != sentences[j]:
+            return False
+        if with_basis:
+            return tight(old.get("legal_basis")) == basis[j]
+        return bool(_gmp_substantive_residual(sentences[j]))        # '****' 뿐인 줄은 조항까지 같아야 한다
+
+    given: dict[int, int] = {}
+    pair: dict[int, int] = {}
+    for with_basis in (True, False):
+        for i in range(len(anchors)):
+            j = next((j for j in range(len(rows)) if j not in given and same(i, j, with_basis)), None) if i not in pair else None
+            if j is not None:
+                given[j], pair[i] = anchors[i][0], j
+    # 칸이 한 칸씩 밀려 저장된 옛 줄(문장이 조항 칸에, 내용 칸에 '보완 완료'): 이어 붙인 글로 견준다. 짝이 서로 하나뿐일 때만.
+    whole = {i: re.sub(r"보완완료$", "", tight(anchors[i][1])) for i in range(len(anchors)) if i not in pair}
+    ends = {i: [j for j in range(len(rows)) if j not in given and len(w) >= _GMP_MIN_SUBSTANTIVE_CHARS
+                and tight(texts[j]).endswith(w)] for i, w in whole.items()}
+    for i, js in ends.items():
+        if len(js) == 1 and sum(js[0] in other for other in ends.values()) == 1:
+            given[js[0]], pair[i] = anchors[i][0], js[0]
+    left = [i for i in range(len(anchors)) if i not in pair]
+    longer = {i: [j for j, row in enumerate(rows) if j not in given and tight(anchors[i][2].get("summary"))
+                  and all(tight(row.get(k)).startswith(tight(anchors[i][2].get(k))) for k in fields)]
+              for i in left}
+    grown = [(i, js[0]) for i, js in longer.items()
+             if len(js) == 1 and sum(js[0] in other for other in longer.values()) == 1]
+    given.update({j: anchors[i][0] for i, j in grown})
+    changed = sorted(grown + [(i, j) for i, j in pair.items() if anchors[i][1] != texts[j]])
+    top = max([a[0] for a in anchors], default=0)
+    for j in range(len(rows)):
+        if j not in given:
+            top += 1
+            given[j] = top
+    plain = [{k: v for k, v in row.items() if k != "ordinal"} for row in rows]
+    if any(given[j] != j + 1 for j in range(len(rows))):
+        plain = [{**row, "ordinal": given[j]} for j, row in enumerate(plain)]
+    return plain, changed, [i for i in left if i not in {g[0] for g in grown}]
 
 
 def _gmp_table_text(item: dict[str, Any]) -> str:

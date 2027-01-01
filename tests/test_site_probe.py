@@ -29,6 +29,8 @@ BASE = "https://grm-solutions.com"
 SUPABASE = "https://example.supabase.co"
 CACHE_URL = f"{SUPABASE}/rest/v1/findings_similar_cache"
 SVC_KEY = "svc-secret-key-123"
+LOGIN_SETTINGS = f"{SUPABASE}/auth/v1/settings"
+LOGIN_TOKEN = f"{SUPABASE}/auth/v1/token?grant_type=refresh_token"
 
 
 class FakeResponse:
@@ -68,6 +70,7 @@ def _ok_get_map(today: dt.date, *, base: str = BASE) -> dict[str, FakeResponse]:
             200, text=f"<urlset><url><loc>{base}/briefs/2020-01-01/</loc></url></urlset>"),
         f"{base}/briefs/{date_str}/": FakeResponse(200, text="brief"),
         f"{base}/en/briefs/{date_str}/": FakeResponse(200, text="brief-en"),
+        LOGIN_SETTINGS: FakeResponse(200, text='{"external":{"email":true}}'),
     }
 
 
@@ -111,6 +114,8 @@ def _ok_post_map(*, supabase: str = SUPABASE) -> dict[str, FakeResponse]:
             200, text=_cache_status_text(), elapsed_s=0.1),
         f"{supabase}/rest/v1/rpc/findings_similar_cache_status": FakeResponse(
             200, text=_similar_status_text(), elapsed_s=0.1),
+        f"{supabase}/auth/v1/token?grant_type=refresh_token": FakeResponse(
+            400, text='{"code":400,"error_code":"refresh_token_not_found"}', elapsed_s=0.1),
     }
 
 
@@ -230,6 +235,75 @@ class RpcSnapshotFreshnessTest(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["status"], "fail")
         self.assertEqual(report["overall"], "fail")
+
+
+class LoginProbeTest(unittest.TestCase):
+    ON = '{"external":{"email":true}}'
+    MISS = '{"code":400,"error_code":"refresh_token_not_found"}'
+
+    def _run(self, settings=None, tokens=None):
+        settings = settings or FakeResponse(200, text=self.ON)
+        tokens = tokens or [FakeResponse(400, text=self.MISS)]
+        with mock.patch("site_probe.requests.get", return_value=settings) as g, \
+             mock.patch("site_probe.requests.post", side_effect=tokens * (2 if len(tokens) == 1 else 1)) as p:
+            r = site_probe.check_login("로그인", SUPABASE, "anon-key", 5.0)
+        return r, g, p
+
+    def test_ok_and_touches_only_two_harmless_addresses(self):
+        r, g, p = self._run()
+        self.assertEqual(r.status, "ok")
+        self.assertEqual([c.args[0] for c in g.call_args_list], [LOGIN_SETTINGS])
+        self.assertEqual([c.args[0] for c in p.call_args_list], [LOGIN_TOKEN])
+        self.assertEqual(p.call_args.kwargs["json"], {"refresh_token": site_probe.LOGIN_FAKE_TOKEN})
+
+    def test_source_has_no_mail_or_member_calls(self):
+        src = Path(site_probe.__file__).read_text(encoding="utf-8")
+        for bad in ("/auth/v1/signup", "/auth/v1/recover", "/auth/v1/otp", "/auth/v1/magiclink", "/auth/v1/admin", "/auth/v1/user"):
+            self.assertNotIn(bad, src)
+
+    def test_down(self):
+        for kw in ({"settings": FakeResponse(503)}, {"settings": FakeResponse(200, text='{"external":{"email":false}}')},
+                   {"settings": FakeResponse(200, text="<html>")}, {"tokens": [FakeResponse(500, text="db")]},
+                   {"tokens": [FakeResponse(200, text="{}")]}):
+            self.assertEqual(self._run(**kw)[0].status, "fail", kw)
+
+    def test_answered_differently_is_not_a_stop(self):
+        for code in (400, 429):
+            self.assertEqual(self._run(tokens=[FakeResponse(code, text="{}")])[0].status, "warn")
+
+    def test_retry_once(self):
+        r, _, _ = self._run(tokens=[FakeResponse(500), FakeResponse(400, text=self.MISS)])
+        self.assertEqual(r.status, "ok")
+        self.assertIn("재시도 통과", r.detail)
+
+    def test_missing_key_is_not_reported_as_login_down(self):
+        self.assertEqual(site_probe.check_login("로그인", SUPABASE, "", 5.0).status, "warn")
+
+
+class StopAreasTest(unittest.TestCase):
+    def _report(self, get=None, post=None):
+        today = dt.date(2026, 3, 10)
+        with mock.patch("site_probe.requests.get", side_effect=_dispatch({**_ok_get_map(today), **(get or {})})), \
+             mock.patch("site_probe.requests.post", side_effect=_dispatch({**_ok_post_map(), **(post or {})})):
+            return site_probe.run_probe(base_url=BASE, supabase_url=SUPABASE, anon_key="anon-key", today=today, timeout=5.0)
+
+    def test_each_area(self):
+        down = FakeResponse(500)
+        rpc = f"{SUPABASE}/rest/v1/rpc/"
+        for kw, want in (({}, []), ({"get": {f"{BASE}/": down}}, ["site"]), ({"get": {f"{BASE}/findings/": down}}, ["site"]),
+                         ({"get": {f"{BASE}/briefs/2026-03-09/": down}}, ["site"]),
+                         ({"post": {rpc + "findings_search": down}}, ["search"]), ({"post": {rpc + "findings_stats": down}}, ["search"]),
+                         ({"post": {LOGIN_TOKEN: down}}, ["login"]),
+                         # 실패지만 방문자가 겪는 멈춤은 아니다
+                         ({"get": {f"{BASE}/files/grm-gmp-glossary.pdf": down}}, []),
+                         ({"post": {rpc + "rpc_snapshot_status": down}}, []),
+                         ({"post": {rpc + "findings_search_cache_status": down}}, [])):
+            report = self._report(**kw)
+            self.assertEqual(report["stop_areas"], want, kw)
+            self.assertEqual(report["overall"] == "fail", bool(kw), kw)
+            self.assertEqual(report["checked_areas"], ["site", "search", "login"], kw)   # 멈췄어도 확인은 했다
+        # 로그인 서버가 다르게 답하면 '확인함'에 넣지 않는다
+        self.assertEqual(self._report(post={LOGIN_TOKEN: FakeResponse(429, text="{}")})["checked_areas"], ["site", "search"])
 
 
 class GlossaryWelcomeProbeTest(unittest.TestCase):

@@ -48,7 +48,8 @@ TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("facet_combo", r"findings/c/[^/]+/(?:[^/]+/)?", None, 250),
     # [식약처 조항 2026-12-16] 식약처 GMP 별표 1·1의2 호 페이지 중 지적 10건 이상 28장(국문 전용) 추가로 130→180.
     # 품질 규칙은 지적 10건 미만 googlebot noindex·구글 sitemap 제외(clause_google_noindex, 기준 그대로).
-    ("facet_clause", r"findings/clause/[^/]+/", (render, "clause_google_noindex"), 180),
+    # [식약처 실사 지적 460건 공개 2026-12-30] 별표 1·1의2 호 10장이 지적 10건을 넘겨 171→181장 → 상한 200. 품질 규칙(10건)은 그대로.
+    ("facet_clause", r"findings/clause/[^/]+/", (render, "clause_google_noindex"), 200),
     ("facet_country", r"findings/country/[^/]+/", None, 70),
     ("facet_agency", r"findings/agency/[^/]+/", None, 30),
     ("facet_examples", r"findings/examples/[^/]+/", None, 20),

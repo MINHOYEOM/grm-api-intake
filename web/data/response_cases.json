@@ -135,7 +135,7 @@
    ],
    "observation": {
     "en": "Your cleaning validation program for non-dedicated manufacturing equipment, used for multiple drug products, is inadequate.",
-    "ko": "여러 의약품에 사용하는 비전용(non-dedicated) 제조 설비에 대한 귀사의 세척 밸리데이션 프로그램은 미흡하다."
+    "ko": "여러 의약품에 사용하는 비전용 제조 설비에 대한 귀사의 세척 밸리데이션 프로그램은 미흡하다."
    },
    "response": {
     "en": "In your response, you acknowledge that the cleaning validation is not reflective of your current operations, because you continued to purchase new equipment and add new drug products to your operations. You stated that you recognize that the cleaning validation needs a comprehensive revision.",
@@ -173,11 +173,11 @@
    ],
    "observation": {
     "en": "Our investigators observed residue on surfaces of several non-dedicated (b)(4) , including (b)(4) ducts and associated valves, which had been documented in the cleaning records as having undergone product changeover cleaning.",
-    "ko": "실사관은 제품 교체(changeover) 세척을 거친 것으로 세척 기록에 문서화되어 있던 (b)(4) 덕트와 관련 밸브를 포함해, 전용이 아닌 여러 (b)(4)의 표면에서 잔류물을 확인했다."
+    "ko": "실사관은 제품 교체 세척을 거친 것으로 세척 기록에 문서화되어 있던 (b)(4) 덕트와 관련 밸브를 포함해, 전용이 아닌 여러 (b)(4)의 표면에서 잔류물을 확인했다."
    },
    "response": {
     "en": "In your response, you state that there is minimal risk for cross-contamination. Your rationale includes the test results of reserve drug product samples, as well as cross-contamination simulation experiments. You also indicate that you have revised your cleaning procedures, and you explain that (b)(4) and (b)(4) equipment are now appropriately inspected to verify cleanliness, which is recorded in your cleaning records.",
-    "ko": "귀사는 회신에서 교차오염 위험이 미미하다고 밝혔다. 귀사의 근거에는 보관 중인 의약품 검체(reserve sample)의 시험 결과와 교차오염 시뮬레이션 실험이 포함된다. 또한 세척 절차를 개정했으며 (b)(4) 및 (b)(4) 설비의 청결을 확인하기 위해 이제 적절히 점검하고 그 내용을 세척 기록에 기록한다고 설명했다."
+    "ko": "귀사는 회신에서 교차오염 위험이 미미하다고 밝혔다. 귀사의 근거에는 보관 중인 의약품 검체의 시험 결과와 교차오염 시뮬레이션 실험이 포함된다. 또한 세척 절차를 개정했으며 (b)(4) 및 (b)(4) 설비의 청결을 확인하기 위해 이제 적절히 점검하고 그 내용을 세척 기록에 기록한다고 설명했다."
    },
    "judgment": {
     "en": "Your response is inadequate. Your risk assessment, which included testing of reserve product samples and cross-contamination simulation experiments failed to scientifically demonstrate your products are free of contaminants from your visibly dirty equipment. Additionally, your investigation did not include an assessment for microbial contamination as a potential risk factor. Contamination is generally nonuniformly distributed. Data obtained from retrospectively testing a small proportion of a batch (e.g., retain samples) is limited in its ability to retrospectively assess the extent of contamination in other portions of a batch. The lowest or highest results obtained from testing a small sample size is unlikely to reveal the true range of minimum and maximum contamination levels that exist in a batch exposed to the contamination hazards identified at your firm. Consequently, the range of variability of contamination levels in batches produced by your firm remain characterized by substantial residual uncertainty.",
@@ -352,18 +352,18 @@
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigations lack sufficient rigor and scope in determining root causes and the extent of impact to other batches and products. You do not identify or implement corrective action and preventive action (CAPA), nor do you conduct a risk assessment for products on the U.S. market and within expiry. Additionally, no documentation is provided for the missing stability testing timepoints.",
-    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 근본 원인과 다른 배치 및 제품에 대한 영향 범위를 규명하는 데 충분한 엄밀성과 범위가 부족하다. 시정 및 예방조치(CAPA)를 확인하거나 이행하지 않았고, 미국 시장에 유통 중이며 사용기한 내인 제품에 대한 위험성 평가도 실시하지 않았다. 또한 누락된 안정성 시험 시점에 대한 문서는 제출되지 않았다."
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 근본 원인과 다른 배치 및 제품에 대한 영향 범위를 규명하는 데 충분한 엄밀성과 범위가 부족하다. 시정 및 예방조치(CAPA)를 확인하거나 이행하지 않았고, 미국 시장에 유통 중이며 유효기간 내인 제품에 대한 위험성 평가도 실시하지 않았다. 또한 누락된 안정성 시험 시점에 대한 문서는 제출되지 않았다."
    },
    "requests": [
     {
      "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for U.S. products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
-     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서",
-     "ko_view": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)의 소급적이고 독립적인 검토와, 각 기준일탈에 대해 다음을 포함하는 분석 결과 요약 보고서"
+     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 유효기간 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서",
+     "ko_view": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 유효기간 내인 미국 제품에 대해 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)의 소급적이고 독립적인 검토와, 각 기준일탈에 대해 다음을 포함하는 분석 결과 요약 보고서"
     },
     {
      "en": "For all OOS results found by the retrospective review to have an inconclusive or no root cause identified in the laboratory, include a thorough review of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, batch failure history).",
-     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라.",
-     "ko_view": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 기준일탈(OOS) 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 부적합 이력)를 포함하라."
+     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원자재의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라.",
+     "ko_view": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 기준일탈(OOS) 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비/시설의 적합성, 원자재의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 부적합 이력)를 포함하라."
     }
    ],
    "also": {
@@ -403,7 +403,7 @@
    "requests": [
     {
      "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices, and encompass each piece of manufacturing equipment used to manufacture more than one product.",
-     "ko": "교차오염 위험의 범위를 평가하기 위한 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 종류, 부적절하게 세척되었을 수 있는 기타 제조 설비, 교차오염된 제품이 출하(release)되어 유통되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 부적절한 점을 식별하고, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다."
+     "ko": "교차오염 위험의 범위를 평가하기 위한 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 종류, 부적절하게 세척되었을 수 있는 기타 제조 설비, 교차오염된 제품이 출하되어 유통되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 부적절한 점을 식별하고, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다."
     },
     {
      "en": "A detailed risk assessment addressing the hazards posed by distributing drug products manufactured using shared equipment that may have been improperly cleaned. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
@@ -471,7 +471,7 @@
    ],
    "observation": {
     "en": "Your firm did not validate your cleaning processes used for cleaning non-dedicated manufacturing equipment.",
-    "ko": "귀사는 전용이 아닌 제조 장비를 세척하는 데 사용한 세척 공정을 밸리데이션하지 않았다."
+    "ko": "귀사는 전용이 아닌 제조 설비를 세척하는 데 사용한 세척 공정을 밸리데이션하지 않았다."
    },
    "response": {
     "en": "In your response, you stated that you initiated a plan to address these items and that you were developing a cleaning validation program.",
@@ -479,12 +479,12 @@
    },
    "judgment": {
     "en": "Your response is inadequate because you failed to provide sufficient details of your cleaning validation program along with a detailed timeline for completion. In addition, your response did not address or otherwise include a risk assessment for any drug products manufactured on equipment shared with non-pharmaceutical products.",
-    "ko": "귀사의 회신은 세척 밸리데이션 프로그램의 충분한 세부 내용과 완료를 위한 상세한 일정을 제시하지 않았으므로 부적절하다. 또한 귀사의 회신은 비의약품과 공용하는 장비에서 제조된 의약품에 대한 위험 평가를 다루지 않았거나 포함하지 않았다."
+    "ko": "귀사의 회신은 세척 밸리데이션 프로그램의 충분한 세부 내용과 완료를 위한 상세한 일정을 제시하지 않았으므로 부적절하다. 또한 귀사의 회신은 비의약품과 공용하는 설비에서 제조된 의약품에 대한 위험 평가를 다루지 않았거나 포함하지 않았다."
    },
    "requests": [
     {
      "en": "A risk assessment for all drugs you have previously produced on equipment shared with industrial products. For each product, assess the risk of potential contamination due to the shared equipment, and provide your plans for addressing the product quality and patient safety risks for any product still in distribution, including potential recalls or market withdrawals.",
-     "ko": "산업용 제품과 공용 장비에서 이전에 생산한 모든 의약품에 대한 위험 평가. 각 제품에 대해 공용 장비로 인한 잠재적 오염 위험을 평가하고, 아직 유통 중인 제품의 품질 및 환자 안전 위험을 해결하기 위한 계획(잠재적 회수 또는 시장 철수 포함)을 제시하라."
+     "ko": "산업용 제품과 공용 설비에서 이전에 생산한 모든 의약품에 대한 위험 평가. 각 제품에 대해 공용 설비로 인한 잠재적 오염 위험을 평가하고, 아직 유통 중인 제품의 품질 및 환자 안전 위험을 해결하기 위한 계획(잠재적 회수 또는 시장 철수 포함)을 제시하라."
     },
     {
      "en": "Appropriate improvements to your cleaning validation program, with special emphasis on incorporating conditions identified as worst case in your drug manufacturing operation.",
@@ -956,24 +956,24 @@
    },
    "observation": {
     "en": "you did not test incoming components, such as your active pharmaceutical ingredients, for identity before using them in the manufacture of your drug products.",
-    "ko": "귀사는 원료의약품(API) 같은 입고 구성 성분을 의약품 제조에 사용하기 전에 확인시험을 하지 않았다.",
+    "ko": "귀사는 원료의약품(API) 같은 입고 원료를 의약품 제조에 사용하기 전에 확인시험을 하지 않았다.",
     "ko_view": "귀사는 원료의약품(API) 같은 입고 원료를 의약품 제조에 쓰기 전에 확인시험을 하지 않았다."
    },
    "response": {
     "en": "you implemented raw material testing at a third-party laboratory and implemented testing for your (b)(4) , including testing for (b)(4) .",
-    "ko": "제3자 시험기관에서 원료 시험을 시행했고 (b)(4) 시험을 포함한 귀사의 (b)(4) 에 대한 시험을 시행했다고 진술한다.",
-    "ko_view": "귀사는 회신에서 제3자 시험기관에서 원료 시험을 시행했고, (b)(4) 시험을 포함해 귀사의 (b)(4) 시험도 시행했다고 밝혔다."
+    "ko": "제3자 시험기관에서 원자재 시험을 시행했고 (b)(4) 시험을 포함한 귀사의 (b)(4) 에 대한 시험을 시행했다고 진술한다.",
+    "ko_view": "귀사는 회신에서 제3자 시험기관에서 원자재 시험을 시행했고, (b)(4) 시험을 포함해 귀사의 (b)(4) 시험도 시행했다고 밝혔다."
    },
    "judgment": {
     "en": "your response does not state if you plan to perform retrospective testing for all lots of components already used to manufacture your drug products, and if you plan to establish the reliability of each of your suppliers’ analyses.",
-    "ko": "귀사의 회신은 이미 의약품 제조에 사용된 구성 성분의 모든 로트에 대해 소급 시험을 수행할 계획인지, 각 공급업체 분석의 신뢰성을 확립할 계획인지를 밝히지 않는다.",
+    "ko": "귀사의 회신은 이미 의약품 제조에 사용된 원료의 모든 로트에 대해 소급 시험을 수행할 계획인지, 각 공급업체 분석의 신뢰성을 확립할 계획인지를 밝히지 않는다.",
     "ko_view": "귀사의 회신은 이미 의약품 제조에 쓴 원료의 모든 로트를 소급 시험할 계획인지, 각 공급업체 분석의 신뢰성을 확립할 계획인지 밝히지 않는다."
    },
    "requests": [
     {
      "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
-     "ko": "확인, 함량, 품질, 순도에 대한 모든 적절한 규격에의 적합 여부를 구성 성분 로트마다 어떻게 시험할 것인지에 대한 설명.",
-     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+     "ko": "동일성, 함량, 품질, 순도에 대한 모든 적절한 규격에의 적합 여부를 원료 로트마다 어떻게 시험할 것인지에 대한 설명.",
+     "ko_view": "동일성·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
     }
    ]
   },
@@ -1004,14 +1004,14 @@
    },
    "judgment": {
     "en": "you do not propose testing retain samples or otherwise conducting an analysis of previously used (b)(4) USP lots as well as other drug product components to ensure that all quality attributes are met.",
-    "ko": "보관 시료를 시험하거나, 이전에 사용한 (b)(4) USP 로트와 기타 의약품 구성 성분을 분석하여 모든 품질 특성이 충족됨을 확인하겠다는 제안도 없다.",
+    "ko": "보관 시료를 시험하거나, 이전에 사용한 (b)(4) USP 로트와 기타 의약품 원료를 분석하여 모든 품질 특성이 충족됨을 확인하겠다는 제안도 없다.",
     "ko_view": "귀사는 모든 품질 특성이 충족되는지 확인하기 위해 보관검체를 시험하거나, 이미 사용한 (b)(4) USP 로트와 그 밖의 의약품 원료를 달리 분석하겠다고 제안하지 않는다."
    },
    "requests": [
     {
      "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
-     "ko": "각 구성 성분 로트가 확인시험, 함량, 품질, 순도에 관한 모든 적절한 규격에 부합하는지를 어떻게 시험할 것인지에 대한 설명.",
-     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+     "ko": "각 원료 로트가 동일성, 함량, 품질, 순도에 관한 모든 적절한 규격에 부합하는지를 어떻게 시험할 것인지에 대한 설명.",
+     "ko_view": "동일성·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
     }
    ]
   },
@@ -1185,7 +1185,7 @@
    },
    "observation": {
     "en": "Your firm repeatedly failed to adequately perform identity testing of incoming high-risk components for (b)(4) contamination.",
-    "ko": "귀사는 (b)(4) 오염 위험이 높은 입고 구성 성분에 대한 확인시험(identity testing)을 반복적으로 적절히 수행하지 못했다.",
+    "ko": "귀사는 (b)(4) 오염 위험이 높은 입고 원료에 대한 확인시험(identity testing)을 반복적으로 적절히 수행하지 못했다.",
     "ko_view": "귀사는 (b)(4) 오염 위험이 높은 입고 원료의 확인시험을 적절히 하지 않는 일을 되풀이했다."
    },
    "response": {
@@ -1201,8 +1201,8 @@
    "requests": [
     {
      "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
-     "ko": "확인, 함량, 품질, 순도에 대한 모든 적절한 규격에 부합하는지 각 구성 성분 로트를 시험하는 방법에 대한 설명.",
-     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+     "ko": "동일성, 함량, 품질, 순도에 대한 모든 적절한 규격에 부합하는지 각 원료 로트를 시험하는 방법에 대한 설명.",
+     "ko_view": "동일성·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
     }
    ]
   },
@@ -1224,7 +1224,7 @@
    },
    "observation": {
     "en": "Your firm failed to adequately test finished batches of your medical gases for impurities and for the identity and strength of your active ingredients, Oxygen, USP and Nitrogen, NF.",
-    "ko": "귀사는 의료용 가스의 완제품 배치에 대해 불순물 시험과 유효성분인 Oxygen, USP 및 Nitrogen, NF의 확인시험 및 함량 시험을 적절히 수행하지 않았다.",
+    "ko": "귀사는 의료용 가스의 완제품 배치에 대해 불순물 시험과 유효성분인 Oxygen, USP 및 Nitrogen, NF의 동일성 및 함량 시험을 적절히 수행하지 않았다.",
     "ko_view": "귀사는 의료용 가스 완제품 배치의 불순물 시험과 유효성분인 산소(Oxygen, USP)·질소(Nitrogen, NF)의 확인시험 및 함량시험을 적절히 하지 않았다."
    },
    "response": {
@@ -1263,7 +1263,7 @@
    },
    "observation": {
     "en": "Your firm failed to investigate aberrant media conditions (e.g., cracked or desiccated (b)(4) plates) used for testing raw material and drug product samples in your microbiological laboratory.",
-    "ko": "귀사는 미생물 시험실에서 원료 및 의약품 검체 시험에 사용된 배지의 이상 상태(예: 갈라지거나 건조된 (b)(4) 평판)를 조사하지 않았다."
+    "ko": "귀사는 미생물 시험실에서 원자재 및 의약품 검체 시험에 사용된 배지의 이상 상태(예: 갈라지거나 건조된 (b)(4) 평판)를 조사하지 않았다."
    },
    "response": {
     "en": "Based on analyst interviews and a limited records review, you concluded that the results are valid.",
@@ -1392,7 +1392,7 @@
    "requests": [
     {
      "en": "A comprehensive, independent assessment of your bioburden control program for non-sterile components and finished drug products.",
-     "ko": "비무균 구성 성분과 완제의약품에 대한 귀사의 바이오버든 관리 프로그램의 포괄적이고 독립적인 평가.",
+     "ko": "비무균 원료와 완제의약품에 대한 귀사의 바이오버든 관리 프로그램의 포괄적이고 독립적인 평가.",
      "ko_view": "비무균 원료와 완제의약품에 대한 귀사 바이오버든 관리 프로그램의 포괄적이고 독립적인 평가."
     }
    ]
@@ -1415,8 +1415,7 @@
    },
    "observation": {
     "en": "On August 26, 2024, our investigators observed an operator touching the (b)(4) of the (b)(4) with their gloved hand during the set up and assembly of the aseptic processing line.",
-    "ko": "2024년 8월 26일, 당 조사관은 무균공정 라인의 세팅 및 조립 중 작업자가 장갑 낀 손으로 (b)(4)의 (b)(4)를 만지는 것을 관찰했다.",
-    "ko_view": "2024년 8월 26일, FDA 실사관은 무균공정 라인의 세팅 및 조립 중 작업자가 장갑 낀 손으로 (b)(4)의 (b)(4)를 만지는 것을 관찰했다."
+    "ko": "2024년 8월 26일, FDA 실사관은 무균공정 라인의 세팅 및 조립 중 작업자가 장갑 낀 손으로 (b)(4)의 (b)(4)를 만지는 것을 관찰했다."
    },
    "response": {
     "en": "You state that there was no intentional or accidental contact of the gloved hand with the (b)(4) during inspection. You also state the SOP for filling and sealing on the ampoule line “specifically stated that operators are not allowed to touch the (b)(4) .”",
@@ -1497,7 +1496,7 @@
    },
    "response": {
     "en": "We acknowledge your statement that your (b)(4) air samplers are now compliant with applicable data control requirements and that you evaluated the available electronic data.",
-    "ko": "귀사의 (b)(4) 공기 샘플러가 이제 해당 데이터 관리 요건을 준수하며 가용한 전자 데이터를 평가했다는 귀사의 설명은 인정한다.",
+    "ko": "귀사의 (b)(4) 공기 채취기가 이제 해당 데이터 관리 요건을 준수하며 가용한 전자 데이터를 평가했다는 귀사의 설명은 인정한다.",
     "ko_view": "귀사는 (b)(4) 공기 채취기가 이제 해당 데이터 관리 요건을 준수하며, 남아 있는 전자 자료를 평가했다고 밝혔다."
    },
    "judgment": {
@@ -1700,8 +1699,8 @@
    "requests": [
     {
      "en": "In addition, include a commitment to always conduct at least one specific identity test for each incoming component lot.",
-     "ko": "또한 입고되는 각 원료 로트에 대해 적어도 하나의 특정 확인시험을 항상 수행하겠다는 약속을 포함하라.",
-     "ko_view": "입고되는 원료 로트마다 특정 확인시험을 항상 한 가지 이상 하겠다는 약속."
+     "ko": "또한 입고되는 각 원료 로트에 대해 적어도 하나의 특이적인 확인시험을 항상 수행하겠다는 약속을 포함하라.",
+     "ko_view": "입고되는 원료 로트마다 특이적인 확인시험을 항상 한 가지 이상 하겠다는 약속."
     }
    ]
   },

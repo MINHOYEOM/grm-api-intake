@@ -284,9 +284,13 @@ def clause_picks_report(docs: dict[str, Any]) -> str:
             if d["quote"]:
                 lines.append(f"  - 구절(지금): {d['quote']}")
         lines.append("")
-    kept = len(drift) - len(lost)
+    gone = [d for d in drift if d["shown"] and not d["kept"]]
+    if gone:
+        lines += [f"화면에는 글 전체가 보이지만 근거 구절이 새 본문에 없는 사례 {len(gone)}건 — 구절을 새 본문에서 다시 고른다.", ""]
+        lines += [f"- **{d['clause']}** · 지적 `{d['finding_id']}` — 구절(지금): {d['quote']}" for d in gone] + [""]
+    kept = len(drift) - len(lost) - len(gone)
     if kept:
-        lines += [f"본문은 바뀌었지만 구절이 그대로 있어 화면에 남은 사례 {kept}건 — 지문(fp·fp_ko)만 새로 적으면 된다.", ""]
+        lines += [f"본문은 바뀌었지만 구절이 그대로 있어 화면에 남은 사례 {kept}건 — `--restamp-picks` 가 지문(fp·fp_ko)을 새로 적는다.", ""]
     return "\n".join(lines)
 
 
@@ -296,6 +300,8 @@ def main(argv: "Iterable[str] | None" = None) -> int:
     ap.add_argument("--report", type=Path, help="보고서(markdown)를 쓸 곳")
     ap.add_argument("--json", type=Path, help="어긋남 목록(JSON)을 쓸 곳")
     ap.add_argument("--clause-report", type=Path, help="조항 사례(고른 지적) 보고서를 쓸 곳 — 종료 코드와 무관")
+    ap.add_argument("--restamp-picks", action="store_true",
+                    help="구절이 그대로인 고른 사례의 지문을 새로 적는다(구절이 사라진 사례는 그대로 두고 보고서에 남긴다)")
     args = ap.parse_args(list(argv) if argv is not None else None)
     docs = json.loads(args.docs.read_text(encoding="utf-8"))
     misses, other = run(docs)
@@ -303,8 +309,13 @@ def main(argv: "Iterable[str] | None" = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    note = ""
+    if args.restamp_picks:
+        import clause_text_page as ctp
+        n = ctp.restamp_picks(docs.get("documents") or [])
+        note = f"조항 사례 지문 갱신: 구절이 그대로인 {n}건\n\n"
     if args.clause_report:
-        ctext = clause_picks_report(docs)
+        ctext = note + clause_picks_report(docs)
         print(ctext)
         args.clause_report.write_text(ctext, encoding="utf-8")
     if args.json:

@@ -9,6 +9,7 @@ import unittest
 
 import findings_extractors as extractors
 import grm_findings as gf
+import source_text_policy
 
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "golden")
@@ -276,9 +277,19 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(f["firm_name"], "Genovior Biotech Corporation")
         self.assertEqual(f["site_country"], "TAIWAN")
         self.assertEqual(f["published_date"], "2023-08-30")
-        # finding_text = 위반내용(Nature) + 당국조치(Action) 병기
-        self.assertIn("critical finding regarding sterility assurance", f["finding_text"])
-        self.assertIn("Action taken/proposed by the NCA", f["finding_text"])
+        # [2026-12-29 · MHRA 이용 조건] 공개 글 = 우리가 쓴 요약(영문·국문). 위반내용·조치 원문은 싣지 않는다.
+        self.assertNotIn("critical finding regarding sterility assurance", f["finding_text"])
+        self.assertNotIn("Action taken/proposed by the NCA", f["finding_text"])
+        self.assertIn("sterility assurance", f["finding_text"])
+        self.assertTrue(f["finding_text_ko"].strip())
+        self.assertEqual(f["translation_method"], "manual")
+        self.assertFalse(source_text_policy.leaks(f["finding_text"]))
+        # finding_id 는 원문 해시 그대로 — 이미 저장된 행과 같아야 한 문서가 두 행이 되지 않는다.
+        nature = " ".join(str(_load_input("mhra_gmp_ncr")["raw"]["ncr_nature"]).split())
+        action = " ".join(str(_load_input("mhra_gmp_ncr")["raw"]["ncr_action"]).split())
+        old = gf.finding_from_raw_signal(
+            raw_signal, finding_text=f"{nature}\n\nAction taken/proposed by the NCA: {action}", ordinal=1)
+        self.assertEqual(f["finding_id"], old["finding_id"])
         # evidence_url = 세션 독립 상세 페이지(품질필터 통과)
         self.assertTrue(f["evidence_url"].endswith("/mhra/gmp/insp-gmp-5174718953344-0001-ncr"))
         self.assertEqual(gf.evidence_url_quality_error(f["evidence_url"]), "")
@@ -584,6 +595,57 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("사실대로 작성할 것", findings[0]["finding_text"])
 
+    def test_gmp_masked_summary_is_not_a_finding(self) -> None:
+        """요약이 '*****'·'- -' 뿐인 줄은 지적으로 내지 않고, 뒤 지적의 번호는 그대로 둔다."""
+        row = {"area": "품질관리", "severity": "기타",
+               "legal_basis": "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"}
+        real = {**row, "summary": "시험기록서에 근거자료를 첨부할 것"}
+        part = {**row, "summary": "***** 의 세척 절차를 마련할 것"}
+
+        def build(rows: list[dict]) -> list[dict]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = rows
+            return extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+
+        masked = [{**row, "summary": s} for s in ("*" * 30, "****** ****", "- - -")]
+        self.assertEqual(build(masked), [])
+        found = build([*masked, real, part])
+        self.assertEqual(len(found), 2)
+        self.assertIn("근거자료를 첨부할 것", found[0]["finding_text"])
+        self.assertIn("세척 절차를 마련할 것", found[1]["finding_text"])
+        plain = build([{**row, "summary": f"제조기록서 {n}권을 사실대로 작성할 것"} for n in (1, 2, 3)]
+                      + [real, part])
+        self.assertEqual([f["finding_id"] for f in found],
+                         [f["finding_id"] for f in plain[3:]])
+
+    def test_gmp_table_row_content_is_judged_by_summary_not_length(self) -> None:
+        """짧은 지적은 싣고, 내용이 아닌 말은 근거 법령이 길어도 싣지 않는다."""
+        def build(summaries: tuple[str, ...], basis: str) -> list[str]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = [
+                {"area": "품질경영", "severity": "기타", "legal_basis": basis, "summary": s}
+                for s in summaries]
+            return [f["finding_text"] for f in extractors.findings_from_raw_signal(
+                gf.raw_signal_from_row(fx["row"], fx["raw"]))]
+
+        short, long = "[별표 1] 제5.1호", "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"
+        real = ("차압 관리 미흡", "절차서를 적절하게 관리할 것", "시험 기록 없음", "문서 이상",
+                "품질 기준 미흡", "지적사항 조치 미흡")
+        empty = ("해당 없음", "해당없음", "해당사항 없음", "지적사항 없음", "지적(보완)사항 없음.",
+                 "지적 사항 없음", "특이사항 없습니다", "없음", "-", "- - -", "b", "",
+                 "지적(보완)사항 요약", "지적 (보완) 사항 요약", "분야 구분 근거 법령",
+                 "품질경영 기타", "0000 0000000")
+        for basis in (short, long):
+            for text in real:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [f"품질경영 기타 {basis} {text}"])
+            for text in empty:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [])
+        # 한글이 없는 요약은 전과 같은 기준으로 본다.
+        self.assertEqual(build(("QC",), short), [])
+        self.assertEqual(len(build(("Calibration records missing",), short)), 1)
+
     def test_gmp_table_labels_alone_are_not_content(self) -> None:
         """★표가 비면 **칸 이름만** 줄줄이 남는다 — 분야·중대도는 열거형 라벨이지 지적이 아니다.
 
@@ -672,6 +734,24 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertValidFindings(findings)
         self.assertEqual(findings[0]["finding_text"], "위반상세 첫 줄 요약")
+
+    def test_mfds_admin_action_without_violation_never_uses_a_labelled_line(self) -> None:
+        # [2026-12-29] 위반내용이 빈 채 수집된 8건의 첫 줄 '처분명: …'이 지적으로 공개됐다.
+        import collect_mfds_admin_action as adm
+
+        fx = _load_input("mfds_admin_action")
+        full = {**dict(fx["raw"]), "EXPOSE_CONT": "", "ADM_DISPS_NAME": "제조업무정지 1개월", "BEF_APPLY_LAW": "약사법 제38조",
+                "LAST_SETTLE_DATE": "20261210", "RLS_END_DATE": "20270623", "ADDR": "서울특별시", "ENTP_NO": "1",
+                "BIZRNO": "2", "ITEM_SEQ": "3"}
+        lines = adm._body(full).split("\n")
+        self.assertEqual(len(lines), 8)      # 수집기가 새 이름을 붙이면 여기서 안다
+        for i in range(len(lines)):
+            raw = {**full, "admin_body_full": "\n".join(lines[i:])}
+            self.assertEqual(extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw)), [], lines[i])
+        # 위반내용이 채워지면 지적이 나온다.
+        raw = {**full, "EXPOSE_CONT": "기준서 미준수", "admin_body_full": "기준서 미준수\n" + "\n".join(lines)}
+        got = extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw))
+        self.assertEqual([f["finding_text"] for f in got], ["기준서 미준수"])
 
     def test_mfds_admin_action_missing_required_fields_returns_no_findings(self) -> None:
         fx = _load_input("mfds_admin_action")

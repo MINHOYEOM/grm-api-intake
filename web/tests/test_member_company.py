@@ -21,6 +21,7 @@ WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR.parent))
 import grm_i18n  # noqa: E402
+import member_intro  # noqa: E402
 import render  # noqa: E402
 
 M = WEB_DIR / "member"
@@ -189,6 +190,29 @@ class SourceTextTest(unittest.TestCase):
         self.assertGreater(len(shown), 200)
         for bad in ("시그널", "소식", "다른 회사", "우리 회사", "우리 제품", "참고 규제", "원료·품목 규제", "확인하지 못함", "지남", "맡긴"):
             self.assertEqual([w for w in shown if bad in w], [], bad)
+
+    def test_member_screens_use_business_wording(self):
+        """회원 화면의 단추·안내에 일상 말투를 다시 넣지 않는다(2027-01-01 대표 지적 '회사 바꾸기'). 단추는 변경·조회·삭제처럼 명사로 쓴다."""
+        read = lambda p: (WEB_DIR / p).read_text(encoding="utf-8")  # noqa: E731
+        code = lambda s: "\n".join(x for x in s.split("\n") if not x.strip().startswith(("//", "/*", "*")))  # noqa: E731
+        words = lambda s: [w for x in code(s).split("\n")  # noqa: E731
+                           for w in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r"\s//\s.*$", "", x)) if re.search("[가-힣]", w)]
+        shown = {p.name: words(p.read_text(encoding="utf-8")) for p in sorted(M.glob("*.js")) if p.name != "member-company-sample.js"}
+        shown["member_intro"] = words(json.dumps([member_intro._KO], ensure_ascii=False))
+        shown["member_banner.html"] = re.findall(r"[가-힣][^<>{}]*", re.sub(r"(?s)\{#.*?#\}", "", read("partials/member_banner.html")))
+        shown["me.html"] = re.findall(r"_\('([^']+)'\)", re.sub(r"(?s)\{#.*?#\}", "", read("templates/me.html")))
+        # 메일 수신 동의를 받는 글은 동의 문구라 따로 둔다
+        shown["reactions.js"] = [w for w in re.findall(r'_t\("([^"]+)"', code(read("assets/reactions.js"))) if not w.startswith("매주 월요일 규제 소식")]
+        self.assertGreater(len(shown["member-company.js"]), 300)
+        self.assertGreater(len(shown["reactions.js"]), 100)
+        self.assertTrue(shown["member_intro"] and shown["me.html"])
+        bad = re.compile(r"바꾸기|고르기|골라|지우기|켜기|끄기|[가-힣]받기$|불러오기|시작하기|돌아가기|둘러보기$|에서 보기|(?<!더 )보기$|모여요|쌓여요|모아볼"
+                         r"|소식|시그널|우리 ?회사|우리 ?제품|다른 회사|확인함|옛 상호|적힌")
+        self.assertEqual({f: hit for f, l in shown.items() if (hit := [w for w in l if bad.search(w)])}, {})
+        for w in ("회사 바꾸기", "품목 보기", "새 소식", "우리 회사 품목"):                      # 걸러야 할 말은 걸린다
+            self.assertTrue(bad.search(w), w)
+        self.assertFalse(bad.search("3건 더 보기"))
+        self.assertEqual(UI.count('T("등록 회사 변경", "Change registered company")'), 2)
 
     def test_titles_the_server_makes_use_the_screen_words(self):
         got = _pure("""const v = x => { const s = P.signalView({match: {}, ...x}, []); return [s.title, ((s.stages || [])[0] || {}).label || ""]; };
@@ -909,7 +933,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 1, rows: [{it
   console.log(JSON.stringify([s.signals.map(x => x.id), g.sites.length, g.hits.length, !!g.own, !!g.stages, g.due || null, g.plan.next_due, s.lost, [{published: '2026-06-01'}, g].sort(D.byRule).map(x => x.id || '')])); })().catch(e => { console.error(e); process.exit(1); });""",
                            capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(json.loads(r.stdout or "null"), [["gmp:1-1:a"], 1, 0, False, False, None, None, {"regs": 1}, ["gmp:1-1:a", ""]], r.stderr[-800:])
-        for t in ("!x.cert && !x.sites", "g.sites ? siteCount(g)", "적합판정서에 적힌 범위", "Scope on the certificate"):
+        for t in ("!x.cert && !x.sites", "g.sites ? siteCount(g)", "적합판정서 기재 범위", "Scope on the certificate"):
             self.assertIn(t, UI)
         body = (WEB_DIR / "migrations/244_member_signal_gmp_notice.sql").read_text(encoding="utf-8").split("begin;", 1)[1]
         rows = [json.loads(x) for x in re.findall(r"\$j\$(.*?)\$j\$", body, re.S)]
@@ -1049,7 +1073,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
 
     def test_mail_rule_for_reviewed_signals_is_gone(self):
         self.assertNotIn("확인함을 누른 시그널", UI)
-        self.assertIn('T("신규 규제 정보가 나온 날, 기한 90일·30일·7일 전", "New items; 90, 30 and 7 days before a deadline")', UI)
+        self.assertIn('T("신규 규제 정보 확인일, 기한 90일·30일·7일 전", "New items; 90, 30 and 7 days before a deadline")', UI)
         self.assertNotIn("기한이 지난 날", UI)   # 12-30 지난 기한은 메일로 보내지 않는다
 
     def test_registration_has_one_mail_choice(self):
@@ -1314,17 +1338,17 @@ class ForeignProductTest(unittest.TestCase):
             (() => { company.country = "US"; const st = P.widen({ sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 0 }, { foreign: { lists: [{ country: "US", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", products: [] }] }], signals: null } }); return draw(Object.assign(st, { total: 0 }), []); })()]));""")
         fail, wait, new, none, label, ended, nofda = got
         # 미국 회사인데 FDA 자료를 하나도 받지 못했다 — 조회한 것이 없으니 '해당 사항 없음'도 '조회한 자료 없음'도 적지 않는다
-        self.assertIn("FDA 회수·실사 자료 조회 실패 [다시 불러오기]", nofda)
+        self.assertIn("FDA 회수·실사 자료 조회 실패 [재조회]", nofda)
         self.assertIn("## 규제 정보 조회 실패", nofda)
         for word in ("해당 사항 없음", "조회한 자료", " 0"):
             self.assertNotIn(word, nofda)
         self.assertEqual(len({fail, wait, new, none}), 4)
         what = "미국·EU 품목과 FDA 자료"
-        self.assertIn(what + " 조회 실패 [다시 불러오기]", fail)
+        self.assertIn(what + " 조회 실패 [재조회]", fail)
         self.assertIn("조회 실패 " + what, fail)                                       # 조회 범위에도
         self.assertIn(what + " 조회 중", wait)
         self.assertNotIn("조회 실패", wait)
-        self.assertIn(what + " 조회 완료 [보기]", new)
+        self.assertIn(what + " 조회 완료 [표시]", new)
         for text in (fail, wait, new):
             self.assertIn("## 조회한 자료에 해당 사항 없음", text)
         self.assertIn("## 해당 사항 없음", none)
@@ -1347,9 +1371,9 @@ class ForeignProductTest(unittest.TestCase):
     def test_wording(self):
         for word in ("허가 제품 0개", "우리 회사", "우리 제품", "의약외품 제품", "DMF 제품"):
             self.assertNotIn(word, UI)
-        self.assertIn('MADE = T("라벨에 제조소로 적힌 미국 품목"', UI)
+        self.assertIn('MADE = T("라벨에 제조소로 기재된 미국 품목"', UI)
         # 회수는 모으기 시작한 날 뒤에 공개된 것만 있다. 0 옆에 그 날을 적는다
-        self.assertIn('T(d + "부터 공개된 것", "Published since " + d)', UI)
+        self.assertIn('T(d + " 이후 공개분", "Published since " + d)', UI)
         self.assertIn('T("더 보기", "Show more")', UI)                  # 제조소 제품은 남은 수를 적지 않는다
         self.assertIn('mixed ? T("규제 정보가 있는 품목", "Products with regulatory items")', UI)   # 나라가 섞이면 더한 수를 적지 않는다
 
@@ -1622,7 +1646,7 @@ class MailOffTest(unittest.TestCase):
         self.assertEqual(out["replaced"], "/me/#alerts")
         self.assertEqual(out["before"], 0)          # 열기만 해서는 끄지 않는다(미리 열기·검사기)
         self.assertEqual(out["calls"], [["https://db.test/functions/v1/member-alert-off", {"t": self.TOKEN}, "POST"]])
-        self.assertTrue(out["say"].startswith("알림 메일을 껐습니다"))
+        self.assertTrue(out["say"].startswith("알림 메일 수신이 해제되었습니다"))
         self.assertFalse(out["btnLeft"])
 
     def test_failure_keeps_the_button(self):
@@ -1741,7 +1765,7 @@ class MoveToAccountTest(unittest.TestCase):
     def test_screen_asks_only_without_a_registration(self):
         self.assertIn("company ? staleBox() : moveBox(mine),", UI)
         self.assertIn('T("계정에 저장", "Save to my account")', UI)
-        self.assertIn('T("저장하지 않고 지우기", "Delete without saving")', UI)
+        self.assertIn('T("저장 없이 삭제", "Delete without saving")', UI)
         body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]
         self.assertNotIn("setTimeout", body)    # 저절로 옮기지 않는다
         self.assertEqual(body.count("D.moveLocal"), 1)
@@ -1777,7 +1801,7 @@ class OtherFirmCases236Test(unittest.TestCase):
     def test_case_card_shows_counts_products_and_sources(self):
         body = UI[UI.index("function caseCount(g)"):UI.index("// 실사 문서 화면")]
         self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', body)
-        self.assertIn('T("회수 " + N(l.length) + "건 보기"', body)
+        self.assertIn('T("회수 " + N(l.length) + "건 조회"', body)
         self.assertIn('rel: "noopener noreferrer"', body)
         self.assertIn('/^https:\\/\\//.test(d.url || "")', body)
         self.assertIn('T("동일 성분·제형 품목 " + N(n) + "개"', UI)
@@ -1807,8 +1831,8 @@ class RegisterScreenTest(unittest.TestCase):
 
     def test_no_result_says_what_to_do_next(self):
         self.assertIn('T("검색 결과 없음", "No results")', self.REG)
-        self.assertIn('T("옛 상호나 이름 일부로 다시 검색"', self.REG)
-        self.assertIn('T("회사 이름 또는 옛 상호", "Current or former name")', self.REG)
+        self.assertIn('T("이전 상호 또는 회사명 일부로 재검색"', self.REG)
+        self.assertIn('T("회사명 또는 이전 상호", "Current or former name")', self.REG)
 
     def test_registered_is_told_once(self):
         self.assertIn('if (moved) { told1 = added; added = ""; }', UI)
@@ -1871,7 +1895,7 @@ class RegisterMailOptInTest(unittest.TestCase):
         opt = UI[UI.index("function optIn(id)"):UI.index("function mailOn(want)")]
         self.assertIn('el("input", { type: "checkbox", id: id })', opt)
         self.assertNotIn("checked", opt)
-        self.assertIn('T("신규 규제 정보와 기한을 메일로 받기"', opt)
+        self.assertIn('T("신규 규제 정보·기한 알림 메일 수신"', opt)
         self.assertIn('"for": id', opt)
         self.assertIn("D.local() || (mail.d && mail.d.enabled)", opt)    # 브라우저 저장·이미 켬은 칸 없음
         self.assertIn('want ? want.row : null, el("div", { "class": "mc-r-go" }, b,', UI)   # 확인 화면의 등록 단추 바로 위
@@ -1881,7 +1905,7 @@ class RegisterMailOptInTest(unittest.TestCase):
         self.assertNotIn("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다", UI)
 
     def test_later_button_for_members_who_did_not_tick(self):
-        self.assertIn('if (b && d && !d.enabled && !mail.busy) b.textContent = T("메일로 받기", "Get email alerts");', UI)
+        self.assertIn('if (b && d && !d.enabled && !mail.busy) b.textContent = T("알림 메일 수신 설정", "Turn on email alerts");', UI)
         self.assertIn("if (!D.local()) out.push(bell);", UI)
 
 

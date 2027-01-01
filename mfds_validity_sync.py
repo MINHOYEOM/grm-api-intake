@@ -71,11 +71,15 @@ KST = timezone(timedelta(hours=9))
 OK_RESULT_CODES = {"00", "0", "000", "INFO-000"}
 
 # 저장 칸 → 응답 칸 이름. None = 아직 survey 로 확인하지 않음(저장 불가).
+# 2027-01-01 survey(실행 53123428991, 61,945줄): 두 날짜 칸은 같은 31,764줄에 함께 차 있고 나머지 30,181줄은 둘 다 비어 있다.
+# 어느 칸이 신청 기한인지는 칸 이름이 아니라 두 날짜의 간격(survey 의 date_pairs)으로 확인한다.
 FIELDS: dict[str, str | None] = {
-    "item_seq": None,       # 품목기준코드
-    "valid_until": None,    # 품목 유효기간(만료일)
-    "renew_due": None,      # 갱신 신청 기한
+    "item_seq": "ITEM_SEQ",                     # 품목기준코드(61,945줄 모두 숫자)
+    "valid_until": "VALID_TERM_DATE",           # 품목 유효기간(만료일)
+    "renew_due": "VALID_TERM_DATE_CUTLINE",     # 갱신 신청 기한
 }
+# 허가 자료에 없는 줄을 가를 때 보는 갈래 칸(값은 포털의 분류 이름 — 업체·제품 글이 아니다)
+SPLIT_KEYS = ("PERMIT_KIND_CODE_NAME", "INDUTY_CODE_NAME", "ETC_OTC_CODE_NAME")
 NEVER_READ = {"BIZRNO"}
 
 _DATE8 = re.compile(r"(\d{4})(\d{2})(\d{2})")
@@ -152,6 +156,19 @@ def hide(s: str, key: str) -> str:
     """오류 글에서 키를 가린다(주소 칸·본문 어디에 있든)."""
     s = mask_service_key(str(s))
     return s.replace(key, "***") if key else s
+
+
+def _months_apart(later: date, earlier: date) -> int | None:
+    """later 가 earlier 의 정확히 N달 뒤(같은 날, 말일은 말일)면 N. 아니면 None."""
+    import calendar
+    n = (later.year - earlier.year) * 12 + later.month - earlier.month
+    if earlier.day == later.day:
+        return n
+    if earlier.day == calendar.monthrange(earlier.year, earlier.month)[1] and later.day == calendar.monthrange(later.year, later.month)[1]:
+        return n
+    if later.day == calendar.monthrange(later.year, later.month)[1] and earlier.day > later.day:
+        return n                     # 8/31 의 6달 앞 = 2/28(29)
+    return None
 
 
 def auth_reason(text: str) -> str:
@@ -374,6 +391,8 @@ class Survey:
         self.seq_shas: dict[str, set[str]] = defaultdict(set)      # 품목코드 → 줄 지문(앞 16자)
         self.seq_rows: Counter[str] = Counter()
         self.seq_pages: dict[str, set[int]] = defaultdict(set)
+        self.seq_info: dict[str, tuple[Any, ...]] = {}              # 품목코드 → (갈래…, 수출용, 날짜 찼음, 허가 연도)
+        self.date_rows: list[dict[str, str]] = []                  # 날짜 꼴 칸만(값은 날짜 — 보고는 간격 숫자만)
         self.mapped: list[tuple[str, str | None, str | None, bool, bool]] = []   # (코드, 만료일, 신청 기한, 만료 글자 있음, 기한 글자 있음)
 
     def add(self, items: list[dict[str, Any]]) -> None:
@@ -399,6 +418,11 @@ class Survey:
             if seq and re.fullmatch(r"\d{6,12}", seq):
                 self.seqs.add(seq)
                 self.seq_rows[seq] += 1
+                dates = {k: read_date(x) for k, x in it.items() if k not in NEVER_READ and shape(x) in ("date8", "date_iso")}
+                vk, rk = FIELDS["valid_until"] or "VALID_TERM_DATE", FIELDS["renew_due"] or "VALID_TERM_DATE_CUTLINE"
+                self.seq_info[seq] = (*(_text(it.get(k)) or "(빈 값)" for k in SPLIT_KEYS), "수출" in (_text(it.get("ITEM_NAME")) or ""),
+                                      bool(dates.get(vk) or dates.get(rk)), (dates.get("ITEM_PERMIT_DATE") or "")[:4])
+                self.date_rows.append(dates)
                 self.seq_pages[seq].add(self.page)
                 self.seq_shas[seq].add(hashlib.sha256(json.dumps({k: x for k, x in it.items() if k not in NEVER_READ}, ensure_ascii=False,
                                                                  sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16])
@@ -437,9 +461,73 @@ class Survey:
                              "valid_until_still_ahead": sum(1 for s in past if valid[s] and valid[s] >= t0),
                              "also_has_future_row": sum(1 for s in past if any(r[2] and r[2] >= t0 for r in act[s])),
                              "valid_until_also_past": sum(1 for s in past if valid[s] and valid[s] < t0)}
+        size = Counter(k for a, k in permits.values() if a)               # 회사 크기 = 정상 품목 수
+        lo, hi = (today - timedelta(days=365)).isoformat(), (today + timedelta(days=400)).isoformat()   # 245 의 기한 줄 창
+        e90 = (today + timedelta(days=90)).isoformat()
+        by_firm: dict[str, list[str]] = defaultdict(list)
+        for s_, d in renew.items():
+            if d:
+                by_firm[firm[s_]].append(d)
+
+        def firm_nums(k: str) -> dict[str, int]:
+            ds = by_firm.get(k, [])
+            d90 = [d for d in ds if t0 <= d <= e90]
+            win = [d for d in ds if lo <= d <= hi]
+            return {"items": size[k], "items_90d": len(d90), "lines_90d": len(set(d90)), "items_window": len(win), "lines_window": len(set(win))}
+
+        def band(a: int, b: int) -> dict[str, Any]:
+            ks = [k for k, n in size.items() if a <= n <= b]
+            if not ks:
+                return {"firms": 0}
+            nums = [firm_nums(k) for k in ks]
+
+            def med(f):
+                v = sorted(x[f] for x in nums)
+                return v[len(v) // 2]
+            return {"firms": len(ks), **{f"{f}_median": med(f) for f in ("items_90d", "lines_90d", "items_window", "lines_window")},
+                    **{f"{f}_max": max(x[f] for x in nums) for f in ("items_90d", "lines_90d", "items_window", "lines_window")}}
+        out["firm_bands"] = {"400+": band(400, 10 ** 6), "80-150": band(80, 150), "8-15": band(8, 15)}
+        out["largest_firms"] = [firm_nums(k) for k, _n in size.most_common(5)]   # 숫자만(업체 키는 싣지 않는다)
         gaps = sorted((date.fromisoformat(valid[s]) - date.fromisoformat(renew[s])).days for s in act if valid[s] and renew[s])
         out["days_from_renew_to_valid"] = ({"n": len(gaps), "min": gaps[0], "median": gaps[len(gaps) // 2], "max": gaps[-1],
                                             "negative": sum(1 for g in gaps if g < 0)} if gaps else {"n": 0})
+        return out
+
+    def date_pairs(self) -> dict[str, Any]:
+        """날짜 칸 둘씩: 함께 찬 줄, 한쪽만 찬 줄, 간격(앞 칸 − 뒤 칸, 날) 분포와 '정확히 N달 앞'인 줄 수."""
+        keys = sorted({k for r in self.date_rows for k in r})
+        out: dict[str, Any] = {}
+        for i, a in enumerate(keys):
+            for b in keys[i + 1:]:
+                both = [(date.fromisoformat(r[a]), date.fromisoformat(r[b])) for r in self.date_rows if r.get(a) and r.get(b)]
+                gaps = sorted((x - y).days for x, y in both)
+                res: dict[str, Any] = {"both": len(both), "only_" + a: sum(1 for r in self.date_rows if r.get(a) and not r.get(b)),
+                                       "only_" + b: sum(1 for r in self.date_rows if r.get(b) and not r.get(a))}
+                if gaps:
+                    res["days"] = {"min": gaps[0], "p01": gaps[len(gaps) // 100], "median": gaps[len(gaps) // 2],
+                                   "p99": gaps[len(gaps) * 99 // 100], "max": gaps[-1], "negative": sum(1 for g in gaps if g < 0),
+                                   "zero": sum(1 for g in gaps if g == 0)}
+                    res["exact_months"] = dict(sorted(Counter(m for m in (_months_apart(x, y) for x, y in both) if m is not None).most_common(8)))
+                    res["exact_months_none"] = sum(1 for x, y in both if _months_apart(x, y) is None)
+                out[f"{a}-{b}"] = res
+        return out
+
+    def split(self, permits: dict[str, Any]) -> dict[str, Any]:
+        """허가 자료에 있는 줄과 없는 줄을 갈래 칸·수출용·날짜 찼음·허가 연대로 센다."""
+        out: dict[str, Any] = {}
+        for side, pick in (("in_permits", True), ("not_in_permits", False)):
+            info = [x for q, x in self.seq_info.items() if (q in permits) == pick]
+            part: dict[str, Any] = {"items": len(info), "export_in_name": sum(1 for x in info if x[3]),
+                                    "dates_filled": sum(1 for x in info if x[4])}
+            for j, k in enumerate(SPLIT_KEYS):
+                part[k] = dict(Counter(x[j] for x in info).most_common(8))
+            dec = defaultdict(lambda: [0, 0])
+            for x in info:
+                d = (x[5][:3] + "0s") if x[5] else "(빈 값)"
+                dec[d][0] += 1
+                dec[d][1] += int(x[4])
+            part["permit_decade_items_filled"] = {d: dec[d] for d in sorted(dec)}
+            out[side] = part
         return out
 
     def dups(self) -> dict[str, int]:
@@ -457,10 +545,12 @@ class Survey:
         out: dict[str, Any] = {"rows": self.rows, "keys": keys, "dropped_keys": sorted(self.dropped),
                                "fields": dict(FIELDS), "fields_missing": missing_fields(),
                                "distinct_item_seq": len(self.seqs), "item_seq_key": FIELDS["item_seq"] or "ITEM_SEQ",
-                               "dup": self.dups()}
+                               "dup": self.dups(), "date_pairs": self.date_pairs()}
         if permits is not None:
             act = {s for s, v in permits.items() if (v[0] if isinstance(v, tuple) else v)}
-            out["permits"] = {"permit_items": len(permits), "in_permits": sum(1 for s in self.seqs if s in permits),
+            out["split"] = self.split(permits)
+            out["permits"] = {"permit_items": len(permits), "permit_items_active": sum(1 for v in permits.values() if (v[0] if isinstance(v, tuple) else v)),
+                              "in_permits": sum(1 for s in self.seqs if s in permits),
                               "in_permits_active": sum(1 for s in self.seqs if s in act),
                               "active_without_validity": sum(1 for s in act if s not in self.seqs)}
             if self.mapped and today and all(isinstance(v, tuple) for v in permits.values()):

@@ -134,10 +134,11 @@ select ((select jsonb_agg(j order by n) from big where n in (3, 4)) ||
                           (select j from big where n = 7) || jsonb_build_object('item_seq', '699999998', 'content_sha', repeat('c', 64))))::text as sr_rows \gset
 begin;
 set local role service_role;
-select (public.mfds_permit_upsert(:'sr_rows'::jsonb, true, current_date + 15) - 'failed' - 'failed_why')::text as sr,
+select public.mfds_permit_upsert(:'sr_rows'::jsonb, true, current_date + 15) as sr_full \gset
+select (:'sr_full'::jsonb - 'failed' - 'failed_why')::text as sr,
        public.mfds_permit_seen_since(current_date + 15) as sr_seen \gset
 rollback;
-select t.ok(:'sr' = '{"new": 1, "same": 2, "changed": 1, "n_failed": 0}' and :sr_seen = 4, '저장 계정으로 넣기·고치기·이어 받기 셈');
+select t.ok(:'sr' = '{"new": 1, "same": 2, "changed": 1, "n_failed": 0}' and :sr_seen = 4, '저장 계정으로 넣기·고치기·이어 받기 셈 ' || :'sr_full' || ' 이어 받기 ' || :sr_seen);
 select t.ok(not has_table_privilege('anon', 'public.mfds_permit_seen', 'select') and not has_table_privilege('authenticated', 'public.mfds_permit_seen', 'select')
         and not has_function_privilege('authenticated', 'public.mfds_permit_seen_since(date)', 'execute'), '회원·손님은 좁은 표와 셈을 못 본다');
 -- 두 표의 색인·제약이 부르는 함수는 모두 저장 계정이 실행할 수 있다(247 색인 42501, 2027-01-01 의 재발 막기)

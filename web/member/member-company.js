@@ -519,7 +519,8 @@
   function gaps(only) {
     var out = [], line = function (a, b) { out.push(el("li", null, el("b", null, a), b ? el("span", null, b) : null)); };
     state.sources.forEach(function (s) {
-      if (s.stale) line(tx(s, "name") + T(" 조회 실패", " not loaded"), s.ok_at ? T("마지막 조회 ", "Last checked ") + stamp(s.ok_at) : "");
+      if (s.again) out.push(partLine({ key: "fda", name: s.name, name_en: s.name_en, at: "fail" }));
+      else if (s.stale) line(tx(s, "name") + T(" 조회 실패", " not loaded"), s.ok_at ? T("마지막 조회 ", "Last checked ") + stamp(s.ok_at) : "");
     });
     if (!state.sources.length) line(T("규제 정보 조회 실패", "Regulatory items not loaded"));
     if (!only) ["own", "fda", "term", "regs", "cases", "limit"].forEach(function (k) {
@@ -705,7 +706,7 @@
       // EU 회사는 조회하는 규제 자료가 없고, 미국 회사는 확인 기록이 아직 없을 수 있다. 없다고 적지 않고 품목을 보인다.
       var land = company.country, mineL = land ? listed(land).slice().sort(byName) : [];
       if (land && !zero.length) out.push(any || !mineL.length ? null : sec(T(LAND[land] + " 품목 " + N(mineL.length) + "개", LAND[land] + ": " + cnt(mineL.length, "product")), [ftable(land, mineL.slice(0, 12)), mineL.length > 12 ? link("mc-more", "products", null, T(N(mineL.length - 12) + "개 더 보기", N(mineL.length - 12) + " more")) : null]));
-      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : missing().length || lands().indexOf("US") >= 0 && (norecord(true) || norecord(false)) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
+      else if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 규제 정보 없음", "Nothing to show yet") : zero.length && !zero.some(function (x) { return x[1]; }) ? T("규제 정보 조회 실패", "Regulatory items not loaded") : missing().length || lands().indexOf("US") >= 0 && (norecord(true) || norecord(false)) || !zero.every(function (x) { return x[1]; }) ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : T("해당 사항 없음", "None found"),
         el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 등록 예정", N(x[2]) + " to be added")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("조회 실패", "Not loaded"))); }))));
       if (!state.total) out.push(consigned());
       if (!state.total && !lands().length) out.push(madeSec(6));
@@ -917,7 +918,7 @@
     // 조회 시각이 없는 자료는 조회한 자료에 두지 않는다. 제품이 없는 회사에는 제품이 있어야 뜻이 있는 항목을 적지 않는다.
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
     var far = state.foreign && lands().indexOf("US") >= 0 ? state.foreign : null, chk = far && far.checks, FDA = { fda_recall: el("span", null, T("FDA 회수", "FDA recalls"), since() ? el("small", { "class": "mc-sb" }, since()) : null), fda_483: T("FDA 483", "FDA 483s"), fda_warning_letter: T("FDA 경고서한", "FDA warning letters"), fda_import_alert: T("FDA 수입경보", "FDA import alerts") };
-    var seenAt = function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.at) ? x.at : stamp(x.at); };   // 수입경보는 날짜만 온다
+    var seenAt = function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.at) ? x.at : stamp(x.at).slice(0, 10); };   // 수입경보는 날짜만 온다. 네 줄의 모양이 같게 모두 한국 날짜로 적는다
     var us = !far ? [] : chk ? chk.filter(function (x) { return !x.late && !far.lost[x.kind]; }).map(function (x) { return row(FDA[x.kind], x.none ? "" : seenAt(x)); }) : [state.covered.us_recall ? row(T("FDA 회수", "FDA recalls"), since()) : null, state.covered.us_firm ? row(T("FDA 483·경고서한", "FDA 483s and warning letters")) : null, state.covered.us_firm ? row(T("FDA 수입경보", "FDA import alerts"), alerted()) : null].filter(Boolean);
     var firm = company.country ? [] : [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", KIND.regs], ["cases", KIND.cases]];
     var stale = off.reduce(function (l, s) { return l.concat(s.kinds || []); }, []);
@@ -931,7 +932,7 @@
     var late = missing().filter(function (x) { return x.at === "wait"; }).map(function (x) { return row(tx(x, "name")); }), came = missing().filter(function (x) { return x.at === "new" || x.at === "done"; }).map(function (x) { return row(tx(x, "name")); });
     if (!ok.length && !us.length && !miss.length && !late.length && !came.length && !noteList()) return null;
     var s = sec(T("조회 범위", "Coverage"), [el("div", { "class": "mc-sc" },
-      el("div", null, el("h4", null, T("조회한 자료", "Checked")), el("ul", null, ok.length || us.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }).concat(us) : row(T("없음", "None")))),
+      ok.length || us.length ? el("div", null, el("h4", null, T("조회한 자료", "Checked")), el("ul", null, ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }).concat(us))) : null,
       late.length ? el("div", null, el("h4", null, T("조회 중", "Loading")), el("ul", null, late)) : null, came.length ? el("div", null, el("h4", null, T("조회 완료", "Loaded")), el("ul", null, came)) : null,
       miss.length ? el("div", null, el("h4", null, T("조회 실패", "Not loaded")), el("ul", null, miss)) : null,
       noteList() ? el("div", null, el("h4", null, T("기타", "Other")), noteList()) : null), state.total || state.foreign || state.sites ? null : base()]);

@@ -545,7 +545,7 @@
     var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];
     state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), lost: {} };
     // 시그널만 받지 못했으면 없는 것처럼 두지 않고 확인하지 못한 자료로 적는다
-    state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, kinds: [] });
+    state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, again: !sg, kinds: [] });
     if (sg) {
       state.covered.us_recall = state.covered.us_firm = true;
       // 확인이 밀렸거나 확인 기록이 없는 자료를 '0' 으로 적지 않는다

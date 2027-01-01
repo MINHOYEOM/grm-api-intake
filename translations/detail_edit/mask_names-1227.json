@@ -670,43 +670,6 @@
  },
  {
   "op": "mask_names",
-  "finding_id": "finding-badc86c8a17c1c419923e792",
-  "finding_text_md5": "b3082ae0c31c9df827b02ce417d3d92b",
-  "old_detail_md5": "4ced253c332eb7db79d348adabd638c4",
-  "old_detail_ko_md5": "f005babcb7ed8987f93253b3c102d82e",
-  "spans": [
-   [
-    2298,
-    2318
-   ],
-   [
-    3449,
-    3468
-   ],
-   [
-    5816,
-    5835
-   ]
-  ],
-  "new_detail_md5": "674139bac4df2f4b4b05b42faecb33bb",
-  "spans_ko": [
-   [
-    1347,
-    1367
-   ],
-   [
-    2194,
-    2213
-   ],
-   [
-    3832,
-    3851
-   ]
-  ],
-  "new_detail_ko_md5": "e1c92d5b7f79a42c0b048a205b21d8b4"
- },
- {
-  "op": "mask_names",
   "finding_id": "finding-bb774dd8e6df54e8868eb6b0",
   "finding_text_md5": "c8d562901daa911d61413607b812bf2b",
   "old_detail_md5": "8a87283303287f73ac68752690bfe242",

@@ -1,11 +1,11 @@
 {
  "schema_version": "grm-findings-docs/v1",
- "measured_on": "2026-12-31",
+ "measured_on": "2027-01-01",
  "min_findings": 3,
  "totals": {
   "documents": 3948,
-  "findings": 26052,
-  "firm_records": 3110,
+  "findings": 26077,
+  "firm_records": 3111,
   "retained_below_floor": 9
  },
  "by_agency": [
@@ -33,7 +33,7 @@
  "excluded": [
   {
    "reason": "국문 지적 3건 미만",
-   "documents": 3110
+   "documents": 3111
   }
  ],
  "retained_below_floor": [
@@ -6559,6 +6559,7 @@
     "환경모니터링",
     "표시/포장",
     "설비/시설",
+    "기타 품질시스템",
     "문서화/기록관리",
     "품질부서 관리감독",
     "오염/교차오염 관리",
@@ -6598,6 +6599,15 @@
      ]
     },
     {
+     "finding_id": "finding-41259fe13b07c4bd7c9c3a85",
+     "text_ko": "귀사는 이상사례 보고에 관한 개정된 문서화 절차를 제출하지 않았다. 제503B조의 조건을 충족하지 않는 의약품을 계속 조제하고 유통하는 경우, 귀사 의약품의 조제 및 유통은 신약 승인 요건, 의약품에 적절한 사용 방법을 표시해야 하는 요건 및 의약품 공급망 보안법(Drug Supply Chain Security Act) 요건의 적용을 받는다. FDA는 귀사의 경영진이 시설 설계, 절차, 인력, 공정, 유지관리, 자재 및 시스템을 포함한 운영 전반에 대한 포괄적 평가를 실시할 것을 강력히 권고한다. 특히 이 검토에서는 귀사의 무균공정 운영을 평가해야 한다. 무균 의약품 제조에 관한 관련 전문성을 갖춘 제3자 컨설턴트가 이 포괄적 평가의 수행을 지원해야 한다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "You did not submit updated documented procedures for reporting adverse events. Should you continue to compound and distribute drug products that do not meet the conditions of section 503B, the compounding and distribution of your drugs would be subject to the new drug approval requirement, the requirement to label drug products with adequate directions for use, and the Drug Supply Chain Security Act requirements. FDA strongly recommends that your management undertake a comprehensive assessment of operations, including facility design, procedures, personnel, processes, maintenance, materials, and systems. In particular, this review should assess your aseptic processing operations. A third party consultant with relevant sterile drug manufacturing expertise should assist you in conducting this comprehensive evaluation.",
+     "cfr_refs": [
+      "section 503B"
+     ]
+    },
+    {
      "finding_id": "finding-4243fda4a009b754dfd0b1fe",
      "text_ko": "귀사는 청소가 어렵거나 다공성이거나 입자를 발생시키거나 육안상 오염된(예: 녹슨) 설비 또는 표면(예: 선반, 바닥, 벽, 문, 천장)을 가진 생산구역 또는 설비를 보유하고 있었습니다. 구체적으로, ISO 5 LAFW 및 생물안전작업대(BSC)가 설치된 ISO Class 7 완충실(buffer room)의 바닥에서 원인을 알 수 없는 산발적이고 육안으로 확인되는 뚜렷한 변색이 관찰되었습니다. FDA 조사관은 또한 귀사 시설에서 CGMP 위반사항을 확인하였으며, 이로 인해 귀사의 의약품은 FDCA 제501(a)(2)(B)조의 의미상 불량한 것에 해당합니다. 해당 위반사항에는 예를 들어 다음이 포함됩니다:",
      "category_label_ko": "설비/시설",
@@ -6622,6 +6632,18 @@
       "section 301(a)",
       "section 301(k)"
      ]
+    },
+    {
+     "finding_id": "finding-4b910f2ff5023f361fa828e0",
+     "text_ko": "변경관리가 이루어지지 않은 점과 관련하여, 귀사의 회신은 시설 내 공사가 인접한 구역에서 진행되고 있어 무균 청정실에 교차오염 위험을 주지 않는다고 주장한다. 그러나 귀사는 같은 건물 안에서 새 시설을 공사하는 것이 교차오염과 환경관리 상실의 위험을 초래하지 않음을 입증하는 변경관리 문서, 위험평가 또는 그 밖의 근거를 제출하지 않았다. 이러한 위험에는 입자 및 미생물의 침입, 인원 및 물품의 이동, 시설 완전성의 훼손이 포함된다. 또한 귀사의 회신은 견고한 변경관리 시스템을 시행하고 있다고 밝히고 있다. 그러나 개정된 변경관리 문서(QA-241 Change Control Form, QA-240 Change Control Management Procedure 및 관련 교육 기록)를 검토한 결과, 직원이 변경관리 절차를 적절히 평가하고 수행하기에는 지침이 미흡하고 세부 내용이 부족하다. 주요 결함으로, Attachment #1: Change Impact and Risk Assessment Checklist는 QA-241 Change Control Form의 필수 구성 요소로 보이지만 SOP QA-240에는 언급되어 있지 않다. 두 문서 모두 체크리스트의 각 항목과 관련된 영향과 위험을 평가하는 기준을 제시하지 않는다. 체크리스트는 결론에 대한 타당한 이유나 근거를 요구하지 않는 단순한 예/아니오 형식이며, 영향/위험평가 체크리스트는 여러 부서로 구성된 팀이나 해당 분야 전문가의 참여 없이 요청자에게만 의존하는 것으로 보인다. 이 절차는 QA의 승인 또는 거부 기준을 명시하지 않으며, 결정이 체크리스트 답변에만 의존하는지도 명확히 하지 않는다. 변경 시행 후 그 효과나 결과를 평가하는 규정도 없다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Regarding your lack of change control, your firm’s response maintains that construction at your facility is occurring in an adjacent suite and poses no cross-contamination risk to the aseptic cleanroom. However, you did not provide any change control documentation, risk assessment, or other supporting evidence demonstrating how construction of a new facility within the same building does not pose a risk of cross-contamination and loss of environmental control. Such risks include particulate and microbial intrusion, personnel and material movement, and disruption of facility integrity. Additionally, your firm’s response states you are implementing a robust change control system. However, review of your revised change control documents (QA-241 Change Control Form , QA-240 Change Control Management Procedure , and related training logs) reveals inadequate instructions and insufficient detail for personnel to properly assess and execute the change control process. Key deficiencies include Attachment #1: Change Impact and Risk Assessment Checklist , which appears to be a required component of the QA-241 Change Control Form but is not referenced in SOP QA-240. Neither document provides criteria for evaluating the impact and risk associated with each item within the checklist. The checklist uses a simple Yes/No format without requiring justification or rationale for conclusions and the impact/risk assessment checklist appears to depend solely on the requester rather than involving a multidisciplinary team or subject matter experts. The procedure fails to specify QA's approval or rejection criteria and does not clarify whether decisions rely exclusively on checklist responses. There are no provisions for assessing change effectiveness or consequences post-implementation."
+    },
+    {
+     "finding_id": "finding-590006ca08e620afc66d9f77",
+     "text_ko": "귀사는 tirzepatide 원료의약품을 사용하여 의약품을 조제한 문제를 다루지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "You did not address the issue of your firm compounding drugs using tirzepatide bulk drug substance."
     },
     {
      "finding_id": "finding-7283cc3f473b598340346e85",
@@ -6660,6 +6682,18 @@
      "text_orig": "Regarding your failure to conduct adequate investigations, our comprehensive review of your firm’s multiple deviation reports and SOPs reveals significant deficiencies in documentation and execution procedures for out-of-specification (OOS) events and deviation investigations. The following examples illustrate some of these deficiencies: Your deviation reports (DEV-2025-05 and DEV-2025-06) provide only minimal information, such as the description of the deviation and the immediate action(s) taken. These reports lack critical details regarding the investigation into the root cause of the deviation. Your firm has not established clear criteria for determining when investigations should be initiated following the opening of a deviation. Specifically, SOP QA-190 Deviation Procedure section 2.e. states, “Upon accepting the Deviation Form QA determines if an investigation and/or CAPA is required, checks the appropriate box (Yes or No), assigns and records the investigation and CAPA number.” However, your revised SOPs (SOP QA-190, QA-080 Root Cause Investigation Procedure , and QA-180 Corrective and Preventative Action (CAPA) Procedure) do not provide any details on the criteria for determining when a deviation warrants a formal investigation and CAPA. This represents a critical gap in your quality management system. Your firm’s responses did not include any retroactive investigation or root cause analysis addressing the multiple microbial growth detected in personnel fingertip samples collected following production activities in the ISO 5 area. Nor did your firm perform any retroactive investigation or root cause analysis for the CFUs recovered from surface samples during (b)(4) EM of the ISO 5 areas. Your response did not address why investigations were not extended to other batches produced by operators when contamination was recovered on consecutive days during personnel monitoring of those same operators. Furthermore, a passing sterility test result does not indicate the absence of contamination within a batch, as microbial growth is not uniformly distributed throughout a batch. Your firm’s response regarding the recovery of 1 CFU of Trichoderma oriental from an air sample of the ISO 7 area during production of Tirzepatide 60mg/3mL on 01/16/25 was inadequate. While the 1 CFU recovered did not exceeded the ISO 7 acceptance limit, the nature of this microorganism necessitates further action. Since this organism is not part of the normal cleanroom flora and it was recovered during the capping process during the production of drug product intended to be sterile, your firm should have conducted an investigation and included this microbial recovery in the trending data. Furthermore, your SOPs (SOP QA-190, QA-080, and QA-180) are missing signatories (author, reviewer, QA approver) and an effective date, making it unclear whether these represent the final, official version of these SOPs. In fact, the majority of SOPs you provided in your response lack these critical signatories that are essential for Good Documentation Practices (GDP) to ensure accountability, authorization, and data integrity (ALCOA principles: attributable, legible, contemporaneously recorded, original or a true copy, and accurate)."
     },
     {
+     "finding_id": "finding-9e8bea3e4c8226e974dfb381",
+     "text_ko": "소독제 효력 시험(disinfectant efficacy studies)과 관련하여, 귀사는 회신에서 현재 사용 중인 모든 소독제를 대상으로 하는 포괄적인 세척 밸리데이션 및 소독제 효력 시험을 2025년 10월 17일에 개시했다고 밝혔다. 귀사는 환경 모니터링(EM) 중 회수된 곰팡이와 세균주를 포함하여, 자체 분리균주와 일반적인 청정실 오염균에 대한 효력 시험을 (b)(4) 에 위탁했다. 귀사는 완료되면 프로토콜 결과를 FDA와 공유하기로 동의했으나, 현재 진행 상황과 완료 예정 일정이 불분명하여, 현재 사용 중인 세척용 소독제가 귀사의 ISO 5 LAFW, BSC 및 청정실 환경을 적절히 유지할 수 있는지에 대한 의문이 남는다.",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "Regarding your disinfectant efficacy studies, your response indicated initiating a comprehensive cleaning validation and disinfectant efficacy study on October 17, 2025, covering all disinfectants currently in use. You contracted (b)(4) to conduct efficacy testing against in-house isolates and common cleanroom contaminants, including molds and bacterial strains recovered during environmental monitoring (EM). While you agreed to share the protocol results with FDA once complete, the current status and expected completion timeline remain unclear, leaving questions about whether your existing cleaning disinfectants can adequately maintain your ISO 5 LAFWs, BSCs, and cleanroom environments."
+    },
+    {
+     "finding_id": "finding-9fb1e728fc609f5d2ef94765",
+     "text_ko": "배지충전과 관련하여, 귀사의 회신은 각 작업자가 실제 생산 조건을 모사하는 배지충전을 (b)(4) 회 성공적으로 완료하도록 SOP PT-020 Personnel Aseptic Qualification을 개정했다고 밝히고 있다. 개정된 SOP는 다양한 단위 수량(최소 (b)(4)에서 최대 (b)(4))과 서로 다른 충전량(1.2mL, 10.4mL 및 30.4mL)으로 \"최선 및 최악 조건\"을 포함한다. 그러나 귀사는 이러한 요건이 실제 배지충전 절차에서 어떻게 이행되는지를 보여 줄 배지충전 배치 생산 기록을 제출하지 않았다. 또한 회신에는 모든 작업자가 개정된 SOP에 대해 재교육과 재적격성평가를 받을 것이라고 되어 있으나, 재교육과 재적격성평가를 완료할 일정은 제시되지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Regarding your media fills, your firm’s response indicates that SOP PT-020 Personnel Aseptic Qualification has been revised to require each operator to complete (b)(4) successful media fill runs that simulate actual production conditions. The revised SOP incorporates \"best- and worst-case scenarios\" with varying unit quantities (ranging from minimum of (b)(4) to a maximum of (b)(4) ) and different fill volumes (1.2mL, 10.4mL and 30.4mL). However, your firm did not provide the media fill production batch record that would demonstrate how these requirements are implemented in your actual media fill procedures. Furthermore, while your response states all operators will be retrained and requalified on the revised SOP, no timeline was provided for completing this retraining and requalification."
+    },
+    {
      "finding_id": "finding-a7b19127a75d88f5e370fe9a",
      "text_ko": "작업자가 ISO 5 처리 구역 내에서 비무균 가위를 사용하였습니다. 이 가위는 무균으로 제조될 의도로 한 약물 제품의 충전 작업 중 ISO 5 LAFW 내에서 스토퍼가 담긴 봉투를 열기 위해 사용되었습니다. 이 가위는 정기적으로 ISO 7 구역에 보관되었으며, 사용 전에 (b)(4) 닦는 물티슈로만 닦였습니다.",
      "category_label_ko": "무균보증/무균공정",
@@ -6672,6 +6706,19 @@
      "text_orig": "Your firm’s quality control unit failed to approve or reject all procedures or specifications impacting on the identity, strength, quality, and purity of the drug product (21 CFR 211.22(c)).",
      "cfr_refs": [
       "21 CFR 211.22(c)"
+     ]
+    },
+    {
+     "finding_id": "finding-d5080c6d45e921c03e2e7880",
+     "text_ko": "육안검사(VI) 프로그램과 관련하여, 귀사의 회신은 \"모든 작업 인원을 견고한 육안검사 역량 및 교육 프로그램에 참여시키고 있다\"고 밝히고 있다. 그러나 회신과 함께 제출한 육안검사 문서(QA-220 Acceptance Sampling Procedure, CSP-140 Visual Inspection Procedure 및 PT-100 Visual Inspection Qualifications Procedure)에는 중대한 결함이 있다. 예를 들어 배치 크기의 범위가 (b)(4)인데도 육안검사 적격성평가 시험은 (b)(4)만을 사용하고 제한 시간은 (b)(4)이다. 또한 이 시험의 채점 방식은 배정된 점수에 대한 명확한 과학적 근거가 없다. 더욱이 개정된 절차에서는 육안검사 작업자의 적격성평가에 포함되어 있던 기존의 (b)(4) 요건이 삭제되었다. 검사자가 결함을 식별할 수 있는 충분한 시력을 갖추도록 하려면 이 요건은 검사자 적격성평가의 필수 기준으로 유지되어야 한다. 또한 귀사의 SOP CSP-140은 작업 인원이 검사한 후의 결함 분류를 전적으로 품질관리(QC) 인원에게 맡긴다. 육안검사 절차는 작업자가 식별했으나 QC 인원이 확인하지 않은 결함 단위의 처리를 다루지 않는다. 그러한 단위가 배치 출하에 포함되는지 불합격 처리되는지 여전히 불분명하다. 경미, 주요 및 치명 결함에 대한 귀사의 결함 분류 체계는 여전히 미흡하다. 귀사는 모든 입자를 주요 결함으로 분류한 과학적 근거를 제시하지 않았다. 위험 기반 접근법에서는 적절한 결함 등급을 정하기 위해 입자 크기, 투여경로, 입자가 외인성인지 내인성인지 등 여러 요인을 평가해야 한다. 또한 SOP CSP-140은 느슨하거나 누락된 크림프를 경미한 결함으로 분류하는데, 이러한 결함은 용기밀봉 완전성을 훼손하고 미생물 침입을 허용하며 무균이어야 하는 의약품의 무균성 보증을 위협할 수 있다. SOP QA-220 Acceptance Sampling Procedure가 AQL 통계적 샘플링의 틀을 마련하고 경미, 주요 및 치명 결함 분류의 한도를 정하고 있음은 인정한다. 그러나 위에서 논의한 바와 같이 귀사의 육안검사 역량 및 교육 프로그램에는 중대한 결함이 있다. 이러한 결함을 고려할 때, 귀사가 통계적 샘플링과 분류를 충분히 수행할 수 있을 만큼 여러 유형과 범주의 결함을 적절히 분류할 수 있을 것으로 보이지 않는다. 또한 귀사의 회신은 VI 프로그램의 일부로서 배치 수율 규격을 다루지 않는다. 끝으로 귀사의 회신은 결함 라이브러리의 도입이나 이 라이브러리를 이용한 VI 검사자 및 QC 인원의 교육을 다루지 않는다. 위에서 논의한 문제 외에도, CGMP는 원자재, 의약품 제조에 사용되는 자재 및 완제의약품의 안전성을 포함하여 의약품 제조에 대한 품질 감독과 관리의 이행을 요구한다는 점에 유의해야 한다. FDCA 제501조를 참조하라. CGMP에서 요구하는 일부 기능을 수행하기 위해 시험기관과 계약하는 경우, 적격한 수탁업체를 선정하고 그 업체가 CGMP를 완전히 준수하도록 운영을 충분히 감독하는 것이 필수적이다. 위탁시설에 의존하는지 여부와 관계없이, 귀사가 생산하는 의약품이 불량(adulterated)도 허위표시(misbranded)도 아님을 보장할 책임은 귀사에 있다. [21 CFR 210.1(b), 21 CFR 200.10(b) 참조.] 또한 FDCA 제503B조의 조건과 관련된 문제에 대해 귀사의 시정조치는 미흡한 것으로 보인다: 귀사는 실사 중 확인된 표시 결함을 적절히 시정한 개정 라벨을 제출했으나, Nicotinamide Adenine Dinucleotide의 개정 라벨에는 제503B(a)(10)(iii)(X)조에서 요구하는, 확립된 명칭과 각 성분의 양 또는 비율로 표시한 유효성분 및 비활성 성분 목록이 더 이상 포함되어 있지 않다. 귀사는 FDCA 제503B조의 조건과 관련된 일부 문제를 다루지 않았다. 예를 들면 다음과 같다:",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "Regarding your visual inspection (VI) program, your firm’s response indicates that you are “engaging all operating personnel in a robust visual inspection competency and training program.” However, your visual inspection documents (QA-220 Acceptance Sampling Procedure , CSP-140 Visual Inspection Procedure , and PT-100 Visual Inspection Qualifications Procedure ) provided with your response contain significant deficiencies. For example, your visual inspection qualification exam uses only (b)(4) with a (b)(4) time limit, despite batch sizes that range from (b)(4) . The exam also employs a scoring system that lacks clear scientific justification for the assigned point values. Furthermore, your revised procedures eliminated the previous requirement for (b)(4) as part of your personnel qualification of operator conducting visual inspection. This requirement should be maintained as essential criteria for inspector qualification to ensure inspectors possess adequate visual acuity to identify defects. Additionally, your firm's SOP CSP-140 delegates defect categorization entirely to quality control (QC) personnel after inspection by your operations personnel. Your visual inspection procedures do not address the disposition of defective units identified by operators but not confirmed by QC personnel. It remains unclear whether such units would be included in batch release or rejected. Your firm’s defect classification system for minor, major and critical defects remain inadequate. Your firm did not provide scientific justification for classifying all particulates as major defects. A risk-based approach should evaluate multiple factors—including particle size, route of administration, and whether particulates are extrinsic or intrinsic—to determine the appropriate defect classification. Additionally, SOP CSP-140 classifies loose and missing crimps as minor defects despite their potential to compromise container closure integrity, permit microbial ingress, and threaten sterility assurance of your drug product intended to be sterile. We acknowledge that SOP QA-220 Acceptance Sampling Procedure establishes a framework for AQL statistical sampling and defines limits for minor, major, and critical defect classifications. However, your visual inspection competency and training program exhibits significant deficiencies, as discussed above. Given these deficiencies, it does not appear your firm can appropriately classify the different type and category of defects to adequately execute statistical sampling and classification. Your firm’s response also does not address batch yield specification as part of the VI program. Lastly, your response does not discuss the implementation of defect library or the training of VI inspectors and QC personnel using this library. In addition to the issues discussed above, you should note that CGMP requires the implementation of quality oversight and controls over the manufacture of drugs, including the safety of raw materials, materials used in drug manufacturing, and finished drug products. See section 501 of the FDCA. If you choose to contract with a laboratory to perform some functions required by CGMP, it is essential that you select a qualified contractor and that you maintain sufficient oversight of the contractor’s operations to ensure that it is fully CGMP compliant. Regardless of whether you rely on a contract facility, you are responsible for assuring that drugs you produce are neither adulterated nor misbranded. [ See 21 CFR 210.1(b), 21 CFR 200.10(b).] Furthermore, regarding issues related to the conditions of section 503B of the FDCA, your corrective actions appear deficient: Although you submitted revised labels that adequately corrected the labeling deficiencies noted during the inspection, your revised label for Nicotinamide Adenine Dinucleotide no longer includes a list of active and inactive ingredients, identified by established name and the quantity or proportion of each ingredient, as required by section 503B(a)(10)(iii)(X). You did not address certain issues related to the conditions of section 503B of the FDCA, for example:",
+     "cfr_refs": [
+      "21 CFR 210.1(b)",
+      "21 CFR 200.10(b)",
+      "section 501",
+      "section 503B",
+      "section 503B(a)(10)(iii)(X)"
      ]
     },
     {
@@ -6691,6 +6738,12 @@
       "section 503B(a)(10)(A)(iii)(IX)",
       "section 503B(a)(10)(A)(iii)(II)"
      ]
+    },
+    {
+     "finding_id": "finding-e45471bcba64b895398dcb34",
+     "text_ko": "ISO 7 청정실 바닥의 변색과 관련하여, 귀사는 회신에서 이 문제를 해결하기 위해 일탈 조사와 시정 및 예방조치(CAPA) 계획을 개시했다고 밝혔다. 귀사는 근본 원인을, 기존 (b)(4) 바닥재의 (b)(4) 허용 한계를 초과한 (b)(4) 의 사용으로 판단했다. 귀사의 시정조치는 세척 프로토콜을 견딜 수 있는 교체 바닥재를 설치한 뒤 제3자 청정실 인증을 받는 것이다. 귀사는 인증이 완료될 때까지 모든 무균 조제를 중단했다. 그러나 귀사의 회신에는 바닥 공사가 언제 이루어졌는지에 대한 증거, 새 바닥재가 의약품 청정실 용도에 적합함을 확인하는 문서, 공사 완료 및 무균 생산 재개 일정 등 핵심 문서가 없다. 귀사의 시정조치 중 일부는 미흡해 보인다…",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "Regarding your floor discoloration of the ISO 7 cleanroom, your response indicated that a deviation investigation and corrective action and preventive action (CAPA) plan were initiated to address this issue. You determined the root cause to be the use of (b)(4) , which exceeded the (b)(4) tolerance threshold of your existing (b)(4) flooring. Your corrective action involves installing replacement flooring capable of withstanding your cleaning protocol, followed by third-party cleanroom certification. You have suspended all aseptic compounding pending certification completion. However, your response lacks critical documentation, including evidence of when flooring construction occurred, documentation verifying the new flooring's appropriateness for pharmaceutical cleanroom use, and a timeline for completing construction and resuming aseptic production. Some of your corrective actions appear deficient…"
     },
     {
      "finding_id": "finding-e63f8f0faeb59f8e8e36505b",
@@ -12922,6 +12975,15 @@
      "text_orig": "An operator placed components within the ISO (b)(4) hood that had the potential to block the movement of first air to critical in-process operations."
     },
     {
+     "finding_id": "finding-1be02f439e136e3d50212fcb",
+     "text_ko": "귀사는 적절한 표시의 중요성을 인정하고 절차를 마련하겠다고 약속했으나, 회신에는 충분한 정보가 없다. 귀사는 시정조치의 이행 일정을 제시하지 않고 \"추후 결정, (b)(4)의 시기에 따라 다름\"이라고만 밝혔다. 또한 현재의 표시 관행이 시정되었음을 입증하는 문서를 제출하지 않았다. FDCA 제503B조의 조건과 관련된 문제에 대해 귀사의 시정조치 중 일부는 미흡한 것으로 보인다:",
+     "category_label_ko": "표시/포장",
+     "text_orig": "While you acknowledge the importance of proper labeling and commit to developing procedures, your response lacks sufficient information. You have not provided a timeline for implementing corrective actions, stating only “TBD, depending on the timing of the (b)(4) .” Additionally, you have not provided documentation demonstrating that your current labeling practices have been corrected. Regarding issues related to the conditions of section 503B of the FDCA, some of your corrective actions appear deficient:",
+     "cfr_refs": [
+      "section 503B"
+     ]
+    },
+    {
      "finding_id": "finding-1f5cf1cf5e25114a4f228abf",
      "text_ko": "귀사의 클린룸은 천장의 리턴 벤트 바로 옆에 HEPA 필터가 설치되어 있습니다. 이러한 설계는 입자 함유 공기가 HEPA 필터 공기에 의해 희석되는 것을 방해할 수 있습니다. 따라서 귀사는 무균 생산이 이루어지는 클린룸 내 적절한 공기 순환이 보장되지 않습니다.",
      "category_label_ko": "무균보증/무균공정",
@@ -12932,6 +12994,15 @@
      "text_ko": "작업자가 무균 용기가 개방된 상태에서 장갑을 낀 손을 직접 용기 위에 위치시켜 일차 공기(first air)를 차단하였다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "An operator blocked first air by placing gloved hands directly over open sterile containers."
+    },
+    {
+     "finding_id": "finding-3c956f285a92e9d6e6ebed97",
+     "text_ko": "귀사는 \"원료의약품을 포함한 모든 원자재가 연방 식품의약품화장품법(FD&C Act) 제503B조의 요건에 부합하는지 확인하기 위해 모든 제품 처방에 대한 포괄적 검토를 실시하고 있다\"고 밝혔다. 또한 \"평가 대상 원료의약품을 함유한 사내 의약품은 규제 요건과 내부 절차에 따라 적절한 처리가 결정될 때까지 분리하여 격리 보관할 것\"이며 \"모든 의약품과 원료의약품을 제503B조 요건에 비추어 지속적으로 확인하기 위한 공식 절차도 마련할 것\"이라고 밝혔다. 그러나 귀사는 5-amino-1MQ(5-amino-1-methylquinolinium iodide) 및 NAD+(nicotinamide adenine dinucleotide)를 함유한 의약품의 처리에 관한 문서나 이들 제품의 조제를 중단했다는 증거를 제출하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "You state that you are “conducting a comprehensive review of all product formulations to verify that all raw materials, including bulk drug substances, are consistent with the requirements under section 503B of the Federal Food, Drug, and Cosmetic Act (FD&C Act).” You also state that “any in-house drug products that contain bulk drug substances subject to evaluation will be segregated and quarantined pending determination of the appropriate disposition under regulatory requirements and internal procedures” and that “a formal procedure will also be developed to ensure that all drug products and bulk drug substances are verified against section 503B requirements on an ongoing basis.” However, you have not provided documentation regarding the disposition of drug products containing 5-amino-1MQ (5-amino-1-methylquinolinium iodide) and NAD+ (nicotinamide adenine dinucleotide) or evidence that you have ceased compounding these products.",
+     "cfr_refs": [
+      "section 503B"
+     ]
     },
     {
      "finding_id": "finding-4be35891d76cae9a02e21816",
@@ -12989,6 +13060,12 @@
      "cfr_refs": [
       "section 503B"
      ]
+    },
+    {
+     "finding_id": "finding-73247bc6e2c8e9faab0c9dc5",
+     "text_ko": "귀사의 이상사례 보고 SOP는 이상사례 보고를 적절히 다루지 않는다. 예를 들면 다음과 같다: a. 귀사의 절차는 무엇이 \"중대한(serious)\" 이상사례에 해당하는지 적절히 정의하지 않는다. b. 귀사의 절차는 무엇이 \"예상치 못한(unexpected)\" 이상사례에 해당하는지 정의하지 않는다. c. 귀사의 절차에는 중대하고 예상치 못한 이상사례를 신속히 조사하고, 새로운 정보를 접수한 날로부터 달력일 기준 15일 이내에 또는 FDA의 요청에 따라 후속 보고서를 제출하도록 하는 요건이 적절히 포함되어 있지 않다.",
+     "category_label_ko": "규제보고/변경관리",
+     "text_orig": "Your SOP for adverse event reporting does not adequately address adverse event reporting. For example: a. Your procedures do not adequately define what constitutes a “serious” adverse event; b. Your procedures do not define what constitutes an “unexpected” adverse event; and c. Your procedures do not adequately include a requirement to promptly investigate and submit a follow-up report regarding a serious, unexpected adverse event within 15 calendar days of receipt of new information or as requested by FDA."
     },
     {
      "finding_id": "finding-764d6f591cccff2d2d387367",
@@ -13128,6 +13205,15 @@
      "text_ko": "귀사의 생산구역은 세척이 어려우며 다공성 표면을 포함하고 있습니다.",
      "category_label_ko": "기타 품질시스템",
      "text_orig": "Your production areas are difficult to clean and contain porous surfaces."
+    },
+    {
+     "finding_id": "finding-e8f761c34510d61c85a90034",
+     "text_ko": "귀사는 직전 6개월 동안 조제한 의약품을 명시한 보고서를 FDA에 전혀 제출하지 않았다. 제503B조의 조건을 충족하지 않는 의약품을 계속 조제하고 유통하는 경우, 귀사 의약품의 조제 및 유통은 신약 승인 요건, 의약품에 적절한 사용 방법을 표시해야 하는 요건 및 의약품 공급망 보안법(Drug Supply Chain Security Act) 요건의 적용을 받는다. FDA는 귀사가 의약품 생산을 재개하기로 결정하는 경우, 경영진이 먼저 시설 설계, 절차, 인력, 공정, 유지관리, 자재 및 시스템을 포함한 운영 전반에 대한 포괄적 평가를 실시할 것을 강력히 권고한다. 특히 이 검토에서는 귀사의 무균공정 운영을 평가해야 한다. 무균 의약품 제조에 관한 관련 전문성을 갖춘 제3자 컨설턴트가 이 포괄적 평가의 수행을 지원해야 한다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "You have not submitted any report to FDA identifying the drug products that you compounded during the previous 6-month period. Should you continue to compound and distribute drug products that do not meet the conditions of section 503B, the compounding and distribution of your drugs would be subject to the new drug approval requirement, the requirement to label drug products with adequate directions for use, and the Drug Supply Chain Security Act requirements. FDA strongly recommends that if you decide to resume production of drugs your management first undertake a comprehensive assessment of operations, including facility design, procedures, personnel, processes, maintenance, materials, and systems. In particular, this review should assess your aseptic processing operations. A third-party consultant with relevant sterile drug manufacturing expertise should assist you in conducting this comprehensive evaluation.",
+     "cfr_refs": [
+      "section 503B"
+     ]
     }
    ]
   },
@@ -13907,6 +13993,12 @@
      "text_ko": "Form FDA 483 관찰사항 3에 대한 답변에서 귀사는 양수 및 제대(탯줄) 유래 제품 모두에 대한 제품 안전성, 품질 및 순도에 관한 핵심 제품 속성과 출하 승인 기준을 포함하는 공정성능적격성평가(Process Performance Qualification) 프로그램을 개발하기 위하여 CAPA-9를 개시할 것을 약속하였습니다. 귀사는 검토를 위한 시정조치 문서를 제출하지 않았습니다. 완료된 시정조치의 증거를 FDA에 제출하시기 바랍니다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "In response to Form FDA 483 Observation 3, you have committed to initiating CAPA-9 to develop a Process Performance Qualification Program which will include critical product attributes and release criteria for product safety, quality, and purity for both your amniotic fluid and umbilical cord derived products. You did not submit documentation of your corrective actions for review. Please submit to the agency evidence of your completed corrective actions."
+    },
+    {
+     "finding_id": "finding-5cec159df92ee6d2a6d09a93",
+     "text_ko": "Form FDA 483 지적사항 1A에 대한 회신에서, 귀사는 양수(amniotic fluid) 및 탯줄(umbilical cord) 유래 제품에 대한 무균공정 밸리데이션(aseptic process validation)을 이행하기 위해 CAPA-2와 CAPA-3을 시작했다고 밝혔으며, 이를 확인한다. 귀사의 회신에는 양수 제품의 무균공정 밸리데이션의 일환으로 배지충전(media fill) 시뮬레이션을 완료했다고 상세히 기재되어 있다. 양수 제품 배지충전에 대한 귀사의 (b)(4) 무균공정 밸리데이션(APV) 런에서는 (b)(4) 배지충전 런마다 서로 다른 바이알 크기가 사용되었다. 바이알 크기의 차이는 충전 시간과 캡핑 장치의 크기에 영향을 미친다. 귀사는 동일한 바이알 크기로 런을 반복하지 않았으므로, 이 배지충전은 일관된 방식으로 수행되지 않았다. 또한 귀사의 성장촉진시험(growth promotion study)에는 S. aureus 와 A. brasiliensis 만 포함되었다. 선택한 배지가 그람 양성균과 그람 음성균, 효모와 곰팡이(예: USP 지표 균주)의 성장을 촉진함을 입증하도록 권고한다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "In response to Form FDA 483 Observation 1A, we acknowledge that you have initiated CAPA-2 and CAPA-3 to implement aseptic process validation for your amniotic fluid and umbilical cord derived products. Your response details that you have completed media fill simulations as part of the aseptic process validation for the amniotic fluid product. Your (b)(4) aseptic process validation (APV) runs for the amniotic fluid product media fills included different vial sizes for the (b)(4) media fill runs. The differences in vial sizes impact the filling time and size of the capping device. You have not repeated runs using the same vial size; therefore, these media fills were not performed in a consistent manner. Further, your growth promotion studies only included S. aureus and A. brasiliensis . It is recommended that the media selected should be demonstrated to promote growth of gram-positive and gram-negative bacteria, and yeast and mold (e.g., USP indicator organisms)."
     },
     {
      "finding_id": "finding-731b03e80b3956f3a3266b7b",
@@ -19486,8 +19578,8 @@
    "inspection_date": "",
    "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/central-admixture-pharmacy-services-inc-675065-03252024",
    "categories": [
-    "일탈/CAPA/조사",
     "무균보증/무균공정",
+    "일탈/CAPA/조사",
     "시험실/품질관리",
     "안정성/보관",
     "품질부서 관리감독",
@@ -19499,6 +19591,12 @@
     "기타 품질시스템"
    ],
    "findings": [
+    {
+     "finding_id": "finding-0f1a8f23a1942812ad19c7e2",
+     "text_ko": "귀사의 회신에서, 공식적인 방법 이전(method transfer)을 다루기 위해 현행 무균시험법 밸리데이션을 계속 평가하고 있음을 확인했다. 귀사는 평가 결과에 따라 무균시험 및 엔도톡신 시험법 밸리데이션 SOP를 필요한 만큼 개정하여 방법 이전을 포함시키고, 관련 지원 문서를 개정하거나 작성하겠다고 했다. 또한 관련 직원에 대한 개정 문서 교육을 2024년 5월 31일까지 완료하는 것을 목표로 한다고 밝혔다. 마지막으로, 보충 밸리데이션은 외부 전문가의 지원을 받아 진행 중이며 완료 예정일은 2024년 4월 30일이라고 밝혔다. 그러나 귀사는 계속 제품을 유통하면서도, 신속 무균시험법이 특이적이며 의도한 목적에 적합함을 입증하는 밸리데이션 보고서를 완료하여 제출하지 않았다. 귀사의 시정조치 중 일부는 미흡해 보인다…",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "In your response, we acknowledge your continued evaluation of the current sterility testing method validation to address the formal method transfers. Based on your evaluation, your firm will revise sterility and endotoxin method validation SOPs as needed to include method transfer and revise or create any supporting documentation. In addition, you state training of relevant employees will be performed on the updated documents with a target completion date of May 31, 2024. Finally, you state the supplemental validation is being supported by a third-party subject matter expert and is ongoing with an estimated completion date of April 30, 2024. However, as your firm continues to distribute products you have not provided a completed validation report for your firm’s rapid sterility test method demonstrating the method is specific and suitable for its intended purpose. Some of your corrective actions appear deficient…"
+    },
     {
      "finding_id": "finding-1a7e9be915839d2a8701b34a",
      "text_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았습니다(21 CFR 211.192).",
@@ -19839,6 +19937,12 @@
       "21 CFR 1271.80",
       "21 CFR 1271.85"
      ]
+    },
+    {
+     "finding_id": "finding-45cd5043fb17588050dd7b59",
+     "text_ko": "관찰사항 6에 대한 귀사의 회신은 \"당사 SOP에 수행해야 할 검사가 HIV, Hep B, Hep C, HTPE, Creutzfeldt Jacob(원문 그대로) Disease 및 이종이식과 관련된 전염성 질병 위험임을 지시하는 구체적인 검사 내용을 추가했다\"고 밝히고 있다. 크로이츠펠트-야코프병(CJD) 및 이종이식의 전염성 질병 위험에 대한 공여자 선별은 선별 과정의 일부인 공여자 병력 질문을 통해 이루어짐을 밝혀 둔다. 현재 공여자의 CJD 또는 이종이식 위험을 평가할 수 있는 검사는 없다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Your response to Observation 6 states, “We have added specific testing into our SOP’s ( sic ) that instructs the tests needed to be performed are HIV, Hep B, Hep C, HTPE, Creutzfeldt Jacob (sic) Disease, and communicable disease risks associated with Xenotransplantation.” We note that screening donors for communicable disease risks of Creutzfeldt-Jakob Disease (CJD) and xenotransplantation is done through donor history questions that are part of the screening process. There are currently no tests that can evaluate a donor’s risk for CJD or xenotransplantation."
     },
     {
      "finding_id": "finding-578357330237b1ef06a88c33",
@@ -21445,6 +21549,18 @@
      "text_orig": "Regarding your firm’s failure to ensure that each person engaged in the manufacture, processing, packing, or holding of a drug product has the education, training, and experience, or any combination thereof, to enable that person to perform his or her assigned functions: a. We acknowledge your firm is committed to ensuring your qualification program is representative of current manufacturing operations, a robust training program is in place, and will draft procedures specific to the preparation and maintenance of defective units to align with routine manufacturing. However, you did not provide documentation ensuring your Quality Assurance staff will review the library of defective samples, including examples from the lower limits of visual detection and if new particulate matter defect will be added to the training library. b. We acknowledge your firm is committed to evaluate your empirical data and trends over the next (b)(4) to aid in the establishment of limits for the false rejection of acceptable units during qualification activities. However, your firm did not provide documentation supporting quality risk assessments during your developmental phase. c. We acknowledge your firm conducted training on 09/20/2024 with visual inspection operators related to proper technique requirements for full rotation. However, your firm did not provide documentation addressing corrective actions/preventative actions for the firm’s current visual inspection (VI) inspectors that passed VI qualification but did not adhere to the timeframe requirements set forth within the firm’s written procedure."
     },
     {
+     "finding_id": "finding-2f8fc39cb356d533a7b8819a",
+     "text_ko": "공정서 또는 그 밖에 정해진 요건을 벗어나 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 고장이나 오염을 방지하기 위해, 설비와 기구를 적절한 간격으로 세척하고 유지관리하며 의약품의 특성에 맞게 소독 및/또는 멸균하지 않은 점과 관련하여: a. 귀사가 2025년 1월부터 추가 회신을 제출할 계획임을 인정한다. 또한 귀사는 멸균 (b)(4) 및 의약품 전용 (b)(4)를 도입하고, 그 사용, 세척 및 제품 전용성 보장 방법에 관한 기존 절차를 개정하고 새 절차를 작성하며, 직원을 교육하기 위해 변경관리(CAPA/PD/014/24)(Annexure 5.A.1)를 개시했다고 밝혔다. 귀사는 시행일이 01/06/2025인 서면 절차 SOP PD045, (b)(4) Sterile (b)(4) for Stainless Steel Pot 개정 0과 관련 교육 기록을 제출했다. 그러나 멸균 (b)(4) 및 의약품 전용 (b)(4)를 사용하는 경우와 사용하지 않는 경우에, 설비 및 기구와 접촉하는 잔류물(예: 원료의약품(API), 첨가제, 세척제 및 미생물 오염물질)을 제거하는 데 세척 프로토콜이 효과적이라는 과학적 근거를 제시하지 않았고, 그 사용을 밸리데이션하지도 않았으며, 밸리데이션이 진행되는 동안의 임시 해결책도 제시하지 않았다. 또한 귀사가 의약품에 대해 (b)(4) 및 의약품 전용 (b)(4)의 사용을 밸리데이션했는지 불분명하다. 위에서 논의한 문제 외에도, CGMP는 원자재, 의약품 제조에 사용되는 자재 및 완제의약품의 안전성을 포함하여 의약품 제조에 대한 품질 감독과 관리의 이행을 요구한다는 점에 유의해야 한다. FDCA 제501조를 참조하라. CGMP에서 요구하는 일부 기능을 수행하기 위해 시험기관과 계약하는 경우, 적격한 수탁업체를 선정하고 그 업체가 CGMP를 완전히 준수하도록 운영을 충분히 감독하는 것이 필수적이다. 위탁시설에 의존하는지 여부와 관계없이, 귀사가 생산하는 의약품이 불량(adulterated)도 허위표시(misbranded)도 아님을 보장할 책임은 귀사에 있다. [21 CFR 210.1(b), 21 CFR 200.10(b) 참조.] 또한 FDCA 제503B조의 조건과 관련된 문제에 대해 귀사의 시정조치는 적절해 보인다:",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Regarding your firm’s failure to clean, maintain, and, as appropriate for the nature of the drug, sanitize and/or sterilize equipment and utensils at appropriate intervals to prevent malfunctions or contamination that would alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements: a. We acknowledge that your firm plans to provide updated responses starting in January 2025. You also stated you initiated a change control (CAPA/PD/014/24)( Annexure 5.A.1 ) to incorporate sterile (b)(4) and drug product-dedicated (b)(4) ; revise existing and draft new procedures for their use, cleaning, and a method to ensure product-dedication; and train staff. Your firm provided written procedure, SOP PD045 , (b)(4) Sterile (b)(4) for Stainless Steel Pot revision 0 , with an effective date of 01/06/2025 and associated training records; however, you did not provide scientific justification for the effectiveness of your cleaning protocols in removing residuals that come in contact with equipment and utensils (e.g., APIs, excipients, cleaning agents, and microbial contaminants) with or without the use of sterile (b)(4) and drug product-dedicated (b)(4) ; nor validated their use, nor provided an interim solution during the validation process. Furthermore, it is unclear if your firm has validated the use of the (b)(4) and drug product dedicated (b)(4) for your drug products. In addition to the issues discussed above, you should note that CGMP requires the implementation of quality oversight and controls over the manufacture of drugs, including the safety of raw materials, materials used in drug manufacturing, and finished drug products. See section 501 of the FDCA. If you choose to contract with a laboratory to perform some functions required by CGMP, it is essential that you select a qualified contractor and that you maintain sufficient oversight of the contractor’s operations to ensure that it is fully CGMP compliant. Regardless of whether you rely on a contract facility, you are responsible for assuring that drugs you produce are neither adulterated nor misbranded. [See 21 CFR 210.1(b), 21 CFR 200.10(b).] In addition, regarding issues related to the conditions of section 503B of the FDCA, your corrective actions appear adequate:",
+     "cfr_refs": [
+      "21 CFR 210.1(b)",
+      "21 CFR 200.10(b)",
+      "section 501",
+      "section 503B"
+     ]
+    },
+    {
      "finding_id": "finding-34a724870874172b0eca248b",
      "text_ko": "귀사는 조제하는 의약품에 대해 FDA 승인 신청을 보유하고 있지 않다. 3 FDCA 섹션 505(a) 및 301(d) [21 U.S.C. §§ 331(d)]에 따라, 신약은 FDCA 섹션 505에 따라 FDA가 승인한 신청이 해당 의약품에 대해 유효하지 않는 한 주간 통상에 반입하거나 반입을 위해 인도할 수 없다. 승인된 신청 없이 이러한 제품 또는 그 밖의 해당 제품을 판매하는 것은 FDCA의 이 조항들을 위반한다.",
      "category_label_ko": "표시/포장",
@@ -21498,6 +21614,12 @@
      "cfr_refs": [
       "21 CFR 211.25(a)"
      ]
+    },
+    {
+     "finding_id": "finding-76aee3530b747585aa312ae3",
+     "text_ko": "적절한 서면 절차를 수립하지 않은 점과 관련하여: a. 귀사가 육안검사 프로그램을 크게 개선하기 위해 10/04/2024에 CAPA/PD/018/24(Annexure 2.1)를 개시한 것은 인정한다. 그러나 SOP PD017, Operation Visual Inspection에는 결함 경고 한도에 대한 과학적 근거가 없으며 조치 한도를 무엇으로 정의하는지 불분명하다. 또한 귀사는 현재 운영에서 이 관찰사항에 대한 즉각적인 시정조치를 제시하지 않았다. b. 귀사가 다음을 포함하는 CAPA/PD/016/24를 개시한 것은 인정한다: i. \"모든 원료를 배치 제조 기록서에 기재하도록 요구하는 SOP QA012 Preparation, Issuance & Control of BMR\"의 개정 및 이 절차에 대한 직원 교육. ii. (b)(4) 조정에 사용되는 성분을 포함한 모든 성분을 의약품의 1차 표시사항에 기재하도록 요구하는 SOP QA042 개정 01, Preparation and Approval of Label Artworks의 개정. 귀사는 이 관찰사항이 종결된 것으로 간주한다. 그러나 Buffered Lidocaine HCI 2%, 20 mg/ml 50 ml 바이알의 PV 프로토콜을 검토한 결과, 갭 분석이 포함되어 있지 않았다. 따라서 갭 분석에서 이루어진 변경이 각 의약품의 PV 프로토콜에 포함될지 불분명하다. c. 귀사가 10/01/2024에 Ascorbic Acid Preserved 500 mg/ml 벌크 용액의 보관 시간 시험 프로토콜(Annexure 6.C.1)을 개시한 것은 인정한다. 또한 화학 분석이 완료되었고(모두 규격 이내; Annexure 6.C.3) 바이오버든 시험 결과가 2024년 10월 18일에 나올 예정이었던 점, 귀사가 다음 경과 보고 때 승인된 시험 요약 보고서를 FDA에 제출할 예정인 점, 그리고 보관 시간 시험 밸리데이션 및 다른 공정에 필요한 평가와 관련된 모든 조치를 추적하기 위해 10/01/2024에 CAPA/PD/013/24(Annexure 6.C.4)를 개시한 점도 인정한다. 그러나 보관 시간 시험은 귀사의 PV 프로토콜의 일부로 평가되어야 하는데, 01/31/2025자 귀사의 추가 회신에 따르면 이 프로토콜은 완료되지 않았다. 또한 평가를 위해 갱신된 무균공정 모의시험(배지충전)이 필요하다. 배지충전에는 귀사의 가장 까다로운 조건에 대한 모의시험이 포함되어야 한다(예: 걸린 주사기 및 주사기 제거를 위한 개입 등이며, 이에 국한되지 않음).",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Regarding your firm’s failure to establish adequate written procedures: a. We acknowledge that your firm initiated CAPA/PD/018/24 on 10/04/2024 ( Annexure 2.1 ) to implement significant improvements to the visual inspection program. However, the SOP PD017, Operation Visual Inspection , lacks scientific justification for the defect alert limits and it is unclear as to what defines action limits. Furthermore, you did not outline immediate corrective action for this observation under current operations. b. We acknowledge that your firm initiated CAPA/PD/016/24 which includes: i. A revision of “ SOP QA012 Preparation, Issuance & Control of BMR , requiring all components are captured in the batch manufacturing record” and personnel trainings on this procedure. ii. A revision of SOP QA042 revision 01, Preparation and Approval of Label Artworks , to require that all ingredients, including those used to adjust (b)(4) , are listed in the primary drug product labeling. You consider this observation closed. However, based on review of your PV protocol for Buffered Lidocaine HCI 2%, 20 mg/ml 50 ml vial, a gap analysis was not included. Therefore, it is unclear if the changes made in the gap analysis will be included in your PV protocols for each drug product. c. We acknowledge that your firm initiated a hold time study protocol ( Annexure 6.C.1 ) for Ascorbic Acid Preserved 500 mg/ml bulk solution on 10/01/2024. We also acknowledge that the chemical analysis was completed (all within specifications; Annexure 6.C.3 ), and bioburden test results were expected on 18OCT2024; we acknowledge you will provide the approved study Summary Report to FDA in the next progress update; and CAPA/PD/013/24 ( Annexure 6.C.4 ) was opened on 10/01/2024 to track all relevant actions related to hold time study validation and necessary assessments for other processes. However, hold time studies should be evaluated as part of your firm’s PV protocol, which is not completed per your firm’s updated response on 01/31/2025. In addition, an updated aseptic process simulation (media fills) will be needed for evaluation. The media fills should include simulation of your firm’s most challenging conditions (e.g., but not limited to, stuck syringes and interventions to remove syringe)."
     },
     {
      "finding_id": "finding-7cf54fd2492091ef4e833bcf",
@@ -30626,6 +30748,12 @@
      "text_orig": "Regarding your firm’s use of the Hallway/Anteroom (b)(4) as both ISO (b)(4) and ISO (b)(4) space depending on whether you are conducting non-sterile or sterile activities, your response is inadequate because you provided contradictory and incomplete information on how the ISO (b)(4) Lab will be accessed. You continue using the Hallway/Anteroom (b)(4) as an entry to reach both non-sterile and sterile activities. In your June 10, 2025, follow-up response, you reiterated that “this hallway is used as an entry to both an ISO (b)(4) and an ISO (b)(4) space” and acknowledged the risk of using Hallway/Anteroom (b)(4) for an entry to both ISO (b)(4) and ISO (b)(4) rooms. The following responses appear to be contradictory: In your April 17, 2025, response to Observation 2A, you stated, “ Per Change Control 25-CM-016, the non-sterile bulk drug solution is now moved from the ISO (b)(4) Anteroom into the ISO (b)(4) room after the technician completes full sterile gowning with sterile gloves and completes a thorough wipe down of the beaker with (b)(4) . The ISO (b)(4) Anteroom is then subjected to a full cleaning .” In your June 10, 2025, response to Observation 2B, you stated, “ Apollo Care requires that Anteroom (b)(4) , or what was referred to as the hallway, to undergo a full clean prior to gowning and entry into the ISO (b)(4) environment. This requirement is in place when ISO (b)(4) activities have occurred immediately prior to the need for ISO (b)(4) entry .” In your response to Observation 2A, non-sterile bulk solution is moved into the ISO (b)(4) room before a full clean of Hallway/Anteroom (b)(4) , while in your response to Observation 2B, you state that ISO (b)(4) access first requires sterile garbing and full cleaning of Hallway/Anteroom (b)(4) ."
     },
     {
+     "finding_id": "finding-5b5e4e272c78f9a4ba5dee2d",
+     "text_ko": "ISO (b)(4) 환경에 출입하는 인원에 대한 EM(환경모니터링) 경보(Alert) 및 조치(Action) 기준과 관련하여, 귀사가 SOP EMP001 (b)(4) Support Compounding Personnel Job Description 및 SOP EMP002 (b)(4) Support Compounding Personnel Job Description 에서 (b)(4) 와 (b)(4) 지원 조제 인원을 정의한 것을 확인했다. 또한 SOP CQI003 Clean Room Monitoring 을 개정하여 (b)(4) 와 (b)(4) 지원 조제 인원 각각에 대한 경보 및 조치 기준을 정의하고, 인원 모니터링 평판에 (b)(4) 지원 조제는 \" (b)(4) \", (b)(4) 지원 조제는 \" (b)(4) \" 라고 표기하도록 요구한 것도 확인했다. 그러나 EM/PM 양식 F002 등 제조기록에 사용되는 관련 양식에는 (b)(4) 지원 조제 인원을 기록할 항목을 지정하지 않았다. 예를 들어 F002 양식의 최신 버전에도 직접 조제 인원(Direct Compounding Personnel)과 (b)(4) 지원 조제 인원(Support Compounding Personnel) 접촉 평판(Contact Plates) 각 범주 아래에 \" (b)(4) \" 와 \" (b)(4) \" 가 그대로 나열되어 있다. 더 나아가 조제 작업 중 (b)(4) 의 역할 범위가 제조기록 지시사항이나 개정된 어떤 서면 절차에도 명시되어 있지 않다.",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "Regarding the EM (environmental monitoring) Alert and Action limits for personnel who access the ISO (b)(4) environment, we acknowledge you have defined (b)(4) and (b)(4) support compounding personnel in SOP EMP001 (b)(4) Support Compounding Personnel Job Description and SOP EMP002 (b)(4) Support Compounding Personnel Job Description . You also updated SOP CQI003 Clean Room Monitoring to define respective Alert and Action Limits for (b)(4) and (b)(4) support compounding personnel and require labeling “ (b)(4) ” for (b)(4) support compounding, and “ (b)(4) ” for (b)(4) support compounding on the Personnel Monitoring plates. However, you have not designated fields to document (b)(4) Support Compounding Personnel in related forms used in batch records, such as EM/PM form F002. For example, in the newest version of form F002, you still list “ (b)(4) ” and “ (b)(4) ” under each category of Direct Compounding Personnel and (b)(4) Support Compounding Personnel Contact Plates. Furthermore, the scope of the (b)(4) ’s role during compounding operations has not been specified in batch record instructions, or in any updated written procedure."
+    },
+    {
      "finding_id": "finding-927c195bbbd3411d2564b0d9",
      "text_ko": "구역 세척 후 ISO (b)(4) 실험실 및 ISO (b)(4) 복도/전실(Anteroom) (b)(4)의 바닥에서 관찰된 흰색 섬유상 입자 및 이물과 관련하여, 귀사가 영향을 받은 3개 로트를 불합격 처리하고 폐기한 것은 인지하고 있습니다. 그러나 귀사는 전실 및 생산에 사용되는 ISO (b)(4) LAFH가 위치한 클린룸 공간에서 관찰된 입자에 관한 예방조치를 전혀 제공하지 않았습니다. 2025년 6월 10일 답변에서, (b)(4)의 규격서(응답 첨부자료 3의 95~96페이지 참조)는 (b)(4) 대걸레(Mop)에 대한 규격서로 보였으며, 이는 (b)(4)와 같은 부품 번호를 갖는 다른 제품군으로서, 귀사에서 사용 중인 대걸레와 일치하는 것으로 보이지 않았습니다.",
      "category_label_ko": "환경모니터링",
@@ -30674,6 +30802,12 @@
       "21 CFR 200.10(b)",
       "section 501"
      ]
+    },
+    {
+     "finding_id": "finding-c1dc3c084573399dc597b71d",
+     "text_ko": "(b)(4) 주기 중 (b)(4) 에 노출된 벌크 의약품 용액과 관련하여, 귀사가 \"노출 농도와 보관 기간에 대해 (b)(4) 유입 가능성이 없음을 입증할 수 있을 때까지\" 어떤 (b)(4) 주기 중에도 (b)(4) Lab (b)(4) 에 벌크 용액을 더 이상 보관하지 않겠다고 한 것을 확인했다. 귀사는 또한 (b)(4) 설비 제조업체인 (b)(4) 와 협력하여 (b)(4) 백 재질에 특화된 (b)(4) 투과 시험 프로토콜을 개발했고, 2025년 9월 8일자 회신에서 (b)(4) 투과 시험 결과를 제출했다. 귀사는 이 시험이 적합성을 입증하기 위해 (b)(4) 노출 시간, (b)(4) 노출, (b)(4) 백을 사용했다고 진술했다. 그러나 이 시험은 빈 백과 (b)(4) 로 채운 백을 시험한 것으로 보인다. 벌크 Vancomycin 용액 같은 어떤 벌크 의약품으로도 채운 백을 시험하지 않은 이유가 무엇인지, 또는 의약품 공정 밸리데이션의 일부로 다른 용기-마개 적합성 시험을 수행했는지 명확하지 않다. 따라서 귀사의 벌크 의약품 용액으로 채운 보관 백이 귀 시설에서 사용되는 (b)(4) 에의 노출을 포함해 의도한 용도에 적합한지 완전히 평가할 데이터가 없다. 귀사의 시정조치 중 일부는 미흡해 보인다…",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Regarding the bulk drug solution exposed to (b)(4) during (b)(4) cycles, we acknowledge you will no longer store the bulk solution in (b)(4) Lab (b)(4) during any (b)(4) cycle until you “can demonstrate there is no opportunity for (b)(4) ingress for the exposure concentration and hold duration.” You also engaged (b)(4) , a (b)(4) equipment manufacturer, to assist in developing a (b)(4) penetration study protocol specific to the (b)(4) bag material and provided the results of the (b)(4) penetration study in your September 8, 2025, response. You stated this study utilized the (b)(4) exposure time, the (b)(4) exposure, and the (b)(4) bag to demonstrate compatibility. However, this study appeared to test empty bags and bags filled with (b)(4) . It is not clear why you did not test bags filled with any bulk drug product, such as bulk Vancomycin solution, or whether you have conducted other container closure compatibility studies as part of the process validation of the drug products. Therefore, we lack data to fully evaluate whether the storage bags filled with your bulk drug solution are suitable for their intended use, including exposure to the (b)(4) used in your facility. Some of your corrective actions appear deficient…"
     },
     {
      "finding_id": "finding-ce7d93f5fdbff111e502737d",
@@ -38477,13 +38611,14 @@
     "안정성/보관",
     "오염/교차오염 관리",
     "무균보증/무균공정",
-    "일탈/CAPA/조사",
+    "규제보고/변경관리",
     "설비/시설",
+    "일탈/CAPA/조사",
+    "밸리데이션/적격성평가",
     "문서화/기록관리",
     "시험실/품질관리",
     "원자재/공급업체 관리",
-    "품질부서 관리감독",
-    "규제보고/변경관리"
+    "품질부서 관리감독"
    ],
    "findings": [
     {
@@ -38553,10 +38688,32 @@
      "text_orig": "The supporting document you provided in your response does not adequately demonstrate that your cleanrooms were certified under dynamic conditions. For example, on page 8 of 12, the certification report indicates the room’s status as “At Rest” and the number of people in room is “ (b)(4) .” This does not appear to represent dynamic conditions at your facility. Review of the evidence collected during the inspection notes that your production process for sterile filling requires (b)(4) operators in the BSC during filling and capping."
     },
     {
+     "finding_id": "finding-3f868bfd11fa47136f29dcfc",
+     "text_ko": "귀사의 개정된 이상사례 보고 문서화 절차는 이상사례 보고를 적절히 다루지 않는다. 예를 들면 다음과 같다: a. 귀사의 절차는 무엇이 \"중대한(serious)\" 및 \"예상치 못한(unexpected)\" 이상사례에 해당하는지 적절히 정의하지 않는다. b. 귀사의 절차에는 접수하거나 그 밖의 방법으로 입수한, 중대하면서 예상치 못한 각 약물 이상사례를 가능한 한 신속히, 그리고 어떤 경우에도 정보를 최초 접수한 날로부터 달력일 기준 15일 이내에 보고하도록 하는 요건이 없다. c. 귀사의 절차에는 중대하고 예상치 못한 이상사례를 신속히 조사하고, 새로운 정보를 접수한 날로부터 달력일 기준 15일 이내에 또는 FDA의 요청에 따라 후속 보고서를 제출하도록 하는 요건이 없다. d. 귀사의 절차에는 이상사례 보고를 접수했을 때 식별 가능한 환자, 식별 가능한 보고자, 의심 의약품, 중대한 이상사례라는 네 가지 데이터 요소를 조사하도록 하는 요건이 없다. e. 귀사의 절차는 이상사례를 안전성 보고 포털(SRP) 또는 전자 제출 게이트웨이(ESG)를 이용하여 보고해야 한다고 규정하지 않는다. 또한 귀사는 FDCA 제510조에 따라 등록된 시설이 아닌 곳에서 제조된 원료의약품을 사용하여 의약품을 조제한 문제를 다루지 않았다. 제503B조의 조건을 충족하지 않는 의약품을 계속 조제하고 유통하는 경우, 귀사 의약품의 조제 및 유통은 신약 승인 요건, 의약품에 적절한 사용 방법을 표시해야 하는 요건 및 의약품 공급망 보안법(Drug Supply Chain Security Act) 요건의 적용을 받는다. FDA는 귀사의 경영진이 시설 설계, 절차, 인력, 공정, 유지관리, 자재 및 시스템을 포함한 운영 전반에 대한 포괄적 평가를 실시할 것을 강력히 권고한다. 특히 이 검토에서는 귀사의 무균공정 운영과 CGMP 준수를 평가해야 한다. 무균 의약품 제조에 관한 관련 전문성을 갖춘 제3자 컨설턴트가 이 포괄적 평가의 수행을 지원해야 한다. 컨설턴트를 활용하더라도 CGMP를 준수해야 하는 귀사의 의무가 면제되지는 않는다. 지속적인 CGMP 준수를 보장하기 위해 모든 결함과 시스템상의 문제를 해결할 책임은 여전히 귀사의 최고 경영진에게 있다.",
+     "category_label_ko": "규제보고/변경관리",
+     "text_orig": "Your revised documented procedures for reporting adverse events do not adequately address adverse event reporting. For example: a. Your procedures do not adequately define what constitutes a “serious” and “unexpected” adverse event; b. Your procedures do not include a requirement to report each adverse drug experience received or otherwise obtained that is both serious and unexpected as soon as possible, but in no case later than 15 calendar days of initial receipt of the information; c. Your procedures do not include a requirement to promptly investigate and submit a follow-up report regarding a serious, unexpected adverse event within 15 calendar days of receipt of new information or as requested by FDA; d. Your procedures do not include a requirement that the firm investigate four data elements when an adverse event report is received – Identifiable Patient, Identifiable Reporter, Suspect Drug Product, Serious Adverse Event; and e. Your procedures do not provide that adverse events should be reported utilizing the Safety Reporting Portal (SRP) or Electronic Submission Gateway (ESG). Furthermore, you have not addressed the compounding of drug products using bulk drug substances manufactured by establishments which are not registered establishments under section 510 of the FDCA. Should you continue to compound and distribute drug products that do not meet the conditions of section 503B, the compounding and distribution of your drugs would be subject to the new drug approval requirement, the requirement to label drug products with adequate directions for use, and the Drug Supply Chain Security Act requirements. FDA strongly recommends that your management undertake a comprehensive assessment of operations, including facility design, procedures, personnel, processes, maintenance, materials, and systems. In particular, this review should assess your aseptic processing operations and CGMP compliance. A third-party consultant with relevant sterile drug manufacturing expertise should assist you in conducting this comprehensive evaluation. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
+     "cfr_refs": [
+      "section 510",
+      "section 503B"
+     ]
+    },
+    {
      "finding_id": "finding-4f033db8dff80e04e4a1e987",
      "text_ko": "Semaglutide 5mg/2ml (2.5mg/ml) 2ml, Tirzepatide 60mg/3ml (20mg/ml) 3ml, Vancomycin 25mg/ml 10ml 등 귀사 시설의 의약품에는 다음 사항이 라벨에 포함되어 있지 않았습니다: “This is a compounded drug”(이는 조제된 의약품입니다)라는 문구; 해당 위탁조제시설(outsourcing facility)의 명칭, 주소 및 전화번호; 의약품의 확립된 명칭; 제형; “Office Use Only”(원내 사용 전용)라는 문구; 그리고 확립된 명칭으로 식별되고 각 성분의 함량과 비율이 표시된 활성 및 비활성 성분 목록.",
      "category_label_ko": "표시/포장",
      "text_orig": "Your facility’s drug products, such as Semaglutide 5mg/2ml (2.5mg/ml) 2ml, Tirzepatide 60mg/3ml (20mg/ml) 3ml, and Vancomycin 25mg/ml 10ml, did not include the following on the label: the statement “This is a compounded drug”; the name, address, and phone number of the applicable outsourcing facility; the established name of the drug; the dosage form; the statement “Office Use Only”; and a list of active and inactive ingredients, identified by established name and the quantity and proportion of each ingredient."
+    },
+    {
+     "finding_id": "finding-5270b16b716147495d2b303f",
+     "text_ko": "설비 적격성평가 시험과 관련된 귀사의 회신은 적절하지 않다. 예를 들어 귀사는 이 관찰사항에 기재된 어떤 장치에 대해서도 적절한 부하 시험을 수행하지 않았다. 모든 장치는 \"빈 선반\" 상태의 매핑 시험으로 평가되었다. 귀사는 일상 생산에서 예상되는 것과 비슷한 부하 조건에서 이 장치들을 시험하지 않았다. 일상 생산을 대표하기 위해 이 장치들에 적재한 여러 유형의 물품(예: 바이알, 캡, 고무마개)을 설명하는 정보도 없었다. 귀사는 (b)(4) 장치를 제외하고 이 관찰사항에 기재된 어떤 설비에 대해서도 예방정비 요건을 수립하지 않았다. 귀사는 무균 의약품의 시험과 보관에 사용되는 이 장치들이 모두 \"온도 조절 불량이 관찰되는 경우를 제외하고는 유지관리가 필요 없으며\" 그 경우 조사를 개시하고 \"적절한 수리로 바로잡는다\"는 진술에 대한 과학적 근거를 제시하지 않았다. 위에서 논의한 문제 외에도, CGMP는 원자재, 의약품 제조에 사용되는 자재 및 완제의약품의 안전성을 포함하여 의약품 제조에 대한 품질 감독과 관리의 이행을 요구한다는 점에 유의해야 한다. FDCA 제501조를 참조하라. CGMP에서 요구하는 일부 기능을 수행하기 위해 시험기관과 계약하는 경우, 적격한 수탁업체를 선정하고 그 업체가 CGMP를 완전히 준수하도록 운영을 충분히 감독하는 것이 필수적이다. 위탁시설에 의존하는지 여부와 관계없이, 귀사가 생산하는 의약품이 불량(adulterated)도 허위표시(misbranded)도 아님을 보장할 책임은 귀사에 있다. [21 CFR 210.1(b), 21 CFR 200.10(b) 참조.] FDCA 제503B조의 조건과 관련된 관찰사항에 대해 귀사의 시정조치는 미흡한 것으로 보인다:",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Your responses related to your equipment qualification studies are not adequate. For example, you did not perform an adequate load study on any of the listed units within this observation. All the units were tested via a mapping study on “empty shelves.” You did not test these units under the load comparable to that expected during routine production. There was no information describing the different type of materials (e.g., vials, caps, rubber stoppers) that were loaded inside these units to represent routine production. You did not establish any preventative maintenance requirements for any of the equipment listed within this observation with the exception of the (b)(4) unit. You did not provide any scientific justification for your statement that these units, that are used for testing and storage of your sterile drug products, are all “maintenance free except when poor temperature control is observed” then an investigation will be open and “rectified by appropriate repair.” In addition to the issues discussed above, you should note that CGMP requires the implementation of quality oversight and controls over the manufacture of drugs, including the safety of raw materials, materials used in drug manufacturing, and finished drug products. See section 501 of the FDCA. If you choose to contract with a laboratory to perform some functions required by CGMP, it is essential that you select a qualified contractor and that you maintain sufficient oversight of the contractor’s operations to ensure that it is fully CGMP compliant. Regardless of whether you rely on a contract facility, you are responsible for assuring that drugs you produce are neither adulterated nor misbranded. [See 21 CFR 210.1(b), 21 CFR 200.10(b).] Regarding observations related to the conditions of section 503B of the FDCA, your corrective actions appear deficient:",
+     "cfr_refs": [
+      "21 CFR 210.1(b)",
+      "21 CFR 200.10(b)",
+      "section 501",
+      "section 503B"
+     ]
     },
     {
      "finding_id": "finding-534b18b973feef7bcd6c2793",
@@ -38583,6 +38740,12 @@
      "cfr_refs": [
       "21 CFR 211.113(b)"
      ]
+    },
+    {
+     "finding_id": "finding-641c6ce4de5030b0a98281ef",
+     "text_ko": "제품 표시 SOP와 라벨 템플릿을 포함하여 귀사가 제출한 정보는 표시 결함을 적절히 다루지 않는다. 구체적으로, 라벨 템플릿에는 확립된 명칭과 각 성분의 양 또는 비율로 표시한 유효성분 목록이 마련되어 있지 않다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "The information that you submitted, including the SOP for Product Labeling and the Label Template, does not adequately address the labeling deficiencies. Specifically, the label template does not provide for a list of active ingredients, identified by established name and the quantity or proportion of each ingredient."
     },
     {
      "finding_id": "finding-68d1884426d4f033d19e1f10",
@@ -38645,6 +38808,12 @@
      ]
     },
     {
+     "finding_id": "finding-ae16ccb4e2db63cd8e626bbc",
+     "text_ko": "육안검사 프로그램에 대해 제기된 우려와 관련하여, 귀사가 육안검사 공정에 대한 서면 절차 SOP #: ProSOP-B069, Rev. 00을 수립한 것은 인정한다. 그러나 이 SOP에는 육안검사 프로그램에 필요한 주요 절차와 공정이 없다. 예를 들어 100% 검사, 허용품질한계(AQL) 검사, 작업자 적격성평가, 결함 분류 또는 시험 환경에 대한 언급이 없었다. 또한 귀사의 새 SOP는 육안검사 중 불일치가 관찰되면 PIC에게 알리도록 하고 PIC가 \"조제물의 완전성과 품질에 대해 결정한다\"고 규정하고 있으나, PIC가 \"조제물의 완전성과 품질\"을 어떻게 평가할 것인지에 대한 과학적 근거가 없다.",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "Regarding our concerns noted with your visual inspection program, we acknowledge you established a written procedure for your visual inspection process, SOP #: ProSOP-B069, Rev. 00. However, your SOP lacks key procedures and processes required for a visual inspection program. For example, there was no mention of 100% inspection, Acceptance Quality Limit (AQL) inspection, operator qualification, classification of defects, or the testing environment. Additionally, there is no scientific justification for how your PIC is going to assess, “the integrity and quality of the preparation” with respect to your new SOP stating to notify the PIC if there was a discrepancy observed during visual inspection and the PIC will, “decide on the integrity and quality of the preparation.”"
+    },
+    {
      "finding_id": "finding-b022146a913c6db1c29fda86",
      "text_ko": "귀사의 배지충전(media fill)과 관련하여, FDA는 귀사가 배지충전 SOP를 개정하였다는 점과 “향후 배지충전의 규모 및 범위는 (b)(4) 이 될 것이다”라는 점을 포함하여 귀사의 답변에 기재된 확약사항을 확인하였습니다. 그러나 귀사는 현재까지 개정된 배지충전 SOP, 교육기록, 또는 시정조치가 이행되었음을 입증하는 그 밖의 뒷받침 문서를 제출하지 않았습니다. 귀사는 답변에 기재된 확약사항을 반영하는 구체적인 세부사항이 없는, 배지충전 배치기록 서식으로 보이는 빈 문서 2건을 제출하였습니다. 또한 귀사는 실패한 배지충전과 관련하여 조사를 실시하지 않고 시정 및 예방조치(CAPA)를 이행하지 않은 것에 대한 정당한 사유를 제공하지 않았습니다. 오염된 유닛은 모두 이의제기 대상(objectionable)으로 간주하여 조사되어야 합니다. 배지충전 배치에 오염이 존재할 때마다, 이는 잠재적인 무균보증 문제를 나타내는 것으로 간주되어야 합니다.",
      "category_label_ko": "문서화/기록관리",
@@ -38655,6 +38824,12 @@
      "text_ko": "귀사는 답변에서 “유효한 시험성적서(COA)가 첨부된 배지를 구매하였다”고 하였으며 “해당 COA에는 배지가 지원하는 모든 미생물이 기재되어 있다”고 명시하였습니다. 귀사가 사용하는 배지는 즉시 사용 가능한 배지가 아니라 사용 전 귀사 시설에서 추가 조제가 필요한 (b)(4) 형태로 공급되므로 귀사의 답변은 적절하지 않습니다. 귀사는 사용 전 배지가 올바르게 조제되었음을 보장하기 위해 배지 조제 후 성장촉진시험(growth promotion testing)을 실시할 것을 약속하지 않았습니다. 성장촉진시험은 조제된 배지의 모든 로트에 대해 실시되어야 합니다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "In your response, you stated that you, “purchased media that came with a valid Certificate of Analysis (COA)” and that “the COA lists all the organisms that the media supports.” Your response is not adequate as the media your firm uses is not a ready-to-use media; it comes in (b)(4) form that requires additional preparation at your facility before it can be used as intended. You did not commit to conducting growth promotion testing after media preparation to ensure that the media was prepared correctly prior to use. Growth promotion testing should be performed on all lots of prepared media."
+    },
+    {
+     "finding_id": "finding-b9361ea316c2e6b0d02f8cd5",
+     "text_ko": "소독제 효력 시험을 수행하지 않은 점과 관련하여, 귀사의 회신은 즉시 사용 가능한 의약품 등급의 살균 세제, 소독제 및 (b)(4) 살포자 용액을 구매하고 이를 제조업체의 지침에 따라 사용하겠다는 약속에 초점을 두고 있다. 귀사가 세척 및 소독에 사용하는 약제의 효과를 처음 판단할 때 이 정보에 의존할 수는 있으나, 시설 내 해당 작업 표면에 대한 세척제와 세척 방법의 적합성과 효력은 여전히 평가해야 한다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Regarding your failure to perform a disinfectant efficacy study, your responses focus on purchasing ready to use pharmaceutical grade germicidal detergents, disinfectants, and (b)(4) sporicidal solutions and a commitment to use them per the manufacturer’s instructions. While your firm may rely on this information when initially determining the effectiveness of agents used to clean and disinfect, your firm still needs to conduct an evaluation of the suitability and efficacy of the cleaning agents and cleaning methods with applicable work surfaces within your facility."
     },
     {
      "finding_id": "finding-c913c5617d6bd4aba0149ec6",
@@ -41483,8 +41658,8 @@
     "무균보증/무균공정",
     "공정밸리데이션",
     "일탈/CAPA/조사",
-    "규제보고/변경관리",
     "문서화/기록관리",
+    "규제보고/변경관리",
     "품질부서 관리감독",
     "표시/포장",
     "컴퓨터화시스템",
@@ -41523,6 +41698,12 @@
      "text_ko": "100% 육안검사 공정의 허용품질한계(AQL) 불합격 사례를 귀사가 철저히 조사하지 않은 것과 관련하여, 귀사는 SOP-CAPS-4000688 \"Visual Inspection\"의 6.4.7.A항을 \" (b)(4) .\"로 개정했다고 밝혔다. 귀사의 회신에 제출된 SOP-CAPS-4000688 버전 13.0의 6.4.7항에는 \" (b)(4) .\"라고 기재되어 있고, 6.4.7.A항에는 \" (b)(4) per SOP-CAPS-4000693, 'Notification of Quality Event'.\"라고 기재되어 있다. 이 절차는 SOP-CAPS-4000317에 따라 조사를 수행하여 근본 원인을 규명하고 시정조치가 필요한지 평가하도록 보장하지 않는 것으로 보이며, 이는 절차에 규정된 (b)(4) 100% 육안검사 (b)(4) 에 대해서도 마찬가지이다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "Regarding your firm’s failure to thoroughly investigate instances of acceptable quality limit (AQL) failure of the 100% visual inspection process, you stated that Section 6.4.7.A of SOP-CAPS-4000688, Visual Inspection, was revised “ (b)(4) .” SOP-CAPS-4000688, Version 13.0, provided in your response, states in section 6.4.7. “ (b)(4) .”, and section 6.4.7.A states “ (b)(4) per SOP-CAPS-4000693, ‘Notification of Quality Event’.” The procedure does not appear to ensure an investigation will be performed per SOP-CAPS-4000317, to identify a root cause and evaluate whether corrective action is needed, (b)(4) the (b)(4) 100% visual inspection directed in the procedure."
+    },
+    {
+     "finding_id": "finding-3cbd02da0776b78b13e236ef",
+     "text_ko": "귀사는 (b)(4)를 사용하여 배치 생산 정보를 (b)(4) 시트에 기록한 것에 대해 회신하지 않았다. 또한 기록 보관실에서 발견된, 검토하여 공식 배치 기록에 저장하지 않은 (b)(4) 시험 결과에 대해서도 회신이 없었다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "Your firm did not provide a response regarding the use of (b)(4) to record batch production information on (b)(4) sheets. In addition, no response was provided regarding the (b)(4) test results, found in your record storage room, that were not reviewed and saved into the official batch records."
     },
     {
      "finding_id": "finding-40e07b83b794d40f8b54b303",
@@ -41723,6 +41904,19 @@
      "text_orig": "Your firm failed to have, for each batch of drug product, appropriate laboratory determination of satisfactory conformance to final specifications for the drug product, including the identity and strength of each active ingredient, prior to release (21 CFR 211.165(a)).",
      "cfr_refs": [
       "21 CFR 211.165(a)"
+     ]
+    },
+    {
+     "finding_id": "finding-dd1ed06e222e88e9f4163361",
+     "text_ko": "귀사의 회신에서, 각 안정성 (b)(4)가 고유하게 식별되도록 보장하지 않은 것과 관련하여, 귀사는 \"(b)(4)\"라고 기재된 CAPS-SOP-4000804, (b)(4) Stability Study-503B를 제출했다. 절차서의 이 문구는 여러 안정성 (b)(4)에 대한 (b)(4)를 보장함으로써 안정성 데이터의 완전성과 추적성을 보장하는 것으로 보이지 않는다. 위에서 논의한 문제 외에도, CGMP는 원자재, 의약품 제조에 사용되는 자재 및 완제의약품의 안전성을 포함하여 의약품 제조에 대한 품질 감독과 관리의 이행을 요구한다는 점에 유의해야 한다. FDCA 제501조를 참조하라. CGMP에서 요구하는 일부 기능을 수행하기 위해 시험기관과 계약하는 경우, 적격한 수탁업체를 선정하고 그 업체가 CGMP를 완전히 준수하도록 운영을 충분히 감독하는 것이 필수적이다. 위탁시설에 의존하는지 여부와 관계없이, 귀사가 생산하는 의약품이 불량(adulterated)도 허위표시(misbranded)도 아님을 보장할 책임은 귀사에 있다. [21 CFR 210.1(b), 21 CFR 200.10(b) 참조.] 또한 FDCA 제503B조의 조건과 관련된 관찰사항에 대해 귀사의 시정조치 중 일부는 적절해 보인다. 구체적으로, 귀사는 이상사례 보고 SOP를 개정하고 있고, 이상사례 보고를 지원받기 위해 \"(b)(4)\"의 서비스를 이용할 예정이며, 필요하다고 판단되는 이상사례를 FDA에 보고할 것이라고 밝혔다. 표시 위반과 관련하여, FDA는 귀사가 이 서한에 대한 회신으로 제출하는 조제 의약품의 갱신된 라벨을 검토할 때 FDCA 제503B(a)(10)조의 준수 여부를 평가할 예정이다. 제503B조의 조건을 충족하지 않는 의약품을 계속 조제하고 유통하는 경우, 귀사 의약품의 조제 및 유통은 신약 승인 요건, 의약품에 적절한 사용 방법을 표시해야 하는 요건 및 의약품 공급망 보안법(Drug Supply Chain Security Act) 요건의 적용을 받는다. FDA는 귀사가 무균 의약품 생산을 재개하기로 결정하는 경우, 경영진이 먼저 시설 설계, 절차, 인력, 공정, 유지관리, 자재 및 시스템을 포함한 운영 전반에 대한 포괄적 평가를 실시할 것을 강력히 권고한다. 특히 이 검토에서는 귀사의 무균공정 운영을 평가해야 한다. 무균 의약품 제조에 관한 관련 전문성을 갖춘 제3자 컨설턴트가 이 포괄적 평가의 수행을 지원해야 한다. 여러 사업장에서 반복된 위반 FDA는 귀사 네트워크의 다른 시설에서도 유사한 CGMP 결함을 확인했다. CAPS Allentown과 CAPS Phoenix도 실사를 받았으며 CGMP 결함과 비위생적 조건으로 지적되었다. 여러 사업장에서 반복된 이러한 실패는 의약품 제조에 대한 경영진의 감독과 관리가 미흡함을 보여 준다. 모든 결함을 완전히 해결하고 지속적인 CGMP 준수를 보장할 책임은 여전히 귀사의 최고 경영진에게 있다. 귀사는 시스템, 공정 및 제조된 제품이 FDA 요건에 부합하도록 귀사의 전 세계 제조 운영을 즉시 포괄적으로 평가해야 한다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "In your response, regarding your firm’s failure to ensure each stability (b)(4) is uniquely identified, you provided CAPS-SOP-4000804, (b)(4) Stability Study-503B, which states, “ (b)(4) .” This statement in your procedure does not appear to ensure the integrity and traceability of stability data by ensuring the (b)(4) for multiple stability (b)(4) . In addition to the issues discussed above, you should note that CGMP requires the implementation of quality oversight and controls over the manufacture of drugs, including the safety of raw materials, materials used in drug manufacturing, and finished drug products. See section 501 of the FDCA. If you choose to contract with a laboratory to perform some functions required by CGMP, it is essential that you select a qualified contractor and that you maintain sufficient oversight of the contractor’s operations to ensure that it is fully CGMP compliant. Regardless of whether you rely on a contract facility, you are responsible for assuring that drugs you produce are neither adulterated nor misbranded. [See 21 CFR 210.1(b), 21 CFR 200.10(b).] In addition, regarding observations related to the conditions of section 503B of the FDCA, some of your corrective actions appear adequate. Specifically, you state that you are revising your adverse event reporting SOP, intend to utilize the services of “ (b)(4) ” to assist with adverse event reporting, and will report adverse events to FDA as deemed necessary. With respect to your labeling violations, FDA expects to evaluate compliance with section 503B(a)(10) of the FDCA upon reviewing any updated labels of compounded drug products that you submit in response to this letter. Should you continue to compound and distribute drug products that do not meet the conditions of section 503B, the compounding and distribution of your drugs would be subject to the new drug approval requirement, the requirement to label drug products with adequate directions for use, and the Drug Supply Chain Security Act requirements. FDA strongly recommends that if you decide to resume production of sterile drugs your management first undertake a comprehensive assessment of operations, including facility design, procedures, personnel, processes, maintenance, materials, and systems. In particular, this review should assess your aseptic processing operations. A third party consultant with relevant sterile drug manufacturing expertise should assist you in conducting this comprehensive evaluation. Repeat Violations at Multiple Sites The FDA identified similar CGMP deficiencies at other facilities in your company’s network. CAPS Allentown and CAPS Phoenix were also inspected and cited for CGMP deficiencies and insanitary conditions. These repeated failures at multiple sites demonstrate that management oversight and control over the manufacture of drugs is inadequate. Your executive management remains responsible for fully resolving all deficiencies and ensuring ongoing CGMP compliance. You should immediately and comprehensively assess your company’s global manufacturing operations to ensure that systems, processes, and the products manufactured conform to FDA requirements.",
+     "cfr_refs": [
+      "21 CFR 210.1(b)",
+      "21 CFR 200.10(b)",
+      "section 501",
+      "section 503B",
+      "section 503B(a)(10)"
      ]
     },
     {
@@ -159249,13 +159443,15 @@
     },
     {
      "finding_id": "finding-8c9c71e24e397e5f20c0ced4",
-     "text_ko": "품질 기타 [별표 1의2] 제6호 제조기록서 서식에 실제 공정사항 반영 필요",
-     "category_label_ko": "문서화/기록관리"
+     "text_ko": "품질 기타 [별표 1의2] 제6호에 따라 제조기록서 서식에 실제 공정사항을 반영할 필요가 있다",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "품질 기타 [별표 1의2] 제6호 제조기록서 서식에 실제 공정사항 반영 필요"
     },
     {
      "finding_id": "finding-dc6c325415016e7518738515",
-     "text_ko": "제조 기타 [별표 1의2] 제8호 합리적인 수율 기준으로 적정 제조관리 운영 필요",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "제조 기타 [별표 1의2] 제8호에 따라 합리적인 수율 기준으로 제조관리를 적정하게 운영할 필요가 있다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "제조 기타 [별표 1의2] 제8호 합리적인 수율 기준으로 적정 제조관리 운영 필요"
     }
    ],
    "mfds_attendees": [
@@ -159352,8 +159548,9 @@
     },
     {
      "finding_id": "finding-98ff1ac58faf4ef722b718ad",
-     "text_ko": "품질경영 기타 [별표 1] 제1의2호 - 데이터 완전성에 대한 품질위험관리를 실시하고, ‘의약품 제조업체 데이터 완전성 평가지침을 관련 기준서에 반영하여 제출할 것 - 데이터 완전성 관련 내용을 추가하여 교육하도록 관련 기준서에 반영하고 연간계획서를 제출할 것",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1] 제1의2호 - 데이터 완전성에 대한 품질위험관리를 실시하고, '의약품 제조업체 데이터 완전성 평가지침'을 관련 기준서에 반영하여 제출할 것 - 데이터 완전성 관련 내용을 추가하여 교육하도록 관련 기준서에 반영하고 연간계획서를 제출할 것",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1] 제1의2호 - 데이터 완전성에 대한 품질위험관리를 실시하고, ‘의약품 제조업체 데이터 완전성 평가지침을 관련 기준서에 반영하여 제출할 것 - 데이터 완전성 관련 내용을 추가하여 교육하도록 관련 기준서에 반영하고 연간계획서를 제출할 것"
     },
     {
      "finding_id": "finding-d740a706074c82b80546cfa0",
@@ -159666,8 +159863,9 @@
     },
     {
      "finding_id": "finding-ab7f3b4ad3d322a991dcac74",
-     "text_ko": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호 - 시험장비에 대해 데이터 완전성 관리방안을 세부적으로 마련할 것 - 주요 원자재의 제조업자를 평가할 수 있도록 절차를 개선할 것",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호 - 시험장비에 대해 데이터 완전성 관리 방안을 세부적으로 마련할 것 - 주요 원자재의 제조업자를 평가할 수 있도록 절차를 개선할 것",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호 - 시험장비에 대해 데이터 완전성 관리방안을 세부적으로 마련할 것 - 주요 원자재의 제조업자를 평가할 수 있도록 절차를 개선할 것"
     }
    ],
    "mfds_attendees": [
@@ -159710,8 +159908,9 @@
    "findings": [
     {
      "finding_id": "finding-13cd416e4f7f2c3ae714f8d5",
-     "text_ko": "제조관리 기타 [별표 1] 제8.1호 - 작업 전 공정책임자의 지시 절차를 개선하고, 관련 문서에 반영할 것. - 시험공정(시험타정, 시험충전 등)에 대해 세부절차를 마련하고, 관련 작업 내용을 제조지시 및 기록서에 절차를 개선할 것. - 자동선별기로 검사를 진행 후, 미검된 수량의 재선별한 기록에 대한 관리 절차를 개선할 것. - 연고제 조제실에서 칭량하는 원료에 대한 관리 방안을 마련할 것. - 제조지시 및 기록서 내 첨부하는 공정 검사 결과에 대해 관리되는 양식을 사용할 수 있도록 조치할 것.",
-     "category_label_ko": "문서화/기록관리"
+     "text_ko": "제조관리 기타 [별표 1] 제8.1호 - 작업 전 공정책임자의 지시 절차를 개선하고 관련 문서에 반영할 것. - 시험공정(시험타정, 시험충전 등)에 대해 세부 절차를 마련하고, 관련 작업 내용을 제조지시 및 기록서에 반영하도록 절차를 개선할 것. - 자동선별기로 검사를 진행한 후 미검된 수량을 재선별한 기록에 대한 관리 절차를 개선할 것. - 연고제 조제실에서 칭량하는 원료에 대한 관리 방안을 마련할 것. - 제조지시 및 기록서 내에 첨부하는 공정 검사 결과에 대해 관리되는 양식을 사용할 수 있도록 조치할 것.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "제조관리 기타 [별표 1] 제8.1호 - 작업 전 공정책임자의 지시 절차를 개선하고, 관련 문서에 반영할 것. - 시험공정(시험타정, 시험충전 등)에 대해 세부절차를 마련하고, 관련 작업 내용을 제조지시 및 기록서에 절차를 개선할 것. - 자동선별기로 검사를 진행 후, 미검된 수량의 재선별한 기록에 대한 관리 절차를 개선할 것. - 연고제 조제실에서 칭량하는 원료에 대한 관리 방안을 마련할 것. - 제조지시 및 기록서 내 첨부하는 공정 검사 결과에 대해 관리되는 양식을 사용할 수 있도록 조치할 것."
     },
     {
      "finding_id": "finding-53db9190add08b90f2f6569c",
@@ -159720,43 +159919,51 @@
     },
     {
      "finding_id": "finding-5a69f1b6b399a156e2627cc8",
-     "text_ko": "환경관리 기타 [별표 1] 제2.3호 - A등급 지역(충전부스 등)의 미립자 포집기의 위치를 타당하게 재설정할 것. - 무균 핵심구역(청정등급 A/B)의 기류패턴 검증 시, ‘작업 시’를 평가할 것.",
-     "category_label_ko": "무균보증/무균공정"
+     "text_ko": "환경관리 기타 [별표 1] 제2.3호 - A등급 지역(충전부스 등)의 미립자 포집기 위치를 타당하게 재설정할 것. - 무균 중요 구역(청정등급 A/B)의 기류패턴 밸리데이션 시 '작업 시'를 평가할 것.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "환경관리 기타 [별표 1] 제2.3호 - A등급 지역(충전부스 등)의 미립자 포집기의 위치를 타당하게 재설정할 것. - 무균 핵심구역(청정등급 A/B)의 기류패턴 검증 시, ‘작업 시’를 평가할 것."
     },
     {
      "finding_id": "finding-676adfdfa2bc065c2a8b3689",
-     "text_ko": "품질경영 기타 [별표 1] 1의2. - 제조 장비에 대해서 감사 추적(Audit trail) 등 데이터 완전성 관리 방안을 마련할 것. - 무균원료 제조업체에 대해 적절한 평가 및 관리 방안을 마련하고 재평가를 진행할 것. - 공급업체평가 시 미회신 자료에 대한 평가(관리)절차를 마련할 것.",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1] 1의2. - 제조 장비에 대해 감사 추적(Audit trail) 등 데이터 완전성 관리 방안을 마련할 것. - 무균원료 제조업체에 대해 적절한 평가 및 관리 방안을 마련하고 재평가를 진행할 것. - 공급업체 평가 시 미회신 자료에 대한 평가(관리) 절차를 마련할 것.",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1] 1의2. - 제조 장비에 대해서 감사 추적(Audit trail) 등 데이터 완전성 관리 방안을 마련할 것. - 무균원료 제조업체에 대해 적절한 평가 및 관리 방안을 마련하고 재평가를 진행할 것. - 공급업체평가 시 미회신 자료에 대한 평가(관리)절차를 마련할 것."
     },
     {
      "finding_id": "finding-7dd1992ca067b7b5561afa1b",
-     "text_ko": "시험방법 밸리데이 션 기타 [별표 1] 제6.3호 - 잔류용매 시험방법 밸리데이션을 재 실시할 것.",
-     "category_label_ko": "세척밸리데이션"
+     "text_ko": "시험방법 밸리데이션 기타 [별표 1] 제6.3호 - 잔류용매 시험방법 밸리데이션을 재실시할 것.",
+     "category_label_ko": "세척밸리데이션",
+     "text_orig": "시험방법 밸리데이 션 기타 [별표 1] 제6.3호 - 잔류용매 시험방법 밸리데이션을 재 실시할 것."
     },
     {
      "finding_id": "finding-89c224b08859dff0fda75e40",
-     "text_ko": "안정성 시험 중요 [별표 1] 제7.2호 - 자사 기준서 \"안정성 시험 종합 계획 수립 및 운영\"를 준수하지 않은것에 대해 원인조사 후 적절한 조치를 취하고, 재발방지대책을 마련할 것.",
-     "category_label_ko": "일탈/CAPA/조사"
+     "text_ko": "안정성 시험 중요 [별표 1] 제7.2호 - 자사 기준서 \"안정성 시험 종합 계획 수립 및 운영\"을 준수하지 않은 것에 대해 원인조사 후 적절한 조치를 취하고 재발방지대책을 마련할 것.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "안정성 시험 중요 [별표 1] 제7.2호 - 자사 기준서 \"안정성 시험 종합 계획 수립 및 운영\"를 준수하지 않은것에 대해 원인조사 후 적절한 조치를 취하고, 재발방지대책을 마련할 것."
     },
     {
      "finding_id": "finding-89d3e4ee1c8f5e1d5547ac80",
-     "text_ko": "시험관리 기타 [별표 1] 제7.1호 - 표준품의 입고 및 사용 현황에 대하여 명확히 기록되어 관리 될 수 있도록 절차를 보완할 것. - 사용하는 배지(환경모니터링 등)에 대하여 입고, 사용, 폐기 등 관리할 수 있는 절차를 마련할 것. - 시험결과 검토 시 수동조작 장비의 측정결과에 대해 정확성을 확인할 수 있는 관리방법을 마련할 것. - 실험일지 양식의 셀에 대한 검증 및 기록(입력 등)에 대해 관리방안을 마련할 것. - 시험에서 얻은 모든 기록(시험분석, 사전분석 등)을 점검할 수 있도록 관리방안을 마련할 것. - 시험실 오류/기준 일탈/경향 일탈에 대해 타당하게 관리할 수 있도록 절차를 개선할 것.",
-     "category_label_ko": "환경모니터링"
+     "text_ko": "시험관리 기타 [별표 1] 제7.1호 - 표준품의 입고 및 사용 현황을 명확히 기록하여 관리할 수 있도록 절차를 보완할 것. - 사용하는 배지(환경모니터링 등)의 입고, 사용, 폐기 등을 관리할 수 있는 절차를 마련할 것. - 시험결과 검토 시 수동조작 장비의 측정결과에 대해 정확성을 확인할 수 있는 관리 방법을 마련할 것. - 실험일지 양식의 셀에 대한 검증 및 기록(입력 등)에 대한 관리 방안을 마련할 것. - 시험에서 얻은 모든 기록(시험분석, 사전분석 등)을 점검할 수 있도록 관리 방안을 마련할 것. - 시험실 오류/기준일탈/경향 일탈을 타당하게 관리할 수 있도록 절차를 개선할 것.",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "시험관리 기타 [별표 1] 제7.1호 - 표준품의 입고 및 사용 현황에 대하여 명확히 기록되어 관리 될 수 있도록 절차를 보완할 것. - 사용하는 배지(환경모니터링 등)에 대하여 입고, 사용, 폐기 등 관리할 수 있는 절차를 마련할 것. - 시험결과 검토 시 수동조작 장비의 측정결과에 대해 정확성을 확인할 수 있는 관리방법을 마련할 것. - 실험일지 양식의 셀에 대한 검증 및 기록(입력 등)에 대해 관리방안을 마련할 것. - 시험에서 얻은 모든 기록(시험분석, 사전분석 등)을 점검할 수 있도록 관리방안을 마련할 것. - 시험실 오류/기준 일탈/경향 일탈에 대해 타당하게 관리할 수 있도록 절차를 개선할 것."
     },
     {
      "finding_id": "finding-9a76293f436a1d959d2d187a",
-     "text_ko": "교육 및 훈련 기타 [별표 1] 제14호 - 기준서 제·개정 시, 관련 내용이 적용되는 직원에 대한 교육실시 및 기록을 확인할 수 있도록 관리 방안을 마련할 것.",
-     "category_label_ko": "교육/작업자"
+     "text_ko": "교육 및 훈련 기타 [별표 1] 제14호 - 기준서 제·개정 시 관련 내용이 적용되는 직원에 대한 교육 실시 및 기록을 확인할 수 있도록 관리 방안을 마련할 것.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "교육 및 훈련 기타 [별표 1] 제14호 - 기준서 제·개정 시, 관련 내용이 적용되는 직원에 대한 교육실시 및 기록을 확인할 수 있도록 관리 방안을 마련할 것."
     },
     {
      "finding_id": "finding-aeac0bbd37de8d2d4898f78f",
-     "text_ko": "불만처리 기타 [별표 1] 제11.1호 - 불만처리에 대한 원인 규명 후 재발방지대첵 마련하고 소비자에게 적절한 조치를 취할 수 있도록 관리 절차를 보완할 것.",
-     "category_label_ko": "불만/회수"
+     "text_ko": "불만처리 기타 [별표 1] 제11.1호 - 불만처리에 대한 원인을 규명한 후 재발방지대책을 마련하고 소비자에게 적절한 조치를 취할 수 있도록 관리 절차를 보완할 것.",
+     "category_label_ko": "불만/회수",
+     "text_orig": "불만처리 기타 [별표 1] 제11.1호 - 불만처리에 대한 원인 규명 후 재발방지대첵 마련하고 소비자에게 적절한 조치를 취할 수 있도록 관리 절차를 보완할 것."
     },
     {
      "finding_id": "finding-d007da807c26fa978eb2f872",
-     "text_ko": "세척 밸리데이 션 기타 [별표 1] 제6.4호 - 검체 채취에 대한 정보를 확인할 수 있도록 관리 방안을 마련할 것.",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "세척 밸리데이션 기타 [별표 1] 제6.4호 - 검체 채취에 대한 정보를 확인할 수 있도록 관리 방안을 마련할 것.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "세척 밸리데이 션 기타 [별표 1] 제6.4호 - 검체 채취에 대한 정보를 확인할 수 있도록 관리 방안을 마련할 것."
     },
     {
      "finding_id": "finding-fff49d39cd2cfed916a51231",
@@ -159982,18 +160189,21 @@
    "findings": [
     {
      "finding_id": "finding-4848b26d2095c530be4aa7ab",
-     "text_ko": "밸리데이 션 기타 [별표 1] 제6.4호 - 세척밸리데이션 시 검체 채취 위치, 방법을 명확히 할 것",
-     "category_label_ko": "세척밸리데이션"
+     "text_ko": "밸리데이션 기타 [별표 1] 제6.4호 - 세척 밸리데이션 시 검체 채취 위치와 방법을 명확히 할 것",
+     "category_label_ko": "세척밸리데이션",
+     "text_orig": "밸리데이 션 기타 [별표 1] 제6.4호 - 세척밸리데이션 시 검체 채취 위치, 방법을 명확히 할 것"
     },
     {
      "finding_id": "finding-74e5e112f1344ad0cef6bb0c",
-     "text_ko": "제조위생 기타 [별표 1] 제5.2호, 제9.2호 - 작업실의 개인 전화기 관리, 촬영장비 관리 방안을 마련할 것",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "제조위생 기타 [별표 1] 제5.2호, 제9.2호 - 작업실 내 개인 전화기 관리 및 촬영장비 관리 방안을 마련할 것",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "제조위생 기타 [별표 1] 제5.2호, 제9.2호 - 작업실의 개인 전화기 관리, 촬영장비 관리 방안을 마련할 것"
     },
     {
      "finding_id": "finding-cee08d710b5d8c7a77a5f183",
-     "text_ko": "조직 기타 [별표 1] 제3.1호. 제3.3호 - 품질이사의 역할 및 책임을 명확히 할 것 - 경고 및 대응수준 초과시 관리될 수 있도록 조치할 것 - 필요한 자격과 실무경험을 갖춘 충분한 인원을 확보하여 안정성 시험 진행 관련하여 동일한 일탈이 발생하지 않도록 관리할 것",
-     "category_label_ko": "일탈/CAPA/조사"
+     "text_ko": "조직 기타 [별표 1] 제3.1호, 제3.3호 - 품질이사의 역할 및 책임을 명확히 할 것 - 경고 및 대응수준 초과 시 관리될 수 있도록 조치할 것 - 필요한 자격과 실무 경험을 갖춘 충분한 인원을 확보하여 안정성 시험 진행과 관련해 동일한 일탈이 발생하지 않도록 관리할 것",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "조직 기타 [별표 1] 제3.1호. 제3.3호 - 품질이사의 역할 및 책임을 명확히 할 것 - 경고 및 대응수준 초과시 관리될 수 있도록 조치할 것 - 필요한 자격과 실무경험을 갖춘 충분한 인원을 확보하여 안정성 시험 진행 관련하여 동일한 일탈이 발생하지 않도록 관리할 것"
     }
    ],
    "mfds_attendees": [
@@ -160037,28 +160247,33 @@
     },
     {
      "finding_id": "finding-4e0b389bc119ca22d062df79",
-     "text_ko": "시설관리 기타 [별표 1] 제2.1호 - 의약품 시험에 사용되는 일부 중요 장비에 대하여 정기 관리 방안을 마련할 것.",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시설관리 기타 [별표 1] 제2.1호 - 의약품 시험에 사용되는 일부 중요 장비에 대해 정기 관리 방안을 마련할 것.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시설관리 기타 [별표 1] 제2.1호 - 의약품 시험에 사용되는 일부 중요 장비에 대하여 정기 관리 방안을 마련할 것."
     },
     {
      "finding_id": "finding-6954d8e857d21b1db6866753",
-     "text_ko": "조직관리 기타 [별표 1] 제3호 - ‘제조관리 책임자’의 권한 및 업무위임에 대해 명확하게 기준서에 반영할 것.",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "조직관리 기타 [별표 1] 제3호 - '제조관리 책임자'의 권한 및 업무 위임에 대해 기준서에 명확하게 반영할 것.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "조직관리 기타 [별표 1] 제3호 - ‘제조관리 책임자’의 권한 및 업무위임에 대해 명확하게 기준서에 반영할 것."
     },
     {
      "finding_id": "finding-89478fcd6db6fff2755df725",
-     "text_ko": "공급자 관리 기타 [별표 1] 제3.3호 - 공급업체평가 시, 외부 평가자료가 아닌 자사의 평가방법으로 관리할 수 있는 방안을 마련하할 것.",
-     "category_label_ko": "원자재/공급업체 관리"
+     "text_ko": "공급자 관리 기타 [별표 1] 제3.3호 - 공급업체 평가 시 외부 평가자료가 아니라 자사의 평가 방법으로 관리할 수 있는 방안을 마련할 것.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "공급자 관리 기타 [별표 1] 제3.3호 - 공급업체평가 시, 외부 평가자료가 아닌 자사의 평가방법으로 관리할 수 있는 방안을 마련하할 것."
     },
     {
      "finding_id": "finding-90b195e03083f48b155249ca",
-     "text_ko": "품질경영 기타 [별표 1] 1의2. - 데이터 완전성 관리조직 및 점검 범위, 절차에 대해 적절한 관리방안을 마련할 것.",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1] 1의2. - 데이터 완전성 관리 조직 및 점검 범위, 절차에 대해 적절한 관리 방안을 마련할 것.",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1] 1의2. - 데이터 완전성 관리조직 및 점검 범위, 절차에 대해 적절한 관리방안을 마련할 것."
     },
     {
      "finding_id": "finding-ffb174f65493c61214051707",
-     "text_ko": "교육관리 기타 [별표 1] 제14호 - 특수작업자(이물선별자)의 미비한 교육결과에 대해 평가 결과를 마련할 것.",
-     "category_label_ko": "교육/작업자"
+     "text_ko": "교육관리 기타 [별표 1] 제14호 - 특수작업자(이물선별자)의 미비한 교육 결과에 대해 평가 결과를 마련할 것.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "교육관리 기타 [별표 1] 제14호 - 특수작업자(이물선별자)의 미비한 교육결과에 대해 평가 결과를 마련할 것."
     }
    ],
    "mfds_attendees": [
@@ -161305,23 +161520,27 @@
     },
     {
      "finding_id": "finding-9bd2ce0f1e097309498c1f35",
-     "text_ko": "시설장비 기타 [별표 1의 2] 제5호 아목 장비 시간 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시설장비 기타 [별표 1의 2] 제5호 아목 장비 시간 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시설장비 기타 [별표 1의 2] 제5호 아목 장비 시간 관리 미흡"
     },
     {
      "finding_id": "finding-b12ee4806bd9f168a124b432",
-     "text_ko": "시험실 기타 [별표 1의 2] 제11.1호 자목 부피측정용 유리기구 및 배지 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1의 2] 제11.1호 자목 부피측정용 유리기구 및 배지 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1의 2] 제11.1호 자목 부피측정용 유리기구 및 배지 관리 미흡"
     },
     {
      "finding_id": "finding-e46e98b989715822a95e917e",
-     "text_ko": "시설장비 기타 [별표 1의 2] 제4호 나목 차압 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시설장비 기타 [별표 1의 2] 제4호 나목 차압 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시설장비 기타 [별표 1의 2] 제4호 나목 차압 관리 미흡"
     },
     {
      "finding_id": "finding-e735c82c3e7b1e9c4e8781da",
-     "text_ko": "원자재 기타 [별표 1의 2] 제7호 가목 일부 자재 관리 기준 부재",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "원자재 기타 [별표 1의 2] 제7호 가목 일부 자재의 관리 기준이 없었다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "원자재 기타 [별표 1의 2] 제7호 가목 일부 자재 관리 기준 부재"
     }
    ]
   },
@@ -161350,8 +161569,9 @@
    "findings": [
     {
      "finding_id": "finding-039336e1ba6d82e73f81ae37",
-     "text_ko": "제조 기타 [별표 1] 제4.1호 제품표준서 상 원료 시험검체량 오기재, 자재, 완제품 기준 및 시험방법 일부 미포함",
-     "category_label_ko": "시험실/품질관리"
+     "text_ko": "제조 기타 [별표 1] 제4.1호 제품표준서에 원료 시험검체량이 잘못 기재되었고, 자재·완제품의 기준 및 시험방법 일부가 포함되지 않았다",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "제조 기타 [별표 1] 제4.1호 제품표준서 상 원료 시험검체량 오기재, 자재, 완제품 기준 및 시험방법 일부 미포함"
     },
     {
      "finding_id": "finding-03f2a3a3d28a5fd7204f0ef8",
@@ -161373,13 +161593,15 @@
     },
     {
      "finding_id": "finding-1f6b69d627fa5950a61c8835",
-     "text_ko": "제조 기타 [별표 1] 제6.4호 세척밸리데이션 정기 재평가 방법 명확화 및 DHT, CHT, 샘플링 위치 설정, 대표 주성분 설정에 대한 타당성 미흡",
-     "category_label_ko": "세척밸리데이션"
+     "text_ko": "제조 기타 [별표 1] 제6.4호 세척 밸리데이션 정기 재평가 방법의 명확화가 필요하고, DHT, CHT, 샘플링 위치 설정 및 대표 주성분 설정의 타당성이 미흡했다",
+     "category_label_ko": "세척밸리데이션",
+     "text_orig": "제조 기타 [별표 1] 제6.4호 세척밸리데이션 정기 재평가 방법 명확화 및 DHT, CHT, 샘플링 위치 설정, 대표 주성분 설정에 대한 타당성 미흡"
     },
     {
      "finding_id": "finding-1fa91391080bf910dd128279",
-     "text_ko": "원자재 기타 [별표 1] 제10.4호 완제품보관소 내 수량 관리 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "원자재 기타 [별표 1] 제10.4호 완제품보관소 내 수량 관리가 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "원자재 기타 [별표 1] 제10.4호 완제품보관소 내 수량 관리 미흡"
     },
     {
      "finding_id": "finding-32959fb44d20e18658af0f35",
@@ -161395,18 +161617,21 @@
     },
     {
      "finding_id": "finding-5e3d2ad148d5147f18994f27",
-     "text_ko": "제조 기타 [별표 1] 제8.1호 작업 전 시설 및 기구의 청결상태 확인 절차 및 원료 칭량 값 기록 방안 미흡, 제조지시 및 기록서 상세 기록 필요",
-     "category_label_ko": "문서화/기록관리"
+     "text_ko": "제조 기타 [별표 1] 제8.1호 작업 전 시설 및 기구의 청결 상태 확인 절차와 원료 칭량 값 기록 방안이 미흡했고, 제조지시 및 기록서에 상세 기록이 필요하다",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "제조 기타 [별표 1] 제8.1호 작업 전 시설 및 기구의 청결상태 확인 절차 및 원료 칭량 값 기록 방안 미흡, 제조지시 및 기록서 상세 기록 필요"
     },
     {
      "finding_id": "finding-7a27d8f60d29d54127365951",
-     "text_ko": "원자재 기타 [별표 1] 제10.2호 재입고 제품, 완제품의 보관 및 처리 절차 마련 필요, 보관소 온습도계 위치 설정에 대한 근거 및 온도 일탈처리 절차 미흡",
-     "category_label_ko": "일탈/CAPA/조사"
+     "text_ko": "원자재 기타 [별표 1] 제10.2호 재입고 제품 및 완제품의 보관·처리 절차를 마련할 필요가 있고, 보관소 온습도계 위치 설정의 근거 및 온도 일탈 처리 절차가 미흡했다",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "원자재 기타 [별표 1] 제10.2호 재입고 제품, 완제품의 보관 및 처리 절차 마련 필요, 보관소 온습도계 위치 설정에 대한 근거 및 온도 일탈처리 절차 미흡"
     },
     {
      "finding_id": "finding-d6aeb265082b4f5675436c90",
-     "text_ko": "포장표시 기타 [별표 1] 제8.2호 포장라인 중 인쇄되는 자재의 인쇄 확인 절차 마련 필요",
-     "category_label_ko": "표시/포장"
+     "text_ko": "포장표시 기타 [별표 1] 제8.2호 포장라인 중 인쇄되는 자재의 인쇄 확인 절차를 마련할 필요가 있다",
+     "category_label_ko": "표시/포장",
+     "text_orig": "포장표시 기타 [별표 1] 제8.2호 포장라인 중 인쇄되는 자재의 인쇄 확인 절차 마련 필요"
     },
     {
      "finding_id": "finding-e01e97063d14179e2fd61d5f",
@@ -161416,8 +161641,9 @@
     },
     {
      "finding_id": "finding-ff24de785e260b245812c361",
-     "text_ko": "포장표시 기타 [별표 1] 제8.3호 반품 및 재포장 관련 운영중인 서식, 보관장소를 자사 기준서에 반영 필요",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "포장표시 기타 [별표 1] 제8.3호 반품 및 재포장과 관련해 운영 중인 서식과 보관 장소를 자사 기준서에 반영할 필요가 있다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "포장표시 기타 [별표 1] 제8.3호 반품 및 재포장 관련 운영중인 서식, 보관장소를 자사 기준서에 반영 필요"
     }
    ]
   },
@@ -161443,13 +161669,15 @@
    "findings": [
     {
      "finding_id": "finding-06a4ca4d67a65d3b9b9d0554",
-     "text_ko": "원자재 기타 [별표 1] 제10.2호 냉장원료의 온도 유지관리를 위한 냉장 챔버 점검방안 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "원자재 기타 [별표 1] 제10.2호 냉장원료의 온도 유지 관리를 위한 냉장 챔버 점검 방안이 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "원자재 기타 [별표 1] 제10.2호 냉장원료의 온도 유지관리를 위한 냉장 챔버 점검방안 미흡"
     },
     {
      "finding_id": "finding-10f479ad5b666e723f737b6e",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 배지의 구분 보관방안 및 배양기 ·냉동고 온도 일탈 관리방안 미흡, 안정성챔버 일탈관리 기준 설정 근거 및 안정성 챔버 온도 일탈처리 미흡",
-     "category_label_ko": "일탈/CAPA/조사"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 배지의 구분 보관 방안 및 배양기·냉동고 온도 일탈 관리 방안이 미흡했고, 안정성 챔버 일탈 관리 기준 설정 근거 및 안정성 챔버 온도 일탈 처리가 미흡했다",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 배지의 구분 보관방안 및 배양기 ·냉동고 온도 일탈 관리방안 미흡, 안정성챔버 일탈관리 기준 설정 근거 및 안정성 챔버 온도 일탈처리 미흡"
     },
     {
      "finding_id": "finding-203299215c64a4301a0f8384",
@@ -161477,8 +161705,9 @@
     },
     {
      "finding_id": "finding-9416e41d7feccf95fa8b01c5",
-     "text_ko": "제조 기타 [별표 1] 제9.2호 완제품보관소 및 원자재시험중대기실 내 보행충 관리방안 미흡, 착용 전·후 작업복 구분 보관 방안 미흡, 집진기, 칭량부스 청소 절차 및 확인(점검) 방안 마련 미흡, 타정실 내 유휴설비 외관 청소 상태 미흡, 정기청소에 관한 기록 방안 미흡",
-     "category_label_ko": "설비/시설"
+     "text_ko": "제조 기타 [별표 1] 제9.2호 완제품보관소 및 원자재시험중대기실 내 보행충 관리 방안이 미흡했고, 착용 전·후 작업복의 구분 보관 방안이 미흡했으며, 집진기·칭량부스 청소 절차 및 확인(점검) 방안 마련이 미흡했고, 타정실 내 유휴설비의 외관 청소 상태가 미흡했으며, 정기 청소에 관한 기록 방안이 미흡했다",
+     "category_label_ko": "설비/시설",
+     "text_orig": "제조 기타 [별표 1] 제9.2호 완제품보관소 및 원자재시험중대기실 내 보행충 관리방안 미흡, 착용 전·후 작업복 구분 보관 방안 미흡, 집진기, 칭량부스 청소 절차 및 확인(점검) 방안 마련 미흡, 타정실 내 유휴설비 외관 청소 상태 미흡, 정기청소에 관한 기록 방안 미흡"
     },
     {
      "finding_id": "finding-a02db0dda74956b5ff928bef",
@@ -161512,18 +161741,21 @@
    "findings": [
     {
      "finding_id": "finding-39c72bc1be59d290a43eb147",
-     "text_ko": "원자재 기타 [별표 1의 2] 제 4호 보관검체실 온습도 24시간 측정 방안 마련",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "원자재 기타 [별표 1의 2] 제4호 보관검체실 온습도를 24시간 측정하는 방안을 마련할 것",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "원자재 기타 [별표 1의 2] 제 4호 보관검체실 온습도 24시간 측정 방안 마련"
     },
     {
      "finding_id": "finding-7bc259842d2fbccb9e4a0e8c",
-     "text_ko": "품질경영 기타 [별표 1의 2] 제 2.1호 데이터 완전성(DI) 정책문서 작성",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1의 2] 제2.1호 데이터 완전성(DI) 정책문서를 작성할 것",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1의 2] 제 2.1호 데이터 완전성(DI) 정책문서 작성"
     },
     {
      "finding_id": "finding-823aadd884ac2a3e683ac4a3",
-     "text_ko": "시험실 기타 [별표 1의 2] 제 11.1호 배지성능시험을 조제하는 배지마다 시험",
-     "category_label_ko": "시험실/품질관리"
+     "text_ko": "시험실 기타 [별표 1의 2] 제11.1호 배지성능시험을 조제하는 배지마다 실시할 것",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "시험실 기타 [별표 1의 2] 제 11.1호 배지성능시험을 조제하는 배지마다 시험"
     }
    ]
   },
@@ -161678,18 +161910,21 @@
    "findings": [
     {
      "finding_id": "finding-93fb3ae647efc6f867a37df6",
-     "text_ko": "품질경영 기타 [별표 1] 제1의2호 데이터 완전성 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "데이터 완전성"
+     "text_ko": "품질경영 기타 [별표 1] 제1의2호 데이터 완전성과 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "품질경영 기타 [별표 1] 제1의2호 데이터 완전성 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-9fa66a72477066397eca8ab0",
-     "text_ko": "시설관리 기타 [별표 1] 제2.1호 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "설비/시설"
+     "text_ko": "시설관리 기타 [별표 1] 제2.1호 제조지원설비, 제조설비 등 시설관리와 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "시설관리 기타 [별표 1] 제2.1호 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-a632eb2b2638e6c0ca1fda3a",
-     "text_ko": "원자재 기타 [별표 1] 제10.2호 원자재의 보관조건 및 유효기간 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "원자재/공급업체 관리"
+     "text_ko": "원자재 기타 [별표 1] 제10.2호 원자재의 보관조건 및 유효기간과 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "원자재 기타 [별표 1] 제10.2호 원자재의 보관조건 및 유효기간 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-d36b7526f9faf8aea0488c6e",
@@ -161743,8 +161978,9 @@
     },
     {
      "finding_id": "finding-1e6da4bc421b92760c77be18",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 [별표 1의2] 제11.1호 입고시험, 기초자료가 없는 시험결과 처리 등 시험 관리 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "시험실/품질관리"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 [별표 1의2] 제11.1호 입고시험, 기초자료가 없는 시험결과 처리 등 시험 관리와 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 [별표 1의2] 제11.1호 입고시험, 기초자료가 없는 시험결과 처리 등 시험 관리 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-55ebe552fc0bf52f11ec9357",
@@ -161760,18 +161996,21 @@
     },
     {
      "finding_id": "finding-9a65c8b0a4e146da4928ea31",
-     "text_ko": "제조 기타 [별표 1] 제6.4호 [별표 1의2] 제12.4호 세척밸리데이션의 검체 채취방법 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "세척밸리데이션"
+     "text_ko": "제조 기타 [별표 1] 제6.4호 [별표 1의2] 제12.4호 세척 밸리데이션의 검체 채취 방법과 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "세척밸리데이션",
+     "text_orig": "제조 기타 [별표 1] 제6.4호 [별표 1의2] 제12.4호 세척밸리데이션의 검체 채취방법 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-b06c1ae2ad9c7cf23df23d19",
-     "text_ko": "시설 장비 기타 [별표 1] 제2.1호, 제2.3호 [별표 1의2] 제5호 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "설비/시설"
+     "text_ko": "시설 장비 기타 [별표 1] 제2.1호, 제2.3호 [별표 1의2] 제5호 제조지원설비, 제조설비 등 시설관리와 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "시설 장비 기타 [별표 1] 제2.1호, 제2.3호 [별표 1의2] 제5호 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-bdfd8a1ca29fb8ba9fbe053d",
-     "text_ko": "원자재 기타 [별표 1] 제3.3호 주성분 제조업체 평가 관련 추가 자료를 제출할 것.",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "원자재 기타 [별표 1] 제3.3호 주성분 제조업체 평가와 관련한 추가 자료를 제출할 것.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "원자재 기타 [별표 1] 제3.3호 주성분 제조업체 평가 관련 추가 자료를 제출할 것."
     },
     {
      "finding_id": "finding-c22a104e1d51da468b9e1615",
@@ -168017,48 +168256,57 @@
     },
     {
      "finding_id": "finding-1b671b1bae1420d0d50ba908",
-     "text_ko": "품질 기타 [별표 1] 제5.1호 나목 제조소 총람 일부 항목 미작성",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "품질 기타 [별표 1] 제5.1호 나목 제조소 총람의 일부 항목을 작성하지 않았다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "품질 기타 [별표 1] 제5.1호 나목 제조소 총람 일부 항목 미작성"
     },
     {
      "finding_id": "finding-1d9285a3ecde5b3a82f79f94",
-     "text_ko": "제조 기타 [별표 1] 제4.1호 제품표준서 내 제품 허가 사항의 현행화 미비 및 제조 공정 관리 기준 설정 미흡",
-     "category_label_ko": "공정밸리데이션"
+     "text_ko": "제조 기타 [별표 1] 제4.1호 제품표준서 내 제품 허가 사항의 현행화가 미비했고, 제조 공정 관리 기준 설정이 미흡했다",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "제조 기타 [별표 1] 제4.1호 제품표준서 내 제품 허가 사항의 현행화 미비 및 제조 공정 관리 기준 설정 미흡"
     },
     {
      "finding_id": "finding-1df8e24a3f1ae3bb8764c085",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 사목 원료가스 검체 채취 지점의 기준서 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 사목 원료가스 검체 채취 지점의 기준서 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 사목 원료가스 검체 채취 지점의 기준서 관리 미흡"
     },
     {
      "finding_id": "finding-1e21143b11026c07ca53fca0",
-     "text_ko": "품질 기타 [별표 1] 제6.1호 나목 주기적 재밸리데이션 수행 절차 미흡",
-     "category_label_ko": "밸리데이션/적격성평가"
+     "text_ko": "품질 기타 [별표 1] 제6.1호 나목 주기적 재밸리데이션 수행 절차가 미흡했다",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "품질 기타 [별표 1] 제6.1호 나목 주기적 재밸리데이션 수행 절차 미흡"
     },
     {
      "finding_id": "finding-21334c947d3dcbcd10d290db",
-     "text_ko": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보 미흡, 공급업체 평가 판정 결과 누락",
-     "category_label_ko": "원자재/공급업체 관리"
+     "text_ko": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보가 미흡했고, 공급업체 평가 판정 결과가 누락되었다",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보 미흡, 공급업체 평가 판정 결과 누락"
     },
     {
      "finding_id": "finding-2c48338d1ca0ae9df9e97fc4",
-     "text_ko": "시험실 기타 [별표1] 제7.3호 가목 제품품질평가 내 안정성 검토 기록 미흡",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "시험실 기타 [별표1] 제7.3호 가목 제품품질평가 내 안정성 검토 기록이 미흡했다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "시험실 기타 [별표1] 제7.3호 가목 제품품질평가 내 안정성 검토 기록 미흡"
     },
     {
      "finding_id": "finding-2dcad037d6718dcc44682be2",
-     "text_ko": "포장표시 기타 [별표 1] 제10.2호 라목 표시/포장 자재 및 라벨 보관 관리 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "포장표시 기타 [별표 1] 제10.2호 라목 표시/포장 자재 및 라벨 보관 관리가 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "포장표시 기타 [별표 1] 제10.2호 라목 표시/포장 자재 및 라벨 보관 관리 미흡"
     },
     {
      "finding_id": "finding-2fdb7ad92069a646a298689e",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 카목 표준품 목록 대장 및 증빙 서류 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 카목 표준품 목록 대장 및 증빙 서류 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 카목 표준품 목록 대장 및 증빙 서류 관리 미흡"
     },
     {
      "finding_id": "finding-3109511ce93119510121908c",
-     "text_ko": "시설장비 중요 [별표 1] 제2.1호 산소 벌크탱크 내 의료용·비의료용 가스 혼용 사용 및 이에 대한 품질 동등성 입증 자료 부재",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시설장비 중요 [별표 1] 제2.1호 산소 벌크탱크 내 의료용·비의료용 가스를 혼용 사용했고 이에 대한 품질 동등성 입증 자료가 없었다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시설장비 중요 [별표 1] 제2.1호 산소 벌크탱크 내 의료용·비의료용 가스 혼용 사용 및 이에 대한 품질 동등성 입증 자료 부재"
     },
     {
      "finding_id": "finding-3d710f617cf898e697e82b94",
@@ -168068,8 +168316,9 @@
     },
     {
      "finding_id": "finding-4ae462c0d20e6b2a35473f01",
-     "text_ko": "품질 기타 [별표 1] 제13호 다목 자율점검 기준서 내 점검 범위 반영 미흡",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "품질 기타 [별표 1] 제13호 다목 자율점검 기준서 내 점검 범위 반영이 미흡했다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "품질 기타 [별표 1] 제13호 다목 자율점검 기준서 내 점검 범위 반영 미흡"
     },
     {
      "finding_id": "finding-51abc32ad798c31b7843125e",
@@ -168079,28 +168328,33 @@
     },
     {
      "finding_id": "finding-71d77b0ad1e2a7d8b3425310",
-     "text_ko": "시험실 중요 [별표 1] 제4.2호 시험 결과 기록 누락 및 품질부서책임자의 검토·승인 미실시",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "시험실 중요 [별표 1] 제4.2호 시험 결과 기록이 누락되었고 품질부서책임자의 검토·승인을 실시하지 않았다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "시험실 중요 [별표 1] 제4.2호 시험 결과 기록 누락 및 품질부서책임자의 검토·승인 미실시"
     },
     {
      "finding_id": "finding-7af0682657de4b5efdb17809",
-     "text_ko": "포장표시 기타 [별표 1] 제10.1호 다목 표시재료 관리대장 기록 관리 미흡",
-     "category_label_ko": "표시/포장"
+     "text_ko": "포장표시 기타 [별표 1] 제10.1호 다목 표시자재 관리대장 기록 관리가 미흡했다",
+     "category_label_ko": "표시/포장",
+     "text_orig": "포장표시 기타 [별표 1] 제10.1호 다목 표시재료 관리대장 기록 관리 미흡"
     },
     {
      "finding_id": "finding-8975b91449727f83e502ba6a",
-     "text_ko": "품질 기타 [별표 1] 제5.2호 나목 외장하드 업데이트 이력 관리 및 기록 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "품질 기타 [별표 1] 제5.2호 나목 외장하드 업데이트 이력 관리 및 기록이 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "품질 기타 [별표 1] 제5.2호 나목 외장하드 업데이트 이력 관리 및 기록 미흡"
     },
     {
      "finding_id": "finding-8cdce99dee092f5ac079981d",
-     "text_ko": "제조 기타 [별표 1] 제6.2호 가목 액체산소 충전 공정 밸리데이션의 검체 채취 기준 미흡",
-     "category_label_ko": "밸리데이션/적격성평가"
+     "text_ko": "제조 기타 [별표 1] 제6.2호 가목 액체산소 충전 공정 밸리데이션의 검체 채취 기준이 미흡했다",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "제조 기타 [별표 1] 제6.2호 가목 액체산소 충전 공정 밸리데이션의 검체 채취 기준 미흡"
     },
     {
      "finding_id": "finding-9cbd0b29a483fdd75b9865d4",
-     "text_ko": "제조 기타 [별표 1] 제8.2호 나목 오기된 적합 판정 라벨 방치 및 관리 미흡",
-     "category_label_ko": "표시/포장"
+     "text_ko": "제조 기타 [별표 1] 제8.2호 나목 잘못 기재된 적합 판정 라벨을 방치하는 등 관리가 미흡했다",
+     "category_label_ko": "표시/포장",
+     "text_orig": "제조 기타 [별표 1] 제8.2호 나목 오기된 적합 판정 라벨 방치 및 관리 미흡"
     },
     {
      "finding_id": "finding-a037e5ad923291f652bed5ec",
@@ -168110,38 +168364,45 @@
     },
     {
      "finding_id": "finding-acdad4893c570c1dab66559f",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 나목 이동식 초저온 용기 시험 관련 SOP 반영 미흡, 검지관의 분석 시간 설정 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 나목 이동식 초저온 용기 시험 관련 SOP 반영이 미흡했고, 검지관의 분석 시간 설정이 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 나목 이동식 초저온 용기 시험 관련 SOP 반영 미흡, 검지관의 분석 시간 설정 미흡"
     },
     {
      "finding_id": "finding-b4b8b2125b8517ac72bab176",
-     "text_ko": "시험실 기타 [별표 1] 제7.2호 다목 안정성 시험 결과 보고서의 관리 미흡 및 증빙 자료 누락",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "시험실 기타 [별표 1] 제7.2호 다목 안정성 시험 결과 보고서의 관리가 미흡하고 증빙 자료가 누락되었다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "시험실 기타 [별표 1] 제7.2호 다목 안정성 시험 결과 보고서의 관리 미흡 및 증빙 자료 누락"
     },
     {
      "finding_id": "finding-c1fab0deb120868e0f94e85f",
-     "text_ko": "제조 기타 [별표 1] 제8.1호 제조지시 및 기록서 서식의 구성 미비 및 일부 항목 누락, 퍼징시간, 충전 허용범위, 검체 채취 등의 운영 사항 관리 미흡, 기준서 내 미운영 품목 포함에 따른 문서 관리 미흡",
-     "category_label_ko": "문서화/기록관리"
+     "text_ko": "제조 기타 [별표 1] 제8.1호 제조지시 및 기록서 서식의 구성이 미비하고 일부 항목이 누락되었으며, 퍼징시간·충전 허용범위·검체 채취 등의 운영 사항 관리가 미흡하고, 기준서 내에 미운영 품목이 포함되어 문서 관리가 미흡했다",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "제조 기타 [별표 1] 제8.1호 제조지시 및 기록서 서식의 구성 미비 및 일부 항목 누락, 퍼징시간, 충전 허용범위, 검체 채취 등의 운영 사항 관리 미흡, 기준서 내 미운영 품목 포함에 따른 문서 관리 미흡"
     },
     {
      "finding_id": "finding-c67c5fbbefc6b4d4199b8e17",
-     "text_ko": "시설장비 기타 [별표 1] 제9.1호 가목 작업모 보관 상태 불량 및 위생 관리 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "시설장비 기타 [별표 1] 제9.1호 가목 작업모 보관 상태가 불량하고 위생 관리가 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "시설장비 기타 [별표 1] 제9.1호 가목 작업모 보관 상태 불량 및 위생 관리 미흡"
     },
     {
      "finding_id": "finding-c974d18e676b22c8cb56b848",
-     "text_ko": "시험실 기타 [별표 1] 제6.6호 바코드시스템 운영 기준서 및 성능 점검 기록 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제6.6호 바코드시스템 운영 기준서 및 성능 점검 기록이 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제6.6호 바코드시스템 운영 기준서 및 성능 점검 기록 미흡"
     },
     {
      "finding_id": "finding-d20c9a31c2762577b2940ece",
-     "text_ko": "시설장비 기타 [별표 1] 제9.2호 가목 작업실 및 설비 청소 기록 관리 미흡",
-     "category_label_ko": "설비/시설"
+     "text_ko": "시설장비 기타 [별표 1] 제9.2호 가목 작업실 및 설비 청소 기록 관리가 미흡했다",
+     "category_label_ko": "설비/시설",
+     "text_orig": "시설장비 기타 [별표 1] 제9.2호 가목 작업실 및 설비 청소 기록 관리 미흡"
     },
     {
      "finding_id": "finding-d39449ec0f3e4e5e9eae7405",
-     "text_ko": "품질 기타 [별표1] 제3.3호 품질부서책임자 위임 불가 업무의 대행자 지정 및 운영 부적절",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "품질 기타 [별표 1] 제3.3호 품질부서책임자가 위임할 수 없는 업무의 대행자 지정 및 운영이 부적절했다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "품질 기타 [별표1] 제3.3호 품질부서책임자 위임 불가 업무의 대행자 지정 및 운영 부적절"
     },
     {
      "finding_id": "finding-df30115d4427fa7d4ae973ae",
@@ -168151,8 +168412,9 @@
     },
     {
      "finding_id": "finding-e87e64950cc0b281ce958c05",
-     "text_ko": "시설장비 기타 [별표 1] 제2.1호 시설·설비 및 시스템의 관리 상태 유지를 위한 적격성평가 체계 미흡, 온도계 교정 관리 미흡 및 추적성 결여, 적격성평가 계획서 작성 미흡 및 결과 판정을 포함한 최종 보고서 누락, 설비 이력 관리 및 점검 기록 미흡",
-     "category_label_ko": "설비/시설"
+     "text_ko": "시설장비 기타 [별표 1] 제2.1호 시설·설비 및 시스템의 관리 상태를 유지하기 위한 적격성평가 체계가 미흡했고, 온도계 교정 관리가 미흡하고 추적성이 결여되었으며, 적격성평가 계획서 작성이 미흡하고 결과 판정을 포함한 최종 보고서가 누락되었고, 설비 이력 관리 및 점검 기록이 미흡했다",
+     "category_label_ko": "설비/시설",
+     "text_orig": "시설장비 기타 [별표 1] 제2.1호 시설·설비 및 시스템의 관리 상태 유지를 위한 적격성평가 체계 미흡, 온도계 교정 관리 미흡 및 추적성 결여, 적격성평가 계획서 작성 미흡 및 결과 판정을 포함한 최종 보고서 누락, 설비 이력 관리 및 점검 기록 미흡"
     },
     {
      "finding_id": "finding-ec9afbb11f5828c8e7857dc8",
@@ -168192,8 +168454,9 @@
     },
     {
      "finding_id": "finding-348a4a49f35f4b0ee45e28a4",
-     "text_ko": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차 미비",
-     "category_label_ko": "오염/교차오염 관리"
+     "text_ko": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차가 미비했다",
+     "category_label_ko": "오염/교차오염 관리",
+     "text_orig": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차 미비"
     },
     {
      "finding_id": "finding-442dab74d4c2e6687aa342a8",
@@ -168203,23 +168466,27 @@
     },
     {
      "finding_id": "finding-51b43217bdd7a8aa128dd68a",
-     "text_ko": "품질경영 기타 [별표1] 제6.2호 다목 무균공정 모의시험 내 간섭 기록 누락",
-     "category_label_ko": "무균보증/무균공정"
+     "text_ko": "품질경영 기타 [별표1] 제6.2호 다목 무균공정 모의시험(배지충전) 내 간섭 기록이 누락되었다",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "품질경영 기타 [별표1] 제6.2호 다목 무균공정 모의시험 내 간섭 기록 누락"
     },
     {
      "finding_id": "finding-6e6257272545532c605efbaf",
-     "text_ko": "품질경영 기타 [별표 1] 제14호 나목 무균작업자 교육 및 갱의적격성평가 미흡",
-     "category_label_ko": "무균보증/무균공정"
+     "text_ko": "품질경영 기타 [별표 1] 제14호 나목 무균작업자 교육 및 갱의 적격성평가가 미흡했다",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "품질경영 기타 [별표 1] 제14호 나목 무균작업자 교육 및 갱의적격성평가 미흡"
     },
     {
      "finding_id": "finding-a6299f50efe9f6509498293c",
-     "text_ko": "제조 기타 [별표 1] 제8.1호 아목 분배핫셀 내 중요 공정 전 기간에 대한 부유입자 및 생물성 입장 모니터링 기록 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "제조 기타 [별표 1] 제8.1호 아목 분배핫셀 내 중요 공정 전 기간에 대한 부유입자 및 생물성 입자 모니터링 기록이 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "제조 기타 [별표 1] 제8.1호 아목 분배핫셀 내 중요 공정 전 기간에 대한 부유입자 및 생물성 입장 모니터링 기록 미흡"
     },
     {
      "finding_id": "finding-b2958ff6e6cdba459b2ef79c",
-     "text_ko": "품질경영 기타 [별표 1] 제3.3호 하목 시험 위탁 관리 절차 미비",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "품질경영 기타 [별표 1] 제3.3호 하목 시험 위탁 관리 절차가 미비했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "품질경영 기타 [별표 1] 제3.3호 하목 시험 위탁 관리 절차 미비"
     },
     {
      "finding_id": "finding-bd98cf0ae23773e73b8c3301",
@@ -168229,23 +168496,27 @@
     },
     {
      "finding_id": "finding-c2060c0743c5d16b8e4eb1fb",
-     "text_ko": "품질경영 기타 [별표 1] 제3.1호 다목 제조·품질부서 책임자의 업무 대행 범위 설정 미흡",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "품질경영 기타 [별표 1] 제3.1호 다목 제조·품질부서 책임자의 업무 대행 범위 설정이 미흡했다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "품질경영 기타 [별표 1] 제3.1호 다목 제조·품질부서 책임자의 업무 대행 범위 설정 미흡"
     },
     {
      "finding_id": "finding-d4d06f6cb968dc724c8ca7bf",
-     "text_ko": "제조 기타 [별표 1] 제8.1호 다목 포장 공정 내 표시 자재 관리 세부 사항 반영 미흡",
-     "category_label_ko": "표시/포장"
+     "text_ko": "제조 기타 [별표 1] 제8.1호 다목 포장 공정 내 표시자재 관리의 세부 사항 반영이 미흡했다",
+     "category_label_ko": "표시/포장",
+     "text_orig": "제조 기타 [별표 1] 제8.1호 다목 포장 공정 내 표시 자재 관리 세부 사항 반영 미흡"
     },
     {
      "finding_id": "finding-d91a2624536b3616599adabd",
-     "text_ko": "품질경영 기타 [별표1] 제5.2호 가목 기록서 보관 주기 설정 미흡",
-     "category_label_ko": "문서화/기록관리"
+     "text_ko": "품질경영 기타 [별표 1] 제5.2호 가목 기록서 보관 주기 설정이 미흡했다",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "품질경영 기타 [별표1] 제5.2호 가목 기록서 보관 주기 설정 미흡"
     },
     {
      "finding_id": "finding-e43848f3c2014ed849812308",
-     "text_ko": "품질경영 기타 [별표 1] 제12호 가목 엔도톡신 신규 장비 도입 관련 변경관리 기록 미흡",
-     "category_label_ko": "규제보고/변경관리"
+     "text_ko": "품질경영 기타 [별표 1] 제12호 가목 엔도톡신 신규 장비 도입과 관련한 변경관리 기록이 미흡했다",
+     "category_label_ko": "규제보고/변경관리",
+     "text_orig": "품질경영 기타 [별표 1] 제12호 가목 엔도톡신 신규 장비 도입 관련 변경관리 기록 미흡"
     },
     {
      "finding_id": "finding-e6b8ec20db3cf89c27a1ec95",
@@ -168294,33 +168565,39 @@
     },
     {
      "finding_id": "finding-19f7018c7d7ef9942c832580",
-     "text_ko": "품질경영 기타 [별표 1] 제3.3호 아목 완제품 출하 승인 시 일탈 및 기준일탈 검토 기록 누락, 시험 위탁 관리 절차 미비",
-     "category_label_ko": "일탈/CAPA/조사"
+     "text_ko": "품질경영 기타 [별표 1] 제3.3호 아목 완제품 출하 승인 시 일탈 및 기준일탈 검토 기록이 누락되었고, 시험 위탁 관리 절차가 미비했다",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "품질경영 기타 [별표 1] 제3.3호 아목 완제품 출하 승인 시 일탈 및 기준일탈 검토 기록 누락, 시험 위탁 관리 절차 미비"
     },
     {
      "finding_id": "finding-2a14a5a4b22e263f00b68797",
-     "text_ko": "품질경영 기타 [별표 1] 제14호 나목 이물검사자 적격성 평가 항목 미비, 무균작업자 교육 및 갱의적격성평가 미비",
-     "category_label_ko": "무균보증/무균공정"
+     "text_ko": "품질경영 기타 [별표 1] 제14호 나목 이물검사자 적격성 평가 항목이 미비했고, 무균작업자 교육 및 갱의 적격성평가가 미비했다",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "품질경영 기타 [별표 1] 제14호 나목 이물검사자 적격성 평가 항목 미비, 무균작업자 교육 및 갱의적격성평가 미비"
     },
     {
      "finding_id": "finding-2a3ac3a241f97477e7b69f62",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 나목 내·외부 시험 데이터 통합 검토 및 성적서 관리 미흡",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 나목 내·외부 시험 데이터의 통합 검토 및 성적서 관리가 미흡했다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 나목 내·외부 시험 데이터 통합 검토 및 성적서 관리 미흡"
     },
     {
      "finding_id": "finding-3b7e1c415f0abba6bbaf0c3f",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 라목 시험일지 및 기초 자료 내 시험자·중간 검토자 서명 및 일자 누락",
-     "category_label_ko": "기타 품질시스템"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 라목 시험일지 및 기초 자료 내 시험자·중간 검토자의 서명 및 일자가 누락되었다",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 라목 시험일지 및 기초 자료 내 시험자·중간 검토자 서명 및 일자 누락"
     },
     {
      "finding_id": "finding-3e0a685abce0c1e64118f29e",
-     "text_ko": "원자재 기타 [별표 1] 제10.2호 바목 원자재 보관 장소 부적절",
-     "category_label_ko": "원자재/공급업체 관리"
+     "text_ko": "원자재 기타 [별표 1] 제10.2호 바목 원자재 보관 장소가 부적절했다",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "원자재 기타 [별표 1] 제10.2호 바목 원자재 보관 장소 부적절"
     },
     {
      "finding_id": "finding-4252b779dae245909bc8bb95",
-     "text_ko": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차 미비, 데이터 완전성 자율점검 및 교육 절차 미흡, DI 담당자 지정 및 직무 분리 미흡",
-     "category_label_ko": "오염/교차오염 관리"
+     "text_ko": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차가 미비했고, 데이터 완전성 자율점검 및 교육 절차가 미흡했으며, DI 담당자 지정 및 직무 분리가 미흡했다",
+     "category_label_ko": "오염/교차오염 관리",
+     "text_orig": "품질경영 기타 [별표 1] 1의2 오염 관리 전략(CCS) 수립 절차 미비, 데이터 완전성 자율점검 및 교육 절차 미흡, DI 담당자 지정 및 직무 분리 미흡"
     },
     {
      "finding_id": "finding-652c7394e0bdd3ba166158c6",
@@ -168330,18 +168607,21 @@
     },
     {
      "finding_id": "finding-7a53973035f70570344968d2",
-     "text_ko": "시험실 기타 [별표 1] 제7.1호 카목 배지 보관소 온도 관리 기준 미흡, 표준액 조제 기록 및 사용기한 관리 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "시험실 기타 [별표 1] 제7.1호 카목 배지 보관소 온도 관리 기준이 미흡했고, 표준액 조제 기록 및 사용기한 관리가 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "시험실 기타 [별표 1] 제7.1호 카목 배지 보관소 온도 관리 기준 미흡, 표준액 조제 기록 및 사용기한 관리 미흡"
     },
     {
      "finding_id": "finding-942d069b64511b114fc1915c",
-     "text_ko": "품질경영 기타 [별표 1] 제7.3호 가목 제품품질평가 내 일부 항목 누락",
-     "category_label_ko": "품질부서 관리감독"
+     "text_ko": "품질경영 기타 [별표 1] 제7.3호 가목 제품품질평가 내 일부 항목이 누락되었다",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "품질경영 기타 [별표 1] 제7.3호 가목 제품품질평가 내 일부 항목 누락"
     },
     {
      "finding_id": "finding-9568c38f009966583bffb816",
-     "text_ko": "품질경영 기타 [별표1] 제4.1호 제품표준서 내 원자재 기준 및 시험방법 세부 내용 누락",
-     "category_label_ko": "시험실/품질관리"
+     "text_ko": "품질경영 기타 [별표1] 제4.1호 제품표준서 내 원자재 기준 및 시험방법의 세부 내용이 누락되었다",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "품질경영 기타 [별표1] 제4.1호 제품표준서 내 원자재 기준 및 시험방법 세부 내용 누락"
     },
     {
      "finding_id": "finding-a1f0ece300560cca50ee6140",
@@ -168351,13 +168631,15 @@
     },
     {
      "finding_id": "finding-c1240c2eee8a4a7d6b49f525",
-     "text_ko": "품질경영 기타 [별표1] 제6.4호 분주장치 라인 세척 밸리데이션 전도도 기준 설정의 타당성 근거 미흡",
-     "category_label_ko": "세척밸리데이션"
+     "text_ko": "품질경영 기타 [별표1] 제6.4호 분주장치 라인 세척 밸리데이션의 전도도 기준 설정이 타당하다는 근거가 미흡했다",
+     "category_label_ko": "세척밸리데이션",
+     "text_orig": "품질경영 기타 [별표1] 제6.4호 분주장치 라인 세척 밸리데이션 전도도 기준 설정의 타당성 근거 미흡"
     },
     {
      "finding_id": "finding-c1439f9ea738fa3c8d081fa1",
-     "text_ko": "품질경영 기타 [별표1] 제6.6호 스프레드시트 기반 반감기 계산식의 정확성 검증 근거 미비",
-     "category_label_ko": "밸리데이션/적격성평가"
+     "text_ko": "품질경영 기타 [별표1] 제6.6호 스프레드시트 기반 반감기 계산식의 정확성을 검증한 근거가 미비했다",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "품질경영 기타 [별표1] 제6.6호 스프레드시트 기반 반감기 계산식의 정확성 검증 근거 미비"
     },
     {
      "finding_id": "finding-c520835152873ec2bf1d1037",
@@ -168367,13 +168649,15 @@
     },
     {
      "finding_id": "finding-c83dc756f7e7f4f8dd1ef176",
-     "text_ko": "시험실 기타 [별표 1] 제7.2호 가목 안정성시험 검체 보관소(배양실) 온습도 관리 기준 미흡",
-     "category_label_ko": "안정성/보관"
+     "text_ko": "시험실 기타 [별표 1] 제7.2호 가목 안정성시험 검체 보관소(배양실)의 온습도 관리 기준이 미흡했다",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "시험실 기타 [별표 1] 제7.2호 가목 안정성시험 검체 보관소(배양실) 온습도 관리 기준 미흡"
     },
     {
      "finding_id": "finding-d706592a35399378498f77e7",
-     "text_ko": "원자재 기타 [별표 1] 제10.2호 라목 시험 중 원자재 보관 장소 미지정 및 식별 라벨 부착 미비",
-     "category_label_ko": "원자재/공급업체 관리"
+     "text_ko": "원자재 기타 [별표 1] 제10.2호 라목 시험 중인 원자재의 보관 장소를 지정하지 않았고 식별 라벨 부착이 미비했다",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "원자재 기타 [별표 1] 제10.2호 라목 시험 중 원자재 보관 장소 미지정 및 식별 라벨 부착 미비"
     },
     {
      "finding_id": "finding-d9f6183bbbf4f399f6398e5d",
@@ -264440,7 +264724,7 @@
    "published_date": "2026-12-17",
    "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009415",
    "n_findings": 1,
-   "gist": "○ 의약품 제조업자의 제조관리 의무 규정 등 위반",
+   "gist": "○ 의약품 제조업자의 제조관리 의무 규정 등을 위반했다",
    "categories": [
     "기타 품질시스템"
    ]
@@ -264454,7 +264738,7 @@
    "published_date": "2026-12-17",
    "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009435",
    "n_findings": 1,
-   "gist": "자사 제조·품질관리기준서 미준수(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
+   "gist": "자사 제조·품질관리기준서를 준수하지 않았다(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
    "categories": [
     "시험실/품질관리"
    ]
@@ -264468,7 +264752,7 @@
    "published_date": "2026-12-23",
    "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009495",
    "n_findings": 1,
-   "gist": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우에는 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출하여야 하나, 변경 사항을 등록하지 않은 사실이 있음",
+   "gist": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출해야 하나, 변경 사항을 등록하지 않은 사실이 있다",
    "categories": [
     "규제보고/변경관리"
    ]
@@ -264485,6 +264769,20 @@
    "gist": "(마약류제조업자) 마약류 취급 내역을 마약류통합관리시스템에 보고 기한 내 보고하지 않은 사실이 있다",
    "categories": [
     "규제보고/변경관리"
+   ]
+  },
+  {
+   "document_id": "admin-2026009644",
+   "agency": "MFDS",
+   "source": "MFDS",
+   "firm_name": "(주)대원알디티",
+   "firm_key": "(주)대원알디티",
+   "published_date": "2026-12-14",
+   "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009644",
+   "n_findings": 1,
+   "gist": "○ 문서점검기록서를 작성하지 아니하여 자사 기준서를 미준수한 사실이 있음 ○ 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 미준수한 사실이 있음",
+   "categories": [
+    "문서화/기록관리"
    ]
   },
   {
@@ -265415,9 +265713,10 @@
    "firm_key": "aeroflex industria de aerosol ltda",
    "published_date": "2026-06-02",
    "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aeroflex-industria-de-aerosol-ltda-728186-05222026",
-   "n_findings": 1,
-   "gist": "FDA가 현행 우수 의약품 제조 및 품질관리기준(CGMP)과 그 밖의 적용 요건 준수를 확인할 수 있을 때까지, FDA는 귀사를 의약품 제조업체로 기재한 신규 신청 또는 변경신청(supplement)의 승인을 보류할 수 있다. 아울러, Rua Paul Garfunkel, 1335, Cidade Industrial de Curitiba, Curitiba – Paraná CEP 81460-040 소재 Aeroflex Industria de Aerosol Ltda.에서 제조되어 미국으로 반입되는, 불량의약품(adulterated)으로 보이는 물품의 선적은 FD&C Act 801(a)(3)조, 21 U.S.C. 381(a)(3)에 따라 억류되거나 반입이 거부될 수 있다.",
+   "n_findings": 2,
+   "gist": "귀사 시설은 미국 식품의약국(FDA)에 일반의약품 제조업체로 등록되어 있다. 귀사가 이전에 FDA에 보낸 서신에는 여러 의약품을 제조하고 수입한다고 기재되어 있었다. 또한 귀사의 (b)(4) 의약품은 온라인 마켓플레이스에서 구매할 수 있다. 2025년 10월 27일, FDA는 연방 식품의약품화장품법(FD&C Act) 제704(a)(4)조, 21 U.S.C. 374(a)(4)에 따라 기록 및 기타 정보를 요청하는 전자 요청서를 귀사 등록 파일에 기재된 연락처 이메일 주소로 보냈다. 이 요청과 이후 여러 차례의 후속 요청에 대해 귀사는 답변하지 않았다. 제704(a)조에서 요구하는 기록의 열람 또는 복사를 거부하는 것은 FD&C Act 제301(e)조(21 U.S.C. 331(e))에 따라 금지된 행위이다. 귀사가 제704(a)(4)조에 따른 기록 요청과 관련 연락 시도에 답변하지 않았으므로, FDA는 귀사 시설에서 제조하는 것으로 등재된 의약품의 품질보증 수준을 보여 주는 근거를 갖고 있지 않다.",
    "categories": [
+    "문서화/기록관리",
     "기타 품질시스템"
    ]
   },
@@ -275937,7 +276236,7 @@
    "published_date": "2025-02-24",
    "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1PKsqEVbahj",
    "n_findings": 2,
-   "gist": "품질 기타 [별표 1의2] 제6.2호, 제12.4호 - 세척 밸리데이션시 적절한 검체 채취 방안을 마련할 것",
+   "gist": "품질 기타 [별표 1의2] 제6.2호, 제12.4호 - 세척 밸리데이션 시 적절한 검체 채취 방안을 마련할 것",
    "categories": [
     "세척밸리데이션",
     "문서화/기록관리"
@@ -276651,7 +276950,7 @@
    "published_date": "2026-12-30",
    "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QB5EtLJapI",
    "n_findings": 1,
-   "gist": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
+   "gist": "시험실 기타 [별표 1] 제4.2호에 따라 기준일탈(OOS) 영향평가 및 관리 기준서를 마련할 것",
    "categories": [
     "일탈/CAPA/조사"
    ]
@@ -290096,7 +290395,7 @@
    "published_date": "2026-12-24",
    "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
    "n_findings": 1,
-   "gist": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준 초과에 따른 영업자 회수",
+   "gist": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준을 초과하여 영업자가 회수했다",
    "categories": [
     "불만/회수"
    ]

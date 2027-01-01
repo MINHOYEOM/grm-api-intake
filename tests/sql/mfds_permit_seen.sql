@@ -45,8 +45,15 @@ create function pg_temp.sz() returns jsonb language sql as $$
     'item_indexes', (select count(*) from pg_index where indrelid = 'public.mfds_permit_item'::regclass)) $$;
 create temp table m (label text primary key, pass jsonb, size_before jsonb, size_after jsonb);
 
-select pg_temp.pass(current_date + 10) ->> 'new' as loaded \gset
-select t.ok(:loaded = 42664, '운영 크기 적재');
+-- 적재는 한 번에 넣고 회사 요약을 한 번 센다(넣기 함수로 넣으면 500줄마다 회사 요약을 다시 세어 오래 걸린다). 지문은 같은 글
+insert into public.mfds_permit_item (item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, cancel_name, item_permit_date, etc_otc,
+       main_ingr_raw, main_codes, ingr_raw, ingr_codes, material_raw, storage_method, valid_term, pack_unit, cnsgn_manuf, content_sha, first_seen, last_seen)
+select x.item_seq, x.item_name, x.item_eng_name, x.entp_name, x.entp_key, x.entp_no, x.cancel_name, x.item_permit_date, x.etc_otc,
+       x.main_ingr_raw, x.main_codes, x.ingr_raw, x.ingr_codes, x.material_raw, x.storage_method, x.valid_term, x.pack_unit, x.cnsgn_manuf,
+       x.content_sha, current_date + 10, current_date + 10
+  from big, jsonb_populate_record(null::public.mfds_permit_item, big.j) x;
+select public.mfds_permit_firm_refresh(array(select distinct entp_key from public.mfds_permit_item)) is not null as refreshed \gset
+select t.ok((select count(*) from public.mfds_permit_item where item_seq like '6%') = 42664, '운영 크기 적재');
 vacuum analyze public.mfds_permit_item;
 checkpoint;
 
@@ -121,12 +128,13 @@ select t.ok(exists (select 1 from public.mfds_permit_item where item_seq = '6000
         and public.mfds_permit_seen_since(current_date + 14) = 2, '목록에서 사라진 품목은 남고 본 날만 멈춘다');
 
 -- 저장 계정(service_role)으로 같은·바뀐·새 품목과 이어 받기 셈
+-- 저장 계정은 임시 표를 못 읽으니 넣을 줄을 먼저 글로 만든다
+select ((select jsonb_agg(j order by n) from big where n in (3, 4)) ||
+        jsonb_build_array((select j from big where n = 6) || jsonb_build_object('content_sha', repeat('d', 64)),
+                          (select j from big where n = 7) || jsonb_build_object('item_seq', '699999998', 'content_sha', repeat('c', 64))))::text as sr_rows \gset
 begin;
 set local role service_role;
-select (public.mfds_permit_upsert((select jsonb_agg(j order by n) from big where n in (3, 4)) ||
-          jsonb_build_array((select j from big where n = 6) || jsonb_build_object('content_sha', repeat('d', 64)),
-                            (select j from big where n = 7) || jsonb_build_object('item_seq', '699999998', 'content_sha', repeat('c', 64))),
-        true, current_date + 15) - 'failed' - 'failed_why')::text as sr,
+select (public.mfds_permit_upsert(:'sr_rows'::jsonb, true, current_date + 15) - 'failed' - 'failed_why')::text as sr,
        public.mfds_permit_seen_since(current_date + 15) as sr_seen \gset
 rollback;
 select t.ok(:'sr' = '{"new": 1, "same": 2, "changed": 1, "n_failed": 0}' and :sr_seen = 4, '저장 계정으로 넣기·고치기·이어 받기 셈');

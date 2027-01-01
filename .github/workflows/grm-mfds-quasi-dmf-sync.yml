@@ -1,0 +1,97 @@
+name: GRM MFDS 의약외품·DMF 받기
+
+# [252] 공공데이터포털 15095679 의약외품 허가 품목·15057075 원료의약품 등록(DMF) → Supabase mfds_quasi_item·mfds_dmf. 회원 화면의 제품 탭이 읽는다.
+# ★기본 꺼짐: 예약 실행은 저장소 변수 ENABLE_MFDS_QUASI_DMF_SYNC='true' 일 때만 돈다(migration 252 적용 뒤, survey 로 키 중복을 확인한 뒤 켠다).
+# ★매일 19:37 KST 두 자료 전체(변경일로 거르는 칸이 없다). 손으로 돌릴 때 기본은 survey — 저장 없이 건수·칸 채움률·키 중복만 센다.
+# ★로그·요약·첨부에는 칸 이름과 숫자만. 사업자번호 칸은 읽지 않는다. 인증키는 찍지 않는다.
+# ★exit 2 = 응답 이상·빈 쪽·줄 수 부족·한 키에 다른 줄·저장 실패 → 판을 닫지 않고 빨갛게 끝난다(화면은 앞 판 그대로).
+
+on:
+  schedule:
+    - cron: '37 10 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'survey = 저장 없이 세기 / full = 전체 받기(키 확인은 유효기간 받기의 probe)'
+        type: choice
+        options: ['survey', 'full']
+        default: 'survey'
+      apply:
+        description: 'true = Supabase 에 저장(full 일 때만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.ENABLE_MFDS_QUASI_DMF_SYNC == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # 운영 DB 에 3만여 줄을 쓴다. 무거운 일과 한 줄로 선다.
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+
+      - name: Run
+        env:
+          # 이 세 자료(15111775·15057075·15095679)만 두 번째 키를 먼저 읽는다. 비어 있으면 기존 키
+          DATA_GO_KR_SERVICE_KEY_2: ${{ secrets.DATA_GO_KR_SERVICE_KEY_2 }}
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # schedule 이벤트엔 inputs 가 빈 문자열 → 예약 실행은 full 저장
+          GRM_MODE: ${{ inputs.mode || 'full' }}
+          GRM_APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        run: |
+          set -o pipefail
+          ARGS=(--mode "$GRM_MODE" --out quasi_dmf_report.json)
+          case "$GRM_MODE" in
+            survey) ;;
+            full) if [ "$GRM_APPLY" = "true" ]; then ARGS+=(--apply); fi ;;
+            *) echo "unknown mode $GRM_MODE"; exit 2 ;;
+          esac
+          python mfds_quasi_dmf_sync.py "${ARGS[@]}" > quasi_dmf_stdout.txt
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### 식약처 의약외품·DMF (${{ inputs.mode || 'schedule' }})"
+            echo ""
+            if [ -f quasi_dmf_report.json ]; then
+              echo '```json'
+              cat quasi_dmf_report.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-quasi-dmf-report
+          path: quasi_dmf_report.json
+          retention-days: 14
+          if-no-files-found: warn
+
+  failure-issue:
+    needs: sync
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sync.result }}

@@ -2752,7 +2752,7 @@
   // · 일반 결과를 그린 뒤 한 번만 묻는다. 0건이면 권할 말이 온 다음, 아니면 입력이 멎은 다음 — 겹쳐 묻지 않는다.
   // · 켜 둔 거르개는 서버가 그대로 건다(fetchRanked 가 같은 인자를 보낸다).
   // · 맞는 글이 없거나 실패하면 칸을 그리지 않는다.
-  var NEAR_UNDER = 12, NEAR_SHOW = 8, NEAR_LONG = 4, NEAR_WAIT = 700, nearEl = null;
+  var NEAR_UNDER = 12, NEAR_WAIT = 700, nearEl = null;
   function clearNear() {
     if (nearEl && nearEl.parentNode) nearEl.parentNode.removeChild(nearEl);
     nearEl = null;
@@ -2772,21 +2772,12 @@
       });
     }).catch(function () {});
   }
-  // 위에 나온 글·같은 문장을 빼고, 낱말이 많이 모인 글 → 짧은 글 → 서버 순서로 몇 건만 고른다. 긴 글(경고서한 전문)은 앞자리가 비었을 때만.
+  // 위에 나온 글을 빼고 고른다. 차례는 word-match.js nearPick 한 벌(통합 검색과 같다).
   function pickNear(data, near) {
-    var shown = {}, list = [], out = [];
+    var shown = {}, rows = [];
     LAST.documents.forEach(function (d) { d.findings.forEach(function (f) { shown[f.finding_id] = 1; }); });
-    data.documents.forEach(function (d) {
-      d.findings.forEach(function (f) {
-        var text = _bodyText(f) || "", n = shown[f.finding_id] ? 0 : W.nearScore(text, near);
-        if (n) list.push({ row: f, text: text, n: n, long: text.length > 400 ? 1 : 0, i: list.length });
-      });
-    });
-    list.sort(function (a, b) { return b.n - a.n || a.long - b.long || a.i - b.i; });
-    list.forEach(function (x) {
-      if (out.length < (x.long ? NEAR_LONG : NEAR_SHOW) && !out.some(function (y) { return similarDice(x.text, y.text) >= SIMILAR_VARIANT_DICE; })) out.push(x);
-    });
-    return out.map(function (x) { return x.row; });
+    data.documents.forEach(function (d) { d.findings.forEach(function (f) { if (!shown[f.finding_id]) rows.push(f); }); });
+    return W.nearPick(rows, near, _bodyText);
   }
   function renderNear(rows, near, q) {
     clearNear();

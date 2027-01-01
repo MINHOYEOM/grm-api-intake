@@ -72,7 +72,7 @@
           "source": "FDA 483",
           "firm": "Zen Chemicals Pvt. Ltd",
           "date": "2026-10-19",
-          "quote_ko": "UV Probe 2.70 소프트웨어를 사용하는 UV(장비 # QC/INST/13)는 감사추적 기능이 없다.",
+          "quote_ko": "UV Probe 2.70 소프트웨어를 사용하는 UV(기기 # QC/INST/13)는 감사추적 기능이 없다.",
           "quote_en": "UV which uses software UV Probe 2.70 (equipment # QC/INST/13) does not have audit trail capabilities."
         }
       ]

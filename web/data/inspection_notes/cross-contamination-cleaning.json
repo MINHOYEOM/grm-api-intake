@@ -17,7 +17,7 @@
           "quote_en": "Your firm also failed to validate your cleaning processes for non-dedicated equipment used to manufacture your OTC drug products." },
         { "finding_id": "finding-c24891dfe9e11456dacd1734", "raw_signal_id": "rawsig-16bad582f190444b0d378313", "document_id": "fda483-195384", "source": "FDA 483",
           "firm": "Paxeuticals LLC", "date": "2026-10-27",
-          "quote_ko": "귀사는 완제의약품 [redacted] 및 [redacted]와 여러 [redacted] 제품의 포장에 사용하는 공용 장비 세척용 SOP #10, 포장실 및 장비 세척 및 소독 절차, 시행일 02/01/2024의 장비 세척을 검증하기 위한 장비 세척 밸리데이션 연구를 완료하지 않았다.",
+          "quote_ko": "귀사는 완제의약품 [redacted] 및 [redacted]와 여러 [redacted] 제품의 포장에 사용하는 공용 설비 세척용 SOP #10, 포장실 및 설비 세척 및 소독 절차, 시행일 02/01/2024의 설비 세척을 검증하기 위한 설비 세척 밸리데이션 연구를 완료하지 않았다.",
           "quote_en": "You have not completed equipment cleaning validation studies to validate equipment cleaning SOP #10, Cleaning and Sanitization Procedure Packaging Room and Equipment, effective date 02/01/2024 which is used for the cleaning of shared equipment used in the packaging of the drug products [redacted] and [redacted] as well as several [redacted] products." }
       ] },
     { "title_ko": "설비와 작업 구역에 잔류물이 남아 있었다", "title_en": "Residue was left on equipment and in the work area",
@@ -35,11 +35,11 @@
       "quotes": [
         { "finding_id": "finding-3a85583c6bdd75226a67de12", "raw_signal_id": "rawsig-ef5e6d7fd0b9b185abb3ac43", "document_id": "fda483-195303", "source": "FDA 483",
           "firm": "Shilpa Medicare Limited", "date": "2026-10-22",
-          "quote_ko": "그러나 제조소 신제품 도입 시 SOP # UNIT PR/SOP/0017-02 “청결·오염 장비 보관 시간, 시행일 03/08/2026” 요구에 따라 (2022년 최악 조건 분자) 및 (2023-2024년 최악 조건 분자) 후 세척 후 보관 시간(CHT) 및 오염 상태 보관 시간(DHT) 연구를 하지 않았다.",
+          "quote_ko": "그러나 제조소 신제품 도입 시 SOP # UNIT PR/SOP/0017-02 “청결·오염 설비 보관 시간, 시행일 03/08/2026” 요구에 따라 (2022년 최악 조건 분자) 및 (2023-2024년 최악 조건 분자) 후 세척 후 보관시간(CHT) 및 세척 전 방치시간(DHT) 연구를 하지 않았다.",
           "quote_en": "Yet, you have not performed a Clean Hold Time (CHT) and Dirty Hold Time Study (DHT) after (as worst-case molecule in 2022) and (as worst-case molecule in 2023-2024) as required per SOP # UNIT PR/SOP/0017-02 “Cleaned and Dirty Equipment Hold Time, effective date 03/08/2026” as introduction of new product at the site." },
         { "finding_id": "finding-76f7fe00895d2a7d0982bc65", "raw_signal_id": "rawsig-6b176a4156cbd1e67eab33f5", "document_id": "fda483-195314", "source": "FDA 483",
           "firm": "Blossom Pharmaceuticals", "date": "2026-10-22",
-          "quote_ko": "적절한 연구 없이 장비의 세척 후 보관 시간(CHT) [redacted] 및 오염 상태 보관 시간(DHT) o [redacted]를 확립했다.",
+          "quote_ko": "적절한 연구 없이 설비의 세척 후 보관시간(CHT) [redacted] 및 세척 전 방치시간(DHT) o [redacted]를 확립했다.",
           "quote_en": "You established a clean hold time (CHT) of [redacted] and a dirty hold time (DHT) o [redacted] for equipment without performing adequate studies to support the CHT and DHT." }
       ] },
     { "title_ko": "베타락탐 계열 제품을 다른 제품과 분리하지 않았다", "title_en": "Beta-lactam products were not separated from other products",

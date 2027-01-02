@@ -986,7 +986,8 @@ GRM_MEMBER_DATA.load({id: 'n'}).then(s => console.log(JSON.stringify(s.quasi.map
             capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(json.loads(r.stdout or "null"), [["1.가상치약, 2.나상치약", ["가상치약", "나상치약"], "치약제"]], r.stderr[-800:])   # 찾기는 name 으로 한다
         # 셋까지 보이고 나머지는 접는다. 줄 세우기는 첫 이름. 의약외품만 찾아져도 '검색 결과 없음'을 적지 않는다
-        for t in ("rest = p.names.slice(3)", "open: hit || !!open[k]", "byName({ name: a.names[0] }, { name: b.names[0] })", "if (!ours.length && !far.length && !qf.length)"):
+        for t in ("rest = p.names.slice(3)", "open: hit || !!open[k]", "byName({ name: a.names[0] }, { name: b.names[0] })", "if (!ours.length && !far.length && !qf.length)", "if (found && qend.length) open.qend = true;",
+                  'landText(act) + (qon ? " · " + counts(0, qact, true) : "")'):
             self.assertIn(t, UI)
 
     def test_253_copy_changes_only_after_quasi_data_arrives(self):

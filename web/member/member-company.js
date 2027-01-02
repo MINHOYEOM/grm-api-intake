@@ -593,7 +593,7 @@
     // 0 은 적지 않는다. 셀 것이 원 포장 표시 없는 라벨뿐이면 그 수를 그 이름으로 적는다.
     var bareUs = farAll().filter(function (p) { return p.country === "US" && p.unmarked; }).length;
     var qact = typeof state.quasi_active === "number" ? state.quasi_active : (state.quasi || []).filter(function (p) { return p.status === "active"; }).length, qon = state.quasi_on && qact > 0;
-    var t = far && landText(act) || (qon ? counts(act, qact, true) : act ? actText(act) : bareUs ? T("미국 라벨 품목 " + N(bareUs) + "개", "US labels: " + N(bareUs)) : T("허가 품목", "Licensed products"));
+    var t = far && landText(act) ? landText(act) + (qon ? " · " + counts(0, qact, true) : "") : (qon ? counts(act, qact, true) : act ? actText(act) : bareUs ? T("미국 라벨 품목 " + N(bareUs) + "개", "US labels: " + N(bareUs)) : T("허가 품목", "Licensed products"));
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
       el("p", { "class": "mc-meta" }, !state.total && !far && !qon ? maker() ? el("span", null, makerName()) : null : on === "products" || tabless() ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 조회", "")),
@@ -1329,6 +1329,7 @@
       var qn = Math.min(50, qlive.length - filter.qa);
       add(box, el("div", { "class": "mc-sec" }, [qtable(qlive.slice(0, filter.qa)), qn > 0 ? button("mc-more", T(N(qn) + "개 더 보기", "Show " + N(qn) + " more"), function () { filter.qa += qn; (redraw || show)(); }) : null]));
     }
+    if (found && qend.length) open.qend = true;   // 찾기에 걸린 취하·만료는 의약품처럼 펼쳐 보인다
     if (qend.length) add(box, el("div", { "class": "mc-ends" }, fold("qend", T("취하·만료 " + N(qend.length) + "개", N(qend.length) + " withdrawn or expired"), "", function () { return qtable(qend); })));
     return box;
   }

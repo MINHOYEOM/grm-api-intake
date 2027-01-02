@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T23:51:20Z",
+ "generated_at": "2027-01-02T00:27:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53221461002,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T00:14:32Z",
+    "updatedAt": "2027-01-02T00:18:57Z",
+    "headBranch": "claude/validity-255-no-rewrite",
+    "displayTitle": "256 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221461002"
+   },
+   {
+    "databaseId": 53221400535,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T00:13:58Z",
+    "updatedAt": "2027-01-02T00:23:22Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용) (#3051)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221400535"
+   },
+   {
+    "databaseId": 53220706980,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T00:07:36Z",
+    "updatedAt": "2027-01-02T00:11:58Z",
+    "headBranch": "automation/monthly-topics-53219537257",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53220706980"
+   },
+   {
     "databaseId": 53195270486,
     "status": "completed",
     "conclusion": "success",
@@ -249,49 +282,16 @@
     "headBranch": "data/483-mfds-hc-terms-0101",
     "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53160358900"
-   },
-   {
-    "databaseId": 53160328226,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T15:41:10Z",
-    "updatedAt": "2027-01-01T15:47:17Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483 정형 표제 1,504글과 연기 시험 135글 용어 맞춤 (#3058)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53160328226"
-   },
-   {
-    "databaseId": 53158153827,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-01T15:22:44Z",
-    "updatedAt": "2027-01-01T15:30:31Z",
-    "headBranch": "data/483-terms-smoke-0101",
-    "displayTitle": "data(findings): 483 표제 1,504글·상세 135글 용어 맞춤 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53158153827"
-   },
-   {
-    "databaseId": 53155484378,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T15:00:21Z",
-    "updatedAt": "2027-01-01T15:09:33Z",
-    "headBranch": "main",
-    "displayTitle": "245: 기한 줄·품목 상세는 표를 바로 읽는다(운영 본문과 같게) (#3068)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53155484378"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 53218895456,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2027-01-01T23:51:12Z",
-    "updatedAt": "2027-01-01T23:51:16Z",
+    "updatedAt": "2027-01-01T23:51:23Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53218895456"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53222439315,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T00:23:24Z",
+    "updatedAt": "2027-01-02T00:26:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53222439315"
+   },
+   {
     "databaseId": 53196314056,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53155503078"
-   },
-   {
-    "databaseId": 53148245931,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T13:56:54Z",
-    "updatedAt": "2027-01-01T13:58:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53148245931"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53221577214,
+    "status": "pending",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-02T00:15:33Z",
+    "updatedAt": "2027-01-02T00:15:34Z",
+    "headBranch": "main",
+    "displayTitle": "chore(findings): 일일 번역 배치 2027-01-02 - 100건 (#3082)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221577214"
+   },
+   {
+    "databaseId": 53221400545,
+    "status": "pending",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-02T00:13:58Z",
+    "updatedAt": "2027-01-02T00:13:59Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용) (#3051)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221400545"
+   },
    {
     "databaseId": 53160328207,
     "status": "completed",
@@ -488,28 +510,6 @@
     "headBranch": "main",
     "displayTitle": "일일 번역: 04:00 실행이 걸리는 두 곳 고치기(적용 거부 · outbox 정리) (#3073)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53149725103"
-   },
-   {
-    "databaseId": 53147338263,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T13:48:33Z",
-    "updatedAt": "2027-01-01T13:58:46Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 1,112글 국문 용어 맞춤 (초안, #3046 다음 · 합치면 운영 적용) (#3064)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147338263"
-   },
-   {
-    "databaseId": 53147301032,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T13:48:13Z",
-    "updatedAt": "2027-01-01T13:49:09Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 글 9건 끝부분 바로잡기, 상세 글 값 맞추기 (초안, 합치면 운영 적용) (#3067)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53147301032"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

@@ -1138,6 +1138,18 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(ex("section 503B(a)(8) and section 503B(a)(10)(A)"), ["section 503B(a)(8)", "section 503B(a)(10)(A)"])
         self.assertEqual(ex("21 U.S.C. § 331(a) and 21 U.S.C. § 352"), ["21 U.S.C. § 331(a)", "21 U.S.C. § 352"])  # 뒤 21 은 항목 아님
         self.assertEqual(ex("violates section 5 of the FTC Act"), ["section 5"])
+        # "§§" 복수 표기(2026-12-27): 목록의 각 번호를 하나씩. 괄호만 이어진 항목·through 범위·다른 편(42 U.S.C.)은 읽지 않는다
+        self.assertEqual(ex("21 U.S.C. §§ 331(a) and 352(o)"), ["21 U.S.C. § 331(a)", "21 U.S.C. § 352(o)"])
+        self.assertEqual(ex("21 U.S.C. §§ 351(a)(2)(B), 352(a), and 355(a)"),
+                         ["21 U.S.C. § 351(a)(2)(B)", "21 U.S.C. § 352(a)", "21 U.S.C. § 355(a)"])
+        self.assertEqual(ex("[21 U.S.C. §§ 331(a), 352(a)(1) and (f)(1)]"), ["21 U.S.C. § 331(a)", "21 U.S.C. § 352(a)(1)"])
+        self.assertEqual(ex("21 U.S.C. §§ 360eee through 360eee-4"), ["21 U.S.C. § 360eee"])
+        self.assertEqual(ex("21 U.S.C. §§ 331(a) and 42 U.S.C. § 262"), ["21 U.S.C. § 331(a)"])
+        self.assertEqual(ex("21 U.S.C. §§ 353a or 353b"), ["21 U.S.C. § 353a", "21 U.S.C. § 353b"])
+        self.assertEqual(ex("21 U.S.C. §§ 352(n), 321(n), & 331(a); cf. 21 CFR § 202.1(e)(1)"),
+                         ["21 CFR 202.1(e)(1)", "21 U.S.C. § 352(n)", "21 U.S.C. § 321(n)", "21 U.S.C. § 331(a)"])
+        self.assertEqual(ex("21 U.S.C. § 331(a) or section 502(f)"), ["21 U.S.C. § 331(a)", "section 502(f)"])
+        self.assertEqual(ex("21 U.S.C. §§ 331(d), 355(a); and 21 U.S.C. § 331(d)"), ["21 U.S.C. § 331(d)", "21 U.S.C. § 355(a)"])
         self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
         self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 

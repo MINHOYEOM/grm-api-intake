@@ -89,7 +89,7 @@ _LIST_SEP = r"(?:,\s*and\s+|,\s*|and\s+)"  # "and"/","/", and " -- longest-alt-f
 _CFR_PARTS_LIST_RE = re.compile(
     r"21\s*CFR\s*parts\s+(\d++(?!\.\d)(?:\s*" + _LIST_SEP + r"\d++(?!\.\d))*)", re.I
 )
-_USC_PREFIX_RE = re.compile(r"21\s*U\.S\.C\.\s*§?\s*", re.I)
+_USC_PREFIX_RE = re.compile(r"21\s*U\.S\.C\.\s*(?:§\s*){0,2}", re.I)
 # 조항 번호 하나. [2026-12-27] 숫자 바로 뒤 글자(503A·503B·353a·360eee-1)를 버리면 다른 조항이 된다
 # (503A 와 503B 는 서로 다른 요건) — 붙은 글자 1~3자와 그 뒤 "-1" 까지 번호다. 서수(1st·2nd)와 띄어쓰기가 빠진 낱말("510of the")은 아니다.
 _NUM = r"\d++(?:(?!(?:st|nd|rd|th|of|or|an|and|as|at|to|in|by|if|is|on|the|for)\b)[A-Za-z]{1,3}+(?![A-Za-z])(?:-\d++)?)?+(?:\([a-zA-Z0-9]+\))*+"
@@ -100,8 +100,8 @@ _NUM_FIND_RE = re.compile(r"\d+(?:(?!(?:st|nd|rd|th|of|or|an|and|as|at|to|in|by|
 # (observed live on "... and 21 CFR parts 210 ..." matching a phantom "2").
 # Possessive quantifiers (Python 3.11+) forbid that backtrack.
 _USC_RE = re.compile(
-    r"21\s*U\.S\.C\.\s*§?\s*" + _NUM + r"(?!\s*CFR)"
-    r"(?:\s*" + _LIST_SEP + r"§?\s*" + _NUM + r"(?!\s*(?:CFR|U\.\s?S\.\s?C)))*",   # "… and 21 U.S.C. § 352" 의 21 은 항목이 아니다
+    r"21\s*U\.S\.C\.\s*(?:§\s*){0,2}" + _NUM + r"(?!\s*CFR)"   # [2026-12-27] "21 U.S.C. §§ 331(a) and 352(o)" — 복수 표기 §§
+    r"(?:\s*(?:" + _LIST_SEP + r"|,?\s*or\s+|,?\s*&\s*)§?\s*" + _NUM + r"(?!\s*(?:CFR|U\.\s?S\.\s?C)))*",   # "… and 21 U.S.C. § 352" 의 21 은 항목이 아니다 · "353a or 353b" · "352(n), 321(n), & 331(a)"
     re.I,
 )
 # [2026-12-27] "21 CFR" 없이 괄호에 든 GMP 조항 — "(211.160(b))"·"(211.100)". 210·211·212 부만, 괄호가 조항 하나를

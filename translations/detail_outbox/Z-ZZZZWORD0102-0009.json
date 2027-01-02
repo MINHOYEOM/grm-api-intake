@@ -144,13 +144,6 @@
   "detail_text_ko": "구체적으로, [redacted] 0 ets의 밸리데이션 시험은 각 [redacted]에서 a를 채취하여 수행하며 일상 모니터링은 수행하지 않는다. Ls Disiafectant tcc는 교차오염을 완화하기에 부적절하다. 구체적으로, 소독제 연구에는 바이러스 오염원에 대한 효과를 뒷받침하는 자료가 포함되지 않는다."
  },
  {
-  "finding_id": "finding-4cc21dd9711c27ec3a35a059",
-  "finding_text_md5": "98109570f3733d541634235ab3c06d2f",
-  "expected_detail_ko_md5": "327c4f915bbf28ba3d204aebabc4c02f",
-  "detail_text": "Spe cifically, SOP MA TA008 \"Laboratory Reference Standards\", revision 09, validity date 08/30/2010, was not followe d in that there was no documentation for: REDACTED [redacted] OBSERVATION 11 -..... -... --· -... There is a lack of rotation so that the oldest approved stock of components is used first. Specifically, For at least two productions of metformin tablets REDACTED [redacted] multiple older lots of metformin API REDACTED [redacted] were available for use and a newer lot of API REDACTED [redacted] was selected by warehouse personnel to send to production.",
-  "detail_text_ko": "구체적으로, SOP MATA008 “시험실 표준품”, 개정 09, 유효일 08/30/2010을 준수하지 않아 다음에 대한 문서가 없었다. [redacted] 관찰 사항 11 - 가장 오래전에 승인된 원료 재고를 먼저 사용하도록 하는 순환이 없다. 구체적으로, 메트포르민 정제를 최소 두 번 생산하는 동안 [redacted] 사용할 수 있는 더 오래된 메트포르민 원료의약품(API) 로트가 여러 개 있었는데도 [redacted] 창고 직원이 더 새로운 원료의약품(API) 로트 [redacted]를 골라 생산에 보냈다."
- },
- {
   "finding_id": "finding-50fbc92a9a9b3bd309b0edf2",
   "finding_text_md5": "b431ddcc39d73d6dd1104354e8a10b5e",
   "expected_detail_ko_md5": "6ed1cd932bad5bcb8f6df7d091208027",
@@ -242,13 +235,6 @@
   "detail_text_ko": "Heparin Sodium USP 로트를 담는 데 사용하는 [redacted] 백의 용출물을 평가했음을 보여 주는 보고서나 데이터가 없다."
  },
  {
-  "finding_id": "finding-9c44db993cffd9a7dd04d0f6",
-  "finding_text_md5": "37ae8eb40aa33e5936e40f6c61dc5ce2",
-  "expected_detail_ko_md5": "c268ad7d65fffd5d420ea978968e9c50",
-  "detail_text": "Specifically, For at least two productions of metformin tablets REDACTED [redacted] multiple older lots of metformin API REDACTED [redacted] were available for use and a newer lot of API REDACTED [redacted] was selected by warehouse personnel to send to production.",
-  "detail_text_ko": "구체적으로, 메트포르민 정제를 최소 두 번 생산하는 동안 [redacted] 사용할 수 있는 더 오래된 메트포르민 원료의약품(API) 로트가 여러 개 있었는데도 [redacted] 창고 직원이 더 새로운 원료의약품(API) 로트 [redacted]를 골라 생산에 보냈다."
- },
- {
   "finding_id": "finding-b40813807cef09347f25d9b2",
   "finding_text_md5": "c5f0d213327e1a54109132eabf2d11f8",
   "expected_detail_ko_md5": "4ab384bfaac3f1b669b61bafc089ad02",
@@ -282,18 +268,6 @@
   "expected_detail_ko_md5": "bcb5631f98cd55489d6233832e9c455a",
   "detail_text": "Specifically, the air pressure gauge used to perform [redacted] of all [redacted] have not been calibrated since 2015.",
   "detail_text_ko": "구체적으로, 모든 [redacted]의 [redacted]에 사용하는 공기 압력계는 2015년 이후 교정하지 않았다."
- },
- {
-  "finding_id": "finding-d6cac70002839f42d03089ca",
-  "finding_text_md5": "8b04f57f6d21f60853a4f98a0bc3fbc1",
-  "expected_detail_ko_md5": "c43535135d38f16bada0af1250fd4d82",
-  "detail_text": "Specifically, plastic strip curtains are in the doorways between the sterile product compounding room, ante room, and preparation room. The strip contains are not routenly cleaned. Garabed personnel walk through the strip curtains from the ante room into the sterile product room andd then back into the ante room. Growns, which are re-used for up to redacted b4 Specifically, plastic strip curtains are in the doorways between the sterile product compounding room, ante room, and preparati on room. The strip contains are not routenly cleaned. Garabed personnel walk through the strip curtains from the ante room into the sterile product room andd then back into the ante room. Growns, which are re-used for up to redacted b4..,..._O'IW$)_'!\\IAl! J)EJ'AR~\"'T OF HEALTH AND HlJMAN SERVICES FOOD AND DRUG A.()M:(NJSTRATION OA~)CF.-liER 40 4 BNA Dr., Bldg. 200, St e. 500 02/04/2014 - 03/ 21/2 01 4~ Nas h v i lle, TN 3721 7 - 2597 \"\"\"\"''\"\"'\" (61 5) 3 6 6-7 8Gl Fax:{615} 3 6 6-7 802 1000 391 03 5 Indu s t ry I nformat ion: www. f da.gov/oc/indus t r y ···----~-·------~--;,_\"\"ll TIT\\ll.~ liCO!V.ciU'.LTO~_, l$SI [redacted] TO: [name omitted], President & Owner............, STMIIT ADDRESS 110 20th Ave nu e North J ohn W Hollis Inc dba John Hollis Pharmac y 1YP£ EIITNl<Jil!WeiT~TEO Nashville, TN 37203-2316 Produce r of St erile Dr ug Products..redacted b4 and any components, containers, closures, and equipme nt that cocmes into contact with the curtains a re potentially exposed to increased bioburden..",
-  "detail_text_ko": "구체적으로, 무균 제품 조제실, 전실 및 준비실 사이 출입구에 플라스틱 띠 커튼이 있다. 띠 커튼은 정기적으로 세척되지 않는다. 작업복을 착용한 직원이 전실에서 띠 커튼을 통과하여 무균 제품실로 들어갔다가 다시 전실로 돌아온다. 최대 [redacted]까지 재사용하는 작업복, [redacted] 그리고 띠 커튼과 접촉하는 모든 원료, 용기, 마개 및 설비는 증가한 바이오버든에 노출될 수 있다.",
-  "ocr_dropped": [
-   "AR",
-   "EJ",
-   "IW"
-  ]
  },
  {
   "finding_id": "finding-da9fd849254e43bf747e7f29",

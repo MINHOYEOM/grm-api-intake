@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T01:31:18Z",
+ "generated_at": "2027-01-02T02:29:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53235009070,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T02:19:59Z",
+    "updatedAt": "2027-01-02T02:29:07Z",
+    "headBranch": "claude/permit-seen-narrow",
+    "displayTitle": "254 허가 자료: 바뀌지 않은 품목은 좁은 표만 고친다 (미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53235009070"
+   },
+   {
+    "databaseId": 53234657197,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T02:16:37Z",
+    "updatedAt": "2027-01-02T02:25:11Z",
+    "headBranch": "main",
+    "displayTitle": "253 의약외품·DMF 저장층·받기 도구·회원 화면 (미적용) (#2990)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53234657197"
+   },
+   {
+    "databaseId": 53231895392,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T01:50:25Z",
+    "updatedAt": "2027-01-02T01:56:13Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "253 의약외품·DMF 저장층·받기 도구·회원 화면 (미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53231895392"
+   },
+   {
+    "databaseId": 53231473568,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T01:46:22Z",
+    "updatedAt": "2027-01-02T01:47:13Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "253 의약외품·DMF 저장층·받기 도구·회원 화면 (미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53231473568"
+   },
+   {
     "databaseId": 53227617453,
     "status": "completed",
     "conclusion": "success",
@@ -236,52 +280,8 @@
     "createdAt": "2027-01-02T01:10:30Z",
     "updatedAt": "2027-01-02T01:22:54Z",
     "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (252, 초안·미적용)",
+    "displayTitle": "253 의약외품·DMF 저장층·받기 도구·회원 화면 (미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53227617453"
-   },
-   {
-    "databaseId": 53227416975,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T01:08:42Z",
-    "updatedAt": "2027-01-02T01:21:31Z",
-    "headBranch": "main",
-    "displayTitle": "252 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (#3071)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53227416975"
-   },
-   {
-    "databaseId": 53224896143,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T00:45:32Z",
-    "updatedAt": "2027-01-02T00:53:21Z",
-    "headBranch": "automation/fda-citation-firms-snapshot-53223486330",
-    "displayTitle": "chore: refresh FDA citation firms snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53224896143"
-   },
-   {
-    "databaseId": 53223211303,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T00:30:27Z",
-    "updatedAt": "2027-01-02T00:39:13Z",
-    "headBranch": "claude/validity-255-no-rewrite",
-    "displayTitle": "252 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223211303"
-   },
-   {
-    "databaseId": 53223033423,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T00:28:53Z",
-    "updatedAt": "2027-01-02T00:36:35Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#3084)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223033423"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53235563816,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T02:25:13Z",
+    "updatedAt": "2027-01-02T02:29:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53235563816"
+   },
+   {
     "databaseId": 53228834160,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,42 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53196314056"
-   },
-   {
-    "databaseId": 53161060893,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T15:47:19Z",
-    "updatedAt": "2027-01-01T15:52:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53161060893"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53234335313,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-02T02:13:40Z",
+    "updatedAt": "2027-01-02T02:16:13Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 캐나다 실사 국문을 표준 번역으로 맞춤 1/4 (초안, 합치면 운영 적용) (#3096)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53234335313"
+   },
+   {
+    "databaseId": 53231302127,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T01:44:48Z",
+    "updatedAt": "2027-01-02T01:49:22Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 원문과 뜻이 다른 국문 25글 바로잡기 (#3094)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53231302127"
+   },
+   {
+    "databaseId": 53229974730,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T01:32:16Z",
+    "updatedAt": "2027-01-02T01:33:47Z",
+    "headBranch": "main",
+    "displayTitle": "fix(translation): 원문 대조 오탐 2건에 까닭을 적어 적용되게 한다 (#3092)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53229974730"
+   },
    {
     "databaseId": 53224616448,
     "status": "completed",
@@ -477,39 +510,6 @@
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2027-01-02 - 100건 (#3082)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221577214"
-   },
-   {
-    "databaseId": 53221400545,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T00:13:58Z",
-    "updatedAt": "2027-01-02T00:43:04Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483·식약처·캐나다 국문 표제 1,945글 용어 맞춤 (초안, 합치면 운영 적용) (#3051)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221400545"
-   },
-   {
-    "databaseId": 53160328207,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-01T15:41:10Z",
-    "updatedAt": "2027-01-01T16:00:36Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483 정형 표제 1,504글과 연기 시험 135글 용어 맞춤 (#3058)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53160328207"
-   },
-   {
-    "databaseId": 53154255638,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-01T14:49:20Z",
-    "updatedAt": "2027-01-01T14:50:47Z",
-    "headBranch": "main",
-    "displayTitle": "feat(egress): 식약처 수집 통로를 대신할 서울 중계 함수 kr-egress (기본 꺼짐) (#3074)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53154255638"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

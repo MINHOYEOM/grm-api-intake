@@ -240,9 +240,9 @@
  {
   "finding_id": "finding-b36216646c216b66951dc8d8",
   "finding_text_md5": "6c7560807672f91c9f721fa5bceb1356",
-  "detail_text": "|Specifically, the(iE: PoiPT drug-device combination product) does not document the source information such as scientific literature, research papers, product reports used by the design device team during the design and development phase.|| Reference: 21 CFR 820.30(b) Design Control Design and Development Planning",
-  "detail_text_ko": "|구체적으로, PoiPT 약물-기기 복합 제품은 설계 및 개발 단계에서 기기 설계 팀이 사용한 과학 문헌, 연구 논문, 제품 보고서와 같은 출처 정보를 문서화하지 않는다.|| Reference: 21 CFR 820.30(b) Design Control Design and Development Planning",
-  "expected_detail_ko_md5": "1e179e641b41bf5221305db90963fcf4"
+  "detail_text": "|Specifically, the(iE: PoiPT drug-device combination product) does not document the source information such as scientific literature, research papers, product reports used by the design device team during the design and development phase. Reference: 21 CFR 820.30(b) Design Control Design and Development Planning",
+  "detail_text_ko": "구체적으로, (판독 불가)(PoiPT 의약품·의료기기 복합제품)에는 기기 설계팀이 설계 및 개발 단계에서 사용한 과학 문헌, 연구 논문, 제품 보고서 등의 출처 정보가 기록되어 있지 않다.\n참조 조항은 21 CFR 820.30(b) ‘설계관리－설계 및 개발 계획’이다.",
+  "expected_detail_ko_md5": "f6863f083a09165a9cc70fd5d195cbc0"
  },
  {
   "finding_id": "finding-23c62ea767db815403fcc6f4",

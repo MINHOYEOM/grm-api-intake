@@ -14,8 +14,8 @@ name: GRM FDA Citation Firms Snapshot Refresh
 #   못박혀 있다. 키가 다른 잡을 한 워크플로에 섞지 않는다(grm-import-alerts-refresh.yml 과 같은 모양).
 # ★게이트: 0행·형식 위반·제조소 수 직전 대비 max_drop_pct 이상 감소면 PR 없이 실패.
 #   내용이 같으면(as_of 만 다름) PR 도 없다.
-# ★업체 페이지는 테스트 빌드에서 꺼지고(조항 페이지 블록도 같은 스위치) sitemap 에도 영향이 없어
-#   골든 재동결이 필요 없다.
+# ★/findings/citations/firms/ 의 sitemap lastmod 가 이 파일의 as_of 에서 나오므로 골든도 같이
+#   다시 얼린다(안 하면 갱신 PR 이 sitemap 골든 2장 때문에 빨개진다 — 3089).
 
 on:
   schedule:
@@ -88,9 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           git switch -c "$BRANCH"
+          python web/tests/test_render.py --freeze
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH"
+          git add -- "$DATA_PATH" web/tests/golden
           git commit -m "chore: refresh FDA citation firms snapshot"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '"기준일 \(.as_of) · 제조소 \(.totals.firms) · 실사 \(.totals.inspections) · 21 CFR 표기 \(.totals.codes)"' "$DATA_PATH")

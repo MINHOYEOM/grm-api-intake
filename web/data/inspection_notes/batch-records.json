@@ -43,7 +43,7 @@
       "quotes": [
         { "finding_id": "finding-1a8bc52b030cf920b2fd69a3", "raw_signal_id": "rawsig-a68a37c1396fadeaa4a9f2b7", "document_id": "98b0ec48f22e", "source": "FDA Warning Letter",
           "firm": "Tianjin Kilo Pharmaceutical Sci-tech Co., Ltd.", "date": "2026-08-18",
-          "quote_ko": "(b)(4) 에 대한 귀사의 배치기록서(batch record)에는 일관된 제조와 제품 품질을 보장하는 데 필요한 핵심 공정 정보 일부가 누락되어 있었다. 예를 들어 (b)(4) 와 제조공정에 사용된 주요 설비를 기재하지 않았다.",
+          "quote_ko": "귀사의 (b)(4) 배치 기록서에는 제조의 일관성과 제품 품질을 보장하는 데 필요한 핵심 공정 정보가 일부 누락되어 있었다. 예를 들어, 귀사는 제조공정에 사용한 (b)(4)와 주요 설비를 기재하지 않았다.",
           "quote_en": "Your batch record for (b)(4) lacked some of the critical processing information necessary to ensure consistent manufacturing and product quality. For example, you did not list (b)(4) and major equipment used in the manufacturing process." },
         { "finding_id": "finding-a601b04d21c31eba67de3387", "raw_signal_id": "rawsig-e2c25dd62749ede1c95cc815", "document_id": "fda483-196275", "source": "FDA 483",
           "firm": "Qingdao Kangyuan Pharmaceutical Co., LTD", "date": "2026-11-13",

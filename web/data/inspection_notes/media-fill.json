@@ -39,7 +39,7 @@
         {
           "finding_id": "finding-0410c3dccb7ee14795b9b1e3", "raw_signal_id": "rawsig-cd075575fb61eae910852b8d", "document_id": "8b9b6af44436",
           "source": "FDA Warning Letter", "firm": "Baxter International Inc.", "date": "2026-10-20",
-          "quote_ko": "(b)(4) 의 개입은 배지충전 중 약 (b)(4) 회 모의되었으나, 생산기록은 이 개입이 훨씬 더 많이 발생했음을 나타낸다.",
+          "quote_ko": "귀사는 배지충전 중 (b)(4) 개입을 약 (b)(4)회 모의했으나, 생산 기록에 따르면 실제 생산에서는 이 개입이 훨씬 더 자주 발생했다.",
           "quote_en": "The intervention of (b)(4) was simulated approximately (b)(4) times during a media fill, but production records indicate a significantly higher occurrence of this intervention."
         },
         {

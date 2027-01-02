@@ -35,7 +35,7 @@
           "source": "FDA Warning Letter",
           "firm": "TCI Co., Ltd BioCosme PABP BRANCH",
           "date": "2026-10-06",
-          "quote_ko": "귀사에는 수탁제조기관(CMO)인 귀사와 고객 간 시험 요건 및 설정된 제품 규격에 관한 역할과 책임을 기술한 서면 절차나 품질협약서(quality agreement)가 없다.",
+          "quote_ko": "귀사에는 시험 요건과 설정된 제품 규격에 관해 수탁제조기관인 귀사와 고객사 간의 역할과 책임을 명시한 서면 절차나 품질협약서가 없다.",
           "quote_en": "You do not have a written procedure or a quality agreement describing the roles and responsibilities between you, as the contract manufacturing organization, and your customer regarding testing requirements and established product specifications."
         },
         {
@@ -87,7 +87,7 @@
           "source": "FDA Warning Letter",
           "firm": "Shimoga Chemicals",
           "date": "2026-07-21",
-          "quote_ko": "예를 들어 귀사는 위탁시험기관이 사용하는 잔류용매 시험법을 검증하지 않았다.",
+          "quote_ko": "예를 들어 귀사는 위탁시험기관이 사용하는 잔류용매 시험법을 베리피케이션하지 않았다.",
           "quote_en": "For example, your firm failed to verify the residual solvent method used by your contract testing laboratory."
         },
         {

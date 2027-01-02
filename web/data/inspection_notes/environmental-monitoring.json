@@ -21,7 +21,7 @@
         {
           "finding_id": "finding-e49a7a07c6cdd7bfb264b988", "raw_signal_id": "rawsig-63d22d4e8286ceaab5e0f0b9", "document_id": "511a2f6e48e7",
           "source": "FDA Warning Letter", "firm": "Pine Pharmaceuticals, LLC", "date": "2026-10-06",
-          "quote_ko": "귀사의 환경모니터링 프로그램에는 무균 생산 조건을 대표하는 데이터를 확보하는 적절한 일상 환경모니터링이 부족하다.",
+          "quote_ko": "귀사의 환경모니터링 프로그램에서는 무균 생산 조건을 대표하는 데이터를 확보하기 위한 일상 환경모니터링이 미흡하다.",
           "quote_en": "Your environmental monitoring program lacks adequate routine environmental monitoring that captures data representative of aseptic production conditions."
         },
         {
@@ -39,7 +39,7 @@
         {
           "finding_id": "finding-2f42b3a63c15b5e5acd9047a", "raw_signal_id": "rawsig-f549a46831c9c201a545862c", "document_id": "e68818062d22",
           "source": "FDA Warning Letter", "firm": "Rohto Pharmaceutical Co., Ltd.", "date": "2026-10-20",
-          "quote_ko": "마찬가지로 무균공정실에서 작업한 생산 및 엔지니어링 인원에 대해서는 인원 모니터링 검체가 채취되지 않았다.",
+          "quote_ko": "마찬가지로 귀사는 무균공정실에서 작업한 생산 및 엔지니어링 담당 직원의 작업자 모니터링 검체를 채취하지 않았다.",
           "quote_en": "Similarly, personnel monitoring samples were not collected for production and engineering personnel who worked in the aseptic processing room."
         },
         {
@@ -57,7 +57,7 @@
         {
           "finding_id": "finding-bc114ba5be3e670fe4c107a5", "raw_signal_id": "rawsig-7f3dc14efa94922ce45a5583", "document_id": "8a404f9eaaf8",
           "source": "FDA Warning Letter", "firm": "Hanlim Pharm Co., Ltd.", "date": "2026-10-13",
-          "quote_ko": "귀사는 부유균 검체 채취, 표면 모니터링, 비생균 입자 검체 채취의 위치와 빈도가 오염 위험을 신속하게 검출하기에 적절히 정당화되고 충분함을 입증하지 못했다.",
+          "quote_ko": "귀사는 부유균 검체 채취, 표면 모니터링 및 비생균 미립자 검체 채취의 위치와 빈도를 설정한 근거가 타당하고, 해당 위치와 빈도가 오염 위험을 신속히 검출하기에 충분하다는 점을 입증하지 못했다.",
           "quote_en": "You failed to demonstrate that the locations and frequencies established for viable air sampling, surface monitoring, and non-viable particulate sampling were adequately justified and sufficient to promptly detect contamination risks."
         },
         {
@@ -117,7 +117,7 @@
     {
       "key": "21 CFR 211.42(c)",
       "finding_id": "finding-bc114ba5be3e670fe4c107a5", "firm": "Hanlim Pharm Co., Ltd.", "date": "2026-10-13", "trailing_ellipsis": true,
-      "quote_ko": "귀사는 오염 또는 혼동을 방지하는 데 필요한 분리되었거나 정의된 구역 또는 그 밖의 관리 체계를 갖추지 않았고",
+      "quote_ko": "귀사는 오염이나 혼동을 방지하는 데 필요한 별도의 구역이나 경계가 명확히 구분된 구역 또는 그 밖의 관리 시스템을 갖추지 않았다",
       "quote_en": "Your firm failed to have separate or defined areas or such other control systems necessary to prevent contamination or mix-ups",
       "note_ko": "채취 위치와 빈도의 근거 부족이 이 조항 아래 적혔습니다.",
       "note_en": "The lack of justification for sampling locations and frequencies was cited under this section."

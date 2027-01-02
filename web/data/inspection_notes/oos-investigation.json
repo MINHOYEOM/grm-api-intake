@@ -62,7 +62,7 @@
           "source": "FDA Warning Letter",
           "firm": "Baxter International Inc.",
           "date": "2026-10-20",
-          "quote_ko": "귀사는 충분한 과학적 근거 없이 무균시험 결과를 무효화했고, 이 로트를 2025년 7월에 출하했다.",
+          "quote_ko": "귀사는 충분한 과학적 근거 없이 무균시험 결과를 무효화하고 2025년 7월에 이 로트의 출하를 승인했다.",
           "quote_en": "You invalidated the sterility result without adequate scientific justification and released this lot in July 2025."
         },
         {
@@ -88,7 +88,7 @@
           "source": "FDA Warning Letter",
           "firm": "SnugZ USA, Inc.",
           "date": "2026-10-20",
-          "quote_ko": "귀사의 시험법 절차는 OOS 결과 후 검체를 여러 번 재시험하는 것을 허용했으며, 흔히 허용 가능한 결과가 나올 때까지 재시험했다.",
+          "quote_ko": "귀사의 시험법 절차는 기준일탈(OOS) 결과가 나온 후 검체를 여러 차례 재시험할 수 있도록 허용했으며, 적합한 결과가 나올 때까지 재시험하는 경우가 많았다.",
           "quote_en": "Your test method procedures allowed multiple retesting of samples following an OOS result, often until an acceptable result is obtained."
         },
         {
@@ -140,7 +140,7 @@
           "source": "FDA Warning Letter",
           "firm": "VeganicSKN Limited",
           "date": "2026-09-29",
-          "quote_ko": "귀사의 위탁시험기관이 2024년 8월 28일 (b)(4)에 대한 OOS 결과를 보고했으나, 귀사는 2024년 12월 4일에야 Phase II 조사를 개시했다.",
+          "quote_ko": "귀사의 위탁시험기관은 2024년 8월 28일 (b)(4)에 대한 기준일탈(OOS) 결과를 보고했으나 귀사는 2024년 12월 4일에야 2단계 조사에 착수했다.",
           "quote_en": "Your contract testing laboratory reported an OOS result for (b)(4) on August 28, 2024, but you did not initiate the Phase II investigation until December 4, 2024."
         },
         {
@@ -162,7 +162,7 @@
       "finding_id": "finding-f74f5fbe53a232ede25eb55d",
       "firm": "VeganicSKN Limited",
       "date": "2026-09-29",
-      "quote_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았다",
+      "quote_ko": "귀사는 배치의 유통 여부와 관계없이 원인이 밝혀지지 않은 불일치나 배치 또는 그 원료가 규격 중 어느 하나라도 충족하지 못한 경우에 대해 철저히 조사하지 않았다",
       "quote_en": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed",
       "note_ko": "Baxter, Absolutely Natural 사례도 이 조항 아래 적혔습니다.",
       "note_en": "The Baxter and Absolutely Natural findings were also cited under this section."
@@ -172,7 +172,7 @@
       "finding_id": "finding-6082cc3f8d31a2736be85c7a",
       "firm": "SnugZ USA, Inc.",
       "date": "2026-10-20",
-      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 적절한 동일성, 함량, 품질 및 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다",
+      "quote_ko": "귀사는 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리 체계를 수립하지 않았다. 이러한 규격, 기준, 계획 및 절차는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 동일성, 함량, 품질 및 순도에 관한 적절한 기준에 부합하도록 보장하기 위한 것이다",
       "quote_en": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity",
       "note_ko": "조사 없이 재시험을 허용한 시험 절차가 이 조항으로 지적됐습니다.",
       "note_en": "Test procedures that allowed retesting without an investigation were cited under this section."

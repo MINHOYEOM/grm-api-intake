@@ -46,6 +46,28 @@ def _row(i: int, *, area: str = "Drugs", inspection: int | None = None,
     }
 
 
+class DeferredOrderTest(unittest.TestCase):
+    def test_new_rows_go_before_changed_rows(self):
+        from unittest import mock
+        import findings_supabase_append as fsa
+
+        def row(i, url):
+            return {"inspection_id": str(i), "citation_id": "1", "fiscal_year": 2026, "firm_profile_url": url}
+
+        stored = [row(1, "old"), row(2, "same")]
+        with mock.patch("findings_supabase_backfill._fetch_all_pages", return_value=stored):
+            got = fsa._changed_rows("u", "k", "t", [row(1, "new"), row(2, "same"), row(3, "new")],
+                                    "inspection_id,citation_id")
+        self.assertEqual([r["inspection_id"] for r in got], ["3", "1"])
+
+    def test_workflow_chains_only_deferred_and_is_bounded(self):
+        text = _WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('all(startswith("write_deferred:"))', text)
+        self.assertIn("CHAIN_MAX: '20'", text)
+        self.assertIn('[ "$chain" -ge "$CHAIN_MAX" ]', text)
+        self.assertIn("steps.collect.outputs.deferred != 'true'", text)
+
+
 class FakeDdapi:
     """실측 API 를 흉내 낸다 — 1부터 세는 start, 5000 상한, totalrecordcount."""
 

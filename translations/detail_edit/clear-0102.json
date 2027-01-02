@@ -1,0 +1,30 @@
+[
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-0c1a3989d9cd4e605900de30",
+  "finding_text_md5": "a588ed1dc914df9d2e5289b05e764529",
+  "old_detail_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "old_detail_ko_md5": "24af139d818634ee7faff48e7ad41859"
+ },
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-7e68d369cee79a64aec7e4ef",
+  "finding_text_md5": "31380f3eb2132944e9fb9f20f1f816b7",
+  "old_detail_md5": "17b1bc7d09f15bba621d97619f78b217",
+  "old_detail_ko_md5": "6c6df0d52be05e5a2752bcc548c0f929"
+ },
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-e079762d1c8be37ce11738bb",
+  "finding_text_md5": "bccc2c159db6d03e4d2bb82e9e1cd0d9",
+  "old_detail_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "old_detail_ko_md5": "24af139d818634ee7faff48e7ad41859"
+ },
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-e2de932a6ad196ea1fb38a9c",
+  "finding_text_md5": "bccc2c159db6d03e4d2bb82e9e1cd0d9",
+  "old_detail_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "old_detail_ko_md5": "24af139d818634ee7faff48e7ad41859"
+ }
+]

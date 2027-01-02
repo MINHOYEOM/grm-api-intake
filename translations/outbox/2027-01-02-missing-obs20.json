@@ -72,7 +72,7 @@
  {
   "finding_id": "finding-077848d59945421ded01da77",
   "finding_text": "Each lot of a drug component that is liable to microbiological contamination that is objectionable in view of its intended use is not subjected to microbiological tests before use.",
-  "finding_text_ko": "사용 목적상 바람직하지 않은 미생물 오염 가능성이 있는 의약품 성분의 각 로트를 사용 전에 미생물 시험에 부치지 않는다.",
+  "finding_text_ko": "사용 목적상 유해한 미생물 오염 가능성이 있는 원료의 각 로트를 사용 전에 미생물 시험을 하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -93,14 +93,14 @@
  {
   "finding_id": "finding-87e7e8d70ea5606fc0bd69f3",
   "finding_text": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to aseptic processing of drug products.",
-  "finding_text_ko": "의약품의 무균 공정 작업에서 오염이나 혼동을 방지하기 위한 분리 구역 또는 구획 구역이 미흡하다.",
+  "finding_text_ko": "의약품의 무균 공정 작업에서 오염이나 혼동을 방지하기 위한 분리 구역 또는 지정 구역이 미흡하다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
   "finding_id": "finding-b23de6183d206b05f82ef280",
   "finding_text": "Each batch of drug product purporting to be sterile is not laboratory tested to determine conformance to such requirements.",
-  "finding_text_ko": "무균으로 표방하는 의약품의 각 배치가 해당 요건에 적합한지 판정하기 위한 시험실 시험을 하지 않는다.",
+  "finding_text_ko": "무균을 표방하는 의약품의 각 배치가 해당 요건에 적합한지 판정하기 위한 시험실 시험을 하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -121,7 +121,7 @@
  {
   "finding_id": "finding-b4e667bf325d375a5de88a06",
   "finding_text": "Only [redacted]. The stability/test batch comprised of only [redacted] respule units which is not representative of routine batch sizes which can typically range from [redacted] respule units.",
-  "finding_text_ko": "[redacted]뿐이다. 안정성 시험 배치가 [redacted]개의 흡입용 단위 용기로만 구성되어, 통상 [redacted]개 범위인 일상 배치 크기를 대표하지 못한다.",
+  "finding_text_ko": "안정성 시험 배치가 [redacted]개의 흡입용 단위 용기로만 구성되어, 일반적으로 [redacted]개 범위인 일상 배치 크기를 대표하지 못한다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -142,7 +142,7 @@
  {
   "finding_id": "finding-d4d0de320480f444c296ee20",
   "finding_text": "Buildings used in the processing of a drug product are not maintained in a good state of repair.",
-  "finding_text_ko": "의약품 가공에 사용하는 건물을 양호한 수리 상태로 유지하지 않는다.",
+  "finding_text_ko": "의약품 가공에 사용하는 건물을 양호한 상태로 유지·보수하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

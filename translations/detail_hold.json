@@ -1,5 +1,25 @@
 [
  {
+  "finding_id": "finding-19e00eedc19c467301b1f402",
+  "detail_text_md5": "a1d1258eabb8acbad45477c0afcc2b9f",
+  "reason": "판독이 크게 깨져 원본 PDF 확인 필요"
+ },
+ {
+  "finding_id": "finding-38400b2742cb06c1c430a7ea",
+  "detail_text_md5": "8edbb9e384a66c9f29fba8369b26ecfd",
+  "reason": "판독이 크게 깨져 원본 PDF 확인 필요"
+ },
+ {
+  "finding_id": "finding-855e7fff1871fad9fa244ecb",
+  "detail_text_md5": "112a854733c5853972c16c7e2e917179",
+  "reason": "판독이 크게 깨져 원본 PDF 확인 필요"
+ },
+ {
+  "finding_id": "finding-e5f7042990f2cdcbce9ffbcc",
+  "detail_text_md5": "f9139ac5459c16cebbb0ff3b997ae897",
+  "reason": "판독이 크게 깨져 원본 PDF 확인 필요"
+ },
+ {
   "finding_id": "finding-507b35b4147d0411c83bb36e",
   "detail_text_md5": "fa35297a47bd473d0a6b7903cf096bb6",
   "reason": "가림 표시와 숫자가 스무 곳 넘게 깨져 원본 PDF 확인 필요"

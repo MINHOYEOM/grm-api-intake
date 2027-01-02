@@ -257,6 +257,48 @@ class ClearTest(_Case):
                 self.assert_not_written(rep, db, "refused", "has_finding_body")
 
 
+class ClearExceptionTest(_Case):
+    """짧아서 낱말 비율로 본문처럼 보이는 글은 두 칸 지문이 모두 맞을 때만 비운다."""
+
+    EN = "[name omitted]"
+    KO = "[이름 생략]"
+
+    def _go(self, pinned_en, pinned_ko):
+        db = _Db(self.EN, self.KO)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "a.json")
+            p.write_text(json.dumps([_clear_item(en=self.EN, ko=self.KO)], ensure_ascii=False), encoding="utf-8")
+            pins = {"finding-1": (ed.md5_text(pinned_en), ed.md5_text(pinned_ko))}
+            return ed.run([p], "https://x", "k", {"finding-1"}, exceptions=pins, send=db.send,
+                          send_backup=db.send_backup), db
+
+    def test_refused_without_an_exception(self):
+        rep, db = self.go(_clear_item(en=self.EN, ko=self.KO), _Db(self.EN, self.KO))
+        self.assert_not_written(rep, db, "refused", "has_finding_body")
+
+    def test_cleared_when_both_fingerprints_match(self):
+        rep, db = self._go(self.EN, self.KO)
+        self.assertEqual(rep["succeeded"], 1, rep)
+        self.assertEqual((db.row["detail_text"], db.row["detail_text_ko"]), (None, None))
+
+    def test_refused_when_either_fingerprint_differs(self):
+        for pinned in ((self.EN + "x", self.KO), (self.EN, self.KO + "x")):
+            with self.subTest(pinned=pinned):
+                rep, db = self._go(*pinned)
+                self.assert_not_written(rep, db, "refused", "has_finding_body")
+
+    def test_committed_exceptions_carry_no_text_or_names(self):
+        pins = ed.load_exceptions(str(ROOT / ed.EXCEPTIONS_PATH))
+        rows = json.loads((ROOT / ed.EXCEPTIONS_PATH).read_text(encoding="utf-8"))
+        self.assertEqual(len(pins), len(rows))
+        for x in rows:
+            self.assertNotRegex(x["reason"], "[A-Za-z]")
+        items, _ = ed.load_items(sorted((ROOT / ed.DEFAULT_DIR).glob("*.json")))
+        cleared = {i["finding_id"]: (i.get("old_detail_md5"), i.get("old_detail_ko_md5")) for i in items
+                   if i["op"] == "clear_detail"}
+        self.assertEqual({k: cleared.get(k) for k in pins}, pins)
+
+
 class RepoTest(unittest.TestCase):
     def test_superseded_items_are_named(self):
         old = {"finding_id": "finding-1", "detail_text": EN, "detail_text_ko": KO}

@@ -1,0 +1,26 @@
+[
+ {
+  "finding_id": "finding-0c1a3989d9cd4e605900de30",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "detail_text_ko_md5": "24af139d818634ee7faff48e7ad41859",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-7e68d369cee79a64aec7e4ef",
+  "detail_text_md5": "17b1bc7d09f15bba621d97619f78b217",
+  "detail_text_ko_md5": "6c6df0d52be05e5a2752bcc548c0f929",
+  "reason": "날짜와 서명란뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-e079762d1c8be37ce11738bb",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "detail_text_ko_md5": "24af139d818634ee7faff48e7ad41859",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-e2de932a6ad196ea1fb38a9c",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "detail_text_ko_md5": "24af139d818634ee7faff48e7ad41859",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ }
+]

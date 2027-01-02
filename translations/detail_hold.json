@@ -240,5 +240,25 @@
 {"finding_id": "finding-fdb865428cf62e70c2635bce", "detail_text_md5": "63a67167e10611dce5fd102bc641b9aa", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
 {"finding_id": "finding-4e30db055ac2d77bcb440e24", "detail_text_md5": "6490b42597a0f15eec210fb1cd230a7a", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
 {"finding_id": "finding-d79953f6c8a82f5a1be5022f", "detail_text_md5": "32bec0ec86fb45784abe7de3b5934dd7", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
-{"finding_id": "finding-95bafeb10510f2e8a55e6955", "detail_text_md5": "d40b855789432de592cd4b6cf9aed3b8", "reason": "상세가 서명란·양식 글자뿐이라 비움"}
+{"finding_id": "finding-95bafeb10510f2e8a55e6955", "detail_text_md5": "d40b855789432de592cd4b6cf9aed3b8", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+ {
+  "finding_id": "finding-0c1a3989d9cd4e605900de30",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-7e68d369cee79a64aec7e4ef",
+  "detail_text_md5": "17b1bc7d09f15bba621d97619f78b217",
+  "reason": "날짜와 서명란뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-e079762d1c8be37ce11738bb",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-e2de932a6ad196ea1fb38a9c",
+  "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
+  "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ }
 ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T02:29:12Z",
+ "generated_at": "2027-01-02T02:55:44Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -458,11 +458,11 @@
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53234335313,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-02T02:13:40Z",
-    "updatedAt": "2027-01-02T02:16:13Z",
+    "updatedAt": "2027-01-02T02:30:54Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 캐나다 실사 국문을 표준 번역으로 맞춤 1/4 (초안, 합치면 운영 적용) (#3096)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53234335313"

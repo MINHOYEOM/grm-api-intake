@@ -1,0 +1,12 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "items": [
+    {
+      "finding_id": "finding-664c7a9ae17d7d1bee8da51a",
+      "document_id": "fda483-179134",
+      "firm_name": "Jiangsu Hengrui Pharmceuticals Co., Ltd",
+      "expected_raw_signal_id": "rawsig-ea3faffc4c8a81df5f04f0dd",
+      "reason": "관찰 7(finding-1012c0055d61d354104548ba)의 머리글이 깨져 읽힌 같은 지적"
+    }
+  ]
+}

@@ -299,6 +299,65 @@ class ClearExceptionTest(_Case):
         self.assertEqual({k: cleared.get(k) for k in pins}, pins)
 
 
+class ClearMovedTest(_Case):
+    """상세가 통째로 다른 글의 본문일 때는 그 글들이 공개돼 있고 낱말이 다 들어 있을 때만 비운다."""
+
+    EN = "38. Your firm failed to clean the filling line and did not record who opened the door before use."
+    KO = "38. 충전 라인을 세척하지 않았다."
+    MOVED = {"finding_id": "finding-2", "finding_text": "Your firm failed to clean the filling line",
+             "detail_text": "and did not record who opened the door before use.",
+             "scope_status": "ok", "review_status": "unreviewed"}
+
+    def _go(self, rows, pins=None, ids=("finding-2",), body=None):
+        en = body or self.EN
+        db = _Db(en, self.KO)
+        own = db.send
+
+        def send(verb, *a, params=None, **kw):
+            if verb == "get" and params["finding_id"].startswith("in."):
+                return 200, rows, ""
+            return own(verb, *a, params=params, **kw)
+
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "a.json")
+            p.write_text(json.dumps([_clear_item(en=en, ko=self.KO)], ensure_ascii=False), encoding="utf-8")
+            pins = {"finding-1": (ed.md5_text(en), ed.md5_text(self.KO))} if pins is None else pins
+            return ed.run([p], "https://x", "k", {"finding-1"}, exceptions=pins, moved_to={"finding-1": list(ids)},
+                          send=send, send_backup=db.send_backup), db
+
+    def test_cleared_when_the_body_lives_in_public_findings(self):
+        rep, db = self._go([self.MOVED])
+        self.assertEqual(rep["succeeded"], 1, rep)
+        self.assertEqual((db.row["detail_text"], db.row["detail_text_ko"]), (None, None))
+        self.assertEqual({b["old_value"] for b in db.backup}, {self.EN, self.KO})
+
+    def test_each_broken_condition_is_refused(self):
+        cases = (([], "moved_to_missing"), ([{**self.MOVED, "scope_status": "fragment"}], "moved_to_not_public"),
+                 ([{**self.MOVED, "review_status": "rejected"}], "moved_to_not_public"),
+                 ([{**self.MOVED, "finding_text": "", "detail_text": None}], "moved_to_empty"),
+                 ([{**self.MOVED, "detail_text": None}], "body_not_found_in_moved_to"))
+        for rows, why in cases:
+            with self.subTest(why=why):
+                rep, db = self._go(rows)
+                self.assert_not_written(rep, db, "refused", why)
+
+    def test_pins_are_required_even_for_a_short_body(self):
+        rep, db = self._go([self.MOVED], pins={}, body="TO: Owner")
+        self.assert_not_written(rep, db, "refused", "moved_pins_differ")
+
+    def test_moved_to_shape(self):
+        row = {"finding_id": "finding-1", "detail_text_md5": "0" * 32, "detail_text_ko_md5": "0" * 32, "reason": "옮김"}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "e.json")
+            p.write_text(json.dumps([{**row, "moved_to": ["finding-2"]}]), encoding="utf-8")
+            self.assertEqual(ed.load_moved(str(p)), {"finding-1": ["finding-2"]})
+            self.assertEqual(len(ed.load_exceptions(str(p))), 1)
+            for bad in ([], "finding-2", ["finding-1"], ["finding-2", "finding-2"]):
+                p.write_text(json.dumps([{**row, "moved_to": bad}]), encoding="utf-8")
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    ed.load_moved(str(p))
+
+
 class RepoTest(unittest.TestCase):
     def test_superseded_items_are_named(self):
         old = {"finding_id": "finding-1", "detail_text": EN, "detail_text_ko": KO}

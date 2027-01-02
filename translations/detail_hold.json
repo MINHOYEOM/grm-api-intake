@@ -237,5 +237,8 @@
 {"finding_id": "finding-88bb957f3d08cff699766f75", "detail_text_md5": "fd9a1b6a2f4c728b473587b2db227017", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
 {"finding_id": "finding-a7aa001aa7d499134d6f308e", "detail_text_md5": "53d787d992d5b4795be6daa0c06abf63", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
 {"finding_id": "finding-f78a422aa3af0d55fe003ae2", "detail_text_md5": "c150d3942398ddba2ce6c86971046963", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
-{"finding_id": "finding-fdb865428cf62e70c2635bce", "detail_text_md5": "63a67167e10611dce5fd102bc641b9aa", "reason": "상세가 서명란·양식 글자뿐이라 비움"}
+{"finding_id": "finding-fdb865428cf62e70c2635bce", "detail_text_md5": "63a67167e10611dce5fd102bc641b9aa", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+{"finding_id": "finding-4e30db055ac2d77bcb440e24", "detail_text_md5": "6490b42597a0f15eec210fb1cd230a7a", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+{"finding_id": "finding-d79953f6c8a82f5a1be5022f", "detail_text_md5": "32bec0ec86fb45784abe7de3b5934dd7", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+{"finding_id": "finding-95bafeb10510f2e8a55e6955", "detail_text_md5": "d40b855789432de592cd4b6cf9aed3b8", "reason": "상세가 서명란·양식 글자뿐이라 비움"}
 ]

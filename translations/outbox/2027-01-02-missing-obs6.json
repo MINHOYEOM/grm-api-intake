@@ -191,14 +191,14 @@
  {
   "finding_id": "finding-dc9b1820e33c5eeab9bd9d46",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy or the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치나 배치 또는 그 원료이 규격을 충족하지 못한 사례를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치나 배치 또는 그 원료가 규격을 충족하지 못한 사례를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
   "finding_id": "finding-fdefa3caa7cea691cac2862b",
   "finding_text": "Certificates of analysis from raw material suppliers are accepted in lieu of testing each component for conformance to written specifications, without performing at least one component-specific identity test or establishing the reliability of the supplier's analyses through appropriate validation at appropriate intervals.",
-  "finding_text_ko": "원료별 특이적인 확인시험을 최소 한 가지 수행하거나 적절한 간격의 적절한 밸리데이션으로 공급업체 시험성적서의 신뢰성을 확립하지 않은 채, 각 원료이 서면 규격에 적합한지 시험하는 대신 원료 공급업체의 시험성적서를 받아들인다.",
+  "finding_text_ko": "원료별 특이적인 확인시험을 최소 한 가지 수행하거나 적절한 간격의 적절한 밸리데이션으로 공급업체 시험성적서의 신뢰성을 확립하지 않은 채, 각 원료가 서면 규격에 적합한지 시험하는 대신 원료 공급업체의 시험성적서를 받아들인다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

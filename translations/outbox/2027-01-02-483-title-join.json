@@ -21,7 +21,7 @@
   "finding_id": "finding-ea12eaa76277bb8a2b9cbeb5",
   "kind": "restore",
   "finding_text_old_md5": "0f26fab5ee93e2210ea1890033cfdb45",
-  "expected_ko_md5": "25df74ceb3191d86ffb699d3da2875ee",
+  "expected_ko_md5": "bec8463e3f554111231457165a48dde3",
   "finding_text": "Equipment and utensils are not maintained at appropriate intervaJs to prevent malfunctions and contamination that would alter the safety, identity, strength, quaJity or purity of the drug product.",
   "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오작동과 오염을 막도록 적절한 주기로 유지관리하지 않는다.",
   "translation_method": "llm_assisted"
@@ -75,16 +75,16 @@
   "finding_id": "finding-865060f50b2895de48a4b1f4",
   "kind": "restore",
   "finding_text_old_md5": "beffd61ba52b6e94649a639fb53cae3e",
-  "expected_ko_md5": "03212dd090176eddaea9da56c315bf46",
+  "expected_ko_md5": "54b3abfd3d5c26bfef25e3f212de71f7",
   "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they pwport or are represented to possess.",
-  "finding_text_ko": "의약품이 표방하거나 표시한 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 생산 및 공정관리 서면 절차가 없다.",
+  "finding_text_ko": "의약품이 표방하거나 표시한 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 생산 및 공정 관리 서면 절차가 없다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-ef14cc8b8cc27c9915c9a17a",
   "kind": "restore",
   "finding_text_old_md5": "4b82149598eefb37baab36181c88f1d0",
-  "expected_ko_md5": "f5f67050159de5b160022c4a741d8ce6",
+  "expected_ko_md5": "8164ab3b17eefaef260930e2fd12d3f1",
   "finding_text": "Each lot ofcomponents, drug product containers, aud closmes is not withheld from use until the Jot has been sampled, tested, examined, and released by tbe quality control unit.",
   "finding_text_ko": "원료, 의약품 용기 및 마개의 각 로트를 품질관리부서가 검체 채취, 시험, 검사하고 사용 승인할 때까지 사용 보류하지 않는다.",
   "translation_method": "llm_assisted"
@@ -93,7 +93,7 @@
   "finding_id": "finding-3e3c28f521e20cd39c068d08",
   "kind": "restore",
   "finding_text_old_md5": "9012a80f51b02a11a4a52e269e56d8d2",
-  "expected_ko_md5": "b6cd899019e2055369309f4023347e06",
+  "expected_ko_md5": "52926523bfff7b88a1951cc2d6a897af",
   "finding_text": "Laboratory controls do not include the establishment ofscientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that in-process materials and drug products confonn to appropriate standards ofidentity, strength, quality and purity.",
   "finding_text_ko": "시험실 관리에는 공정 중 물질과 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 맞는지 보장하도록 설계한, 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"

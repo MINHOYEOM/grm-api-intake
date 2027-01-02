@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T03:33:12Z",
+ "generated_at": "2027-01-02T03:39:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 53242536924,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2027-01-02T03:32:22Z",
-    "updatedAt": "2027-01-02T03:32:40Z",
+    "updatedAt": "2027-01-02T03:38:38Z",
     "headBranch": "main",
     "displayTitle": "fix(member): 이름이 여럿인 의약외품 정리, 의약외품 개수·찾기 바로잡기 (#3105)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53242536924"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53243191713,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T03:38:40Z",
+    "updatedAt": "2027-01-02T03:39:05Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53243191713"
+   },
+   {
     "databaseId": 53242567524,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223902492"
-   },
-   {
-    "databaseId": 53222439315,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-02T00:23:24Z",
-    "updatedAt": "2027-01-02T00:26:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53222439315"
    }
   ],
   "grm-findings-translate-apply.yml": [

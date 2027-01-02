@@ -1026,6 +1026,7 @@ grm-api-intake/
 │  ├─ specs/483_missing_observations_16.json     # 빠진 483 관찰(추가 명단 1묶음 4문서 23건) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_missing_observations_17.json     # 빠진 483 관찰(추가 명단 2묶음 15문서 22건) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_missing_observations_18.json     # 빠진 483 관찰(추가 명단 3묶음 12문서 19건) — 같은 도구가 input_path 로 읽음
+│  ├─ specs/483_missing_observations_19.json     # 빠진 483 관찰(표지 못 찾음 1묶음·196544) 30건 — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_missing_observations_3.json      # 빠진 483 관찰 2차 입력(24문서·62건·표제가 쪽 맨 아래에 걸렸거나 번호 목록 꼴이라 버려진 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음

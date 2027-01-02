@@ -1,0 +1,542 @@
+[
+ {
+  "finding_id": "finding-03f9f300ae67e348e8d448ef",
+  "finding_text_md5": "8153670c1fdd7e7bc7830970d208d183",
+  "expected_detail_ko_md5": "1ab4c5886bea7099983eb39676e1db43",
+  "detail_text": "Specifically, the following information is not found on some of your drug product labels, as required by section 503B(a)(l O)(A): The statement \"This is a compounded drug\"; Name, address and phone number of the outsourcing facility; The statement, \"Not for resale\". In addition, the following information is not found on your drug product labels, as described in section 503B(a) (IO)(B): *Information to facilitate adverse event reporting: www.fda.gov/medwatch and 1 -800-FDA-1088. Examples of drug product labels that do not contain this information: - - - - - - - - - - - - - Cromolyn sodium Preservative Free nasal solution l %, 15 ml Cyclophosphamide injection solution 20 mg/ml, 4.5 ml Docetaxel injection solution 20 mg/ml, 0.75 ml Methylcobalamin injection solution I mg/ml, I 0 ml Oxymetazoline pf nasal solution 0.05%, 15 m l Tacrolimus aqueous ophthalmic suspension 0.03%, 15 ml Tri-mix injection solution 30 mcg/30/3 mg/ml, 5 ml Tri-mix injection solution 40 mcg/30/2 mg/ml, 5 ml Tri-mix low injection solution ~.88 mcg/18/0.6 mg/ml, 5 ml Tri-mix forte injection solution 20 mcg/30/2 mg/ml, 5 ml Tri-mix standard injection solution l 0 mcg/30/1 mg/ml, 5 ml Voriconazole ophthalmic solution l %. 10 ml Cyclosporin olive oil ophthalmic solution 2%, 5 ml",
+  "detail_text_ko": "구체적으로, 503B(a)(10)(A) 가 요구하는 다음 정보가 귀사의 일부 의약품 라벨에서 확인되지 않는다. “이는 조제 의약품이다”라는 문구, 아웃소싱 시설의 이름, 주소, 전화번호, “재판매 금지”라는 문구. 또한 503B(a)(10)(B) 에 기술된 다음 정보가 귀사의 의약품 라벨에서 확인되지 않는다. *이상 사례 보고를 쉽게 하기 위한 정보: FDA MedWatch 웹사이트 및 1-800-FDA-1088. 이 정보가 없는 의약품 라벨의 예는 다음과 같다. 크로몰린 나트륨 무보존제 비강 용액 1%, 15 ml. 시클로포스파미드 주사 용액 20 mg/ml, 4.5 ml. 도세탁셀 주사 용액 20 mg/ml, 0.75 ml. 메틸코발라민 주사 용액 1 mg/ml, 10 ml. 옥시메타졸린 pf 비강 용액 0.05%, 15 ml. 타크로리무스 수성 점안 현탁액 0.03%, 15 ml. 트라이믹스 주사 용액 30 mcg/30/3 mg/ml, 5 ml. 트라이믹스 주사 용액 40 mcg/30/2 mg/ml, 5 ml. 트라이믹스 로우 주사 용액 (판독 불가) mcg/18/0.6 mg/ml, 5 ml. 트라이믹스 포르테 주사 용액 20 mcg/30/2 mg/ml, 5 ml. 트라이믹스 스탠더드 주사 용액 10 mcg/30/1 mg/ml, 5 ml. 보리코나졸 점안 용액 1%, 10 ml. 시클로스포린 올리브유 점안 용액 2%, 5 ml."
+ },
+ {
+  "finding_id": "finding-04802d98b995f2c1bf22a14c",
+  "finding_text_md5": "8e3a28095e08d02d033f35de07a37cb2",
+  "expected_detail_ko_md5": "0fc6959bf173d5c5ddac4c51a33180d3",
+  "detail_text": "FE. C Recorder charts for temperature and relative humidity monitoring in room QQ between 1/5/00 and my 3/28/00 indicate there were several temperatures abov [redacted] IBC (specification MIBEC) and humidity readings below specification &)._ However, there were no notations to indicate these",
+  "detail_text_ko": "C. 1/5/00부터 (판독 불가) 3/28/00까지의 QQ실 온도 및 상대습도 모니터링 기록계 차트를 보면, [redacted]를 초과한 온도가 여러 차례(규격 (판독 불가)) 있었고 규격에 미달한 습도 판독값도 있었다. 그러나 이를 나타내는 표기는 없었다.",
+  "ocr_dropped": [
+   "FE",
+   "IBC",
+   "MIBEC"
+  ]
+ },
+ {
+  "finding_id": "finding-04a1cfe3065c2867645cd54e",
+  "finding_text_md5": "2eb97c62ada628389690ed5fc431369e",
+  "expected_detail_ko_md5": "57a333ef42f753f0db87257d90d20b4d",
+  "detail_text": "Electronic records are used, but they do not meet systems validation requirements to ensure that they are trustworthy, reliable and generally equivalent to paper records.",
+  "detail_text_ko": "전자기록을 사용하고 있으나, 전자기록이 믿을 수 있고 신뢰성이 있으며 일반적으로 종이 기록과 동등하도록 보장하는 시스템 밸리데이션 요건을 충족하지 않는다."
+ },
+ {
+  "finding_id": "finding-065f98e8ca8329680ffbeed3",
+  "finding_text_md5": "f588f786f8523380c0ade555b2cb4396",
+  "expected_detail_ko_md5": "83474955ade7cc67e2fbc7d901209423",
+  "detail_text": "1. Failure to follow Work Instruction 15:3:55, Performing Final Case and Donor Suitability Assessment. This Work Instruction states that reviews for performing final case and donor suitability assessment need to be performed within a reasonable amount of time. The following Donor Reaction and Injury Records, were missing the Medical Director Review, Recommendation and Signature. These records are also missing the Final Quality Review case# P201001291211o8d dated 1/29/10 case# P201002171436o32 dated 2/16/10 case# P20100217l417o32 dated 2/16/10 case# P201002171923072 dated 2/17/10 case# C201004291504o2u dated 4/29/10 2. Failure to follow Work Instructien l5.3.56 Final Donaor Complication Quality Review. This work Instruction requires quality staff to perform a final review of donor complication cases to ensure all required steps have been taken to complete and document a donor complication investigation. The following Donor Reaction and Injury Records were missing the Final Quality Review: donor REDACTED [redacted] dated 11/19/09 donor REDACTED [redacted] dated 12/15/09 case # C201001290035o4g dated l/29/10 case# C201002031957o7a dated 2/3/10 case# P201018170lo72 dated 2/17/10 case# C201003022227o3z dated 3/2/10 case# P201003101906o72 dated 3/10/10 case# P201003101724o72 dated 3/10/10 case# C201003261I5So1k dated 3/26/10 case# P201004021 528o32 dated 4/1/10 case# C201004292336o3z dated 4/29/10 case# C201004291919o3w dated 4/29/10 3. Failure to follow Form Instruction 17.4frm503 v-2.0, Iradiation Batch Record-Gamma Irradiation Multi ple Components Per I rradiation Cycle. These instructions require staff to document the time the first unit is remo ved from controlled storage and th e time the last unit is placed back into controlled storage. Work I nstruction 17.3.513 v-1.1, Converting and Re-labeling Irradiated Components, states that labeling can continue after irradiation or can be labeled at a later time. A review of the Irradiation batch records from October 2009 through August 2010 found the following deviations: a. The following Irradiation Batch Record was documented as a two step process however the units were relabeled immediately after irradiation as part of a continuous process. Units 35FJ11070, 35FV23994, 35FV24001, 35EV24003, 35FV24018, 3 5GE41617, 35LW38047 and 35LW38050 were irradiated on 8/4/10. These units were removed from controlled storage at 1400 and the time these units are returned to controlled storage is documented as 1418. The Convert Session Report shows that these units were converted and labeled between 1423 and 1426. In this example the end of the irradiation proceSs was erroneously noted on the Irradiation Batch Record as the time the units were returned to controlled storage. b. The following Irradiation Batch Records document the units were returned to controlled Storage during the conversion/labeling process. Units 35Z28610, 35X15243, 35P73214 and 35z28611 were irradiated on 2/15/10. These units were removed from controlled storage at 11:55 and the time these units are returned to controlled storage is d ocumented as 1215. The Convert Session Report shows that the se units were converted and labeled between 1214 and 1217. Units 35P72555 and 35P72553 were irradiated on 12/18/09. These units were removed from controlled storage at 12:21 and the time these units are returned to controlled storage is documented as 12:31. The convert Session Report shows that these units were converted and labeled between 1230 and 1232. Units 35P72377, 35P72381, 35FW23854 and 35FX47767 were irradiated on 12/5/09. These units were removed from controlled storage at 11:23 and the time these units are returned to controlled storage is documented as 11:41. The Convert Session Report shows that these units were converted and labeled between 1136. and 1142. Units 35P72568 and 27GF27198 were irradiated on 12/21/09. These units were removed from controlled storage at 14:46 and the time these units are returned to controlled storage is documented as 1457. The Convert Session Report shows that these units were converted and labeled between 1456 and 1458. c. The following Irradiation Batch Record documents that the unit was returned to controlled storgae 4 minutes after it was removed from controlled storage; however, the irradiation timer setting is for REDACTED [redacted]. Unit 35P72035 was irradiated on 11/9/09. This unit was removed from controlled storage at 2148 and the time this unit was returned to controlled storage is docum ented as 2152. The Timer Se tting fo r the irradi ator is REDACTED [redacted] however this unit was documented as being out of controlled stOrage for only 4 minutes. 4. Failure to follow Work Instruction 17.3 513 v-1.1, Converting and Re-labeling Irradiated Components. This Work Instruction states that if an irradiated product is to be labeled at a later time or by another staff, staff must place a mark through the ABO/Rh label of the component to provide a visual reminder the component is to be re-labeled. On 8/11/10, units 35GE416l9, 35S83685, 35S83689 and 35FW27593 were irradiated between 9:14 and 9:22. The units were then relabeled by a different staff member from 9:49 to 9:52. These units were Stored in the refrigerator but were not marked through the ABO/Rh label as per Work Instruction. 5. Failure to follow Work Instruction 15.3.086 v-1.1, Daily Function Check of the Automatic Trip Scale. This Work Instruction states to perform the functional test of the trip scale. If the scale does not trip; staff is to repeat the functional test one time, w hich includes tapping the scale arm to ensure it moves smoothly and ensuring the scale is level. If the scale does not trip after the repeat test, staff is to quarantine the trip scale. During a mobile on 8/10/10, it ~asnored'auiifig seFupitli\"if.trip:S6ale#'035.N3ifui:d fiilled the ioitiat:function test. The staff had failed the trip scale on the initial:funCtio#tl!sf•but:iC\"Gotiit'Uetr't<f~ajustthe 'scate-\"tMeeadtiiti&iaJ ~s before ultimately failing the scale.",
+  "detail_text_ko": "1. 작업지침서 15:3:55 “최종 사례 및 공여자 적격성 평가 수행”을 따르지 않았다. 이 작업지침서는 최종 사례 및 공여자 적격성 평가를 위한 검토가 합리적인 시간 안에 이루어져야 한다고 정한다. 다음 공여자 반응 및 상해 기록은 의료 책임자의 검토, 권고, 서명이 없었다. 이 기록들은 최종 품질 검토도 없었다. case# P201001291211o8d 1/29/10자, case# P201002171436o32 2/16/10자, case# P20100217l417o32 2/16/10자, case# P201002171923072 2/17/10자, case# C201004291504o2u 4/29/10자. 2. 작업지침서 15.3.56 “최종 공여자 합병증 품질 검토”를 따르지 않았다. 이 작업지침서는 품질 담당자가 공여자 합병증 조사를 완료하고 문서화하는 데 필요한 모든 단계가 이루어졌는지 확인하기 위해 공여자 합병증 사례를 최종 검토하도록 요구한다. 다음 공여자 반응 및 상해 기록은 최종 품질 검토가 없었다. 공여자 [redacted] 11/19/09자, 공여자 [redacted] 12/15/09자, case # C201001290035o4g 1/29/10자, case# C201002031957o7a 2/3/10자, case# P201018170lo72 2/17/10자, case# C201003022227o3z 3/2/10자, case# P201003101906o72 3/10/10자, case# P201003101724o72 3/10/10자, case# C201003261I5So1k 3/26/10자, case# P201004021 528o32 4/1/10자, case# C201004292336o3z 4/29/10자, case# C201004291919o3w 4/29/10자. 3. 양식 지침 17.4frm503 v-2.0 “방사선 조사 배치 기록서 - 주기당 다성분 감마선 조사”를 따르지 않았다. 이 지침은 직원이 첫 번째 유닛을 관리 보관에서 꺼낸 시각과 마지막 유닛을 관리 보관에 되돌려 놓은 시각을 문서화하도록 요구한다. 작업지침서 17.3.513 v-1.1 “조사된 성분의 변환 및 재라벨링”은 조사 후에도 라벨링을 계속할 수 있고 나중에 라벨링할 수도 있다고 정한다. 2009년 10월부터 2010년 8월까지의 방사선 조사 배치 기록서를 검토한 결과 다음 일탈이 확인되었다. a. 다음 방사선 조사 배치 기록서는 2단계 공정으로 문서화되어 있었으나 유닛은 연속 공정의 일부로 조사 직후 재라벨링되었다. 유닛 35FJ11070, 35FV23994, 35FV24001, 35EV24003, 35FV24018, 35GE41617, 35LW38047, 35LW38050 은 8/4/10 조사되었다. 이 유닛들은 1400 에 관리 보관에서 꺼내졌고 관리 보관으로 되돌려진 시각은 1418 로 문서화되어 있다. 변환 세션 보고서는 이 유닛들이 1423 에서 1426 사이에 변환되고 라벨링되었음을 보여 준다. 이 예에서 방사선 조사 공정의 종료 시각이 유닛을 관리 보관으로 되돌린 시각으로 방사선 조사 배치 기록서에 잘못 기재되었다. b. 다음 방사선 조사 배치 기록서는 유닛이 변환/라벨링 공정 중에 관리 보관으로 되돌려졌다고 문서화하고 있다. 유닛 35Z28610, 35X15243, 35P73214, 35z28611 은 2/15/10 조사되었다. 이 유닛들은 11:55 에 관리 보관에서 꺼내졌고 관리 보관으로 되돌려진 시각은 1215 로 문서화되어 있다. 변환 세션 보고서는 이 유닛들이 1214 에서 1217 사이에 변환되고 라벨링되었음을 보여 준다. 유닛 35P72555 와 35P72553 은 12/18/09 조사되었다. 이 유닛들은 12:21 에 관리 보관에서 꺼내졌고 관리 보관으로 되돌려진 시각은 12:31 로 문서화되어 있다. 변환 세션 보고서는 이 유닛들이 1230 에서 1232 사이에 변환되고 라벨링되었음을 보여 준다. 유닛 35P72377, 35P72381, 35FW23854, 35FX47767 은 12/5/09 조사되었다. 이 유닛들은 11:23 에 관리 보관에서 꺼내졌고 관리 보관으로 되돌려진 시각은 11:41 로 문서화되어 있다. 변환 세션 보고서는 이 유닛들이 1136 에서 1142 사이에 변환되고 라벨링되었음을 보여 준다. 유닛 35P72568 과 27GF27198 은 12/21/09 조사되었다. 이 유닛들은 14:46 에 관리 보관에서 꺼내졌고 관리 보관으로 되돌려진 시각은 1457 로 문서화되어 있다. 변환 세션 보고서는 이 유닛들이 1456 에서 1458 사이에 변환되고 라벨링되었음을 보여 준다. c. 다음 방사선 조사 배치 기록서는 유닛이 관리 보관에서 꺼내진 지 4분 뒤에 관리 보관으로 되돌려졌다고 문서화하고 있으나 방사선 조사 타이머 설정은 [redacted] 이다. 유닛 35P72035 는 11/9/09 조사되었다. 이 유닛은 2148 에 관리 보관에서 꺼내졌고 이 유닛이 관리 보관으로 되돌려진 시각은 2152 로 문서화되어 있다. 방사선 조사기의 타이머 설정은 [redacted] 이나 이 유닛은 관리 보관 밖에 4분만 있었던 것으로 문서화되어 있다. 4. 작업지침서 17.3 513 v-1.1 “조사된 성분의 변환 및 재라벨링”을 따르지 않았다. 이 작업지침서는 조사된 제품을 나중에 또는 다른 직원이 라벨링하는 경우, 직원이 성분을 다시 라벨링해야 한다는 시각적 알림으로 성분의 ABO/Rh 라벨 위에 줄을 그어 표시해야 한다고 정한다. 8/11/10 유닛 35GE41619, 35S83685, 35S83689, 35FW27593 이 9:14 에서 9:22 사이에 조사되었다. 이 유닛들은 이후 다른 직원이 9:49 에서 9:52 까지 재라벨링했다. 이 유닛들은 냉장고에 보관되었으나 작업지침서에 따른 ABO/Rh 라벨 줄 긋기 표시가 되어 있지 않았다. 5. 작업지침서 15.3.086 v-1.1 “자동 트립 저울의 일일 기능 점검”을 따르지 않았다. 이 작업지침서는 트립 저울의 기능 시험을 수행하도록 정한다. 저울이 트립되지 않으면 직원은 저울 팔을 두드려 부드럽게 움직이는지 확인하고 저울이 수평인지 확인하는 것을 포함해 기능 시험을 한 번 반복해야 한다. 반복 시험 뒤에도 저울이 트립되지 않으면 직원은 트립 저울을 격리해야 한다. 8/10/10 이동 채혈 중 (판독 불가) 트립 저울 #035 (판독 불가) 가 최초 기능 시험에 실패했다. 직원은 최초 기능 시험에서 트립 저울이 실패했음에도 (판독 불가) 저울을 조정하려 했고, 추가 시험을 한 뒤에야 최종적으로 저울을 불합격 처리했다.",
+  "kept_tokens": [
+   "P201001291211o8d",
+   "C201004291504o2u",
+   "C201001290035o4g",
+   "C201002031957o7a",
+   "C201003022227o3z",
+   "C201004292336o3z",
+   "C201003261I5So1k",
+   "C201004291919o3w"
+  ]
+ },
+ {
+  "finding_id": "finding-08bc74952540fdf414576df2",
+  "finding_text_md5": "8d2c6aa7b2ce9482fa172884353a06ac",
+  "expected_detail_ko_md5": "b97b2bb054465811ad584cc7bdf9ce6e",
+  "detail_text": "Specifically, your firm has structural and equipment deficiencies in the classified areas which do not ensure clean air flow. C. The HEPA filters are located adjacent approximately [redacted] apart to the air return vents in the ceiling of the ISO 7 Pellet Production Room where implantable hormonal pellet production occurs.",
+  "detail_text_ko": "구체적으로, 귀사의 등급 구역에는 청정 기류를 보장하지 못하는 구조 및 설비 결함이 있다.\nC. 이식용 호르몬 펠릿을 생산하는 ISO 7 펠릿 생산실의 HEPA 필터는 천장 공기 회수구와 약 [redacted] 떨어진 인접 위치에 설치되어 있다."
+ },
+ {
+  "finding_id": "finding-097a54ae6fefd7df9c36bdcf",
+  "finding_text_md5": "acbb8709670431ac34c3a1a80fae9162",
+  "expected_detail_ko_md5": "c7b62aa76e968d4146c70460af5998ee",
+  "detail_text": "Specifically, your firm has not performed stability testing on any drug product to ensure the shelf-life of the drug products. Examples include, but are not limited to:",
+  "detail_text_ko": "구체적으로, 귀사는 의약품의 사용기간을 보장하기 위해 어떠한 의약품에 대해서도 안정성 시험을 수행하지 않았다. 예에는 다음이 포함되며, 이에 한정되지 않는다."
+ },
+ {
+  "finding_id": "finding-0beefcaa97cc4f32818b612a",
+  "finding_text_md5": "1ed8476fb1198bafb52d880df28dba5a",
+  "expected_detail_ko_md5": "3ac57bf226e2c53697ce197928e47770",
+  "detail_text": "Specifically, (949)608- 2900 Fax: (949)608- 44 1 7 DAIE{S)Of INSPCCTJON l/10/20 1 9- 2/2 1 /20 1 9* rEI NUMBER 3014 85756_5 NAMEANOTlll.EOF INOMDUAL TO WHOM REPORT ISSUED [name omitted], Pha r macist in Charge 301 E 17th St CITY, ST\" TE, ZIP COOE, COUNTRY Santa Ana, CA 92706- 2804 TYP£ EST... DUSHMENTINSPECTED Compounding Pharmacy Your ISO 8 buffer room is equipped with an air-blowing hand dryer which may raise the air pressure in the room and adversely affect the pressure differential into the adjacent, higher pressure ISO 7 cleanroom. Your firm does not monitor pressure differential readings to determine the effect of the dryer on the differential between the ISO 8 buffer room and the ISO 7 cleanroom.",
+  "detail_text_ko": "구체적으로, 귀사의 ISO 8 완충실에는 송풍식 손 건조기가 설치되어 있다. 이 건조기는 실내 공기압을 높여 인접한 더 높은 압력의 ISO 7 청정실과의 차압에 부정적인 영향을 줄 수 있다. 귀사는 건조기가 ISO 8 완충실과 ISO 7 청정실 사이의 차압에 미치는 영향을 확인하기 위해 차압 측정값을 모니터링하지 않는다."
+ },
+ {
+  "finding_id": "finding-0e3c49ed4dc2eecd5bd7d55b",
+  "finding_text_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "expected_detail_ko_md5": "893f22ab2b2410d3f556dbc351603907",
+  "detail_text": "Specifically, A. On 04/18/2019, I observed your firm's Director of Quality Operations, instructed your pharmacist to discard positive personnel monitoring of [redacted] plates into the dumpster after observing possible CFU growth. I followed your pharmacist outside your firm and observed your pharmacist discard the [redacted] plates into the dumpster. Your pharmacist documented \"0\" CFUs on the batch record for Bevacizumab 2.Smg/0. lmL [redacted] Syringe, Lot #190415X, BUD 07/29/2019. However, your Director of Quality Operations and your Sterile Phaimacist admitted they saw a ''white dot\". According to your written procedures, EP 1-6 for Chest and Cuff Samples, \"all CFU growth will be sent to a third-party laboratory for identification of the microbe to the genus level.\" B. Your firm's aseptic operators routinely use [redacted] pads to rest their elbows, foreaims, and wrists during aseptic operations for intrnvitreal injections repackaged and produced at your firm. The non-sterile gel pads ai·e located inside the LAFH (ISO 5 Classified Area). On multiple days, I observed your aseptic operators touch the non-sterile gel wrist pads with their cuffs, foreaims, and elbows during aseptic operations. According to your firm's Director of Quality Operations, your firm has not conducted any environmental monitoring of these non-sterile gel wrist pads.",
+  "detail_text_ko": "구체적으로,\nA. 04/18/2019 실사관은 귀사의 품질운영 책임자가 CFU 증식 가능성을 관찰한 후, 약사에게 양성 작업자 모니터링 [redacted] 평판을 대형 폐기물 수거함에 버리라고 지시하는 것을 관찰했다. 실사관은 해당 약사를 따라 시설 밖으로 나가 약사가 [redacted] 평판을 수거함에 버리는 것을 관찰했다. 귀사의 약사는 Bevacizumab 2.Smg/0.1mL [redacted] 주사기, 로트 번호 190415X, 사용기한(BUD) 07/29/2019의 배치 기록서에 CFU를 “0”으로 기록했다. 그러나 귀사의 품질운영 책임자와 무균조제 약사는 “흰 점”을 보았다고 인정했다. 귀사의 문서화된 절차인 가슴 및 소매 끝 검체에 관한 EP 1-6에 따르면, “증식한 모든 CFU는 속 수준까지 미생물을 동정하기 위해 제삼자 시험실로 보내야 한다.”\nB. 귀사의 무균 작업자는 귀사에서 재포장하고 제조하는 유리체 내 주사제의 무균 작업 중 팔꿈치, 아래팔 및 손목을 받치기 위해 [redacted] 받침을 정기적으로 사용한다. 이 비멸균 겔 받침은 LAFH(ISO 5 등급 구역) 내부에 있다. 여러 날에 걸쳐 실사관은 무균 작업자가 무균 작업 중 소매 끝, 아래팔 및 팔꿈치를 비멸균 겔 손목 받침에 접촉하는 것을 관찰했다. 귀사의 품질운영 책임자에 따르면, 귀사는 이 비멸균 겔 손목 받침에 대한 환경 모니터링을 수행하지 않았다."
+ },
+ {
+  "finding_id": "finding-1750cda8d54355ebd60f3c3e",
+  "finding_text_md5": "634ab80dd67e7924ceac03f289a9c11c",
+  "expected_detail_ko_md5": "571c79216062e04ba489282d1a8373bb",
+  "detail_text": "Specifically, we observed the following during the current inspection: 1. An approximately 1/4\" gap between the double doors separating the ISO 8 Ante Room from the ISO 7 Buffer Room; approximately 1\" gap at the base of the door between ISO 7 Buffer Room [redacted] and ISO 7 Buffer Room [redacted] 2. 2. The door between ISO 7 Buffer Room [redacted] and ISO 7 Hazard Room does not remain closed when manually pushed to the closed position; the door remains ajar approximately 5\". 3. Floors in the ISO 7 Buffer Rooms and ISO 8 Ante Room are made of a material that reacts to cleaning agents and were observed with purple stains. on the floors throughout the cleanrooms. 4. The floor in the ISO 8 Ante Room near the wheels of the rolling shelves used to hold components are stained. 5. 5. The front double doors of the facility have an approximately 1/4\" gap between the two doors. The double doors are approximately [redacted] feet from the door separating the entry area and the ISO 8 Ante Room. The door between the entry area and the hallway area of the ISO 8 Ante room has an approximately 1/4\" gap at the base of the door. On June 5, 2015 we observed pests in your ISO 8 Ante Room. 6. A ceiling tile in the ISO 7 Hazard Room is not sealed and moved up and down during cleaning on June 1, 2015. 7. 7. An approximately 1/2\" gap around the HEPA filter in the ceiling of ISO 7 Buffer Room [redacted] Furthermore, On June 5, 2015, we observed expired materials comingled with unexpired materials in your warehouse area.",
+  "detail_text_ko": "구체적으로, 이번 실사 중 실사관은 다음을 관찰했다: 1. ISO 8 전실과 ISO 7 완충실을 분리하는 양쪽 문 사이에 약 1/4\" 틈; ISO 7 완충실 [redacted]와 ISO 7 완충실 [redacted] 사이 문 하단에 약 1\" 틈 2. 2. ISO 7 완충실 [redacted]와 ISO 7 유해물질실 사이 문은 수동으로 밀어 닫은 위치에서 닫힌 상태를 유지하지 않으며 약 5\" 열린 상태로 남는다. 3. ISO 7 완충실과 ISO 8 전실 바닥은 세척제와 반응하는 재질로 되어 있으며 청정실 전역의 바닥에서 자주색 얼룩을 관찰했다. 4. 구성품 보관용 이동식 선반 바퀴 부근의 ISO 8 전실 바닥에 얼룩이 있다. 5. 5. 시설 전면의 양쪽 문 사이에는 약 1/4\" 틈이 있다. 양쪽 문은 입구 구역과 ISO 8 전실을 분리하는 문에서 약 [redacted]피트 떨어져 있다. 입구 구역과 ISO 8 전실 복도 구역 사이 문은 하단에 약 1/4\" 틈이 있다. 2015년 6월 5일에 실사관은 귀사의 ISO 8 전실에서 해충을 관찰했다. 6. ISO 7 유해물질실의 천장 타일 하나는 밀봉되지 않았으며 2015년 6월 1일 세척 중 위아래로 움직였다. 7. 7. ISO 7 완충실 [redacted] 천장의 HEPA 필터 주변에 약 1/2\" 틈 또한 2015년 6월 5일에 실사관은 귀사의 창고 구역에서 기한이 만료된 자재와 만료되지 않은 자재가 섞여 있는 것을 관찰했다."
+ },
+ {
+  "finding_id": "finding-184a4264306b9cb64cf956d3",
+  "finding_text_md5": "74c5b5fe3cf01e81859373590f3c42c5",
+  "expected_detail_ko_md5": "8ca9841896961fe1cb930b15723342c0",
+  "detail_text": "Specifically, of each weighed component on the batch record.",
+  "detail_text_ko": "구체적으로, 배치 기록서의 각 칭량 원료의."
+ },
+ {
+  "finding_id": "finding-1a509d5c280e28c6351a0fe3",
+  "finding_text_md5": "b5d11d6aa1973b48d302e6ef4d88dc2b",
+  "expected_detail_ko_md5": "cc1f0a76434da1ff3c23a80d3acfbb8d",
+  "detail_text": ". [redacted] Specifically, on 01/12/15 we observed a microwave and a toaster oven for cooking food i n the operation ro om. Th ere w ere a lso boxes of cereal ( one Ho ney M aid br and and one Cheer ios bra nd) and two refrigera tors used for food storage. All t hese wer e in a close proxi mit y to the produc tion equip ment REDACTED [redacted] and Incu bator REDA CT ED [redacted]. I n addition, the re was a sink in the o per ation r oom for REDA CTED [redacted]. The operation room is located REDACTED [redacted] the ISO 5 REDACTED [redacted] is located and there is no door separating the two rooms.",
+  "detail_text_ko": ". [redacted] 구체적으로, 01/12/15에 실사관은 작업실에서 음식을 조리하는 전자레인지와 소형 오븐을 관찰했다. 곡물 가공식품 상자(하나는 Ho ney M aid 상표이고 하나는 Cheer ios 상표)와 식품 보관에 사용하는 냉장고 2대도 있었다. 이들은 모두 생산 설비 REDACTED [redacted] 및 배양기 REDA CT ED [redacted]와 가까운 곳에 있었다. 또한 작업실에는 REDA CTED [redacted]용 싱크대가 있었다. 작업실은 ISO 5 REDACTED [redacted]가 있는 REDACTED [redacted]에 있으며 두 방 사이를 분리하는 문이 없다."
+ },
+ {
+  "finding_id": "finding-2324481e0b97105fba8b8dc9",
+  "finding_text_md5": "98a936a2e3c84aae4296c2e89b5af4ca",
+  "expected_detail_ko_md5": "7783783fbd71174b37ec8e9315aa49ce",
+  "detail_text": "Specifically, Kawashimatakehaya-Machi 1, Kawashimatakehaya-Machi CITY. STATE. ZIP CODE. COUITTRY Kakamigahara, Gifu, 501- 6024 Japan TYPE ESTABUSHMENT INSPECTED Manufacturer Your fnm stores capsules (e.g.: Kt>) ('4)Capsules, Size i. 11 Lot #. [redacted] Iused for the manufacture of (~Capsules in Warehouse 2, where humidity is not controlled and there are no predefined speciticabon limits for the humidity. Your capsule supplier recommends a storage condition of~b) (4~°C and!(I:>) (4~% RH for the[(l:>) (4~capsules.",
+  "detail_text_ko": "구체적으로, 귀사는 [redacted] 캡슐 제조에 사용하는 캡슐(예를 들어 [redacted] 캡슐, 크기 i. 11, 로트 [redacted])을 창고 2에 보관한다. 이 창고는 습도가 관리되지 않으며 사전에 정한 습도 규격 한도도 없다. 캡슐 공급업체는 [redacted] 캡슐에 대해 [redacted]°C 및 [redacted]% RH의 보관 조건을 권장한다."
+ },
+ {
+  "finding_id": "finding-23f7363b63c255439c008c01",
+  "finding_text_md5": "b7e57113dfb634ef757b648f676c4573",
+  "expected_detail_ko_md5": "6e625c6289e9c56947ea30ddfa334b7d",
+  "detail_text": "Specifically, A. The particle counters used at your firm for assuring operations, including the filling of sterile drug product in your Class A are unreliable. The equipment has not been calibrated in a manner that assures that they accuratelygount the number of particles present during routine environmental monitoring in your,: [redacted] B. You have executed the following smoke studies for your; (4), / Line Study Ne Approval Date [redacted]",
+  "detail_text_ko": "구체적으로, A. 귀사가 운영을 보증하는 데 사용하는 입자계수기(A등급에서의 무균 의약품 충전 포함)는 신뢰할 수 없다. 이 기기는 귀사의 (판독 불가) [redacted]에서 일상적인 환경 모니터링 중 존재하는 입자 수를 정확하게 계수하도록 보장하는 방식으로 교정되지 않았다. B. 귀사는 (판독 불가) 라인에 대해 다음 연기 시험을 실시했다. 라인, 시험 (판독 불가), 승인일 [redacted]"
+ },
+ {
+  "finding_id": "finding-246f65b5907b230197f06571",
+  "finding_text_md5": "d398dc20ce8e94d27fdf1ae650772083",
+  "expected_detail_ko_md5": "61ca6e5958f0cd3ece44b7ff078147fe",
+  "detail_text": "The firm has no data to demonstrate that the potency of the active ingredient in various compounded preparations is not adversely affected by the REDACTED [redacted]. The inspection revealed that the firm was storing at least REDACTED [redacted] lots of compounded drug products in the REDACTED [redacted]. Some of these consist of the following: Albuterol Sulfate 2.5mg/Ipratropium Bromide 0.5mg/Budesonide 0.25mg/3.5 ml Normal Saline (lot #032505) (This lot was prepared on 5/25/03) Tobramycin 150mg/5 ml Normal Saline (lot#062601 COTO) Albuterol Sulfate 2.5mg/Chromolyn Sodium 20mg REDACTED [redacted] (lot #062302) #062302) tt Observation #13Observation #13 Review of the firm's 'Compounding Log' for the period between 3/05 to the present revealed that 42 of REDACTED [redacted] lots did not include expiration dates. For example, Budesonide 0.5mg/2ml, lot #060803 (\"MDATE:· 3/8/06, no expiration date) Budesonide 0.5 mg/2ml, lot #063101 (\"MDATE:\" 1-31-06, no expiration date) Albuterol 1.25mg and lpratropium Bromide 0.5mg/3.5 ml NS, lot #063101COAl (\"MDATE:\" 1 -31-06, no expiration date),.",
+  "detail_text_ko": "귀사는 다양한 조제 제제에 함유된 유효성분의 역가가 [redacted]에 의해 부정적인 영향을 받지 않는다는 것을 입증하는 자료를 보유하지 않았다. 실사 결과, 귀사는 적어도 [redacted]개 로트의 조제 의약품을 [redacted]에 보관하고 있었다. 그중 일부는 다음과 같다.\nAlbuterol Sulfate 2.5mg/Ipratropium Bromide 0.5mg/Budesonide 0.25mg/3.5 ml 생리식염수, 로트 #032505. 이 로트는 5/25/03에 조제했다.\nTobramycin 150mg/5 ml 생리식염수, 로트 #062601 COTO.\nAlbuterol Sulfate 2.5mg/Chromolyn Sodium 20mg [redacted], 로트 #062302.\n관찰 사항 #13\n귀사의 3/05부터 현재까지의 ‘조제 기록’을 검토한 결과, [redacted]개 로트 중 42개 로트에 사용기한이 기재되지 않았다. 예는 다음과 같다.\nBudesonide 0.5mg/2ml, 로트 #060803, MDATE 3/8/06, 사용기한 없음.\nBudesonide 0.5 mg/2ml, 로트 #063101, MDATE 1-31-06, 사용기한 없음.\nAlbuterol 1.25mg 및 Ipratropium Bromide 0.5mg/3.5 ml NS, 로트 #063101COAl, MDATE 1-31-06, 사용기한 없음."
+ },
+ {
+  "finding_id": "finding-25015715e090771d526eef29",
+  "finding_text_md5": "8d2c6aa7b2ce9482fa172884353a06ac",
+  "expected_detail_ko_md5": "f0a8b6d5a4a64a13993eeaeeb472f189",
+  "detail_text": "Specifically, a) The smoke study performed under static conditions on May 29, 2018 to June 1, 2018 within the ISO 7 room 409 showed significant turbulence for HEPA filters S11 and S35. S35 is a new HEPA unit located between filters SlO and Sll. In addition, filter S8 in Room 410 which is located between LFHs [redacted] and [redacted] also showed turbulence. The smoke study did not demonstrate how this turbulence would not affect the ISO 5 environment for LFHs [redacted] room 409 [redacted] and [redacted] (room 410). b) The return air vent (R23) located in the ceiling of room 418 by anterooms 416 and 417 does not work properly. The smoke study could not demonstrate sufficiently whether a dead zone is present or not. This design of the ISO 8 room 418 does not assure proper cascading of air from ISO 7 classified rooms.",
+  "detail_text_ko": "구체적으로, a) 2018년 5월 29일부터 2018년 6월 1일까지 ISO 7 구역인 409호실에서 비작업 상태로 수행한 연기 시험에서 HEPA 필터 S11 및 S35에 상당한 난류가 나타났다. S35는 필터 S10과 S11 사이에 설치한 새 HEPA 장치이다. 또한 410호실의 LFH [redacted] 및 [redacted] 사이에 있는 필터 S8에서도 난류가 나타났다. 연기 시험은 이러한 난류가 409호실의 LFH [redacted] 및 410호실의 LFH [redacted]과 [redacted]의 ISO 5 환경에 영향을 미치지 않는다는 것을 입증하지 못했다.\nb) 전실 416 및 417 옆에 있는 418호실 천장의 환기구 R23은 제대로 작동하지 않는다. 연기 시험으로 기류 정체 구역의 존재 여부를 충분히 입증하지 못했다. 이러한 ISO 8 구역인 418호실의 설계는 ISO 7 등급의 실에서 공기가 적절한 방향으로 단계적으로 흐르도록 보장하지 않는다."
+ },
+ {
+  "finding_id": "finding-262b843fe976ba0e4da0f89f",
+  "finding_text_md5": "4f96f5c5d7b0a2adfd92aad9a795544e",
+  "expected_detail_ko_md5": "d009eeb96e56679d5ff3fc997ecf12e2",
+  "detail_text": "a). Sporicidal agents are not used to disinfect the ISO 5 surfaces. b). No disinfectant effectiveness studies have been performed to determine ifdisinfection agents are effective in aseptic processing areas. ll-:15)f f) operator’s gloves are not tested for microbial contamination at least daily. Glo ve fi ng ertips are only mon itored redacted b4",
+  "detail_text_ko": "a). ISO 5 표면을 소독하는 데 포자 사멸제를 사용하지 않는다. b). 무균 공정 구역에서 소독제가 효과적인지 판단하는 소독제 유효성 시험이 실시되지 않았다. ll-:15)f f) 작업자의 장갑은 최소 매일 미생물 오염에 대해 시험되지 않는다. 장갑 손가락 끝은 redacted b4 에서만 모니터링된다"
+ },
+ {
+  "finding_id": "finding-29eb709fd850b5c8c2717530",
+  "finding_text_md5": "8e1e8ca3fe94fe9dac52744558ff1578",
+  "expected_detail_ko_md5": "101f2e9c6f9763ad32df0711bcb128b4",
+  "detail_text": "Specifically, non-sterile gowns are used during aseptic operations including loading of components and vials into the ISO 5 IV classified area. Ad ditionally gowns are reused throughout the day.",
+  "detail_text_ko": "구체적으로, 구성품과 바이알을 ISO 5 IV 등급 구역에 반입하는 작업을 포함한 무균 작업 중에 비멸균 가운이 사용된다. 또한 가운은 하루 종일 재사용된다."
+ },
+ {
+  "finding_id": "finding-2ac33b3a2c056f48da4049eb",
+  "finding_text_md5": "ec1ab7527b19ff91c33fc808639eb6d9",
+  "expected_detail_ko_md5": "e2985b94411eff65d22e5a99ee3c0658",
+  "detail_text": "Specifically, there is no written procedure addressing what steps would be taken to decontaminate the area if there is a broken or spilled vial of beta-lactam products.",
+  "detail_text_ko": "구체적으로, beta-lactam 제품의 바이알이 깨지거나 쏟아진 경우 해당 구역을 오염 제거하기 위해 어떤 조치를 취할지 다룬 문서화된 절차가 없다."
+ },
+ {
+  "finding_id": "finding-2ebb69414de1e6a0de4ae559",
+  "finding_text_md5": "5c6ce5e2910fc562c5a45310bb4c26ea",
+  "expected_detail_ko_md5": "3b431fee0bc85d05d8659ba2cdb02721",
+  "detail_text": "Specifically, Given the observed inadequate environmental controls, testing is deficient in that aseptically filled sterile injectable drug products are released and distributed prior to receiving laboratory results for sterility. i. Morphine Sulfate (PF) 0.5 mg/ml in 0.9% Sodium Chloride 1ml fill in a- syringe lot #E0833054C was not sent for sterility testing. This batch was processed on 9/24/14 and distributed on 9/25/14. ii. Morphine Sulfate (PF) 0.5 mg/ml in 0.9% Sodium Chloride 1ml fill in a REDACTED B4 syringe lot #E08330552C was sent for sterility testing but results were not received. This lot was processed on 8/19/15 and distributed on 8/19/15. This is a repeat observation of that written on the FDA 483 dated 3/13/2014.",
+  "detail_text_ko": "구체적으로, 관찰된 환경 관리가 미흡함에도 무균 충전 주사제는 무균시험 결과를 받기 전에 출하 및 유통되므로 시험이 미흡하다. i. Morphine Sulfate (PF) 0.5mg/ml in 0.9% Sodium Chloride, 1ml 충전, 주사기 로트 번호 E0833054C는 무균시험을 위해 보내지 않았다. 이 배치는 9/24/14에 가공되어 9/25/14에 유통되었다. ii. Morphine Sulfate (PF) 0.5mg/ml in 0.9% Sodium Chloride, 1ml 충전, [redacted] 주사기 로트 번호 E08330552C는 무균시험을 위해 보냈지만 결과를 받지 못했다. 이 로트는 8/19/15에 가공되어 같은 날 유통되었다. 이는 3/13/2014자 FDA 483에 기재된 관찰사항의 반복이다."
+ },
+ {
+  "finding_id": "finding-37cbca1a2bbf2c1a2fe0e42d",
+  "finding_text_md5": "9269a365f2892869eb597b426a60d447",
+  "expected_detail_ko_md5": "46cab00d2df1ceda22386516fb079e33",
+  "detail_text": "Specifically, the redacted b4 sterilization processes used to sterilize compounded drug products made from non-sterile API (active pharmaceutical ingredients) lac k assurance because of the following: a) Sterilization redacted b4 have not been validated for products processed in the redacted b4 Examples of drug products include: a) Sterilization redacted b4 have not been validated for products processed in the redacted b4 Examples of drug products include: a) Sterilization redacted b4 have not been validated for products processed in the redacted b4 Examples of drug products include: Progesterone in oil 100mg/ml Hydroxyprogesterone caproate 250mg/ml inj Nandrolone 200mg/ml inj b) Sterilization redacted [redacted] have not been validated for products processed in the redacted b4 b) Sterilization redacted [redacted] have not been validated for products processed in the redacted b4 Town T·:)ta l Compounding Cen t e r 53 2 Broadhollow Road CI TY, STATE, Z!P CODE, COUNTRY TYPE ESTABUSHMENT INSPECl ED Melvil l e, NY 11747 Producer of Sterile & Non -sterile Drug Products Examples of drug products include: Castor oil 2% eye drops Prednisolone acetate PF eye drops 1% Carboxymethylcellulose PF eye drops 0.625% and 0.95% Glycerin I 00% c) There is no documentation of the use of redacted b 4. d) There is no maintenance and calibration program for redacted b 4 e) M edia fills/ process simulations have been deficiently conducted. They have not been performed u nder the most stressful or challenging conditions/worst case scenario and according to a written p rotocol. In the absence of a media fill pro tocol to follow, you have not demonstrated that pro cedures and techniques that most closely resemble those used during routine aseptic filling of steri le drug products at your facility were used during the simulation. Without defining the frequ ency of interventions, type of intervention, the minimum duration time of filling operations simu lated, the amount of employees inside the processing area for defined periods of time, there is a lack of demonstration that you have fulfilled the purpose of your media fill proc ess. The rati onale chosen for the conditions or activities simulated is neither written nor defined. Additionally, testing is not performed per the redacted b4 manufacturer's instructions titled \"redact ed b4\", in that: a. t he vials are incubated for only redacted b4, not, redacte d b4 as required b. The vials are not examined daily or every few days for turbidity. They are read only at redacted b4... c. There are no written procedures on how to conduct the visual exam, the frequency and a cceptance criteria.",
+  "detail_text_ko": "비멸균 원료의약품(API)으로 제조한 조제 의약품을 멸균하는 [redacted] 멸균 공정은 다음 이유로 보증이 부족하다. a) [redacted]에서 처리되는 제품에 대한 멸균 [redacted]를 밸리데이션하지 않았다. 제품의 예는 Progesterone in oil 100mg/ml, Hydroxyprogesterone caproate 250mg/ml inj 및 Nandrolone 200mg/ml inj이다. b) [redacted]에서 처리되는 제품에 대한 멸균 [redacted]를 밸리데이션하지 않았다. 제품의 예는 Castor oil 2% eye drops, Prednisolone acetate PF eye drops 1%, Carboxymethylcellulose PF eye drops 0.625% 및 0.95%, Glycerin 100%이다. c) [redacted] 사용에 관한 문서가 없다. d) [redacted]에 대한 유지관리 및 교정 프로그램이 없다. e) 배지충전 및 공정 모의시험을 부적절하게 수행했다. 가장 큰 스트레스 또는 가장 까다로운 조건인 최악 조건에서 문서화된 계획서에 따라 수행하지 않았다. 따라야 할 배지충전 계획서가 없어 귀사 시설에서 멸균 의약품을 일상적으로 무균 충전할 때 사용하는 절차와 기법을 가장 가깝게 재현했음을 입증하지 못했다. 개입 빈도와 유형, 모의 충전 작업의 최소 지속시간 및 정해진 기간에 가공 구역 안에 있는 작업자 수를 정의하지 않아 배지충전 공정의 목적을 달성했음을 입증하지 못했다. 모의시험 조건이나 활동을 선택한 근거도 문서화하거나 정의하지 않았다. 또한 [redacted] 제조업체의 “[redacted]” 지침에 따라 시험하지 않았다. a. 바이알은 요구되는 [redacted]가 아니라 [redacted] 동안만 배양한다. b. 바이알의 혼탁 여부를 매일 또는 며칠마다 검사하지 않고 [redacted]에만 판독한다. c. 육안검사 방법, 빈도 및 수용 기준에 관한 문서화된 절차가 없다.",
+  "ocr_dropped": [
+   "4"
+  ]
+ },
+ {
+  "finding_id": "finding-3a1124ce80befd349c6d627b",
+  "finding_text_md5": "102ac90b9b647e2b08c7e8e72d9d6606",
+  "expected_detail_ko_md5": "41e7a0241306f107eef724ec20bb706f",
+  "detail_text": "Specifically, Quality reviews are not consistently performed to ensure written procedures are revised to reflect all c urrent policies and operational activities.",
+  "detail_text_ko": "구체적으로, 문서화된 절차가 모든 현행 방침과 운영 활동을 반영하도록 개정되었는지 확인하는 품질 검토가 일관되게 수행되지 않는다."
+ },
+ {
+  "finding_id": "finding-3f6430741e2bfa696a538bb5",
+  "finding_text_md5": "9b1b280fdffe13583d9114028d717b31",
+  "expected_detail_ko_md5": "60fe4b3b8ab64788b11bfdeb67d70511",
+  "detail_text": "Specially, During your annual review of reserve maintained at your facility your documentation for this review d oes not include the name of the employee who performs the review of the specific reserve samples. Your res erve sample review documentation lists all employees who were involved in the review o f that product at the bottom of the page and does not include the date the reserve lot was reviewed along with the name of the person performing the review for the individual lots reviewed. In addit ion, the documentation does not include the types of defects the reseve samples are being evaluated for along with information on how many defects are identified during the review.",
+  "detail_text_ko": "구체적으로, 귀사 시설에 유지하는 보관 검체의 연례 검토 문서에는 특정 보관 검체를 검토한 직원의 이름이 포함되어 있지 않다. 보관 검체 검토 문서에는 해당 제품 검토에 참여한 모든 직원을 페이지 하단에 기재하지만, 개별 로트별로 검토일과 검토자의 이름을 기재하지 않는다. 또한, 문서에는 보관 검체에서 평가하는 결함의 종류와 검토 중 확인한 결함의 수에 관한 정보가 포함되어 있지 않다."
+ },
+ {
+  "finding_id": "finding-400f66ca362c22393d639e33",
+  "finding_text_md5": "f9532b8e668fdad44f46b44870c3c8d0",
+  "expected_detail_ko_md5": "0e1feba89a4249748afca9faa8b3dd64",
+  "detail_text": "The following are examples of products that were compounded and not identified on your December 2017 product report:: F. alprostadil (PGE) 250 mcg/mL G. 300 mcg/mL and 350 mcg/mL injection H. anastrozole 0.5 mg and 0.75 mg capsule I. ascorbic acid 250 mg/mL and 500 mg/mL MDV J. avanafil 200 mg and 300 mg troche K. bacteriostatic water L. estradiol cypionate/testosterone cypionate 2 mg/50 mg/mL M. estradiol cypionate 2 mg/mL and 5 mg/mL injection",
+  "detail_text_ko": "다음은 조제했으나 귀사의 2017년 12월 제품 보고서에 기재하지 않은 제품의 예이다.\nF. alprostadil(PGE) 250 mcg/mL\nG. 300 mcg/mL 및 350 mcg/mL 주사제\nH. anastrozole 0.5 mg 및 0.75 mg 캡슐\nI. ascorbic acid 250 mg/mL 및 500 mg/mL MDV\nJ. avanafil 200 mg 및 300 mg 구강용 트로키제\nK. 정균수\nL. estradiol cypionate/testosterone cypionate 2 mg/50 mg/mL\nM. estradiol cypionate 2 mg/mL 및 5 mg/mL 주사제"
+ },
+ {
+  "finding_id": "finding-432d0be74f750a16be8f4bbf",
+  "finding_text_md5": "acbb8709670431ac34c3a1a80fae9162",
+  "expected_detail_ko_md5": "6fa3b9a898a7dff7344315aff25d6f73",
+  "detail_text": "Specifically, Beyond use dates and/or Expiration dates on drug products by the firm are not supported by stability studies of actual p roducts. For example, B-12 for injection is labeled by the firm with an expiration date of 30 days from the date ofcompounding. There is no stability study data to support this time period. It was explained that the 30 day time period was establishe d based on literature references. Note: This observation was previously cited on FDA-483 dated 01/09/14.",
+  "detail_text_ko": "구체적으로, 귀사가 의약품에 부여한 사용기한(BUD) 및/또는 유효기간은 실제 제품의 안정성 시험으로 뒷받침되지 않는다. 예를 들어 귀사는 주사용 B-12에 조제일로부터 30일의 유효기간을 표시한다. 이 기간을 뒷받침하는 안정성 시험 자료는 없다. 30일이라는 기간은 참고 문헌을 근거로 정했다는 설명이 있었다.\n참고: 이 관찰사항은 01/09/14자 FDA-483에서 이미 지적되었다."
+ },
+ {
+  "finding_id": "finding-4be7e84b32f0fb0df9c7afde",
+  "finding_text_md5": "e15d2eb1eb3266d2bfa12df0a15ba0ae",
+  "expected_detail_ko_md5": "40d9ddadb13016f67e77ba830a05123f",
+  "detail_text": "Specifically, the validation testing of [redacted] 0 ets performed by collecting a from each [redacted] and routine monitoring is not performed. Ls Disiafectant tcc are inadequate to mitigate cross-contamination. Specifically, the disinfectant study does not include data to support the effectiveness against viral contaminants.",
+  "detail_text_ko": "구체적으로, [redacted] 0 ets의 밸리데이션 시험은 각 [redacted]에서 a를 채취하여 수행하며 일상 모니터링은 수행하지 않는다. Ls Disiafectant tcc는 교차오염을 완화하기에 부적절하다. 구체적으로, 소독제 연구에는 바이러스 오염원에 대한 효과를 뒷받침하는 자료가 포함되지 않는다."
+ },
+ {
+  "finding_id": "finding-4cc21dd9711c27ec3a35a059",
+  "finding_text_md5": "98109570f3733d541634235ab3c06d2f",
+  "expected_detail_ko_md5": "327c4f915bbf28ba3d204aebabc4c02f",
+  "detail_text": "Spe cifically, SOP MA TA008 \"Laboratory Reference Standards\", revision 09, validity date 08/30/2010, was not followe d in that there was no documentation for: REDACTED [redacted] OBSERVATION 11 -..... -... --· -... There is a lack of rotation so that the oldest approved stock of components is used first. Specifically, For at least two productions of metformin tablets REDACTED [redacted] multiple older lots of metformin API REDACTED [redacted] were available for use and a newer lot of API REDACTED [redacted] was selected by warehouse personnel to send to production.",
+  "detail_text_ko": "구체적으로, SOP MATA008 “시험실 표준품”, 개정 09, 유효일 08/30/2010을 준수하지 않아 다음에 대한 문서가 없었다. [redacted] 관찰 사항 11 - 가장 오래전에 승인된 원료 재고를 먼저 사용하도록 하는 순환이 없다. 구체적으로, 메트포르민 정제를 최소 두 번 생산하는 동안 [redacted] 사용할 수 있는 더 오래된 메트포르민 원료의약품(API) 로트가 여러 개 있었는데도 [redacted] 창고 직원이 더 새로운 원료의약품(API) 로트 [redacted]를 골라 생산에 보냈다."
+ },
+ {
+  "finding_id": "finding-4fcdc2dcfdb4b7ece2f376a7",
+  "finding_text_md5": "8460be89ed67660284eb3d92ea2a9ee5",
+  "expected_detail_ko_md5": "09b208d8c5534a5907d0e889934f59a8",
+  "detail_text": "Specifically, on 12 March 2018 we observed an operator [redacted] and filling Morphine Sulfate for injection batch #11585, whose [redacted] glove had come off of the end of the gown sleeve while handling syringes inside the ISO-5 class hood. We also observed a technician cleaning the ISO 7 room [redacted] after production completed where the technician's glove had slipped off the end of the sterile gown sleeve. Technicians wear a <Redact e d B4> glove during gownin g Re dacted B4> immediat ely prior to entering the ISO-7 or ISO-5 areas. The <Red acted B4> glove is Redacte d B4>. This is a repeat observation from the previous inspection in June 2017.",
+  "detail_text_ko": "구체적으로, 12 March 2018 에 우리는 작업자가 [redacted] 하고 Morphine Sulfate for injection 배치 #11585 를 충전하는 동안, ISO-5 등급 후드 안에서 주사기를 다루는 중에 [redacted] 장갑이 가운 소매 끝에서 벗겨진 것을 관찰했다. 또한 생산이 끝난 뒤 ISO 7 실 [redacted] 를 청소하는 기술자의 장갑이 멸균 가운 소매 끝에서 미끄러져 벗겨진 것도 관찰했다. 기술자는 ISO-7 또는 ISO-5 구역에 들어가기 직전 <Redact e d B4> 착의 중 <Redact e d B4> 장갑을 착용한다. <Red acted B4> 장갑은 Redacte d B4> 이다. 이는 2017년 6월(June 2017) 이전 실사의 반복 관찰사항이다."
+ },
+ {
+  "finding_id": "finding-50fbc92a9a9b3bd309b0edf2",
+  "finding_text_md5": "b431ddcc39d73d6dd1104354e8a10b5e",
+  "expected_detail_ko_md5": "6ed1cd932bad5bcb8f6df7d091208027",
+  "detail_text": "The firm does not trend data received relating to adverse events. Further, there is-no documentation to show that the firm investigates adverse events when received. C. The firm has not investigated adverse events for anthrax vaccine that are different from those stated in the package insert. Examples include, but are not limited to, the following: FAV030 and FAV041 have numerous complaints for nausea, diarrhea, and vomiting: l FAV030 also reports double vision, dizziness, memory loss, and shortness ofbreath and FAV020 reports memory loss, dizziness, and \"black outs\". [redacted] There is no documentation to show when ad erse events are rece} ed by the firm.",
+  "detail_text_ko": "귀사는 이상반응과 관련해 접수한 데이터를 추이 분석하지 않는다. 또한 이상반응을 접수했을 때 귀사가 이를 조사한다는 것을 보여주는 문서가 없다. C. 귀사는 탄저 백신에 대해 첨부문서에 기재된 것과 다른 이상반응을 조사하지 않았다. 예는 다음을 포함하나 이에 한정되지 않는다: FAV030 과 FAV041 에는 메스꺼움, 설사, 구토에 대한 불만이 다수 있다: l FAV030 은 복시, 어지러움, 기억 상실, 숨가쁨(shortness ofbreath)도 보고하고 FAV020 은 기억 상실, 어지러움, \"black outs\" 를 보고한다. [redacted] 귀사가 이상반응을 언제 접수했는지 보여주는 문서가 없다."
+ },
+ {
+  "finding_id": "finding-52ec7cf9cfb27bf93b8b3013",
+  "finding_text_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "expected_detail_ko_md5": "690dc9e50496b0073e96c17f988e8704",
+  "detail_text": "Specifically, a) You do not monitor the air quality for viable and non-viable air particles for each product being compounded and filled in the ISO 5 environment. Your firm only monitors the air quality, viable and non-viable air particles, [redacted] ISO 5 table. In addition, your environmental monitoring procedures are inadequate, as they aren't robust and don't reflect your current practices. The frequency, time, and the personnel conducting air sampling is not stated in any of your firm's procedures. According to your firm's management, air sampling is performed [redacted] during [redacted] for [redacted] based on the determination of the compounding/filling operator. Furthermore, your firm released product on 3/29/17, 7/20/17, and 10/27 17 without performing any non­viable air sampling. Products manufactured on these days were released by your firm for the sole stated reason being that there has not been a history of any environmental monitoring above action limits. This included Avastin, lots #03-2017-23@14 and #03-2017-27@9, Triamcinolone stock, lot #03-2017­22@10, Lidocaine/ Bupivacaine/ Hyaluronidase, lots #03-2017-28@4 and #03-2017-28@6, Ciprofloxacin/ Cyclopentolate/ Phenylephrine, lot #03-2017-22@3; Epinephrine/ Lidocaine, lot #07­2017-20@1; and, Phenylephrine, lot #10-2017-27@4, respectively.",
+  "detail_text_ko": "구체적으로,\na) 귀사는 ISO 5 환경에서 조제하고 충전하는 각 제품에 대해 공기 중 생균 및 비생균 입자에 대한 공기 품질을 모니터링하지 않는다. 귀사는 ISO 5 작업대 [redacted]에서만 공기 중 생균 및 비생균 입자에 대한 공기 품질을 모니터링한다. 또한 귀사의 환경 모니터링 절차는 충분히 체계적이지 않고 현재의 작업 관행을 반영하지 않아 부적절하다. 귀사의 어느 절차에도 공기 검체 채취 빈도, 시점 및 수행자가 명시되어 있지 않다. 귀사 경영진에 따르면 공기 검체 채취는 조제/충전 작업자의 판단에 따라 [redacted]를 위해 [redacted] 중 [redacted] 수행한다. 또한 귀사는 3/29/17, 7/20/17 및 10/27/17에 비생균 입자 공기 검체 채취를 전혀 수행하지 않고 제품을 출하했다. 귀사는 환경 모니터링 결과가 조치 한계를 초과한 이력이 없다는 이유만으로 이 날짜들에 제조한 제품을 출하했다. 해당 제품에는 순서대로 Avastin 로트 #03-2017-23@14 및 #03-2017-27@9, Triamcinolone 원액 로트 #03-2017­22@10, Lidocaine/Bupivacaine/Hyaluronidase 로트 #03-2017-28@4 및 #03-2017-28@6, Ciprofloxacin/Cyclopentolate/Phenylephrine 로트 #03-2017-22@3, Epinephrine/Lidocaine 로트 #07­2017-20@1 및 Phenylephrine 로트 #10-2017-27@4가 포함되었다."
+ },
+ {
+  "finding_id": "finding-5367864dcce5f664718ab15e",
+  "finding_text_md5": "71296d541ad600e495893b1bf47b319e",
+  "expected_detail_ko_md5": "f84e4e2fda26356ab9c1cb084f2e11e1",
+  "detail_text": "S pecifically, Specifically, you have no hand washing facility in the Stem Cell Laboratory where you manufacture mesenchymal stem cells (MSC's)Specifically, you have no hand washing facility in the Stem Cell Laboratory where you manufacture mesenchymal stem cells (MSC's)Specifically, you have no hand washing facility in the Stem Cell Laboratory where you manufacture mesenchymal stem cells (MSC's) Specifically, you have no hand washing facility in the Stem Cell Laboratory where you manufacture mesenchymal stem cells (MSC's) Going to the nearest employee restroom entails going through strip curtains in the redacted [redacted] clean room within the Stem Cell Laboratory followed by at l east 3 doors. It involve s un-gowning. The worker must re-gown prior to re-ente ring the Stem Cell Laboratory.",
+  "detail_text_ko": "구체적으로, 귀사가 중간엽 줄기세포(MSC)를 제조하는 Stem Cell Laboratory에는 손 씻기 시설이 없다. 귀사가 중간엽 줄기세포(MSC)를 제조하는 Stem Cell Laboratory에는 손 씻기 시설이 없다. 귀사가 중간엽 줄기세포(MSC)를 제조하는 Stem Cell Laboratory에는 손 씻기 시설이 없다. 귀사가 중간엽 줄기세포(MSC)를 제조하는 Stem Cell Laboratory에는 손 씻기 시설이 없다. 가장 가까운 직원 화장실로 가려면 Stem Cell Laboratory 안의 [redacted] 청정실에 있는 띠형 커튼과 최소 3개의 문을 지나야 한다. 이때 무균복을 벗어야 하며 작업자는 Stem Cell Laboratory에 다시 들어가기 전에 무균복을 다시 착의해야 한다."
+ },
+ {
+  "finding_id": "finding-55901970971bf44148ab4856",
+  "finding_text_md5": "4bce1c47984ed19218c4c44e5d8779b0",
+  "expected_detail_ko_md5": "4d1887aa740bdc247151255d9da295b1",
+  "detail_text": "Specifically, review of2015 complaints revealed that 55 of 108 of the firm's complaints relate to broken testosterone, estradiol, and progesterone pellets. When dbcussed with you firm they stated that a e number of formulation changes have been made to the testosterone pellets in order to address the complaints. However, your firm released batches of pellets without assessing the manner these formulation alterations affected product efficacy. In addition, no dissolution studies were conducted. An example of these alterations for Testosterone 200 MG Pellets is listed below: 1) Lot 20132210@12 is formulated with Povidone, Stearic Acid and Testosterone. 2) Lot 20141002@37 is formulated with Stearic Acid and Testosterone. 3) Lot 20141508@35 is formulated with Stearic Acid, Testosterone and Magnesium Stearate",
+  "detail_text_ko": "구체적으로, 2015년 민원을 검토한 결과 귀사 민원 108건 중 55건이 testosterone, estradiol, progesterone 펠릿의 파손과 관련되어 있었다. 이를 귀사와 논의했을 때, 귀사는 민원을 해결하기 위해 testosterone 펠릿의 처방을 여러 차례 변경했다고 진술했다. 그러나 귀사는 이러한 처방 변경이 제품 효능에 어떤 영향을 미치는지 평가하지 않은 채 펠릿 배치를 출하했다. 또한 용출 시험도 수행되지 않았다. Testosterone 200 MG 펠릿의 이러한 변경 예는 아래와 같다: 1) Lot 20132210@12는 Povidone, Stearic Acid, Testosterone으로 처방되어 있다. 2) Lot 20141002@37은 Stearic Acid와 Testosterone으로 처방되어 있다. 3) Lot 20141508@35는 Stearic Acid, Testosterone, Magnesium Stearate로 처방되어 있다."
+ },
+ {
+  "finding_id": "finding-5874a6acc91f5e14722e2a22",
+  "finding_text_md5": "ff8452e2167640c2c998f518edaadccf",
+  "expected_detail_ko_md5": "30c2bd2b9986c969bd4e8c199e5ff330",
+  "detail_text": "Two of the 6 files requiring unit discard did not include a CSCR In addition, we found deficiencies on the following Adverse Event records: 1. 5 Donor Reaction and Injury Reports had missing or incorrect entries. 2. 2 of the Donor Status Change Records had missing or incorrect entries. For example, the DSCR for Case ID# C200912172219o3z (donation date 12/17/2009) only recorded that a Post Donation Information (PDI) assertion was removed on 12/18/09 (which equates to removing the hold on the unit). When we verified the unit disposition in the computer, the software indicated a Quarantine and Labeling hold was applied 12/20/2009 and removed on 12/21/2009. A Medical Hold was then applied on 1/7/2010. The Medical Director review was not completed until 01/10/2010; he determined the unit should be discarded due to donor reported signs of phlebitis. A Not for Transfusion hold wa s applied 01/14/2010. The unit was subsequently discarded. 3. l Component Status Change Record was not completed as the final disposition of the unit was not entered.",
+  "detail_text_ko": "단위 폐기가 필요한 6개 파일 중 2개에는 CSCR이 없었다. 또한 다음 이상 사건 기록에서 결함을 발견했다. 1. 공여자 반응 및 손상 보고서 5건에 누락되었거나 잘못된 기재가 있었다. 2. 공여자 상태 변경 기록 2건에 누락되었거나 잘못된 기재가 있었다. 예를 들어 사례 ID# C200912172219o3z(헌혈일 12/17/2009)의 DSCR에는 헌혈 후 정보(PDI) 주장이 12/18/09에 제거되었다(단위의 보류 해제에 해당)는 것만 기록되어 있었다. 컴퓨터에서 단위 처리 상태를 확인했을 때 소프트웨어는 격리 및 라벨링 보류가 12/20/2009에 적용되어 12/21/2009에 해제되었다고 표시했다. 이후 의학적 보류가 1/7/2010에 적용되었다. 의료 책임자 검토는 01/10/2010에야 완료되었고 그는 공여자가 보고한 정맥염 징후 때문에 단위를 폐기해야 한다고 판단했다. 수혈 불가 보류가 01/14/2010에 적용되었다. 단위는 이후 폐기되었다. 3. 구성품 상태 변경 기록 1건은 단위의 최종 처리가 입력되지 않아 완료되지 않았다.",
+  "kept_tokens": [
+   "C200912172219o3z"
+  ]
+ },
+ {
+  "finding_id": "finding-58b6f66c14271535905daf76",
+  "finding_text_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
+  "expected_detail_ko_md5": "b84199cb26f3bc5881d571f7b382f212",
+  "detail_text": "Specifically, your firm's Internal Finding Records (IFRs), used to document out-of-specification results for personnel and environmental monitoring samples, potency failures, sterility failures, and endotoxin f ailures, do not require investigations into issues. 1 9 out of 19 IFRs reviewed during this inspection r evealed your firm d oes not fully conduct and document investigations. S OP 7.220, “Documentation of Phosphate 2.4mg/mL 5mL vial 163862 Potency Faihu·e Destroyed 4890 6/ 15/20 16 Betamethasone Soditun Phosphate 6mg/mL 1mL syringe 164175 Potency Faihu·e Destroyed 4891 5/23/20 16 Soditun Citrate 30% in Sterile Water for Inj ection 163006 Sterility Inconclusive Released 4854 5/9/20 16 Succinylcholine 20mg/mL Inj ection 162585 PM Failure Released 4760 Cefazolin Sodituu 3g added to 5/9/2016 0.9% Sodium Chloride 100mL 8429 Leaking Bag Released 4684 Bag 3/14 - 3/31/2016 REDACTED [redacted] Cleaning for R ooms RE DACTED [redacted] not p erformed from 314-31/2016)( Lots The R EDACTED [redacted] cl eaning was not completed in Ro oms REDACTED [redacted] from 3/14-31/2016 No investigations performed or IFRs created for the REDAC TED [redacted] lots. 4570 3/9/20 16 Promethazine 6.25mg/mL Sub f01mula 160319 Incorrect F01mula Made Destroyed 4387 1/27/20 16 Hydromorphone 0.2mg/mL 30mL Ban·el 158511 Potency Faihu·e Destroyed 4 186 1/23/20 16 ITs Rx REDACTED [redacted] 158333, 158331 Endotoxin Failm·e Destroyed 4 161 1/29/20 16 Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe Sterility Inconclusive Released 4312 157929 1/21120 16 Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe Sterility Inconclusive Released 4310 Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe Unknown EM Failure 4 182",
+  "detail_text_ko": "구체적으로, 귀사의 내부 발견 기록(IFR)은 인원 및 환경 모니터링 검체의 기준 일탈 결과, 역가 부적합, 무균시험 부적합, 엔도톡신 부적합를 기록하는 데 쓰이는데, 문제에 대한 조사를 요구하지 않는다. 이번 실사 중 검토한 IFR 19건 중 19건에서 귀사가 조사를 충분히 수행하고 문서화하지 않는 것으로 나타났다. SOP 7.220 “Documentation of Phosphate 2.4mg/mL 5mL vial, 163862, 역가 부적합, 폐기, 4890, 6/15/2016; Betamethasone Sodium Phosphate 6mg/mL 1mL syringe, 164175, 역가 부적합, 폐기, 4891, 5/23/2016; Sodium Citrate 30% 주사용 멸균수, 163006, 무균시험 결론 불가, 출하, 4854, 5/9/2016; Succinylcholine 20mg/mL Injection, 162585, 인원 모니터링 부적합, 출하, 4760; Cefazolin Sodium 3g added to 0.9% Sodium Chloride 100mL Bag, 5/9/2016, 8429, 누수 백, 출하, 4684; 3/14-3/31/2016 [redacted]실의 [redacted] 청소가 3/14-31/2016 동안 수행되지 않았다([redacted]실에서 [redacted] 청소가 3/14-31/2016 동안 완료되지 않았다). [redacted] 로트에 대해 조사가 수행되지 않았고 IFR 도 작성되지 않았다. 4570; 3/9/2016 Promethazine 6.25mg/mL Subformula, 160319, 잘못된 배합으로 조제, 폐기, 4387; 1/27/2016 Hydromorphone 0.2mg/mL 30mL Barrel, 158511, 역가 부적합, 폐기, 4186; 1/23/2016 ITs Rx [redacted], 158333, 158331, 엔도톡신 부적합, 폐기, 4161; 1/29/2016 Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe, 무균시험 결론 불가, 출하, 4312, 157929; 1/21/2016 Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe, 무균시험 결론 불가, 출하, 4310; Fentanyl Citrate 25mcg/mL in 5% Dextrose - 2mL Syringe, 원인 불명 EM 부적합, 4182.",
+  "ocr_dropped": [
+   "314-31/2016",
+   "1/21120"
+  ]
+ },
+ {
+  "finding_id": "finding-5b78eaa700f987bab1725146",
+  "finding_text_md5": "80ed003dd9ff723c44d12367139c1942",
+  "expected_detail_ko_md5": "66f8c7edd6489ec6e8be11c10d53b606",
+  "detail_text": "Specifically, your firm uses non-sterile Redacted b4 packaged in cardboard boxes which are not non-shedding in your ISO-7 cleanrooms. These wipes are not suitable for use in cleanrooms.",
+  "detail_text_ko": "구체적으로, 귀사는 ISO-7 청정실에서 비발진성(non-shedding)이 아닌 골판지 상자에 포장된 비멸균 Redacted b4 을(를) 사용한다. 이 와이프는 청정실에서 사용하기에 적합하지 않다."
+ },
+ {
+  "finding_id": "finding-606bd0e4ec53b3e0dcde1a73",
+  "finding_text_md5": "410a9d16f82c329e23800968b491100c",
+  "expected_detail_ko_md5": "d2a3fc4ebbe5beae129280a81d33174f",
+  "detail_text": "There is no documentation ofcleaning the Auto-Fill transfer systems, a vacuum system used to transfer powder blends to the tablet press hopper and cleaning and use logs are not maintained for these systems. This system may be used for approximately l86 different products including but not limited to the following: Isosorbide ER Tablets 60 mg, Morphine Sulfate ER Tablets 100 mg and 200 mg, CareNatal Tablets, and Potassium Chloride ER Capsules, 20 mg.",
+  "detail_text_ko": "분말 블렌드를 타정기 호퍼로 이송하는 진공 시스템인 Auto-Fill 이송 시스템의 세척에 대한 문서가 없고, 이 시스템에 대한 세척 및 사용 로그도 유지되지 않는다. 이 시스템은 Isosorbide ER 정제 60 mg, Morphine Sulfate ER 정제 100 mg 및 200 mg, CareNatal 정제, Potassium Chloride ER 캡슐 20 mg을 포함하되 이에 한정되지 않는 약 186가지 제품에 사용될 수 있다."
+ },
+ {
+  "finding_id": "finding-64127fcc7cc7722accc12626",
+  "finding_text_md5": "74c5b5fe3cf01e81859373590f3c42c5",
+  "expected_detail_ko_md5": "8ca9841896961fe1cb930b15723342c0",
+  "detail_text": "Specifically, of each weighed component on the batch record.",
+  "detail_text_ko": "구체적으로, 배치 기록서의 각 칭량 원료의."
+ },
+ {
+  "finding_id": "finding-6a03aebe08917035412e559f",
+  "finding_text_md5": "cc0d38edbe257fd5b9edbd7c391b290f",
+  "expected_detail_ko_md5": "7f662b0841237bc363ced140967283c6",
+  "detail_text": "Specifically, the tool used to [redacted] compress powder into capsules was cleaned, sanitized, and then stored o n a soiled, wet cloth for approximately [redacted] hours. The tool was upright on the protrusions which directly contact powder inside the capsules.",
+  "detail_text_ko": "구체적으로, 분말을 캡슐 안으로 [redacted] 압축하는 데 사용하는 도구는 세척하고 소독한 후 오염된 젖은 천 위에 약 [redacted]시간 보관했다. 도구는 캡슐 내부 분말에 직접 접촉하는 돌출부가 아래로 향해 세워져 있었다."
+ },
+ {
+  "finding_id": "finding-6a747659052f1d8833a7a6fa",
+  "finding_text_md5": "e2b0f9e744a996e4e9413e8c677be6f5",
+  "expected_detail_ko_md5": "81fc8a0e8f2768f3ad4eae70036ae75f",
+  "detail_text": "Specific.ally A. Your firm's Hazardous Area (Room [redacted], containing the ISO-5 Classified [redacted] where aseptic operations are performed, was observed to have: a. A wooden door that separates Room [redacted] from a corridor that is readily accessible to the public. This corridor is located near an exterior entrance door. This room is under [redacted] pressure. b. A refrigerator with a fan unit which intakes and exhausts air through two vents located above the refrigerator door. The refrigerator is located approximately 30 inches from the [redacted] B. Your firm's Non-Hazardous Area (Room [redacted], containing the ISO-5 Classified [redacted] where aseptic operations are performed, was observed to have: a. A wooden door that separates Room [redacted] from a common hallway accessible to the public. b. Flooring that is not smooth and even (e.g. crevices and gaps were observed). According to your firm's most recent certification report, dated September 2019, these \"segregated compounding areas\" (SCAs) contain [redacted], Laminar Flw [redacted] ISO-5 Classified) in unclassified areas. These areas were converted to SCAs in May 2017 and are used to aseptically produce sterile drug products.",
+  "detail_text_ko": "Specific.ally A. 귀사의 Hazardous Area(Room [redacted])에는 무균 작업이 수행되는 ISO-5 Classified [redacted]가 있으며, 다음이 관찰되었다. a. Room [redacted]를 일반인이 쉽게 접근할 수 있는 복도와 분리하는 나무 문. 이 복도는 외부 출입문 근처에 있다. 이 실은 [redacted] 압력 상태이다. b. 냉장고 문 위쪽의 두 환기구로 공기를 흡입하고 배출하는 팬 유닛이 달린 냉장고. 이 냉장고는 [redacted]에서 약 30 inches 떨어져 있다. B. 귀사의 Non-Hazardous Area(Room [redacted])에는 무균 작업이 수행되는 ISO-5 Classified [redacted]가 있으며, 다음이 관찰되었다. a. Room [redacted]를 일반인이 접근할 수 있는 공용 복도와 분리하는 나무 문. b. 매끄럽고 평평한 상태가 아닌 바닥(예: 틈과 갈라진 곳이 관찰됨). 귀사의 가장 최근 인증 보고서(2019년 9월자)에 따르면 이러한 \"segregated compounding areas\"(SCAs)에는 비분류 구역에 [redacted], Laminar Flw [redacted] ISO-5 Classified)가 있다. 이 구역들은 2017년 5월에 SCA로 전환되었으며 무균 의약품을 무균 방식으로 생산하는 데 사용된다."
+ },
+ {
+  "finding_id": "finding-6cf49157d133388ecda96925",
+  "finding_text_md5": "63378f0820fff3e20aedbb03e2855321",
+  "expected_detail_ko_md5": "b52e3cf5bb89b42708693fdb801af65d",
+  "detail_text": "It also lacked meaningful corrective or preventive actions to prevent future non-sterility events. At a minimum, corrective actions f s:",
+  "detail_text_ko": "또한 향후 무균성 상실 사건을 방지하기 위한 유의미한 시정조치 또는 예방조치가 부족했다. 최소한 시정조치는 (판독 불가)."
+ },
+ {
+  "finding_id": "finding-7188a47c47950c983e2eec19",
+  "finding_text_md5": "2012be6069a5aa6fd2ce6c0a0c0a1020",
+  "expected_detail_ko_md5": "76bcb91067b9f2df7260c71e54bfce5d",
+  "detail_text": "Specifically, glassware used in the compounding of product intended to be sterile (including <Redac t ed B4> products) was place d in a [redacted] for depyrogenation. There is no assurance that that glassware was depyrogenated due to the lack of endotoxin indicators used in the batch of glassware. This affects all products compounded in the pre-sterile room. Furthermore, your report of values from 8/30/2021 on the <Redac ted B4> used to depyrogenate gl assware for compounding sterile produ ct show s [redacted] of test points as being [redacted] with an average of [redacted].",
+  "detail_text_ko": "구체적으로, 무균이어야 하는 제품(<Redac t ed B4> 제품 포함)의 조제에 사용된 유리기구가 발열성 물질 제거(depyrogenation)를 위해 [redacted] 에 넣어졌다. 유리기구 배치에 엔도톡신 지표가 사용되지 않아 해당 유리기구가 발열성 물질 제거되었다는 보증이 없다. 이는 사전 멸균실(pre-sterile room)에서 조제된 모든 제품에 영향을 미친다. 더 나아가, 무균 제품 조제용 유리기구의 발열성 물질 제거에 사용된 <Redac ted B4> 에 대한 8/30/2021 자 값 보고서는 시험 지점의 [redacted] 가 [redacted] 인 것으로 나타나며 평균은 [redacted] 이다."
+ },
+ {
+  "finding_id": "finding-82ef9604de0e06e8afe030c0",
+  "finding_text_md5": "4c0d5edeae923e3ceb55861c5c719d64",
+  "expected_detail_ko_md5": "d4132f97d1c4e6066597e67b4a5b5e1e",
+  "detail_text": "Specifically, There is no assurance you have control over the lyophilization of sterile drug products produced at your facility. For example: A.",
+  "detail_text_ko": "구체적으로, 귀사의 시설에서 제조하는 무균 의약품의 동결건조 공정이 관리되고 있다는 보장이 없다. 예를 들면 다음과 같다.\nA."
+ },
+ {
+  "finding_id": "finding-92ae983a41ba7681a6551623",
+  "finding_text_md5": "69d0f5a31b9f141efd877fa3bc135a41",
+  "expected_detail_ko_md5": "15878586b656b99a85b082d502696be2",
+  "detail_text": "Specifically, microbial limits have not been established for non-sterile finished drug products produced at your facility and products are not tested for the presence of objectionable microorganisms.",
+  "detail_text_ko": "구체적으로, 귀사의 시설에서 생산하는 비무균 완제의약품에 대한 미생물 한도를 설정하지 않았으며, 제품에 유해 미생물이 존재하는지 시험하지 않는다."
+ },
+ {
+  "finding_id": "finding-9781f2e2032e1476feeac293",
+  "finding_text_md5": "f909328a53cbc37357bdb3ac073e9874",
+  "expected_detail_ko_md5": "701e96825f866d1cb0ba3c5764802092",
+  "detail_text": "Specifically, the labels of your outsourcing facility's drug products do not include information required by section 503B(a)(10)(A). The address and phone number of your outsourcing facility, the dosage form of the drug product, and the date the drug was compounded are not on your firm's drug product labels.",
+  "detail_text_ko": "구체적으로, 귀사 위탁 조제 시설의 의약품 라벨에는 503B(a)(10)(A) 항이 요구하는 정보가 없다. 귀사 위탁 조제 시설의 주소와 전화번호, 의약품의 제형, 의약품을 조제한 날짜가 귀사 의약품 라벨에 없다."
+ },
+ {
+  "finding_id": "finding-983e454f30de695f5fc8ea5e",
+  "finding_text_md5": "8bc31f323b2c2cb65f74b88e96de914e",
+  "expected_detail_ko_md5": "61d78e82e8accbeedfdb0a8929fcca5c",
+  "detail_text": "There is no report or data to show that leachables for the [redacted] bags used to hold Heparin Sodium USP lot, have been evaluated.",
+  "detail_text_ko": "Heparin Sodium USP 로트를 담는 데 사용하는 [redacted] 백의 용출물을 평가했음을 보여 주는 보고서나 데이터가 없다."
+ },
+ {
+  "finding_id": "finding-986b7b215e390685deae995f",
+  "finding_text_md5": "db2cedeea8981f1132be2b0102c4e097",
+  "expected_detail_ko_md5": "7549dc53d0e1e3a8cd512a9156fd353f",
+  "detail_text": "Specifically, your fnm has failed to perform release testing for potency on each batch of drug product produced at your facility. Examples include, but are not limited to the following:",
+  "detail_text_ko": "구체적으로, 귀사는 귀사 시설에서 생산한 의약품의 각 배치에 대해 출하 전 역가 시험을 수행하지 않았다. 예에는 다음이 포함되며, 이에 한정되지 않는다."
+ },
+ {
+  "finding_id": "finding-9b5db746337c1fc1a8b46d1b",
+  "finding_text_md5": "491f344b028605c8779c4c581515b955",
+  "expected_detail_ko_md5": "095111ac51fb13ac2fa44d473ee55d84",
+  "detail_text": "Specifically, A. During the inspection, we observed an uncontrolled, non-validated excel spreadsheet used to perform calculations that are attached to each Pellet Batch Record. This spreadsheet is not maintained through document control and there is no protection from data manipulation, over writing, erasing of data, or audit trails. In addition, this spreadsheet was found on the [redacted] Drive of your firm's Quality Assurance Assistant and Head of Quality Assurance. Your firm's Head of QA stated she had multiple versions of this spreadsheet. Your QA Assistant stated, the excel spreadsheets are not uniquely saved after performing calculations for individual batches and demonstrated the previous excel version may be overwritten. B. Your firm failed to ensure the Software, [redacted], for your [redacted] Pellet Press, with [redacted] during the pellet press production is not altered in a manner that will affect final drug product. According to your firm's Senior Director of Quality Assurance, this software does not have audit controls and is not password protected. However, two pharmacy technicians involved in pellet production explained they can overtide the [redacted] to make adjustments during the pellet production ( e.g.[ [redacted] These adjustments are not recorded on your firm's batch records. Your furn uses the pellet press for the following products, but are not limited to: Progesterone Testosterone",
+  "detail_text_ko": "구체적으로,\nA. 실사 중 각 펠릿 배치 기록서에 첨부하는 계산에 관리되지 않고 밸리데이션되지 않은 Excel 스프레드시트를 사용하는 것을 관찰했다. 이 스프레드시트는 문서관리를 통해 유지되지 않으며, 자료 조작, 덮어쓰기 또는 삭제를 방지하는 보호장치나 감사추적 기능이 없다. 또한 귀사의 품질보증 보조담당자와 품질보증 책임자의 [redacted] 드라이브에서 이 스프레드시트가 발견되었다. 귀사의 QA 책임자는 이 스프레드시트의 여러 버전을 가지고 있다고 밝혔다. 귀사의 QA 보조담당자는 개별 배치의 계산 후 Excel 스프레드시트를 각각 별도로 저장하지 않는다고 밝혔으며, 이전 Excel 파일을 덮어쓸 수 있음을 시연했다.\nB. 귀사는 [redacted] 펠릿 압축기에 사용하는 소프트웨어 [redacted]의 [redacted]가 펠릿 압축 생산 중 최종 의약품에 영향을 미치는 방식으로 변경되지 않도록 보장하지 못했다. 귀사의 품질보증 선임책임자에 따르면 이 소프트웨어에는 감사 통제가 없고 비밀번호로 보호되지 않는다. 그러나 펠릿 생산에 참여하는 약무 기술직원 두 명은 생산 중 조정하기 위해 [redacted]를 강제로 변경할 수 있다고 설명했다. 예시는 [redacted]이다. 이 조정은 귀사의 배치 기록서에 기록되지 않는다. 귀사는 이 펠릿 압축기를 Progesterone, Testosterone 등 제품에 사용하며, 사용 제품은 이에 국한되지 않는다."
+ },
+ {
+  "finding_id": "finding-9c44db993cffd9a7dd04d0f6",
+  "finding_text_md5": "37ae8eb40aa33e5936e40f6c61dc5ce2",
+  "expected_detail_ko_md5": "c268ad7d65fffd5d420ea978968e9c50",
+  "detail_text": "Specifically, For at least two productions of metformin tablets REDACTED [redacted] multiple older lots of metformin API REDACTED [redacted] were available for use and a newer lot of API REDACTED [redacted] was selected by warehouse personnel to send to production.",
+  "detail_text_ko": "구체적으로, 메트포르민 정제를 최소 두 번 생산하는 동안 [redacted] 사용할 수 있는 더 오래된 메트포르민 원료의약품(API) 로트가 여러 개 있었는데도 [redacted] 창고 직원이 더 새로운 원료의약품(API) 로트 [redacted]를 골라 생산에 보냈다."
+ },
+ {
+  "finding_id": "finding-b40813807cef09347f25d9b2",
+  "finding_text_md5": "c5f0d213327e1a54109132eabf2d11f8",
+  "expected_detail_ko_md5": "4ab384bfaac3f1b669b61bafc089ad02",
+  "detail_text": "Specifically, Work Orders (WOs) 1004043 and 1004053 were opened on 26 OCT 2023 and 27 OCT 2023, respectively, pertaining to incidences of the [redacted] malfunctionin g o n Syst em <Red acted B4> (Syri nge [redacted] Visual Inspection) in Building D, Room 141, used for visual inspection of Pro ject Code [redacted] - [redacted] Pre-Fill ed Syringes. Both WOs failed to contain any inf ormation documenting the incidences nor log statement s as required by the written procedure, A-SO P-07-01-015: Performing Maintenance and Calibration, Version 44, Effective 2023-08-28. Corrective acti ons were not performed to address these WOs and subsequently, on 31 OCT 2023, recurrences of this same issue of the [redacted] m alf unctioning were apparent. D uring walkthr oug hs on 31 O CT 2023, this malfunction was observed in re al time during the vis ual inspection of Project Code [redacted] Lot [redacted].",
+  "detail_text_ko": "구체적으로, 작업 지시서(WO) 1004043 및 1004053은 각각 26 OCT 2023과 27 OCT 2023에 개시되었으며, D동 141호실에서 [redacted] 사전충전 주사기 육안 검사에 사용하는 [redacted] 프로젝트 코드의 시스템 [redacted](주사기 [redacted] 육안 검사)에서 [redacted]이 오작동한 사건에 관한 것이다. 두 WO 모두 서면 절차 A-SOP-07-01-015 “유지보수 및 교정 수행”(버전 44, 시행일 2023-08-28)이 요구하는 사건 문서나 로그 기록을 포함하지 않았다. 이 WO들을 처리할 시정 조치는 수행되지 않았고, 이후 31 OCT 2023 [redacted] 오작동이라는 같은 문제가 재발한 것이 분명했다. 31 OCT 2023 현장 점검 중 프로젝트 코드 [redacted] 로트 [redacted]의 육안 검사 중 이 오작동이 실시간으로 관찰되었다."
+ },
+ {
+  "finding_id": "finding-b9cd1f78d63665892620b6d6",
+  "finding_text_md5": "9ce5cb70d79c9c5aea33ba42c218a033",
+  "expected_detail_ko_md5": "bd0501de66df7629ca0029b7bd573f52",
+  "detail_text": "Specifically, a) Sterile bulk solutions are prepared for various high-risk products, including drug products where the active ingredient is received as a non-sterile ingredient and then [redacted] to produce a sterile injectable solution. Your firm has not conducted any studies to support the sterility for the time periods that the sterile drug products are used, for the following products: Buffered Lidocaine HCl IV (PF), 1%and2% strengths, lmL and lOmL syringes, BUD 104 days Lidocaine HCl IV (PF), 0.1%, 500mL bag, BUD 104 days Glycopynolate IV (PF), 0.2mg/mL, 5mL syringe, BUD 104 days Methylene Blue IV (PF), l Omg/mL, lmL, 5mL, and l OmL syringes, BUD 104 days Neostigmine Methyl Sulfate IV (PF), lmg/mL, 5mL syringe, BUD 104 days Phenylephrine HCl IV (PF), O.lmg/mL and lmg/mL strengths, 5mL and 3mL syringes, BUD 104 days Phenylephrine HCl IV (PF), 100mg/250mL (0.4mg/mL), 250mL bag, BUD 104 days Succinylcholine IV (PF), 20mg/mL, 5mL and 1 OmL syringes, BUD 104 days Triamcinolone Acetonide IV (PF), 60mg/mL, 2mL vial, BUD 104 days Cefuroxime lOmg/mL ophthalmic (PF), lmL syringe, BUD 104 days Phenylephrine HCl I Lidocaine HCl 1.5%/1 % ophthalmic (PF), lmL and 3mL syringes, BUD",
+  "detail_text_ko": "구체적으로, a) 무균 벌크 용액은 다양한 고위험 제품용으로 조제되는데, 유효성분을 비멸균 원료로 받아 [redacted] 하여 무균 주사액을 만드는 의약품이 이에 포함된다. 귀사는 다음 제품에 대해 무균 의약품을 사용하는 기간 동안 무균성을 뒷받침하는 시험을 전혀 수행하지 않았다: Buffered Lidocaine HCl IV (PF), 1%and2% 함량, lmL 및 lOmL 주사기, BUD 104 days Lidocaine HCl IV (PF), 0.1%, 500mL 백, BUD 104 days Glycopynolate IV (PF), 0.2mg/mL, 5mL 주사기, BUD 104 days Methylene Blue IV (PF), l Omg/mL, lmL, 5mL, and l OmL 주사기, BUD 104 days Neostigmine Methyl Sulfate IV (PF), lmg/mL, 5mL 주사기, BUD 104 days Phenylephrine HCl IV (PF), O.lmg/mL and lmg/mL 함량, 5mL and 3mL 주사기, BUD 104 days Phenylephrine HCl IV (PF), 100mg/250mL (0.4mg/mL), 250mL 백, BUD 104 days Succinylcholine IV (PF), 20mg/mL, 5mL and 1 OmL 주사기, BUD 104 days Triamcinolone Acetonide IV (PF), 60mg/mL, 2mL 바이알, BUD 104 days Cefuroxime lOmg/mL 점안용 (PF), lmL 주사기, BUD 104 days Phenylephrine HCl I Lidocaine HCl 1.5%/1 % 점안용 (PF), lmL and 3mL 주사기, BUD"
+ },
+ {
+  "finding_id": "finding-bc60c4f2743a70a93b985a8c",
+  "finding_text_md5": "c544ee8587f80dae3e66593001d9e583",
+  "expected_detail_ko_md5": "c430ee4823dd7b1211b4e1fa1d2573fa",
+  "detail_text": "Written procedures describing the handling of all written and oral complaints do not include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration. Specifically, Your written procedure for handling adverse events does not assure that events are adequately evaluated and reported to the FDA. The following events were not investigated or reported to the FDA: i. Patient [redacted] was treated for astrocytoma with the [redacted] product manufactured by your firm and deployed by your firm by IV drip on 12/17/15. The patient died on 4/21/16. ii. A patient treated for COPD with the SVF product manufactured by your firm experienced hyperventilation during the deployment procedure on 2/6/17. He passed out at the end of the procedure and was subsequently resuscitated and hospitalized. The SVF product was administered by IV and nebulization.",
+  "detail_text_ko": "모든 서면 및 구두 불만의 처리를 기술한 문서화된 절차에는 그 불만이 FDA에 보고해야 하는 중대하고 예상치 못한 의약품 이상반응에 해당하는지 판단하는 검토 규정이 포함되어 있지 않다. 구체적으로, 이상반응 처리에 관한 귀사의 문서화된 절차는 사건이 적절히 평가되어 FDA에 보고되도록 보증하지 않는다. 다음 사건은 조사되거나 FDA에 보고되지 않았다. i. 환자 [redacted] 은(는) 귀사가 제조하고 귀사가 12/17/15에 점적 정주로 투여한 [redacted] 제품으로 성상세포종 치료를 받았다. 이 환자는 4/21/16에 사망했다. ii. 귀사가 제조한 SVF 제품으로 COPD 치료를 받은 한 환자가 2/6/17 투여 절차 중 과호흡을 겪었다. 그는 절차가 끝날 무렵 의식을 잃었고 이후 소생하여 입원했다. SVF 제품은 정맥 주사와 분무 흡입으로 투여되었다."
+ },
+ {
+  "finding_id": "finding-c07335eaa54cbd41b93626d1",
+  "finding_text_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "expected_detail_ko_md5": "fe9a782535d94716ce67fd706514ab07",
+  "detail_text": "Specifically, For sterile drug processing in the ISO-5 zones (in accordance with SOP-CAPS-400172, Environmental Monitoring,\" ver. 9.0, sections #4.8.2 and 4.9.1 and 4.11.3.A and 4.7.l.E): air bioburden s ampling REDACTION [redacted] and surface bioburden sampling and glove fingertip bioburden sampling and air particulate matter sampling are performed on a basis, instead of daily.",
+  "detail_text_ko": "구체적으로, ISO-5 구역에서의 무균 의약품 공정에 대해(SOP-CAPS-400172 “Environmental Monitoring,” ver. 9.0 의 4.8.2항, 4.9.1항, 4.11.3.A항, 4.7.1.E항에 따라) 공기 바이오버든 시료 채취 [redacted] 와 표면 바이오버든 시료 채취, 장갑 손가락 끝 바이오버든 시료 채취, 공기 입자 시료 채취가 매일이 아니라 [redacted] 기준으로 수행된다."
+ },
+ {
+  "finding_id": "finding-c23a5fe52f05e883be0963b9",
+  "finding_text_md5": "74c5b5fe3cf01e81859373590f3c42c5",
+  "expected_detail_ko_md5": "4a4194cf1f386d0e953d5d1c3ba39fd3",
+  "detail_text": "Specifically, of each weighed component on the batch record.",
+  "detail_text_ko": "구체적으로, 배치 기록서의 각 칭량 원료의."
+ },
+ {
+  "finding_id": "finding-c253f2762e026fe6151997e6",
+  "finding_text_md5": "1824b5a544f842683d22c1f421374081",
+  "expected_detail_ko_md5": "d031e79c56f01d7340fa73fd363c217d",
+  "detail_text": "The labels for some of your outsourcing facility's drug products do not include information required in section 503B(a)(10)(A). Specifically, 1. The statement, \"This is a compounded drug.\" 2. The dosage form and strength. 3. The statement of quantity or volume, as appropriate. 4. The inactive ingredients, identified by established name and the quantity or proportion of each ingredient.",
+  "detail_text_ko": "귀사 아웃소싱 시설의 일부 의약품 라벨에 503B(a)(10)(A) 절이 요구하는 정보가 포함되어 있지 않다. 구체적으로 다음과 같다. 1. “이것은 조제 의약품이다.”라는 문구. 2. 제형과 함량. 3. 해당하는 경우 수량 또는 용량 표시. 4. 비유효성분(공인명으로 표기)과 각 성분의 함량 또는 비율."
+ },
+ {
+  "finding_id": "finding-c368ca2cca703c473df08cda",
+  "finding_text_md5": "0d78e239675cd299de00136652cad7e2",
+  "expected_detail_ko_md5": "2ab92ba6a8ba025af5bc689d9e15200d",
+  "detail_text": "For example: a. Production ofsterile drug products is performed on a daily basis within ISO 5 laminar flow workbenches; however, the firm conducts environmental monitoring with the following frequencies: i. Particulate matter air samples (non-viable particulate monitoring) are taken on a - basis within ISO 5 laminar flow workbenches. u. Air and surface bioburden samples are taken on a basis within ISO 5 laminar flow workbenches. - workbenches were observed in Compounding Room#1, where the production of sterile drug product occurs.",
+  "detail_text_ko": "예를 들면 다음과 같다. a. 무균 의약품 생산은 ISO 5 층류 작업대 안에서 매일 이루어지지만, 귀사는 다음 빈도로 환경 모니터링을 수행한다. i. 부유 입자 공기 검체(비생균 입자 모니터링)는 ISO 5 층류 작업대 안에서 (판독 불가) 기준으로 채취한다. ii. 공기 및 표면 바이오버든 검체는 ISO 5 층류 작업대 안에서 (판독 불가) 기준으로 채취한다. (판독 불가) 작업대는 무균 의약품 생산이 이루어지는 조제실 #1에서 관찰되었다."
+ },
+ {
+  "finding_id": "finding-c6421362cb5b99cf94bfa157",
+  "finding_text_md5": "c4151fc3e752d6038e7a686166ff5c42",
+  "expected_detail_ko_md5": "fa77d4198b92b5bec206c23574c02bf5",
+  "detail_text": "Specifically, smoke studies were performed on the [redacted] REDACTION located in the clean room w hich was used in the production of sterile injectable products such as 17 Hydroxyprogesterone Caproate 250 MG/ML up until November 2014, and the ver tical flow hood [redacted] REDACTION which was used to produce pellet ingredien ts such as Testosterone 80 mg. However, these smoke studies were not perform ed under dynamic conditions to verify that there is no obstruction or alteration of air that may contaminate the product.",
+  "detail_text_ko": "구체적으로, 2014년 11월까지 17 Hydroxyprogesterone Caproate 250 MG/ML과 같은 무균 주사제 생산에 사용한 청정실의 [redacted] 및 Testosterone 80 mg과 같은 이식형 제제 원료 생산에 사용한 수직류 작업대 [redacted]에서 연기 시험을 실시했다. 그러나 제품을 오염시킬 수 있는 공기 흐름의 방해나 변화가 없음을 확인하도록 동적 조건에서 시험하지 않았다."
+ },
+ {
+  "finding_id": "finding-c9832363f8eaa3fe551ea5c7",
+  "finding_text_md5": "2257932a90cc55a8011e0d417e99edd0",
+  "expected_detail_ko_md5": "02f9e6b47a1a98fa1c6f1e39bf200f54",
+  "detail_text": "Specifically, The following information is not found on your drug product labeling: Information to facilitate adverse event reporting: www.fda.gov/medwatch and 1800-FDA-1088. Examples of drug products that do not contain this information: o o o o Adenosine 1mg/ml Bupivacaine HCL 0.125% Promethazine HCL 25mg Hepruin 25,000 USP Units",
+  "detail_text_ko": "구체적으로, 귀사의 의약품 표시사항에는 이상사례 보고에 필요한 FDA MedWatch 웹사이트 및 1800-FDA-1088 정보가 없다. 이 정보가 없는 의약품의 예는 다음과 같다. Adenosine 1mg/ml, Bupivacaine HCL 0.125%, Promethazine HCL 25mg, Heparin 25,000 USP Units."
+ },
+ {
+  "finding_id": "finding-d693ac4968a35882f10429b3",
+  "finding_text_md5": "9555c1ef9f07cd16543e821b5071f07d",
+  "expected_detail_ko_md5": "bcb5631f98cd55489d6233832e9c455a",
+  "detail_text": "Specifically, the air pressure gauge used to perform [redacted] of all [redacted] have not been calibrated since 2015.",
+  "detail_text_ko": "구체적으로, 모든 [redacted]의 [redacted]에 사용하는 공기 압력계는 2015년 이후 교정하지 않았다."
+ },
+ {
+  "finding_id": "finding-d6cac70002839f42d03089ca",
+  "finding_text_md5": "8b04f57f6d21f60853a4f98a0bc3fbc1",
+  "expected_detail_ko_md5": "c43535135d38f16bada0af1250fd4d82",
+  "detail_text": "Specifically, plastic strip curtains are in the doorways between the sterile product compounding room, ante room, and preparation room. The strip contains are not routenly cleaned. Garabed personnel walk through the strip curtains from the ante room into the sterile product room andd then back into the ante room. Growns, which are re-used for up to redacted b4 Specifically, plastic strip curtains are in the doorways between the sterile product compounding room, ante room, and preparati on room. The strip contains are not routenly cleaned. Garabed personnel walk through the strip curtains from the ante room into the sterile product room andd then back into the ante room. Growns, which are re-used for up to redacted b4..,..._O'IW$)_'!\\IAl! J)EJ'AR~\"'T OF HEALTH AND HlJMAN SERVICES FOOD AND DRUG A.()M:(NJSTRATION OA~)CF.-liER 40 4 BNA Dr., Bldg. 200, St e. 500 02/04/2014 - 03/ 21/2 01 4~ Nas h v i lle, TN 3721 7 - 2597 \"\"\"\"''\"\"'\" (61 5) 3 6 6-7 8Gl Fax:{615} 3 6 6-7 802 1000 391 03 5 Indu s t ry I nformat ion: www. f da.gov/oc/indus t r y ···----~-·------~--;,_\"\"ll TIT\\ll.~ liCO!V.ciU'.LTO~_, l$SI [redacted] TO: [name omitted], President & Owner............, STMIIT ADDRESS 110 20th Ave nu e North J ohn W Hollis Inc dba John Hollis Pharmac y 1YP£ EIITNl<Jil!WeiT~TEO Nashville, TN 37203-2316 Produce r of St erile Dr ug Products..redacted b4 and any components, containers, closures, and equipme nt that cocmes into contact with the curtains a re potentially exposed to increased bioburden..",
+  "detail_text_ko": "구체적으로, 무균 제품 조제실, 전실 및 준비실 사이 출입구에 플라스틱 띠 커튼이 있다. 띠 커튼은 정기적으로 세척되지 않는다. 작업복을 착용한 직원이 전실에서 띠 커튼을 통과하여 무균 제품실로 들어갔다가 다시 전실로 돌아온다. 최대 [redacted]까지 재사용하는 작업복, [redacted] 그리고 띠 커튼과 접촉하는 모든 원료, 용기, 마개 및 설비는 증가한 바이오버든에 노출될 수 있다.",
+  "ocr_dropped": [
+   "AR",
+   "EJ",
+   "IW"
+  ]
+ },
+ {
+  "finding_id": "finding-d6d6c503b2c9777e36028946",
+  "finding_text_md5": "a6d0ed5c25ef7c1fc541045fac0710ad",
+  "expected_detail_ko_md5": "85ef1623d38a178c27a170f366b8ffc1",
+  "detail_text": "Specifically, on 08/29/2018, I conducted a walk-through of the clean rooms used for compounding hazardous and non -hazardous sterile drugs. I observed white fiber-like particles on the surface of the <Redac t ed B4> located in the hazardous clean room. This ISO 5 area is used in the production of sterile hazardous drug products. 2.The use of sporicidal agents in the cleanrooms and/or ISO 5 area is i nadequate or infrequent. Y our firm i s not aware of the concentration of the sporicidal agent used, <Redacte d B4>, and l acks assurance that the concentration applied to ISO 5 is adequate for use as a sporidical agent. 3 You used a non-pharmaceutical grade component in the formulation of a drug product. Specifically, <Redact ed B 4> is used as an ingredient in non-sterile compounded drug products, such as Sodium Butyrate Enema 11.01 mg/ml solution, Naltrexone 4mg/ml suspension, and Methocel (Potassium Sorbate) 2% G el. Your firm d oes not monitor the <Re dacted B4> nor conduct microbial and/or chemical analysis to ensure it meets USP standards.",
+  "detail_text_ko": "구체적으로, 08/29/2018에 실사관은 유해 및 비유해 무균 의약품의 조제에 사용하는 청정실을 둘러보았다. 실사관은 유해 의약품 청정실에 있는 [redacted] 표면에서 흰색 섬유 모양 입자를 관찰했다. 이 ISO 5 구역은 무균 유해 의약품 생산에 사용한다.\n2. 청정실 및/또는 ISO 5 구역에서 포자 사멸제를 부적절하게 사용하거나 사용 빈도가 부족하다. 귀사는 사용하는 포자 사멸제인 [redacted]의 농도를 알지 못하며, ISO 5 구역에 적용하는 농도가 포자 사멸제로 사용하기에 적절하다는 보장이 없다.\n3. 귀사는 의약품 처방에 의약품용 등급이 아닌 원료를 사용했다. 구체적으로, [redacted]을 Sodium Butyrate 관장액 11.01 mg/ml, Naltrexone 4mg/ml 현탁액 및 Methocel(Potassium Sorbate) 2% 겔과 같은 비무균 조제 의약품의 성분으로 사용한다. 귀사는 [redacted]을 모니터링하지 않으며, USP 기준 충족을 보장하기 위한 미생물 및/또는 화학 분석도 수행하지 않는다."
+ },
+ {
+  "finding_id": "finding-d8e475e9ca5455466e3fafa3",
+  "finding_text_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
+  "expected_detail_ko_md5": "fbbb85376763d6b0a6f1d0465fa0dcc5",
+  "detail_text": "Specifically, Investigations into sterility failures of products formulated by your facility were not thoroughly reviewed and evaluated to determine the root cause of the event and to identify and implement appropriate corrections to prevent reoccurrence. For instance: I There is a fai lure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed. Specifically, Investigations into sterility failures of products formulated by your facility were not thoroughly reviewed and evaluated to determine the root cause of the event and to identify and implement appropriate corrections to prevent reoccurrence. For instance: l I There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed. Specifically, Investigations into sterility failures of products formulated by your facility were not thoroughly reviewed and evaluated to determine the root cause of the event and to identify and implement appropriate corrections to prevent reoccurrence. For instance: There is a failure to thoroughly review any unexplained discrepancy whether or not the batch h as been already distributed. Specifically, Invest igations into sterility failures of products formulated by your facility were not thoroughly reviewed and evaluated to determine the root cause of the event and to identify and implement appropriate corrections to prevent reoccurrence. For instance: ' i. Iohexol 300mg/ml, lot 82857-LG 15704: the root cause analysis identified potential sources of contamination to include: product wrappers, alcohol wipes, and pre-sterilized vials. However, no evaluation of the current process for decontaminating these articles was addressed or implemented..' ii. Betamethasone sodium phosphate (PF) 8mg/ml inj., lot 73729-LG2159: Th e root cause analysis of th e identical sources for the containment found did not result in the firm implementing a corrective ac ti on to prevent reoccurrence. There was no env ironmental monitoring conducted at the time the lot was as eptically processed. · I ' iii.Potassium Phosphate PF (150mM/50ml) inj., lot 81464 –LG22806: The root caluse analysis of the i dentified potential sources of contamination did not result in the firm implementing a corrective action t o prevent reoccurrence. I Potassium Phosphate PF (150mM/50ml) inj., lot 81464 –LG22806: The root caluse analysis of the identified potential sources of contamination did not result in the firm implementing a corrective action to prevent reoccurrence.",
+  "detail_text_ko": "구체적으로, 귀사 시설에서 조제한 제품의 무균 시험 실패 조사는 사건의 근본 원인을 파악하고 재발 방지를 위한 적절한 시정을 식별하여 이행하도록 철저히 검토되고 평가되지 않았다. 예를 들어: I 배치가 이미 유통되었는지에 관계없이 설명되지 않는 모든 불일치를 철저히 검토하지 않는다. 구체적으로, 귀사 시설에서 조제한 제품의 무균 시험 실패 조사는 사건의 근본 원인을 파악하고 재발 방지를 위한 적절한 시정을 식별하여 이행하도록 철저히 검토되고 평가되지 않았다. 예를 들어: l I 배치가 이미 유통되었는지에 관계없이 설명되지 않는 모든 불일치를 철저히 검토하지 않는다. 구체적으로, 귀사 시설에서 조제한 제품의 무균 시험 실패 조사는 사건의 근본 원인을 파악하고 재발 방지를 위한 적절한 시정을 식별하여 이행하도록 철저히 검토되고 평가되지 않았다. 예를 들어: 배치가 이미 유통되었는지에 관계없이 설명되지 않는 모든 불일치를 철저히 검토하지 않는다. 구체적으로, 귀사 시설에서 조제한 제품의 무균 시험 실패 조사는 사건의 근본 원인을 파악하고 재발 방지를 위한 적절한 시정을 식별하여 이행하도록 철저히 검토되고 평가되지 않았다. ' i. Iohexol 300mg/ml, 로트 82857-LG 15704: 근본 원인 분석에서 제품 포장재, 알코올 닦개 및 사전 멸균 바이알을 잠재적 오염원으로 식별했다. 그러나 이러한 물품의 현행 제염 공정에 대한 평가를 다루거나 수행하지 않았다..' ii. Betamethasone sodium phosphate (PF) 8mg/ml 주사제, 로트 73729-LG2159: 발견된 오염의 동일 발생원에 대한 근본 원인 분석으로 귀사가 재발 방지 시정조치를 이행하지는 않았다. 해당 로트를 무균 처리할 당시 환경 모니터링이 수행되지 않았다. · I ' iii.Potassium Phosphate PF (150mM/50ml) 주사제, 로트 81464 –LG22806: 식별된 잠재적 오염원에 대한 근본 원인 분석으로 귀사가 재발 방지 시정조치를 이행하지는 않았다. I Potassium Phosphate PF (150mM/50ml) 주사제, 로트 81464 –LG22806: 식별된 잠재적 오염원에 대한 근본 원인 분석으로 귀사가 재발 방지 시정조치를 이행하지는 않았다."
+ },
+ {
+  "finding_id": "finding-da9fd849254e43bf747e7f29",
+  "finding_text_md5": "04f70b87dea747e9fe79c21770f925df",
+  "expected_detail_ko_md5": "7e714fd2daa937c7e761fc6b132d4448",
+  "detail_text": "Specifically, Akorn Inc., Quality Control Unit failed to review, approve, and perform corrective actions to the following: 1. The Quality Control Unit failed to accurately validate the redacted [redacted] Inspection Machine for [redacted] 1. The Quality Control Unit failed to accurately validate the redacted [redacted] Inspection Machine for",
+  "detail_text_ko": "구체적으로, Akorn Inc. 품질관리 부서는 다음 사항을 검토, 승인하고 시정조치를 수행하지 않았다. 1. 품질관리 부서는 [redacted]용 [redacted] 검사기를 정확하게 밸리데이션하지 않았다. 1. 품질관리 부서는 [redacted] 검사기를 정확하게 밸리데이션하지 않았다."
+ },
+ {
+  "finding_id": "finding-dbe7001a4f4f314e2c116ec9",
+  "finding_text_md5": "4f96f5c5d7b0a2adfd92aad9a795544e",
+  "expected_detail_ko_md5": "04c9d37781c1a4646a07321527dae7be",
+  "detail_text": "Specifically, A. The cleaning agents for cleaning of the sterile drug production area are deficient. For example: 1. There is no expiration date on the sterile [redacted] prep pads that are used in the ISO 5 LAFWs. On 8/13/18 and 8/20/18 operators were observed to use sterile [redacted] prep pads on the IV bags in the LAFWs. 2. Non- sterile disinfectants [redacted] and [redacted] Cleaner and non-sterile non woven [redacted] dry wipes are used to clean the ISO 7 clean room furniture and equipment, including but not limited to: tables, chairs, carts, mixer. [redacted] and outside of the [redacted] These items are then cleaned with sterile [redacted] and non-sterile wipes. B. The cleaning of the sterile drug production suite is deficient. For example: 1. On 8/15/18, we obse~¥i~d fiber-like material hanging from the HEPA filter housing of Hoodl.J[ 6f{21-) I model Kfi)- (21.]- -I. You produced requirements. The manufacturer's directions for use for[ [redacted] require a minimum ofLJninutes contact time. The[ [redacted] Itechnical data sheet does not specify a contact time. This is a repeat observation.",
+  "detail_text_ko": "구체적으로, A. 멸균 의약품 생산 구역 청소에 쓰는 세척제가 미흡하다. 예를 들면 다음과 같다. 1. ISO 5 LAFW에서 사용하는 멸균 [redacted] 프렙 패드에 유효기한이 없다. 8/13/18과 8/20/18에 작업자들이 LAFW 안에서 IV 백에 멸균 [redacted] 프렙 패드를 사용하는 것이 관찰되었다. 2. 비멸균 소독제 [redacted] 및 [redacted] 세정제와 비멸균 부직포 [redacted] 마른 와이프가 ISO 7 청정실 가구와 설비(탁자, 의자, 카트, 믹서, [redacted] 및 [redacted] 바깥쪽 등을 포함하되 이에 한정되지 않음)를 닦는 데 사용된다. 이 물품은 이후 멸균 [redacted]과 비멸균 와이프로 닦는다. B. 멸균 의약품 생산 스위트의 청소가 미흡하다. 예를 들면 다음과 같다. 1. 8/15/18에 Hood [redacted] 모델 [redacted]의 HEPA 필터 하우징에 섬유 같은 물질이 매달려 있는 것을 관찰했다. (판독 불가). [redacted] 사용에 대한 제조업체 사용 지침은 최소 [redacted]분의 접촉 시간을 요구한다. [redacted] 기술 자료는 접촉 시간을 명시하지 않는다. 이는 반복 지적사항이다.",
+  "ocr_dropped": [
+   "21"
+  ]
+ },
+ {
+  "finding_id": "finding-df30be755d9edf7e8501a24f",
+  "finding_text_md5": "5c4c14e5277eaae9f2deb9fb61e5dfca",
+  "expected_detail_ko_md5": "7358e0369e0ebafa9d7f70ae6db74ecc",
+  "detail_text": "QUALITY/PRODUCTION SYSTEMS: Specifically, Your most recent Annual Product Review (APR) for Voltaren Gel (diclofenac sodium, review period 8/11-10/12) contains information that is not confirmed by evidence. Your Annual Product Review for this product from 8/11-10/12 reveals an increase in the number of co mplaints (lot/exp date missing) for this product (compared to prior review period),",
+  "detail_text_ko": "품질/생산 체계(QUALITY/PRODUCTION SYSTEMS): 구체적으로, Voltaren Gel(diclofenac sodium, 검토 기간 8/11-10/12)에 대한 귀사의 최근 연간 제품 품질평가(APR)에는 증거로 확인되지 않는 정보가 포함되어 있다. 이 제품의 8/11-10/12 연간 제품 품질평가는 이전 검토 기간과 비교해 이 제품에 대한 불만(로트/사용기한 누락) 건수가 증가했음을 보여 준다, (판독 불가)"
+ },
+ {
+  "finding_id": "finding-e19003c8133473a375e0f6f2",
+  "finding_text_md5": "2aacf830daaf0e2cfe884a1c9cd7a8a3",
+  "expected_detail_ko_md5": "d8f01d46bbe72195d04f52f3c78878c4",
+  "detail_text": "Your QC analysts failed to document the raw data of your in-coming/release testing. For example, your analysts do not document the sample/standard preparations, the solvents/reagents used during the analysis, including the lot numbers, the preparation of the mobile phase and the lot number of the ~v reference standard used in the preparation and testing ofyour chemical analysis (i.e. HPLC and GC). Therefore, there is no assurance that established analytical procedures were consistently followed during OTC product testing.",
+  "detail_text_ko": "귀사의 QC 시험자는 입고 및 출하 시험의 원자료를 기록하지 않았다. 예를 들어, 시험자는 HPLC 및 GC 등의 화학 분석을 위한 조제 및 시험에 사용한 검체와 표준액의 조제 과정, 분석에 사용한 용매와 시약 및 그 로트 번호, 이동상 조제 과정, 표준품 로트 번호를 기록하지 않는다. 따라서 OTC 제품 시험 중 설정된 분석 절차를 일관되게 준수했다는 보장이 없다."
+ },
+ {
+  "finding_id": "finding-e35034361937ec6e054b80b8",
+  "finding_text_md5": "dc962719978dfb5857c0f93f26da2ed9",
+  "expected_detail_ko_md5": "fa9c6a0bab8e514c9283820638564460",
+  "detail_text": "Employees involved in a ll aspects of production and analytical testing of drug products are not adquately trained to perform t heir duties, see OBS1-11.",
+  "detail_text_ko": "의약품의 생산 및 분석 시험의 모든 측면에 관여하는 직원이 직무를 수행하기 위한 교육을 적절히 받지 않았다. OBS1-11 참조."
+ },
+ {
+  "finding_id": "finding-e4c8afee35334b0af2d95b13",
+  "finding_text_md5": "510ad900df59c38b2ea55e203f29431f",
+  "expected_detail_ko_md5": "54984505fb17c76e2227477ab91026be",
+  "detail_text": "Specifically, 1. Y our firm utilizes REDACTED [redacted] to conduct sterility testing of drug products purporting to be sterile produ ced by your firm without performing method suitability for all products tested. Your Policy and Proced ure (P&P) 7.200 (R7) tit led Testing Protocol, effective 2-1-16 and P&P 7.201(R1) titled RE DACT ED [redacted] Inconclusive, effective 7-2-15 do not establish a threshold of e vents to as necessary before classifying a result as inconclusive. Your QC specialist stated events are designated as inconclusive if they appear \"suspect\" or TNTC (too nu merous to count. Your firm does not maintain examples of what a positive signal that a viable m icroorganism could produce if present when REDACTED [redacted]. On 10-5-16 your operator stated \"I do not know what fungal would look like\". Your firm does not maintain examples of what a positive signal that a viable microorganism could produce if present when REDACTED [redacted]. On 10-5-16 your operator stated \"I do not know what fungal would look like\". Your firm does not always retest inconclusive samples using the remaining sample from the original containers when testing in-house. A new container is always submitted to a 3rd party laboratory for retesting. The following products underwent initial testing and repeated testing until a passing result was achieved prior to being released into the market: Product Lot# Detected Date Events* Shipped",
+  "detail_text_ko": "구체적으로, 1. 귀사는 모든 시험 제품에 대해 방법 적합성 시험을 수행하지 않은 채 [redacted] 를 이용하여 귀사가 생산한 무균 표방 의약품의 무균시험을 수행한다. 귀사의 정책 및 절차(P&P) 7.200(R7) “Testing Protocol”(시행일 2-1-16)과 P&P 7.201(R1) [redacted] Inconclusive(시행일 7-2-15)는 결과를 결론 불가로 분류하기 전에 필요한 사건의 기준치를 정하고 있지 않다. 귀사 QC 전문가는 사건이 “의심스러워” 보이거나 TNTC(계수 불능)이면 결론 불가로 지정한다고 진술했다. 귀사는 [redacted] 일 때 생존 가능한 미생물이 낼 수 있는 양성 신호의 예를 보관하지 않는다. 10-5-16 귀사 작업자는 “곰팡이가 어떻게 보이는지는 모른다”고 진술했다. 귀사는 사내 시험 시 원래 용기에 남은 검체로 결론 불가 검체를 항상 재시험하지는 않는다. 재시험을 위해서는 항상 새 용기를 제3자 시험기관에 제출한다. 다음 제품들은 초기 시험과 반복 시험을 거쳐 합격 결과가 나올 때까지 시험된 뒤 시장에 출하되었다. 제품 / 로트# / 검출 사건* / 출하일:",
+  "ocr_dropped": [
+   "[redacted]"
+  ]
+ },
+ {
+  "finding_id": "finding-efc8b4837b3a1d167016b091",
+  "finding_text_md5": "3c12510d5faabb0d8b60fd73832f807a",
+  "expected_detail_ko_md5": "8e52b18e8f3450067e677b30aa1cf68a",
+  "detail_text": "(This is a repeat o bservation) Specifically,",
+  "detail_text_ko": "(이는 반복 지적사항이다) 구체적으로,"
+ },
+ {
+  "finding_id": "finding-f0e130292c0625938f303271",
+  "finding_text_md5": "102ac90b9b647e2b08c7e8e72d9d6606",
+  "expected_detail_ko_md5": "8b15c6c93056211ec651e8130a0f5818",
+  "detail_text": "Specifically, there are no means of accounting for the total number of pages of forms used to document batch control and test results issued against the total number of pages used, discarded, or copied and the issuance of each control/test data form is not reconciled in Batch Records. For example:",
+  "detail_text_ko": "구체적으로, 배치 관리 및 시험 결과 기록용으로 발행한 양식 총 페이지 수와 사용, 폐기 또는 복사한 총 페이지 수를 대조할 수단이 없으며 각 관리/시험 자료 양식의 발행을 배치 기록서에서 대조하지 않는다. 예를 들면,"
+ },
+ {
+  "finding_id": "finding-f6e9f953a76d6454776bc9d6",
+  "finding_text_md5": "2500885ce342e4d0c06637e47374449d",
+  "expected_detail_ko_md5": "c0921a168f28e9bbe6acc6333c873432",
+  "detail_text": "Specifically, on 10/13/16 during the preparation of Testosterone Propionate 100mg/ml inj. lot# 101320 16A, your firm's operator was observed entering the negative pressure clean room, touching the door handle with [redacted] sterile [redacted] gloves and without changing or disinfecting the gloves begins preparing to [redacted] ",
+  "detail_text_ko": "10/13/16, Testosterone Propionate 100mg/ml inj. 로트# 101320 16A의 조제 중, 귀사의 작업자가 음압 청정실에 들어가 [redacted] 멸균 [redacted] 장갑으로 문 손잡이를 만진 뒤 장갑을 교체하거나 소독하지 않은 채 [redacted] 준비를 시작하는 것이 관찰되었다."
+ },
+ {
+  "finding_id": "finding-f7436164500ea4fc2e9781b6",
+  "finding_text_md5": "8eb57b855f68e7698740b76a132d3c4e",
+  "expected_detail_ko_md5": "5dfebc19ac92240bb3b6454f90e19375",
+  "detail_text": "Producer of St erile and Non- St erile Drug Product s D F C F JuoeP Page A. Your firm has no qualified vendor program and no documentation could be provided showing you have qualified any of your non-sterile bulk drug substance or component suppliers. B. Your firm has not verified that any Cer tificate of Analysis (CoA) test results are reliable for any incoming bulk drug substance used in the preparation of sterile drug products.",
+  "detail_text_ko": "A. 귀사에는 적격 공급업체 프로그램이 없고, 비멸균 원료의약품 또는 원료 공급업체를 적격 인정했음을 보여주는 문서를 제시하지 못했다. B. 귀사는 멸균 의약품 조제에 사용하는 입고 원료의약품의 시험성적서(COA) 시험 결과가 신뢰할 만한지 확인하지 않았다."
+ },
+ {
+  "finding_id": "finding-f78ffa4b58441ee2c1061c6b",
+  "finding_text_md5": "31b497d7ec95943859ae918eb9e1a1b8",
+  "expected_detail_ko_md5": "69c28bbbaf2fb7e499c2ab2cc9a498fc",
+  "detail_text": "Specifically, E. Your firm does not test the preservative content in batches at time of release. Majority of your firm's compounded drug products contain [redacted] a preservative. Examples of drug products contain [redacted] are Trimix, Testosterone, and Lipo MIC-12. F. Your firm lacks dissolution testing for Testosterone pellets to ensure the pellets do not immediately dissolve, that they remain integral, the active ingredient is released appropriately and at an acceptable rate. Additionally, your firm do not have method suitability for testing potency for your Testosterone pellets. G. Your firm does not ensure the pH of the finished product meets written",
+  "detail_text_ko": "구체적으로 다음과 같다.\nE. 귀사는 배치 출하 승인 시 보존제 함량을 시험하지 않는다. 귀사가 조제하는 의약품 대부분은 보존제인 [redacted]를 함유한다. [redacted]를 함유한 의약품의 예로는 Trimix, Testosterone 및 Lipo MIC-12가 있다.\nF. 귀사는 Testosterone 펠릿이 즉시 용해되지 않고 온전한 형태를 유지하며 유효성분이 적절하게 허용 가능한 속도로 방출되는지 확인하기 위한 용출시험을 실시하지 않는다. 또한 귀사는 Testosterone 펠릿의 역가 시험법에 대한 적합성을 확보하지 않았다.\nG. 귀사는 출하 승인 전에 완제품의 pH가 서면 규격을 충족하는지 확인하지 않는다. 예를 들면 다음과 같다.\na. Testosterone Cypionate/Proprinate 로트 02272018:63/A의 라벨에는 pH가 “5.5~7.5”로 표시되어 있었으나 출하 승인 전에 이 제품의 pH를 측정했음을 보여 주는 기록이 없다.\nb. 8/17/18에 실사관은 사용기한(BUD)이 9/30/18인 Trimix 로트 08012018:08 Alprostadil/Phentolamine/Papavarin 10 ML 40 MCG/1 MG/30 MG 주사제의 배치 기록서를 검토했다. 이 배치는 8/1/18에 출하 승인되었다. 배치 작업지시서에는 용액의 pH가 [redacted]와 [redacted] 사이여야 한다고 명시되어 있으나 귀사가 기록한 용액의 pH는 3.26이었다. 약사는 용액의 pH가 [redacted]인 경우 [redacted]하며, 전문가로서의 판단에 따라 pH 3.26을 허용할 수 있다고 보았다고 진술했다."
+ },
+ {
+  "finding_id": "finding-faf5ece9a104ea5a0333a3df",
+  "finding_text_md5": "1824b5a544f842683d22c1f421374081",
+  "expected_detail_ko_md5": "0e18c754ef1a5b69f0ba20a5591034a2",
+  "detail_text": "Specifically, the following products did not have your firm address and/or phone number listed on the s yringe label: A. PF-Glycopyrrolate 1mg/5ml label lacks firm address and phone number. B. PF-Neostigmine 2mg/ml, 3mg/3ml, 4mg/4ml, and 5mg/ml lack firm address and phone number. C. PF-Atropine 1.2mg/3ml label lacks firm address and phone number. D. Phenylephrine 0.4mg/10ml, 0.8mg/10ml, and 1.0mg/10ml labels lack firm phone number. E. Succinylcholine 200mg/10ml labe l lacks firm phone number.",
+  "detail_text_ko": "구체적으로, 다음 제품은 주사기 라벨에 귀사의 주소 및/또는 전화번호가 기재되어 있지 않았다: A. PF-Glycopyrrolate 1mg/5ml 라벨에는 귀사의 주소와 전화번호가 없다. B. PF-Neostigmine 2mg/ml, 3mg/3ml, 4mg/4ml 및 5mg/ml 에는 귀사의 주소와 전화번호가 없다. C. PF-Atropine 1.2mg/3ml 라벨에는 귀사의 주소와 전화번호가 없다. D. Phenylephrine 0.4mg/10ml, 0.8mg/10ml 및 1.0mg/10ml 라벨에는 귀사의 전화번호가 없다. E. Succinylcholine 200mg/10ml 라벨에는 귀사의 전화번호가 없다."
+ }
+]

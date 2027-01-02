@@ -1,0 +1,185 @@
+[
+ {
+  "finding_id": "finding-5de83c51dd43234b1704ea06",
+  "finding_text": "The \"Quality Manual\", document #030-SOP-OP-01340, dated 28 Feb 2011, '~describes the pharmaceutical quality system (PQS) as implemented at BVL. The Quality Manual identifies the elements of the PQS and the sequences, linkages, and interdependencies of related processes, and the responsibilities of Management to ensure effective implementation.\" The ..Quality Manual includes the principles and responsibilities for implementation of BVL's PQS and pertains to all BVL departments involved in performing and/or supporting the development, manufacturing, testing, holding, distribution, and marketing of pharmaceutical products.\" However, the following observations document a lack of adequate oversight by the Quality Unit to approve or reject the products manufactured and processed, as well as, approve or reject the established procedures and/or specifications impacting the quality of the drug product.",
+  "finding_text_ko": "「품질 매뉴얼」 문서 #030-SOP-OP-01340(2011년 2월 28일자)은 “BVL에서 이행하는 의약품 품질 시스템(PQS)을 기술한다. 품질 매뉴얼은 PQS의 구성 요소, 관련 프로세스의 순서, 연결 관계 및 상호 의존성, 그리고 효과적인 이행을 보장하기 위한 경영진의 책임을 식별한다.” 품질 매뉴얼은 BVL의 PQS 이행을 위한 원칙과 책임을 포함하며 “의약품의 개발, 제조, 시험, 보관, 유통 및 판매를 수행하거나 지원하는 모든 BVL 부서에 적용된다.” 그러나 다음의 관찰사항은 제조·가공한 제품을 승인하거나 부적합 판정하고, 의약품 품질에 영향을 미치는 제정된 절차 및 규격을 승인하거나 반려해야 하는 품질부서의 감독이 적절하지 않았음을 보여 준다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 월 이름(Feb)을 국문 날짜 2월로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-760c3dd61bfd3d6c39d653e1",
+  "finding_text": "The VMP and the Corporate Procedure \"Simulation of Aseptic Processes\", document #OCP~074, dated 01 Jul2006, establish the frequency for \"each aseptic filling",
+  "finding_text_ko": "VMP와 회사 절차서 「무균 공정 모의시험(Simulation of Aseptic Processes)」 문서 #OCP(판독 불가)074(2006년 7월 1일자)는 “각 무균 충전 (판독 불가)”의 빈도를 정하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 월 이름(Jul)을 국문 날짜 7월로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-d5d0f72a480d4f64af8c506b",
+  "finding_text": "The design of the aseptic filling room - layout of the fill room equipment and the plastic airflow curtains within the Class 100 do not prevent the ingress of objectionable microorganisms and non~vi~articles.",
+  "finding_text_ko": "무균 충전실의 설계(충전실 설비 배치와 Class 100 구역 내의 비닐 기류 커튼)는 유해 미생물과 비생균 입자의 유입을 방지하지 못한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-be5c5245bb2097ce60b1cc2d",
+  "finding_text": "The ~~Dynamic and Static Air Flow Pattern Test Procedure for Grade A, Class 100 and Surrounding Areas\" document #03o ..sOP-J..230, effective dated 31 October 2008 describes \"the test procedure and acceptance criteria utilized to verify the presence of unidirectional air flow patterns with Grade A, Class 100, and Grade 8 active areas under dynamic and static test conditions for qualification.\"",
+  "finding_text_ko": "「Grade A, Class 100 및 주변 구역의 동적·정적 기류 패턴 시험 절차」 문서 #03(판독 불가) SOP-J(판독 불가)230(시행일 2008년 10월 31일)은 “적격성평가를 위해 동적 및 정적 시험 조건에서 Grade A, Class 100 및 (판독 불가) 활동 구역의 단일방향 기류 패턴 존재를 검증하는 데 사용하는 시험 절차와 합격 기준”을 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d3906ee35baf3686a89a45c0",
+  "finding_text": "The Director of Microbiology confirmed that the air flow pattern evaluations have not been reviewed by the microbiology department and the air flow pattern studies have not been evaluated with respect to microbiology e.g., unidirectional air flow patterns, dynamic operations, personnel activities, Environmental Monitoring (EM) Program sampling site locations in support of the aseptic filling processes.",
+  "finding_text_ko": "미생물 부서 책임자는 기류 패턴 평가를 미생물 부서가 검토하지 않았고, 기류 패턴 연구를 미생물학적 관점(예: 단일방향 기류 패턴, 동적 작업, 작업자 활동, 무균 충전 공정을 뒷받침하는 환경 모니터링(EM) 프로그램의 검체 채취 위치)에서 평가하지 않았다고 확인했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11fd7932adbec001c58abbe4",
+  "finding_text": "The sterility failure found on 01/20/1,0 associated with lot# 2378-44-1157184 {TRK #93890) identified Paenibifcl1/us woosongensisas as the contaminant.",
+  "finding_text_ko": "(판독 불가)에 발견한 로트 번호 2378-44-1157184(TRK #93890)의 무균시험 부적합에서는 오염균이 Paenibacillus woosongensis로 동정되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 날짜 01/20/1,0 이 깨져 판독 불가로 표시, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-e2a2e04fb0730435afbf236d",
+  "finding_text": "detected a sterility failure for the aseptically filled parenteral drug product\\ lot #2205-08-1907417 (TRK #1 04155).",
+  "finding_text_ko": "무균 충전 주사용 완제의약품 (판독 불가) 로트 #2205-08-1907417(TRK #1 04155)에 대해 무균시험 부적합이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-586a2d19fc66c30541e92c77",
+  "finding_text": "The 01/21/11 sterility failure associated with\\ lot #2499-49-2055596 (TRK #111988), identified Propionibacterium acnes as the contaminant.",
+  "finding_text_ko": "01/21/11 로트 #2499-49-2055596(TRK #111988)의 무균시험 부적합에서는 오염균이 Propionibacterium acnes로 동정되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c00dadeeade2c67b3c8c7a8d",
+  "finding_text": "The firm has recovered at least 1,171 microbial contaminants between 01/01/10 and 03/30/11, including 1,047 actions of gram-positive organisms, 108 actions of gram-negative organisms, and 16 actions of mold organisms from various locations within the firm's classified areas, including the Class 100 and Class 10,000 manufacturing areas.",
+  "finding_text_ko": "귀사는 01/01/10부터 03/30/11까지 Class 100 및 Class 10,000 제조 구역을 포함한 귀사 청정 구역의 여러 위치에서 그람 양성균 조치 수준 초과 1,047건, 그람 음성균 조치 수준 초과 108건, 곰팡이 조치 수준 초과 16건을 포함해 최소 1,171건의 미생물 오염균을 검출했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6532d18a1cdf8e62b1031299",
+  "finding_text": "The \"Validation of the Microbial Effect of Utilizing a Sterilized Hose, for An Extended Period of Time\", study number dated 03/21/08, states that the water ~~hoses are flung, while not in use, to prevent legs for the accumulation of moisture.'J",
+  "finding_text_ko": "「멸균 호스를 장기간 사용하는 것의 미생물학적 영향 밸리데이션」(시험 번호 (판독 불가), 03/21/08자)은 물 “호스는 사용하지 않을 때 수분 축적을 방지하기 위해 (판독 불가)”라고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-87a75aeffa6b3f6fa45233f6",
+  "finding_text": "Document 030-SOP-K-99, itoring of Aseptic Areas with Swabs\", Effective Date: 08/29/07, ~~provides the procedure to perform a qualitative assessment of the viable aseptic environment on a is with the use of swabs.\"",
+  "finding_text_ko": "문서 030-SOP-K-99 「면봉을 이용한 무균 구역 모니터링」(시행일 08/29/07)은 “면봉을 사용하여 (판독 불가) 생존 미생물 무균 환경의 정성 평가를 수행하는 절차를 제공한다.”",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-954928edb95e1123b5326ed4",
+  "finding_text": "The Environmental Action Coordinator is responsible for confirming non-viable actions by comparing results to alert/action levels and is also responsible for entering all product- related actions or trends into I as established in the Document 030-SOP-K-21, Responses to Viable and Non Viable Results from Aseptic Areas and Critical Systems.",
+  "finding_text_ko": "환경 조치 코디네이터(Environmental Action Coordinator)는 결과를 경고/조치 수준과 비교하여 비생균 조치를 확인할 책임이 있으며, 문서 030-SOP-K-21 「무균 구역 및 핵심 시스템의 생균·비생균 결과에 대한 대응」에 정해진 대로 제품 관련 모든 조치 또는 경향을 (판독 불가)에 입력할 책임도 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-aed6c267b365a941478d47e1",
+  "finding_text": "Document u~o-~ut-'-1'\\.-011 o6, uany upera11on o t e an mucus on- ta e arttcu a e Monitoring System, states that if an NVP Action level is detected using the continuous monitoring system, then the operators must halt production and notify the QA auditor.",
+  "finding_text_ko": "문서 (판독 불가)-011(판독 불가) 「연속 비생균 미립자 모니터링 시스템의 일상 운전」에 따르면 연속 모니터링 시스템에서 NVP 조치 수준이 감지되면 작업자는 생산을 중단하고 품질보증(QA) 감사 담당자에게 알려야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-80442f2904242d482a8e9d6f",
+  "finding_text": "The \"Environmental Monitoring (EM} Program\" Clean Room Characterization, 028-0CG- 00021, Effective Date: 08/01/03, establishes the baseline requirements reflecting current regulatory ruling and industry thinking rather than to identify the highest expectation from the existing Standards and Guides.",
+  "finding_text_ko": "「환경 모니터링(EM) 프로그램」 클린룸 특성화, 028-0CG-00021(시행일 08/01/03)은 기존 기준 및 지침에서 가장 높은 기대 수준을 찾기보다는 현행 규제 결정과 업계의 사고를 반영한 기본 요건을 정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-61a7f7d282e77bc37ea6a93f",
+  "finding_text": "A 9/19/2008 assessment (Document #RA31208M) was prepared by a pharmaceutical consultant company and the assessment is used \"To ensure that interventions occurring during normal production are covered, BVL is performing an assessment to determine if any other enhancements are needed\", which inclu the aseptic operations.",
+  "finding_text_ko": "9/19/2008 평가서(문서 #RA31208M)는 제약 컨설팅 회사가 작성한 것으로, “정상 생산 중 발생하는 개입이 포함되도록 BVL은 다른 개선이 필요한지 판단하기 위한 평가를 수행하고 있다”는 목적으로 사용되며, 무균 작업을 포함(판독 불가).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-946ba1ba3cb389dcabd1e033",
+  "finding_text": "An Operational Q f the North Complex Air Handling System Dehumidifier, study numberl ) study performed September 1996.",
+  "finding_text_ko": "North 복합시설 공기조화 시스템 제습기의 운전 적격성평가(OQ), 시험 번호 (판독 불가) 시험은 1996년 9월에 수행되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5acf975df2c4c6b848d170bc",
+  "finding_text": "The written procedure 030-SOP-OP-13 (Version 12.0 da /30/2009), \"Facility and Equipment Qualification Master Plan\" fails to identify the system as a qualified system subject to a routine re·qualification.",
+  "finding_text_ko": "서면 절차 030-SOP-OP-13(버전 12.0, (판독 불가)/30/2009자) 「시설 및 설비 적격성평가 마스터 플랜」은 (판독 불가) 시스템을 정기 재적격성평가 대상인 적격 시스템으로 식별하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-267038d842cd2e68641c11b1",
+  "finding_text": "The •j Clean Air Carts Used For Transferring Trays in Building document #030-SOP-D-131, effective date 07 Feb 2007, establishes that the clean air carts are 'used by the Production Department to maintain an air quality environment of ''Class A\" during transfer of filled and stopped vials to the ..Class A\" environment located in front of the freeze drier chambers.'",
+  "finding_text_ko": "「(판독 불가)동 트레이 이송용 청정 공기 카트」 문서 #030-SOP-D-131(시행일 2007년 2월 7일)은 청정 공기 카트를 “충전 및 타전된 바이알을 동결건조기 챔버 앞에 있는 ‘Class A’ 환경으로 이송하는 동안 ‘Class A’의 공기질 환경을 유지하기 위해 생산부서가 사용”한다고 규정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 월 이름(Feb)을 국문 날짜 2월로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-071a89641cf7b9387e201b2a",
+  "finding_text": "we observed numerous ~approximately ~u~40+) ceiling panels (1.e., \"wet-formed mln~n:;)l..... fiber\" with \"factory-applied latex paint\") within the personnel corridors [controlled-nbn:· classified (CNC)area] that lead into the controlled manufacturing areas (Class 10,000 and Class 100) that appeared to be slightly opened and not seated securely on the ceiling panel supports.",
+  "finding_text_ko": "관리 제조 구역(Class 10,000 및 Class 100)으로 이어지는 직원 복도[관리 비등급(CNC) 구역] 내의 수많은(약 (판독 불가)40개 이상) 천장 패널(즉, “공장에서 라텍스 도장”을 한 “습식 성형 광물섬유”)이 약간 열려 있고 천장 패널 지지대에 단단히 안착되어 있지 않은 것으로 보이는 것을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b818dc10255decfaa3e377c7",
+  "finding_text": "uo jO-::sUJJ-\"'-7s, Detection of Bacterial Endotoxins 11zmg e System, states that precautions are to be taken in handling all ~ --~~ samples to be tested to minimize contamination.",
+  "finding_text_ko": "(판독 불가) 「세균 내독소 검출 (판독 불가) 시스템」 문서는 오염을 최소화하기 위해 시험할 모든 (판독 불가) 검체를 취급할 때 예방 조치를 취해야 한다고 규정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 머리의 OCR 잡음 속 7 은 옮기지 않음, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-ece4b9f86eff791fc2a49ea6",
+  "finding_text": "On 05/1 r11, we observed a batch of media #LB031811, prepared on 03/18/11, which was labeled \"at risk.\"",
+  "finding_text_ko": "05/1(판독 불가)/11에 03/18/11에 조제한 배지 배치 #LB031811이 “at risk”로 표시되어 있는 것을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8972c5222b2cc7c1e1e2a8f3",
+  "finding_text": "Document SOP 030~SOP-K-85, Atypical Endotoxin Results, when Out of Specification (OOS) endotoxin results are obtained while testing finished product, the second repeat +t!io~iH....... consists of ana · uct.",
+  "finding_text_ko": "SOP 문서 030-SOP-K-85 「비정형 내독소 결과」에 따르면 완제품 시험 중 기준일탈(OOS) 내독소 결과가 나온 경우, 두 번째 반복시험 (판독 불가)은 (판독 불가)로 구성된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e992b0535e307cbb76cedc53",
+  "finding_text": "The investigation into an OOS investigation for a finished product was not initiated a timely manner.",
+  "finding_text_ko": "완제품의 기준일탈(OOS) 조사에 대한 조사를 적시에 시작하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b31b7fcaffcd20833acb95ab",
+  "finding_text": "The Regulatory Deviation Report TRK #98283 indicates that standard preparation error (i.e. the standard did not dissolve com as the probable root After Filtration (AF) assay results for In-Process lot Despite the probable root cause finding, the QC Chemist used the nnn•n~• &M-~•,11-eal\"li solutions to r~- e rginal AF assay samples using Quality Control Analytical Test Method (issue date 11/13/02).",
+  "finding_text_ko": "규제 일탈 보고서 TRK #98283에는 공정 중 로트 (판독 불가)의 여과 후(AF) 정량시험 결과에 대한 추정 근본 원인이 표준액 조제 오류(표준물질이 완전히 용해되지 않음)라고 기재되어 있다. 이러한 추정 근본 원인이 확인되었음에도 QC 화학 분석자는 원래의 표준액을 사용하여 품질관리 분석 시험법(발행일 11/13/02)에 따라 원래의 AF 정량시험 검체를 재시험했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

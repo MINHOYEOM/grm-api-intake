@@ -1,4 +1,4 @@
--- 256: 방문 통계 — 하루를 통째로 빼기 전에 급증 나라부터 깎는다.
+-- 257: 방문 통계 — 하루를 통째로 빼기 전에 급증 나라부터 깎는다.
 --
 -- 계기(2027-01-02): 12-22, 12-24~30 이 관리 화면과 보고에서 비었다. 원본 rum_* 표에는 있고 수집도 성공했다.
 --   몇몇 나라의 자동 접속이 며칠째 이어졌는데, 139 날짜 규칙(≥200 이고 28일 중앙값×8)이 188 나라 규칙보다
@@ -7,7 +7,7 @@
 --   방문으로 문턱을 본다. 여러 나라에 흩어진 봇(11-01)은 나라 규칙에 안 걸려 지금처럼 하루가 빠진다.
 -- ■ 그대로인 것: 원본 표, visits·baseline 열(원본 값), ratio(원본 값 ÷ 중앙값), 수동 판정, _clean 보기(216).
 --   남긴 날에도 작은 나라의 자동 접속은 남아 있을 수 있다.
--- ■ 되돌리기: rollback/256_rum_day_rule_after_country_down.sql
+-- ■ 되돌리기: rollback/257_rum_day_rule_after_country_down.sql
 
 create or replace view public.rum_anomaly_countries with (security_invoker = true) as
 with days as (
@@ -78,7 +78,7 @@ select coalesce(a.snap_date, o.snap_date) as snap_date,
        a.baseline_days,
        round(a.visits / nullif(a.baseline, 0), 1) as ratio,
        case when o.snap_date is not null then 'manual' else 'auto' end as source,
-       coalesce(o.note, '급증 나라를 빼고도 방문이 직전 28일 중앙값의 8배 이상이고 200건 이상(139 날짜 규칙 · 256)') as reason
+       coalesce(o.note, '급증 나라를 빼고도 방문이 직전 28일 중앙값의 8배 이상이고 200건 이상(139 날짜 규칙 · 257)') as reason
   from a full join public.rum_anomaly_overrides o on o.snap_date = a.snap_date
  where coalesce(o.excluded, a.hit);
 

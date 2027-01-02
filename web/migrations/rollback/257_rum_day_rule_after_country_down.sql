@@ -1,4 +1,4 @@
--- 256 되돌리기 — 두 보기를 188·139 본문으로. 날짜 보기를 먼저 되돌려야 서로 물리지 않는다.
+-- 257 되돌리기 — 두 보기를 188·139 본문으로. 날짜 보기를 먼저 되돌려야 서로 물리지 않는다.
 
 create or replace view public.rum_anomaly_days with (security_invoker = true) as
 with d as (

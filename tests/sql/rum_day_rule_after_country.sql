@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 256 을 실제로 얹고 되돌린다. 값은 모두 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 257 을 실제로 얹고 되돌린다. 값은 모두 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -19,13 +19,13 @@ insert into public.rum_daily values ('2030-02-01', 'visits', 1000, 1), ('2030-02
 insert into public.rum_referrer_daily values ('2030-02-01', '(direct)', 950, 1), ('2030-02-02', '(direct)', 950, 1);
 insert into public.rum_country_daily values ('2030-02-01', 'AA', 900, 1);
 
--- 256 전(되돌리기 파일 = 188·139 본문)
-\i web/migrations/rollback/256_rum_day_rule_after_country_down.sql
+-- 257 전(되돌리기 파일 = 188·139 본문)
+\i web/migrations/rollback/257_rum_day_rule_after_country_down.sql
 do $$ begin
-  assert (select count(*) from public.rum_anomaly_days) = 2, '256 전에는 두 날 모두 빠진다';
+  assert (select count(*) from public.rum_anomaly_days) = 2, '257 전에는 두 날 모두 빠진다';
 end $$;
 
-\i web/migrations/256_rum_day_rule_after_country.sql
+\i web/migrations/257_rum_day_rule_after_country.sql
 do $$ begin
   assert (select array_agg(snap_date order by snap_date) from public.rum_anomaly_days) = array[date '2030-02-02'],
          '나라 하나가 원인인 날은 남는다';
@@ -33,7 +33,7 @@ do $$ begin
          '남은 날의 그 나라는 깎인다';
 end $$;
 
-\i web/migrations/rollback/256_rum_day_rule_after_country_down.sql
+\i web/migrations/rollback/257_rum_day_rule_after_country_down.sql
 do $$ begin
   assert (select count(*) from public.rum_anomaly_days) = 2, '되돌리면 원래대로';
 end $$;

@@ -307,27 +307,6 @@
  },
  {
   "op": "mask_names",
-  "finding_id": "finding-9804676874f0c3d914146b80",
-  "finding_text_md5": "7de05805175ca4ca0835559ea61b484a",
-  "old_detail_md5": "5fe5e23d2d0c1abda357545840583d87",
-  "old_detail_ko_md5": "49a788b1d046857c5a083da4fd60b1a5",
-  "spans": [
-   [
-    2866,
-    2885
-   ]
-  ],
-  "new_detail_md5": "0cc977f2064c98a24457580fc53a0239",
-  "spans_ko": [
-   [
-    1918,
-    1937
-   ]
-  ],
-  "new_detail_ko_md5": "e4fa4e94d0b1216f7160c53131b65b7d"
- },
- {
-  "op": "mask_names",
   "finding_id": "finding-9f13928cf4968d3900a2c33b",
   "finding_text_md5": "79be3199e6e6ab9546f1872bd2f298f5",
   "old_detail_md5": "e355b5a12791bb9f80f8c308591ad63d",

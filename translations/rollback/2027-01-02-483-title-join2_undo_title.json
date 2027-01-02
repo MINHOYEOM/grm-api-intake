@@ -21,7 +21,7 @@
   "finding_id": "finding-17cb4313d9d036d8813d2b0e",
   "kind": "restore",
   "finding_text_old_md5": "74beeb21a3e20e403530073f87f1db5f",
-  "expected_ko_md5": "b3329c5a8b8401ad682434864d5a0f04",
+  "expected_ko_md5": "c1ec0dc2477895746fc099f25d79fdc7",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications, sampling plans and.",
   "finding_text_ko": "시험실 관리에 과학적으로 타당하고 적절한 규격 및 샘플링 계획의 수립이 포함되지 않았다.",
   "translation_method": "llm_assisted"
@@ -57,7 +57,7 @@
   "finding_id": "finding-dba88d6e699bff7695baf2ac",
   "kind": "restore",
   "finding_text_old_md5": "7244ecb78b9ff07247870e526edd6541",
-  "expected_ko_md5": "bee05ae06dd22283812b41e8e128f747",
+  "expected_ko_md5": "9d491fd3faf2d203e2ef798364a05ad7",
   "finding_text": "There is a failure of the quality control unit to secure their responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling.",
   "finding_text_ko": "품질관리부서(quality control unit)가 모든 원료, 의약품 용기, 마개, 공정중간품, 포장재, 표시기재를 승인 또는 불합격 처리할 책임과 권한을 확보하지 못했다.",
   "translation_method": "llm_assisted"
@@ -255,7 +255,7 @@
   "finding_id": "finding-62f1af0fc3ec2e79dfbd505d",
   "kind": "restore",
   "finding_text_old_md5": "92cefb6f14aa414d91121d9d37434e4a",
-  "expected_ko_md5": "866b6e9fe75dac4a39a84f1168712474",
+  "expected_ko_md5": "a5434925bdda03c18d23feabe0914275",
   "finding_text": "Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its.",
   "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
@@ -273,7 +273,7 @@
   "finding_id": "finding-6a7b65c5a4de028941795581",
   "kind": "restore",
   "finding_text_old_md5": "0566e25eb5f745c9d9a38d71193596d3",
-  "expected_ko_md5": "28f0bcbf6e1ed343078db30dabe47758",
+  "expected_ko_md5": "5d73bcbe510989162fef7bce3fdb087c",
   "finding_text": "Buildings used in the manufacture, processing, packing.",
   "finding_text_ko": "제조, 가공, 포장에 사용되는 건물.",
   "translation_method": "llm_assisted"
@@ -345,7 +345,7 @@
   "finding_id": "finding-08cbb8f5c3b965a11f12f820",
   "kind": "restore",
   "finding_text_old_md5": "ecc2168b3e8aa7b333ee1ba79fc9d7ce",
-  "expected_ko_md5": "fadbc7fd65323c7afba787cd95090df9",
+  "expected_ko_md5": "ee6e3f371ed62f61dad60039774cf923",
   "finding_text": "Written.records are not always made ofinvestigations into unexplained discrepancies and the failure of a batch or any.",
   "finding_text_ko": "서면 기록은 설명할 수 없는 불일치와 배치 실패에 대한 조사로 항상 작성되는 것은 아니었다.",
   "translation_method": "llm_assisted"

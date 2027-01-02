@@ -23,7 +23,7 @@
   "finding_text_old_md5": "b989cd5d648db6404d4ca865866a2a55",
   "expected_ko_md5": "037061ee076b8b4428648c38fc6a5036",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications, sampling plans and test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 검체채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 검체 채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -59,7 +59,7 @@
   "finding_text_old_md5": "45f090c5032960ee4cdd6dff316b08d1",
   "expected_ko_md5": "51e03008bdffff41d0e7706d2873e76b",
   "finding_text": "There is a failure of the quality control unit to secure their responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling and drug products, and the authority to review production records to assure that no errors have occurred or, if errors have occurred, that they have been fully investigated.",
-  "finding_text_ko": "품질관리부서가 모든 원료, 의약품 용기, 마개, 공정중간품, 포장재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한, 그리고 생산 기록서를 검토하여 오류가 발생하지 않았음을, 또는 오류가 발생했다면 완전히 조사되었음을 보장할 권한을 확보하지 못했다.",
+  "finding_text_ko": "품질관리부서가 모든 원료, 의약품 용기, 마개, 공정 중 물질, 포장 자재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한, 그리고 생산 기록서를 검토하여 오류가 발생하지 않았음을, 또는 오류가 발생했다면 완전히 조사되었음을 보장할 권한을 확보하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -257,7 +257,7 @@
   "finding_text_old_md5": "197b6a68fcb1fc53f3cce45aed6ccf5e",
   "expected_ko_md5": "174761d6c17982d0ee8848aff3eb1a02",
   "finding_text": "Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치의 기출하 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치의 기출하 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료가 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -275,7 +275,7 @@
   "finding_text_old_md5": "2d96d037b4da195b4b4d65e35e2ed6a8",
   "expected_ko_md5": "bf98d518d9a959674da99dcbdfe7c93a",
   "finding_text": "Buildings used in the manufacture, processing, packing, or holding of a drug produ<..'t do not have the suitable size, construction, andlocation to facilitate cleaning, maintenance, and proper operations.",
-  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 건물이 세척, 유지관리 및 적절한 작업을 용이하게 하는 적합한 크기, 구조 및 위치를 갖추지 않았다.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 건물이 청소, 유지관리 및 적절한 작업을 용이하게 하는 적합한 크기, 구조 및 위치를 갖추지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -347,7 +347,7 @@
   "finding_text_old_md5": "b53583f1c380b5b41a495b917c1a0d50",
   "expected_ko_md5": "2efe7db4357f45be3e60803ca487a14d",
   "finding_text": "Written.records are not always made ofinvestigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료이 규격을 충족하지 못한 것에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {

@@ -653,7 +653,7 @@ grm-api-intake/
 ├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정
 ├─ gsc_quality_weekly.py           # GSC 색인 표본 주간 운영 보고서·단계별 기준일·빈 자료 경보
 ├─ ema_relevance_apply.py          # EMA 관련도 판정표·근거 일괄 반영 CLI(기본 dry-run)
-├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
+├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(식약처 행정규칙·법령 포함, --until 은 빠진 것 훑기. 수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
 ├─ raw_row_repair.py              # 승인된 정정표로 raw_signals.row_json 칸 정정(미리보기 기본·전수 대조 후 쓰기·`raw_signal_apply_version` 경유·label 로 되돌리기, `grm-data-fix-apply.yml`)
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부
 ├─ conftest.py                      # pytest/unittest 공통 진입에서 네트워크 가드 적용

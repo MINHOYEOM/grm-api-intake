@@ -1,0 +1,162 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-82039",
+   "cut": [
+    {
+     "number": "45",
+     "deficiency_md5": "60da13ba695856fd9350e29befedf476",
+     "detail_before": "This water sample was tested for endotoxin levels and failed to meet specifications. During the resulting investigation, it was determined that the sample had most likely been contaminated during collection, due to the fact that the technician had dropped the water sample tube onto the ground where a pool of water was located. The technician had picked up the sample and submitted it to the microbiology laboratory for processing. The technician was not retrained after this incident on proper aseptic practices and correct collection techniques. SeE R~VERSE OFTHJS PAGE The investigation into an OOS investigation for a finished product was not initiat a timely manner. system regula viation report in at~ days after OOS results were obtained for SOP-J-113 (effective 10/30/09), entitled ~~Management and Investigation of Discrepant Results\" the initial labor sessment is to Worksheet and in the discrepant r st ed Product lot - o~ unknown impurity on 3/1912010. The Regulatory Deviation Report TRK #98292 for this investigation indicates that the investigative testing was performed on the original samples \"approximately 27 day the initial testing. However, according to Quality Control Analytical Test Method i ue This document lists observations made by the FDA representative(s) during the inspection ofyour facility. They are",
+     "detail_after": "This water sample was tested for endotoxin levels and failed to meet specifications. During the resulting investigation, it was determined that the sample had most likely been contaminated during collection, due to the fact that the technician had dropped the water sample tube onto the ground where a pool of water was located. The technician had picked up the sample and submitted it to the microbiology laboratory for processing. The technician was not retrained after this incident on proper aseptic practices and correct collection techniques."
+    }
+   ],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "The \"Quality Manual\", document #030-SOP-OP-01340, dated 28 Feb 2011, '~describes the pharmaceutical quality system (PQS) as implemented at BVL. The Quality Manual identifies the elements of the PQS and the sequences, linkages, and interdependencies of related processes, and the responsibilities of Management to ensure effective implementation.\" The ..Quality Manual includes the principles and responsibilities for implementation of BVL's PQS and pertains to all BVL departments involved in performing and/or supporting the development, manufacturing, testing, holding, distribution, and marketing of pharmaceutical products.\" However, the following observations document a lack of adequate oversight by the Quality Unit to approve or reject the products manufactured and processed, as well as, approve or reject the established procedures and/or specifications impacting the quality of the drug product.",
+     "detail": "",
+     "finding_id": "finding-5de83c51dd43234b1704ea06"
+    },
+    {
+     "number": "4",
+     "deficiency": "The VMP and the Corporate Procedure \"Simulation of Aseptic Processes\", document #OCP~074, dated 01 Jul2006, establish the frequency for \"each aseptic filling",
+     "detail": "configuranon wm oe qua rr1eu eve1 n tn mon ao e approme fill validation 11 is a process simulation performe a east eve onths (th)\", respect.. However, regarding the CP-4055 Product Specific media fills pe a fill line i edia fills #1102-57-2147195, #1102-57-2147196 & #1102..57~2187181, dated 3/09/11, 3/12/11 & 3/14/11, respectively, were performed almost one year after the 3/13/10 media fill.",
+     "finding_id": "finding-760c3dd61bfd3d6c39d653e1"
+    },
+    {
+     "number": "6",
+     "deficiency": "The design of the aseptic filling room - layout of the fill room equipment and the plastic airflow curtains within the Class 100 do not prevent the ingress of objectionable microorganisms and non~vi~articles.",
+     "detail": "For example, dependent on the production activities, there can be up t Production I Quality personnel that are needed to perfonn the aseptic filling operations, which include access into the aseptic fill Class 100 areas via the plastic barrier curtains. The personnel entry and exit activities performed via the plastic barrier curtains promote the ingress of objectionable microorganisms and non- viable particles within the Class 100 filling areas. In addition; a. The \"Aseptic Technique Guideline for Personnel Working in the Aseptic Processing Area\" document #030-SOP-D-132, effective date 21 Jan 2011, \"provides the area can pose a risk to product sterility.\" We observed sle o filling d personnel activities for fill line nd # ,-- We observed personnel manually transf lled vials fro the aseptic fill line to the lyophilizers and the personnel movements were not consistent with the aforementioned established procedure.",
+     "finding_id": "finding-d5d0f72a480d4f64af8c506b"
+    },
+    {
+     "number": "7",
+     "deficiency": "The ~~Dynamic and Static Air Flow Pattern Test Procedure for Grade A, Class 100 and Surrounding Areas\" document #03o ..sOP-J..230, effective dated 31 October 2008 describes \"the test procedure and acceptance criteria utilized to verify the presence of unidirectional air flow patterns with Grade A, Class 100, and Grade 8 active areas under dynamic and static test conditions for qualification.\"",
+     "detail": "The air flow pattern evaluation failed to include and assessment of the routine manual transfer process of partially stoppered vials from the aseptic fill area to the lyophilizer and fail to include an the transfer from the stoppered vi l f o t e aseptic fill area (fill room the inner seal production room - respectively. In addition; . The arr rrow pattern tests fai ea to JncJuae an assessment of the a1r flow patterns when manually transferring (i.e., routine dynamic operations) production equipment and/or monitoring equipment when opening and closing the entry door ways; c. The air flow patte for the aseptic fill rooms were captured on video. The videos for fill lines in an upward direction during manual interventions And, there were no air flow pattern evaluations over the manual operations performed for interventions (Please note: the personnel manual operations simulated by the manual interventions are designed to demonstrate that the personnel manual operations do not promote the ingress of viable microorganisms and non-viable particles, as well as, non-disruption of the unidirectional air flow); d. The 10/13/1 oair flow pattern video document a number of dynamic personnel activities and manual operations (e.g., placement of EM sampling equipment, entry ar).Q.exit of barrier curtains &access panels of the fill equipment) for aseptic fill line • However, the air flow pattern evaluations do not include an assessment (smoke study) of the locations where the specific manual operations/personnel activities take place (e.g., work surfaces). e. The 8/17/09 Laminar Flow Verification was perfonned via Study document #8411 09M, \"to verify that laminar air flow exists within the cart.JJ The air flow pattern evaluations did not include an assessment of the air flow of the interior of the Transfer Cart with the nonnal configuration of the partially stoppered vials. In addition; i. The air flow pattern evaluations failed to include an assessment to determine that the laminar flow of air is not negatively affected during the manual transfer of the partially stoppered vials into the lyophilizers from the Transfer Cart.",
+     "finding_id": "finding-be5c5245bb2097ce60b1cc2d"
+    },
+    {
+     "number": "8",
+     "deficiency": "The Director of Microbiology confirmed that the air flow pattern evaluations have not been reviewed by the microbiology department and the air flow pattern studies have not been evaluated with respect to microbiology e.g., unidirectional air flow patterns, dynamic operations, personnel activities, Environmental Monitoring (EM) Program sampling site locations in support of the aseptic filling processes.",
+     "detail": "a. The J'Environmental Monitoring Site Selection Rationale\" dated 1/31/11, provides ..the rationale for environmental monitoring site locations at Ben Venue Laboratories aseptic manufacturing facilities, and to provide a tool to formally document and justify the Environmental Monitoring location selections.\" However, the site selection process did not include, from a microbiological perspective, an assessment of the air flow pattern studies. In addition; a. The above mentioned EM site selection rationale consisted of an evaluation of the historical, previously existing, EM sampling locations. The 1/31/11 site selection rationale does not document, for example, the evaluation of the air flow patterns and their affect on the dynamic operations with the varied aseptic personnel activities and/or when opening and closing the multiple entry ways and their collective impact upon the aseptic filling process;",
+     "finding_id": "finding-d3906ee35baf3686a89a45c0"
+    },
+    {
+     "number": "9",
+     "deficiency": "The sterility failure found on 01/20/1,0 associated with lot# 2378-44-1157184 {TRK #93890) identified Paenibifcl1/us woosongensisas as the contaminant.",
+     "detail": "This lot was manufactured on 01/25/08 in Jill ro n the North facility. The environmental . monitoring program, from dates 1211 through 07/17/oX? identified the recovery ~~;~JII of Paenibacillus from Class 100 personnel monitoring and from Class 10,000 area and it was not recovered from the sterility tests isolator. The Senior Microbiologist explained that they believe that the microbial contaminant was due to concerns with the sterility test isolator. The aforementioned locations were not considered as a source for the microbial contamination.",
+     "finding_id": "finding-11fd7932adbec001c58abbe4"
+    },
+    {
+     "number": "10",
+     "deficiency": "detected a sterility failure for the aseptically filled parenteral drug product\\ lot #2205-08-1907417 (TRK #1 04155).",
+     "detail": "vestigation found that during fill operations for this product, operators were using gloves. These gloves are neither sterilized, sanitized nor cleaned prior to use and they are composed of a material that appears to shed fibrous material. It was determined that the root cause of this sterility failure was most likely a compromised outer steriJe glove, which led to the exposure of the fill line equipment to the glove material. In addition; a. Document 030-SOP-0 ..55, Aseptic Gowning for Entrance to and Exit from the Aseptic Processing Area, establishes the instruction with specific procedures for donnjng the required aseptic gowning. However, the SOP is silent with respect to the use ofl gloves. The Senior Manager of the North facility and the Quality Assurance Manager stated that they were unaware that these gloves had historically been used by operators during certain fill operations.",
+     "finding_id": "finding-e2a2e04fb0730435afbf236d"
+    },
+    {
+     "number": "11",
+     "deficiency": "The 01/21/11 sterility failure associated with\\ lot #2499-49-2055596 (TRK #111988), identified Propionibacterium acnes as the contaminant.",
+     "detail": "The investigation (TRK #111988) attributes that the anaerobic contaminant came from the isolator gloves, which failed the integrity testing after the sterility tests were performed. However, the environmental monitoring program does not include an assessment for the presence of anaerobes. In addition, a root cause analysis has not been performed to determine the source of the anaerobic microorganism.",
+     "finding_id": "finding-586a2d19fc66c30541e92c77"
+    },
+    {
+     "number": "13",
+     "deficiency": "The firm has recovered at least 1,171 microbial contaminants between 01/01/10 and 03/30/11, including 1,047 actions of gram-positive organisms, 108 actions of gram-negative organisms, and 16 actions of mold organisms from various locations within the firm's classified areas, including the Class 100 and Class 10,000 manufacturing areas.",
+     "detail": "However, the firm has not investigated these microbial contaminants to determine the root cause of the contamination, nor have they initiated any corrective action to address the contamination.",
+     "finding_id": "finding-c00dadeeade2c67b3c8c7a8d"
+    },
+    {
+     "number": "15",
+     "deficiency": "The \"Validation of the Microbial Effect of Utilizing a Sterilized Hose, for An Extended Period of Time\", study number dated 03/21/08, states that the water ~~hoses are flung, while not in use, to prevent legs for the accumulation of moisture.'J",
+     "detail": "The testing methodology states that et in length hoses \"will be acceptable.\" However, we observed two braided stainless steel hoses (Gen Comp Hose 1029/Gen Comp Hose 1033) connected in-series to the WFI Valve WFI-1-9, totally an approximate 30 feet in length. The Formulation Supervisor and Senior Manager North AM confirmed that both ends of the hoses were closed and fully charged with stationary water. These two braided hoses containing stationary water lack the ability to vent and drain, thereby creating a dead leg. Furthermore, the above-mentioned valida vide language or establish the use of hoses with a length greater th et.",
+     "finding_id": "finding-6532d18a1cdf8e62b1031299"
+    },
+    {
+     "number": "16",
+     "deficiency": "Document 030-SOP-K-99, itoring of Aseptic Areas with Swabs\", Effective Date: 08/29/07, ~~provides the procedure to perform a qualitative assessment of the viable aseptic environment on a is with the use of swabs.\"",
+     "detail": "However, the Associate Director of -ualit ControJ Microbiology and Supervisor of Microbiology confirmed that there is no rending of the microbial contaminants.",
+     "finding_id": "finding-87a75aeffa6b3f6fa45233f6"
+    },
+    {
+     "number": "17",
+     "deficiency": "The Environmental Action Coordinator is responsible for confirming non-viable actions by comparing results to alert/action levels and is also responsible for entering all product- related actions or trends into I as established in the Document 030-SOP-K-21, Responses to Viable and Non Viable Results from Aseptic Areas and Critical Systems.",
+     "detail": "Th.e 030-SOP-K-01029, Environmental Action Committee (EAC), Effective Date: 10/28/09, states that the EAC will review trends and all non=viable particulate data, and review aries of all action and alert excursion data. However, according to the Supervisor of Physical Monitoring. the EAC nor any other department/component in the Quality Controf unit does not track, trend or review NVP alert excursions which are detected through theJ systemiL aunng me- manuracture or aseptically mrea products. Furthermore, the firm fatled to rev1ew the year-to-year trends of the viable and nonviable particles taken via the Environmental Monitoring (EM) program.",
+     "finding_id": "finding-954928edb95e1123b5326ed4"
+    },
+    {
+     "number": "20",
+     "deficiency": "Document u~o-~ut-'-1'\\.-011 o6, uany upera11on o t e an mucus on- ta e arttcu a e Monitoring System, states that if an NVP Action level is detected using the continuous monitoring system, then the operators must halt production and notify the QA auditor.",
+     "detail": "QA will determine how to proceed with remediation prior to restarting fill operations. The established written procedure is silent with respect to providing directions on haw the QA auditor should determine appropriate remediation. In addition; a. Between 03/16/10 and 11/24/10, 16 reports were reviewed which investigated one or more NVP Action levels which took place during filling operations of aseptically filled finished drug products. In these reports, 14 of these Action levels were remediated by halting production and air washing the fill line for at lea utes. Operators and QA did not include clearing and sanitizing the lines during the remediation of the14 separate events.",
+     "finding_id": "finding-aed6c267b365a941478d47e1"
+    },
+    {
+     "number": "21",
+     "deficiency": "The \"Environmental Monitoring (EM} Program\" Clean Room Characterization, 028-0CG- 00021, Effective Date: 08/01/03, establishes the baseline requirements reflecting current regulatory ruling and industry thinking rather than to identify the highest expectation from the existing Standards and Guides.",
+     "detail": "Specific regulatory situations may require higher clean room conditions than described here. With respect to the EM Program the following standard operating procedures (SOP) are used; a. 03Q..SOP-D-84, Viable Monitoring with the Use of Settling Plates, Effective Date: 03/07/11; b. 030-SOP-D-15, Sampling of Surface-Derived Viable Particulates, Effective Date: 09/01/10; c. 030-SOP-D toring of Aseptic Areas with Swabs, Effective Date: 08/29/07; d. 030-LST-00127, Viable Monitoring Sites in Building No. 20 Aseptic Complex, Effective Date: 04/19/1 0; e. u;.ru-LST~ 1 0U~~, VlaDie MOnttonng ~1tes In 8Ul 1ng 0. 24 ICrOblology Laboratories, Effective Date: 01/31/11; f. 030-LST-00126, Viable Monitoring Sites in Building No. 19 Aseptic Complex, Effective Date: 03/19/11; g. 030-LST-00128, Viable Monitoring Sites in the Building No. 22 Aseptic Complex, Effective Date: 02/08/11 However, the aforementioned standard procedures fail to contain EM sampling maps/diagrams to document the EM sampling locations for either work suliaces, settle plates or for the active air sampling. In addition, the Associate Director of Quality Control Microbiology and Manager Quality Assurance confirmed that there has been no evaluation performed to determine the validity of the EM sampling locations.",
+     "finding_id": "finding-80442f2904242d482a8e9d6f"
+    },
+    {
+     "number": "27",
+     "deficiency": "A 9/19/2008 assessment (Document #RA31208M) was prepared by a pharmaceutical consultant company and the assessment is used \"To ensure that interventions occurring during normal production are covered, BVL is performing an assessment to determine if any other enhancements are needed\", which inclu the aseptic operations.",
+     "detail": "The visual observations were performed via the Closed Circuit Television and observin via the uction room door windows. a. The production room entry doors for fill lines ve viewing windows (i.e., 23\" x 29\" and 19\" x 31u, respectively). However, the windows do not provide for an unobstructed view of the Class 100 and Class 10,000 production areas.",
+     "finding_id": "finding-61a7f7d282e77bc37ea6a93f"
+    },
+    {
+     "number": "29",
+     "deficiency": "An Operational Q f the North Complex Air Handling System Dehumidifier, study numberl ) study performed September 1996.",
+     "detail": "The objective of the OQ is liTo verifv that the \"new'' North Complex Air handling system dehumidification unit (BVL I.D.I operates appropriately\", which includes \"Velocity Testing of North Complex ers\". The 1996 OQ report documents the filter velocity test status as \"SAT\"; the Manager of Quality Assurance Engineering confirmed that there is no raw data to document the filter velocity test measurements.",
+     "finding_id": "finding-946ba1ba3cb389dcabd1e033"
+    },
+    {
+     "number": "30",
+     "deficiency": "The written procedure 030-SOP-OP-13 (Version 12.0 da /30/2009), \"Facility and Equipment Qualification Master Plan\" fails to identify the system as a qualified system subject to a routine re·qualification.",
+     "detail": "In addition; a. A performance re-evaluation has not been conducted for the systems seNing 1 the Phase IV Complex to access the I system servicing the lyo corridor, room 4115, subsequent to the extension of the corridor and addition of filters and air handling units servicing this corridor; b. The IQ/OQ/PQ forthel systems s~ing ell as routine air velocity testing conducted in buildi ck a e errmnation ofthe air velocity at work surfaces in the class 100 areas of fill su -",
+     "finding_id": "finding-5acf975df2c4c6b848d170bc"
+    },
+    {
+     "number": "35",
+     "deficiency": "The •j Clean Air Carts Used For Transferring Trays in Building document #030-SOP-D-131, effective date 07 Feb 2007, establishes that the clean air carts are 'used by the Production Department to maintain an air quality environment of ''Class A\" during transfer of filled and stopped vials to the ..Class A\" environment located in front of the freeze drier chambers.'",
+     "detail": "The written procedure requires to ~~Periodically check thel gauge on the clean air chart when the unit is plugged in and unplugged. The gauge must be within the highI inches of water column) and low inches of water column) validated alarm s~ ns.\" However, the Quality Co Manager confirmed that there is no record to document that the requisite! alarm specification check is achieved.",
+     "finding_id": "finding-267038d842cd2e68641c11b1"
+    },
+    {
+     "number": "36",
+     "deficiency": "we observed numerous ~approximately ~u~40+) ceiling panels (1.e., \"wet-formed mln~n:;)l..... fiber\" with \"factory-applied latex paint\") within the personnel corridors [controlled-nbn:· classified (CNC)area] that lead into the controlled manufacturing areas (Class 10,000 and Class 100) that appeared to be slightly opened and not seated securely on the ceiling panel supports.",
+     "detail": "The Quality Compliance Manager confirmed that the ceiling panels are not sealed or secured on the ceiling panel supports. The unsecured and unsealed panels propagate the ingress of non-viable particles and/or viable microorganisms from the uncontrolled environment above the ceiling panels and into the manufacturing areas.",
+     "finding_id": "finding-071a89641cf7b9387e201b2a"
+    },
+    {
+     "number": "41",
+     "deficiency": "uo jO-::sUJJ-\"'-7s, Detection of Bacterial Endotoxins 11zmg e System, states that precautions are to be taken in handling all ~ --~~ samples to be tested to minimize contamination.",
+     "detail": "However, the firm cannot ensure that all utensils used in the testing of finished parenteral drug products are from endotoxin. On 05/17/11, a microbiologist was observed performing endotoxin testing as part of the release testing for 2 finished parenteral drug products. In addition; a. In order to remove the metal outer seal on the 6 glass vials containing the drug product samples, the microbiologist used a wrench that appeared to be coated with a rust-like material; b. The microbiologists performing endotoxin testing do not use barrier pipette tips to mitigate the risk of contaminating the barrels of the pipettors with solutions containing high levels of endotoxin. For example, one microbiologist used the 1 OO~L pipettor to prepare the endotoxin standard control solutions. Immediately following this, another microbiologist used the same pipettor to aliquot water samples for endotoxin testing without cleaning or sanitizing the barrel of the pipettor; c. On 11/06/09, a microbiologist obtained out of spe rforming ~ otoxin testing on lot ng method ue date 12/15/00. This method requires removal of the stoppers from the vials containing the drug product followed with water bath sonication for minutes. This OOS result was attributed to the water bath sonicator, which apparently poses a risk of contamination to the samples because the water is not free from endotoxin. 3/05 0,-gist perfo -ct endotoxin testing on lo sing method d again obtained out of specification results. Despite the OOS results the firm has not modified this method to minimize the risk of endotoxin contamination from the sonicator.",
+     "finding_id": "finding-b818dc10255decfaa3e377c7"
+    },
+    {
+     "number": "42",
+     "deficiency": "On 05/1 r11, we observed a batch of media #LB031811, prepared on 03/18/11, which was labeled \"at risk.\"",
+     "detail": "Document 030-SOP-K-11 states that media may be used at risk if it is needed prior to qualification. However, this media must pass qualification prior to the product being released. If qualification testing is not acceptable, then a deviation must be initiated. This media was used during the release testing of finished drug produ lot #0553- 52-2053109, which was authorized by Quality Assurance on 04/06/11 to be shipped to the customer in quarantine status. A Senior Microbiol ined that microbiology department management was unaware that this batch had not passed growth promotion testing. Document 030-SOP-K-11, Media and Rinse Qualification, states that if nonconforming results are detected, then one retest may be performed with Supervisory authorization. The microbiologists performing this growth promotion study did not obtain supervisory approval before repeating a portion of the growth promotion testing with a different organism. Furthermore, these microbiologists did not initiate a deviation to address the unacceptable qualification testing results.",
+     "finding_id": "finding-ece4b9f86eff791fc2a49ea6"
+    },
+    {
+     "number": "43",
+     "deficiency": "Document SOP 030~SOP-K-85, Atypical Endotoxin Results, when Out of Specification (OOS) endotoxin results are obtained while testing finished product, the second repeat +t!io~iH....... consists of ana · uct.",
+     "detail": "However, the second repeat According to a Senior Microbiologist, the ale for determining how many retests are required to determine that initial OOS results can be attributed to laboratory error.",
+     "finding_id": "finding-8972c5222b2cc7c1e1e2a8f3"
+    },
+    {
+     "number": "46",
+     "deficiency": "The investigation into an OOS investigation for a finished product was not initiated a timely manner.",
+     "detail": "system regula viation report in at~ days after OOS results were obtained for SOP-J-113 (effective 10/30/09), entitled ~~Management and Investigation of Discrepant Results\" the initial labor sessment is to Worksheet and in the discrepant r st ed Product lot - o~ unknown impurity on 3/1912010. The Regulatory Deviation Report TRK #98292 for this investigation indicates that the investigative testing was performed on the original samples \"approximately 27 day the initial testing. However, according to Quality Control Analytical Test Method i ue",
+     "finding_id": "finding-e992b0535e307cbb76cedc53"
+    },
+    {
+     "number": "47",
+     "deficiency": "The Regulatory Deviation Report TRK #98283 indicates that standard preparation error (i.e. the standard did not dissolve com as the probable root After Filtration (AF) assay results for In-Process lot Despite the probable root cause finding, the QC Chemist used the nnn•n~• &M-~•,11-eal\"li solutions to r~- e rginal AF assay samples using Quality Control Analytical Test Method (issue date 11/13/02).",
+     "detail": "While the TRK #98283 indicates that the impact of using the original standards is negligible, it does not provide empirical data to support this conclusion.",
+     "finding_id": "finding-b31b7fcaffcd20833acb95ab"
+    }
+   ]
+  }
+ ]
+}

@@ -26,6 +26,7 @@
     "적합|합격|통과|합격 처리|passing|passed|pass|within specification",
     "=OOS|기준일탈|규격 이탈|규격을 벗어|규격 외|out of specification",
     "부적합|불합격|규격에 맞지|기준에 맞지|failing result|nonconforming|non-conforming|nonconformance|non-conformance",
+    "=중재 작업|중재작업|~중재|개입|intervention",
     "=배지충전|배지 충전|배지충진|미디어필|미디어 필|무균공정 모의|공정 모의시험|공정 시뮬레이션|media fill|process simulation",
     "실패|failure|failed|fail|failing",
     "조사|원인 규명|원인 조사|investigate|investigation",

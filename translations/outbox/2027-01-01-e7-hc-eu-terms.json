@@ -1,0 +1,3075 @@
+[
+ {
+  "finding_id": "finding-00043f2c93378bd61ce1c8b3",
+  "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
+  "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 약정서의 구비 및/또는 내용이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "da4392bba1adcc5ce3f289ff390a6b1c"
+ },
+ {
+  "finding_id": "finding-002cfde3f4663f45294168da",
+  "finding_text": "Qualified personnel did not adequately supervise the fabrication, packaging, labelling, testing, and/or storage of drugs. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented. The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The duties of the individual in charge of the manufacturing department were delegated to an unqualified individual. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "자격을 갖춘 인력이 의약품의 제조·포장·표시·시험 및/또는 보관을 적절히 감독하지 않았다. 직원의 직무기술서, 직원에게 부여된 권한 및/또는 직무 위임이 미흡하거나 문서화되지 않았다. 품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 제조부서 책임자의 직무가 자격을 갖추지 못한 자에게 위임되었다. 직원에 대한 GMP 교육 및/또는 그 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "693c7565a57586ab387acc6647f7e2eb"
+ },
+ {
+  "finding_id": "finding-0063c32b9c87ea59f89771b0",
+  "finding_text": "The establishment of specifications was inadequate for packaging materials approved by the quality control department.",
+  "finding_text_ko": "품질관리부서가 승인하는 포장재에 대한 기준서 설정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4644eb32bedb38378881eedbbd4f86e2"
+ },
+ {
+  "finding_id": "finding-0124ed6168dadaf0b2d1a81e",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0f13694d5621e53e08627442a9d83035"
+ },
+ {
+  "finding_id": "finding-012aa2cc09e7971e44bed91b",
+  "finding_text": "The handling of standard operating procedures for good manufacturing practices was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "우수의약품 제조·관리기준(GMP) 관련 표준작업지침서(SOP)의 관리가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "34605d7a33386db4151760873c433e4f"
+ },
+ {
+  "finding_id": "finding-0147069cc901e0696cb2279d",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0f13694d5621e53e08627442a9d83035"
+ },
+ {
+  "finding_id": "finding-01b390f3813197dc55d03a4f",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7be81a24da92ec1c4b2250fe48d1ef82"
+ },
+ {
+  "finding_id": "finding-042be85f4fd52204032638ba",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The traceability, legibility, documentation, formatting, and/or the accuracy of records was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질경영시스템의 실행·유지 및 효과성 개선에 필요한 적절한 자원을 결정하고 제공하는 최고경영진의 역량이 미흡했다. 기록의 추적성·가독성·문서화·서식·정확성이 미흡했다. 품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f69ad7f1418e9837ff0a6860f43c328d"
+ },
+ {
+  "finding_id": "finding-0485477b599bbc5d8aca3fbc",
+  "finding_text": "The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "품질관리부서 또는 지정된 대리인이 품질관리 판정에 서명하거나 날짜를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "45dd609f46f0fd1c7c0d8930c8200926"
+ },
+ {
+  "finding_id": "finding-06247f4fe0b5d01bc68c212c",
+  "finding_text": "The establishment of specifications was inadequate for packaging materials approved by the quality control department.",
+  "finding_text_ko": "품질관리부서가 승인한 포장자재에 대한 기준(specification) 설정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77c940ae9fbacddf4a6fa5c15f7e6ed4"
+ },
+ {
+  "finding_id": "finding-066adac8b4bee468364f87c7",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및/또는 의약품 품질 관련 접수 정보의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc767ad81d3aa869d661e84f351e93aa"
+ },
+ {
+  "finding_id": "finding-073ad9c5013cec9b225d195c",
+  "finding_text": "Each container of a lot of raw materials was not tested to identify its contents with a specific, discriminating test.",
+  "finding_text_ko": "원료 로트의 각 용기에 대해 내용물을 확인하는 특이적이고 식별력 있는 확인시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aa5fc9701f233486de4005495129600f"
+ },
+ {
+  "finding_id": "finding-08574ccdccde606c45fd3485",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료의 입고 및 출고(수불)에 관한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dc39cf706a1429fc9a9529af62641f30"
+ },
+ {
+  "finding_id": "finding-08cb275f26a921d960504aa6",
+  "finding_text": "The system for reviewing, revising, and approving standard operating procedures was inadequate. The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "표준작업지침서(SOP)의 검토·개정·승인 체계가 미흡했다. 품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3deaa84a2b18ce1d3cac0fb492f57df6"
+ },
+ {
+  "finding_id": "finding-093698c9f83c942c7235e7db",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-0952a898a7dc880d004a6e0b",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-097152456de916dbe8539850",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하며 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "462ce2c6a425472761682b67ac476f73"
+ },
+ {
+  "finding_id": "finding-0af101fb627ecc87bea74dfd",
+  "finding_text": "The quality control department did not undertake all of the required activities. The availability, content and/or maintenance of the quality agreements between the supplier, fabricator, tester, packager, labeller, distributor, importer, and/or wholesaler was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다. 공급자·제조자·시험자·포장자·표시자·유통업자·수입자·도매상 간 품질계약서(quality agreement)의 구비·내용·유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dbaa3bc8783453cd0d8fbfb002b64293"
+ },
+ {
+  "finding_id": "finding-0c17f5cae0d056ad6fb78131",
+  "finding_text": "The implementation and/or maintenance of the quality management system was inadequate. The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. The controls were inadequate for creating, modifying, reviewing, storing, and/or retrieving records. The handling of standard operating procedures for good manufacturing practices was inadequate. The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질경영시스템의 실행 및/또는 유지관리가 미흡했다. 품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인, 서명 및/또는 일자 기재하지 않았다. 기록의 생성·수정·검토·보관·검색에 대한 통제가 미흡했다. 우수의약품 제조·품질관리기준(GMP) 관련 표준작업지침서(SOP)의 관리가 미흡했다. 시행 전 품질관리부서 책임자에 의한 제조, 포장, 표시, 시험, 보관 및/또는 운송 방법·절차의 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5c635928dad24cadc7c1efa3a5f2fd71"
+ },
+ {
+  "finding_id": "finding-0c2dee45dfda6f98b5637073",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-0da442d9115fcaf8d7044fa1",
+  "finding_text": "Each container of a lot of raw materials was not tested to identify its contents with a specific, discriminating test.",
+  "finding_text_ko": "원료 로트의 각 용기에 대해 특이적이고 식별력 있는 시험으로 내용물을 확인하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c537aaa78949421957ed7e52b2d5b1ad"
+ },
+ {
+  "finding_id": "finding-0e32736e525e0b54c57c875a",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate. The assessment, recording, follow-up, and/or investigation of complaints and/or other information about potentially defective products was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다. 결함 가능성이 있는 제품에 관한 불만 및/또는 기타 정보의 평가·기록·후속조치 및/또는 조사가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b801b9459a1343d20c6197a732ce32d9"
+ },
+ {
+  "finding_id": "finding-0e4b0a53607ecdb0dfef37e5",
+  "finding_text": "Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다. 품질관리부서 또는 지정 대리자가 품질관리 결정사항에 서명 및/또는 일자를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "46e2739cfd10a220cf2f476ad7741b73"
+ },
+ {
+  "finding_id": "finding-0f5bd86914f8b92099190a9f",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및 표준작업지침서(SOP)를 승인·서명하거나 일자를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aa943536d3160ac737ed2e45d2baf52b"
+ },
+ {
+  "finding_id": "finding-0f8ddfe2df2823978bcc955c",
+  "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "포장 또는 표시에 사용할 포장자재에 대한 품질관리부서의 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "524b8e6f48d4010939a77028537d8e5b"
+ },
+ {
+  "finding_id": "finding-1033f62be52b051312bf34b0",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-10c7f6239da5099b1f7724be",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-11d1a205ac1a112907a68dfe",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-13fbd1952606706329d9f495",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및/또는 의약품 품질 관련 접수정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6dffb1f99bdf24bc26cb80d579be1aff"
+ },
+ {
+  "finding_id": "finding-16200d63523b206e64c98ff0",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 의사결정에 참여하지 않았다. 변경관리(change control) 시스템이 변경사항을 적절히 문서화·평가·승인하도록 보장하는 데 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5e16fa36ec9c9b3643c7fe0b9f70244d"
+ },
+ {
+  "finding_id": "finding-1708b7fc05b6319e8197ed6b",
+  "finding_text": "Lots and/or batches of packaging materials were not examined and/or tested against the written specifications before they were used. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "포장자재의 로트 또는 배치를 사용 전에 문서화된 기준규격에 따라 검사·시험하지 않았다. 포장 또는 표시 공정에 사용할 포장자재에 대한 품질관리부서의 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "57fbfc30f9f54aaa6f3a413684c3eae5"
+ },
+ {
+  "finding_id": "finding-17818dde9518e3b9b00fe6c5",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조·포장·표시·시험·보관·운송 방법 및 절차에 대해 시행 전 품질관리부서 책임자가 수행하는 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fea74d4180982c4c99612208181ec234"
+ },
+ {
+  "finding_id": "finding-17bb51e268eab1ad33459346",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-17d022bc901a1f7d47a54363",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 날짜 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "444bfc81171c0e5befe56dbcd3ee0196"
+ },
+ {
+  "finding_id": "finding-1949501f681488d935511780",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The education, experience, and/or oversight of the individual in charge of the manufacturing department was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 제조부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한 및/또는 업무 위임이 미흡했거나 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "85d6e8a9dfa60c925ce58dfbaf7ca355"
+ },
+ {
+  "finding_id": "finding-196c54f4be8378fc1399ec73",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate. The evidence used to demonstrate the transportation and/or storage conditions of each lot or batch of the drug was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 수행하는 제조·포장·표시·시험·보관·운송 방법 및 절차에 대한 검토·승인이 미흡했다. 의약품 각 로트 또는 배치의 운송·보관 조건을 입증하는 근거자료가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a792d8d6b1e03733b53a3509264aefb0"
+ },
+ {
+  "finding_id": "finding-198d79a5cd43a87b4efcb564",
+  "finding_text": "The quality control department's selection of a laboratory for testing and/or examination was inadequate. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+  "finding_text_ko": "품질관리부서의 시험 및/또는 검사를 위한 시험기관 선정이 미흡했다. 변경이 적절히 문서화·평가 및/또는 승인되도록 보장하는 변경관리(change control) 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ffd6f24bdadb1b1c309e863f1911496e"
+ },
+ {
+  "finding_id": "finding-19da56f657dc52d7d059ffcf",
+  "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification. The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료 공급업체 인증(vendor certification) 없이 원료에 대한 재시험 축소 프로그램이 운영되고 있었다. 원료의 출하 및 입고에 관한 표준작업절차서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dbe00617b9bd3ba5bbb01b3eaeb846ec"
+ },
+ {
+  "finding_id": "finding-1a41ffdb9f94c804f5c2a036",
+  "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
+  "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 문서화된 계약서의 구비 및/또는 내용이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "17331febb228bc978ebbc93528e869c9"
+ },
+ {
+  "finding_id": "finding-1ae919d680eed478da8e2bfd",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77cc891169d130999d0c063c9b189847"
+ },
+ {
+  "finding_id": "finding-1aea4785482b336ebb3bdbc1",
+  "finding_text": "The quality control department did not undertake all of the required activities. The system for reviewing, revising, and approving standard operating procedures was inadequate. The handling of standard operating procedures for good manufacturing practices was inadequate. The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 표준작업지침서(SOP)의 검토·개정·승인 체계가 미흡했다. GMP 관련 표준작업지침서(SOP)의 관리가 미흡했다. 보관 및/또는 운송 조건이 의약품의 품질과 안전한 유통을 유지하도록 보장하는 지침 및/또는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d64cbfa989be4b86d097ae6377884306"
+ },
+ {
+  "finding_id": "finding-1b1c9de3de2caf174ef036f2",
+  "finding_text": "The usage logs for the equipment used for significant processing and/or testing operations were inadequate. The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "주요 제조 및 시험 작업에 사용된 설비의 사용기록(로그)이 미흡했다. 제조·포장·표시·시험·보관·운송 방법 및 절차에 대한 시행 전 품질관리부서 책임자의 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5feeeb8a712dc6a67e9f3a4beff428d3"
+ },
+ {
+  "finding_id": "finding-1b3d7abea5af8679c1de074b",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department.",
+  "finding_text_ko": "기능하는 및/또는 독립적인 품질관리부서가 존재한다는 증거가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a271998202d8f16023a4f7e898955298"
+ },
+ {
+  "finding_id": "finding-1b41f2e73451c9308b1dde6c",
+  "finding_text": "The drug fabricator's specifications for raw materials were inadequate.",
+  "finding_text_ko": "의약품 제조자의 원료 기준규격이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9394c2862345d6e2b210f48c29a99ec6"
+ },
+ {
+  "finding_id": "finding-1b63356b3f4ae3d25976428b",
+  "finding_text": "The quality control department did not undertake all of the required activities. The traceability, legibility, documentation, formatting, and/or the accuracy of records was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 기록의 추적성, 가독성, 문서화, 서식, 정확성이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c590e4054d89fc7c2478b8b8d3c0cc18"
+ },
+ {
+  "finding_id": "finding-1b8952590fbf6d30e9e8d6f3",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-1ce9d7bb8f74e5743f67e55a",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77cc891169d130999d0c063c9b189847"
+ },
+ {
+  "finding_id": "finding-1d45a50341c78ebc76dc3fb1",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준규격이 문서화되지 않았거나 품질관리부서 책임자 또는 지정 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "818dda8c56b2d28ebbaf7c984c3edbb6"
+ },
+ {
+  "finding_id": "finding-1da9e09c73d738d085dee488",
+  "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate. The sampling procedure was inadequate for microbiological monitoring in processing areas or aseptic areas. The company did not design or maintain the premises and equipment to minimize microbial contamination and the number of airborne particles in clean areas. Evaluation of production processes, equipment, and/or materials was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "중요 구역(critical area)의 미생물 오염에 대한 회사의 조사가 미흡했다. 공정구역 또는 무균구역(aseptic area)의 미생물 모니터링을 위한 검체 채취 절차가 미흡했다. 회사는 청정구역(clean area)의 미생물 오염과 부유입자 수를 최소화하도록 시설과 설비를 설계하거나 유지관리하지 않았다. 제조공정·설비 및/또는 자재에 대한 평가가 미흡했다. 품질관리부서가 요구되는 활동을 모두 수행하지는 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d8bdfff0319b9084b26fa4b1f5bea918"
+ },
+ {
+  "finding_id": "finding-1dda31286e7e9ff41e727cc8",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-1e40f79c3c0c0b140aa246fd",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-1e4fe57800c366c988ceffaa",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative. Lots or batches of finished product were not examined or tested against the specifications before they were fabricated or sold.",
+  "finding_text_ko": "기준규격이 문서화되지 않았거나 품질관리부서 책임자 또는 지정된 대리인의 승인을 받지 않았다. 완제품의 로트 또는 배치가 제조 또는 판매 전에 기준규격에 따라 검사 또는 시험되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "15a2c30adfc6635499b7426e9104e436"
+ },
+ {
+  "finding_id": "finding-1fb6fc7540efa1a9397630e5",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4e769e746dc6a7c17199908e4cbc99cb"
+ },
+ {
+  "finding_id": "finding-22b03bc19683ff5b0d9728f8",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. The system for reviewing, revising, and approving standard operating procedures was inadequate. The handling of standard operating procedures for good manufacturing practices was inadequate.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다. 표준작업지침서의 검토·개정·승인 체계가 미흡했다. GMP 관련 표준작업지침서의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7b60df2dce3bf35e478fe5c1bb925f2e"
+ },
+ {
+  "finding_id": "finding-23165449bb6d80ae9abb462b",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The ongoing training of personnel was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 작업자에 대한 지속적 교육이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3d5fb927d1d41ba95ad99ac75452a4aa"
+ },
+ {
+  "finding_id": "finding-23d3a1cad1919eba06edf9dc",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b649d6b961a4435a42ef4dd6a5ea1bf0"
+ },
+ {
+  "finding_id": "finding-23e731c57b6ef4dc6e27733f",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 제조·포장·표시·시험·보관 및/또는 운송의 방법과 절차를 검토 및/또는 승인하는 것이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "52737a5e717226d3d0deb7061c5a2ab0"
+ },
+ {
+  "finding_id": "finding-240ce34b7debf3a3bcb0a846",
+  "finding_text": "The company did not store a sample from each lot or batch of a drug, raw material, and/or an active ingredient under the proper conditions.",
+  "finding_text_ko": "회사가 의약품·원료 및/또는 주성분의 각 로트 또는 배치 검체를 적절한 조건에서 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77c8890cef3e84888c91eb808b12f2ef"
+ },
+ {
+  "finding_id": "finding-241d7e44cb7240463ff7e35c",
+  "finding_text": "The assessment to release finished products was inadequate. The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department. Investigations into deviations, reports, and/or follow-up actions were inadequate.",
+  "finding_text_ko": "완제품 출하 판정을 위한 평가가 미흡했다. 품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다. 일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "24d665fc3ded72067a39d5eba7514619"
+ },
+ {
+  "finding_id": "finding-25345fa18e3481e983841123",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준서(specification)가 문서로 작성되지 않았거나 품질관리부서 책임자 또는 지정 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6c59aba54f96833afc571f42808bfc63"
+ },
+ {
+  "finding_id": "finding-2592f1676e612bc2b7c1d7b3",
+  "finding_text": "The inventory control of raw materials is deficient.",
+  "finding_text_ko": "원자재의 재고 관리가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5dc8daf092cf9811cac34273ee169db9"
+ },
+ {
+  "finding_id": "finding-25935bb9aa626b583e57cab2",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 작업자에 대한 GMP 교육 및/또는 그 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c9c0930ace04a847d0e0f089dc6745d0"
+ },
+ {
+  "finding_id": "finding-2650aa351764dbb1ce038392",
+  "finding_text": "The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "의약품 제조에 사용되는 모든 원료에 대해 품질관리부서가 승인한 기준규격을 보유하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "39b5b7274c61660295b69cc07553408a"
+ },
+ {
+  "finding_id": "finding-26a22f10df6c523fc1d92913",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 교육·경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9dd379c165ce282d9563b3790c9b2de3"
+ },
+ {
+  "finding_id": "finding-26baf882283aa7ef3c83f2e5",
+  "finding_text": "The establishment of specifications was inadequate for packaging materials approved by the quality control department.",
+  "finding_text_ko": "품질관리부서가 승인한 포장재에 대한 기준규격 설정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8db0ce3193e33cbc8eb8a1c8b9e53251"
+ },
+ {
+  "finding_id": "finding-277f6389e47b4954712313f3",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료, 제품 또는 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "64741ae6038aef11c251dc7f07ba433c"
+ },
+ {
+  "finding_id": "finding-29c2ec1ba31073a3c6451d80",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department did not undertake all of the required activities. The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질경영시스템의 효과성을 실행·유지·개선하기 위해 적절하고 타당한 자원을 판단·제공하는 경영진의 역량이 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 품질관리부서는 독립적으로 기능하고 다른 부서와 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "88a9d4b61d440d36c3d6fbe404870dc7"
+ },
+ {
+  "finding_id": "finding-2a5f855ce45d22ee57b30388",
+  "finding_text": "The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "변경관리(change control) 시스템이 변경사항의 적절한 문서화·평가 및/또는 승인을 보장하기에 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60ae1438d9c731cab529ff233ebbc20c"
+ },
+ {
+  "finding_id": "finding-2a83b50c890b6defaac4cd2f",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만사항 및 의약품 품질 관련 접수 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3381f7d21a8c4412bcb03682ada63220"
+ },
+ {
+  "finding_id": "finding-2bb7a383b8bb852add2f3cc0",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89892579b28ac993c0fadd5fc6ab63a8"
+ },
+ {
+  "finding_id": "finding-2c77aa145f621bcdabf676ba",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The ongoing training of personnel was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 직원에 대한 지속적인 교육이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c5caa251da42922baab123eff8395e6e"
+ },
+ {
+  "finding_id": "finding-2d3f70d6f6576d37337dca89",
+  "finding_text": "Specific identity testing was not conducted on all lots of raw materials received on the premises. Complete confirmatory testing was not conducted on raw materials from each vendor. The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "제조소에 입고된 모든 로트의 원료에 대해 특이적인 확인시험을 실시하지 않았다. 각 공급업체의 원료에 대해 전항목 확인시험(confirmatory testing)을 실시하지 않았다. 의약품 제조에 사용된 모든 원료에 대해 품질관리부서가 승인한 기준(specification)이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "042aadcd2cbe63bd40b0914433d09596"
+ },
+ {
+  "finding_id": "finding-2dafd40a976455fea444730c",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department. The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 기능하고 있거나 독립적이라는 증거가 없었다. 품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "35883c7df6ccadd28cd9d428105d70eb"
+ },
+ {
+  "finding_id": "finding-2defdf2c3fda34e09d31ad2d",
+  "finding_text": "The annual product quality review procedure was inadequate. The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "연간제품품질평가(annual product quality review) 절차가 미흡했다. 품질관리부서가 연간제품품질평가 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a1ab6e80fe722e3f23c7963e434b0bf3"
+ },
+ {
+  "finding_id": "finding-2e67ee04f556ae29cd733503",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 의사결정에 참여하지 않았다. 변경관리(change control) 시스템이 변경사항을 적절히 문서화·평가·승인하도록 보장하는 데 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5e16fa36ec9c9b3643c7fe0b9f70244d"
+ },
+ {
+  "finding_id": "finding-2f03a1bdaaa36f08cf5e29e4",
+  "finding_text": "The raw materials used to fabricate a drug were not tested against the specifications, did not comply with the specifications, and/or were expired.",
+  "finding_text_ko": "의약품 제조에 사용된 원료가 기준에 따라 시험되지 않았거나, 기준에 적합하지 않았거나, 사용기한이 경과했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "777fb99e91b55d62188ec04c8a039724"
+ },
+ {
+  "finding_id": "finding-2f3521cd1b95348e9360855d",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 직원에 대한 GMP 교육 및/또는 그 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2fc04fc4d3d5776816b573b025b4e347"
+ },
+ {
+  "finding_id": "finding-3143bc73784a65f5cd1b679e",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력, 경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "18a57aba54542bc0d4a023ed48ce3797"
+ },
+ {
+  "finding_id": "finding-3144e5188667a98da46b8742",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "품질관리부서의 원료·포장재·공정중 의약품·벌크 의약품에 대한 문서화·표시·격리보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "75a71b8f47be3c207cba8a14bf962b41"
+ },
+ {
+  "finding_id": "finding-318d897e7f9adbccc7d5ba9e",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-31d965a9cd2d0efb937d84d3",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-32720913bd5358c33f1e2242",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate. The evidence used to demonstrate the transportation and/or storage conditions of each lot or batch of the drug was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 제조·포장·표시·시험·보관 및 운송 방법과 절차를 검토·승인하는 것이 미흡했다. 의약품 각 로트 또는 배치의 운송·보관 조건을 입증하는 데 사용된 증빙이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4dd1408fde5cbf14cc64f6be0c0541f6"
+ },
+ {
+  "finding_id": "finding-33584c730a792dac41e6c9e4",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 판정 사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2f34112468bd58bc1d292e40a65542cf"
+ },
+ {
+  "finding_id": "finding-33c0bd83addd0414e88a29cb",
+  "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
+  "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 협약서의 구비 또는 내용이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0e37b8bf4c96911c9447c5b203ac0169"
+ },
+ {
+  "finding_id": "finding-33eb83c9aa8a94d370419acc",
+  "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "품질관리부서의 포장 또는 표시(labelling)용 포장재 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "83111288c2f184f3465bf7731f8953c7"
+ },
+ {
+  "finding_id": "finding-341290862bce8269c1f1c5b5",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(reworking)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "19bf5c4ca211a79ff00c2c6d1ce18fe1"
+ },
+ {
+  "finding_id": "finding-3654fc7b196bd3d20ab1114f",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba1bfd63b3fc7d1b0e2921bff3ffec51"
+ },
+ {
+  "finding_id": "finding-36c0645ad3c8885bcce76684",
+  "finding_text": "Complete confirmatory testing was not conducted on raw materials from each vendor.",
+  "finding_text_ko": "각 공급업체로부터 입고된 원료에 대해 완전한 확인시험(confirmatory testing)이 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "44efec73dc74e0e13c2152082636cd76"
+ },
+ {
+  "finding_id": "finding-377a720e98e17b6fe8c31004",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department. The quality control department was not involved in all decisions for the quality of the product.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다. 품질관리부서가 제품 품질에 관한 모든 결정에 참여하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4283d33cfc19ce405edc08e735c13fde"
+ },
+ {
+  "finding_id": "finding-37f9a304ad54725066ff5468",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력, 경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "18a57aba54542bc0d4a023ed48ce3797"
+ },
+ {
+  "finding_id": "finding-39500c57e68c88031b3d72e0",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "시행 전 품질관리부서 책임자에 의한 제조·포장·표시·시험·보관 및/또는 운송 방법과 절차의 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "18a06eca337e34360e97f28edbc9bd66"
+ },
+ {
+  "finding_id": "finding-3a0b44d6f138087e93659f3c",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-3ad98a260c1195aa04352c38",
+  "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate. The specifications for any packaging materials were incomplete or inadequate.",
+  "finding_text_ko": "포장 또는 표시에 사용되는 포장재에 대한 품질관리부서의 사용 승인이 미흡했다. 포장재에 대한 기준규격이 불완전하거나 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "782a29b7a6f3f2f9f072357c22f41a65"
+ },
+ {
+  "finding_id": "finding-3afb57b8653a6fef993fe165",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "규격이 서면으로 작성되지 않았거나 품질관리부서 책임자 또는 지정된 대리자의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6336c1e67f09fa840c85cb65a1495ed3"
+ },
+ {
+  "finding_id": "finding-3b1f069b52426031d8b3b375",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "원료, 포장재, 반제품 및/또는 벌크 의약품에 대한 품질관리부서의 문서화, 표시 및/또는 격리보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd24040657a9675371c74a72e0ae7848"
+ },
+ {
+  "finding_id": "finding-3b65d282f964724d9590b55f",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate. Line clearance was not performed before starting new processing operations. The protection of products and/or materials from contamination was inadequate. As the manufacturing steps were completed, the information was not recorded in the manufacturing batch record. Printed packaging materials were not stored in an area with restricted access.",
+  "finding_text_ko": "품질관리부서의 원료·포장재·공정 중 의약품 및/또는 벌크 의약품에 대한 문서화·표시 및/또는 격리보관(quarantine)이 미흡했다. 새로운 공정 작업을 시작하기 전에 라인 클리어런스(line clearance)가 수행되지 않았다. 제품 및/또는 자재의 오염 방지가 미흡했다. 제조 단계가 완료되는 시점에 해당 정보가 제조기록서(batch record)에 기재되지 않았다. 인쇄된 포장재가 출입이 제한된 구역에 보관되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc9cfaa077736fbedd64e4dcae14fe44"
+ },
+ {
+  "finding_id": "finding-3d0c502920c4facc7bc3f909",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간제품품질평가(APQR) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b718388ca9d617550db6be97f47d6177"
+ },
+ {
+  "finding_id": "finding-3de919b7d0c309e96161c0be",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중인 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ff054f350f29f8eeb37d4daa715557dc"
+ },
+ {
+  "finding_id": "finding-3e4f1639029305c27a6ec01c",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력, 경력 및/또는 감독이 미흡했다. 직원에 대한 GMP 교육 및/또는 그 기록의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c063754271d83376fd3407cca757e542"
+ },
+ {
+  "finding_id": "finding-3f093cac5623250cc9bb882c",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "872891355c89fb793822076f177886e6"
+ },
+ {
+  "finding_id": "finding-4041295ab01b3e1975b50c09",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-41b8214275b81e23057aee65",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중인 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ff054f350f29f8eeb37d4daa715557dc"
+ },
+ {
+  "finding_id": "finding-41d3ac3f1e429f40b50964d6",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "품질관리부서의 원료·포장재·공정 중 의약품·벌크 의약품에 대한 문서화·표시·격리(quarantine)가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "96b378639b2fce34f7f7c3b2fa507df9"
+ },
+ {
+  "finding_id": "finding-41ee225012b7d98149f02181",
+  "finding_text": "The recorded information or details were inadequate. The maintenance of records was inadequate. The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "기록된 정보 또는 세부내용이 미흡했다. 기록의 관리가 미흡했다. 품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f6a7b7d45a4729f02572f49fb106424d"
+ },
+ {
+  "finding_id": "finding-431035efc6eea89321e48db9",
+  "finding_text": "The sampling plan for raw materials was inadequate. Each lot or batch of raw materials was not tested against the raw material specifications before it was used to fabricate a drug.",
+  "finding_text_ko": "원료 샘플링 계획이 미흡했다. 원료의 각 로트 또는 배치를 의약품 제조에 사용하기 전에 원료 기준규격에 따라 시험하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aea50adfe3688ed686caa4c59c59f8c1"
+ },
+ {
+  "finding_id": "finding-43affbb7509b612e9840c5f0",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 제조·포장·표시·시험·보관·운송 방법 및 절차를 검토하거나 승인하는 것이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ee6b35c2c4a33d3ceb5948c3f5979f55"
+ },
+ {
+  "finding_id": "finding-44dd43f065e25988a4916493",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-45bb50876e84d288f63d46e3",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented. The ongoing training of personnel was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및 감독 수행이 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한, 업무 위임이 미흡하거나 문서화되지 않았다. 직원에 대한 지속적인 교육훈련이 미흡했다. 직원에 대한 GMP 교육 및 관련 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f0906bcb146f9632a6da6cee5627ed14"
+ },
+ {
+  "finding_id": "finding-45f41674a60848aa478bdcae",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 수행하는 제조·포장·표시·시험·보관 및/또는 운송 방법 및 절차에 대한 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cbb985cf6f481d64bf511353bb0d23f1"
+ },
+ {
+  "finding_id": "finding-465a1177041ba60d437f239c",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료의 출하 및 입고에 관한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e95803ffe13aea3547c97c800ee4a67d"
+ },
+ {
+  "finding_id": "finding-476010364dcdae5517b7e381",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자에 의한 제조·포장·표시·시험·보관 및/또는 운송 방법과 절차에 대한 실행 전 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "569b3e93358f4be127ffb5e3de2eb74a"
+ },
+ {
+  "finding_id": "finding-4760ec5739c119102c1f18ec",
+  "finding_text": "The specifications for any packaging materials were incomplete or inadequate. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "포장재에 대한 기준(specification)이 불완전하거나 미흡했다. 포장 또는 표시 공정에 사용할 포장재에 대한 품질관리부서의 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "94138f8824f8df005800828e111883a4"
+ },
+ {
+  "finding_id": "finding-47942cd338a970c8c18673c9",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0f13694d5621e53e08627442a9d83035"
+ },
+ {
+  "finding_id": "finding-47a58f63934b5bafcc2c0f53",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-483b2214fc2d7b4a6b9dece8",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다. 작업자에 대한 GMP 교육 및 그 기록의 관리가 미흡했다. 작업자의 직무기술서·부여된 권한·업무 위임이 미흡하거나 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "958db0b85e5c31672c175b8dfc922800"
+ },
+ {
+  "finding_id": "finding-485b9b89e9faf40e8c6b590e",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0063301b8e7bce164b8cc90204aa953"
+ },
+ {
+  "finding_id": "finding-4890ce737ee1e7607488ef9c",
+  "finding_text": "The assessment to release finished products was inadequate. The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "완제품 출하를 위한 평가가 미흡했다. 품질관리부서 책임자의 품질관리 결정사항을 문서화하기 위한 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4e30de5d27ed95ba65d8c1a3ff8e62d9"
+ },
+ {
+  "finding_id": "finding-498614f32ffa52c5701025b4",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 의사결정에 참여하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7e7f84b0d943e189c203547d929df159"
+ },
+ {
+  "finding_id": "finding-49a12400843b6fda419569b5",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-49c04e821f04d49a35c5b829",
+  "finding_text": "Testing was not performed after raw materials were received on the premises of the drug fabricator.",
+  "finding_text_ko": "원료가 의약품 제조소에 입고된 후 시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a542042264b579da260019f7790c7607"
+ },
+ {
+  "finding_id": "finding-49dd2ac0b19ad6142f6399b5",
+  "finding_text": "The segregation, rotation of stock, and/or the transportation of raw materials, packaging materials, intermediates, bulk drugs, and/or finished products was inadequate. Evaluation of production processes, equipment, and/or materials was inadequate.",
+  "finding_text_ko": "원료, 포장자재, 중간제품, 벌크 의약품 및/또는 완제품의 구획 분리, 재고 순환 및/또는 운송이 미흡했다. 제조공정, 설비 및/또는 자재에 대한 평가가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "752de16b70380dc6f8901ed758b62b81"
+ },
+ {
+  "finding_id": "finding-4a597a5749b8d3354462aa6a",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인, 서명 및/또는 날짜 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1c69400b629f1987b7e3409f49fadd1f"
+ },
+ {
+  "finding_id": "finding-4b4b9db9afc916b135379886",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-4b5cfd3a934ae6a47bfdbe6a",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-4cfcb12a0a6977e984c5cc27",
+  "finding_text": "Bulk drugs, in-process drugs, raw materials, or packaging materials were not labelled with all the required information.",
+  "finding_text_ko": "벌크 의약품, 반제품, 원료 또는 포장재에 요구되는 모든 정보가 표시되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4cc3f7e26e82fb77f7a3ddfbdf8b6a96"
+ },
+ {
+  "finding_id": "finding-4d13ba5d00a75734bba7d190",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-4d22275c9c6acc2c89a03a78",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. The handling of standard operating procedures for good manufacturing practices was inadequate.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인, 서명 및/또는 날짜 기재하지 않았다. GMP 관련 표준작업지침서(SOP)의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9b39e6005690f5af9050b6184dd9d676"
+ },
+ {
+  "finding_id": "finding-4e9e3dde538d29450c91f805",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한, 업무 위임이 미흡하거나 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5d76d1d9cb632b02a71dca09f358ffd1"
+ },
+ {
+  "finding_id": "finding-506348bfee71356fdb4b9670",
+  "finding_text": "The person responsible for making decisions about quality control requirements did not have adequate knowledge of on-site operations to fulfill the responsibilities of this position. The quality control department did not undertake all of the required activities. The implementation and/or maintenance of the quality management system was inadequate.",
+  "finding_text_ko": "품질관리 요건에 대한 의사결정 책임자가 해당 직위의 책임을 수행하는 데 필요한 현장 운영에 관한 충분한 지식을 갖추지 못했다. 품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 품질경영시스템(quality management system)의 실행 및/또는 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2a3b4b75b747a8c1b125845ffb20b113"
+ },
+ {
+  "finding_id": "finding-50793e2c190a7f32f048fcbc",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "품질관리부서의 원료·포장재·반제품 및/또는 벌크 의약품에 대한 문서화·표시 및/또는 격리 조치가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2564a37c9e7bce0bd9306b62b73d4654"
+ },
+ {
+  "finding_id": "finding-50b292ad37a985f8183029f4",
+  "finding_text": "The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+  "finding_text_ko": "원료·포장재·표시재료·완제품 및/또는 재처리 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "91138c19316aa8f71f81f1927bcef556"
+ },
+ {
+  "finding_id": "finding-51fc54384ab4a2442ac6b824",
+  "finding_text": "The company's monitoring of water testing was inadequate. The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "회사의 용수 시험 모니터링이 미흡했다. 품질관리부서가 GMP 문서 및 표준작업지침서(SOP)를 승인·서명하거나 일자를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a4d362b3d4ba44184b1c1755257456af"
+ },
+ {
+  "finding_id": "finding-523e846c03c04b03667be032",
+  "finding_text": "The quality control department did not undertake all of the required activities. The protection of products and/or materials from contamination was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 제품 및 자재의 오염 방지가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bbcb92696c2c80690e92b3a1036da80d"
+ },
+ {
+  "finding_id": "finding-52576543caa3785c4ad589dc",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-5303a0e7313eadbb6317a4dc",
+  "finding_text": "The master formulas to control the manufacturing process were inadequate. The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate. Printed packaging materials were not stored in an area with restricted access. The handling of rejected materials and products was inadequate.",
+  "finding_text_ko": "제조공정을 관리하기 위한 마스터 포뮬러(master formula)가 미흡했다. 실시 전 품질관리부서 책임자에 의한 제조·포장·표시·시험·보관 및/또는 운송 방법과 절차의 검토 및/또는 승인이 미흡했다. 인쇄된 포장재가 출입이 제한된 구역에 보관되지 않았다. 부적합 판정된 자재 및 제품의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "46f5588adeb69fb94775a4a5bee0c50b"
+ },
+ {
+  "finding_id": "finding-5345e8f075c58f741f5b73e5",
+  "finding_text": "The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "품질관리부서가 결함 가능성이 있는 제품에 관한 불만에 대해 철저한 조사 및/또는 평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "db79701980d168e744d50b26547afdd5"
+ },
+ {
+  "finding_id": "finding-536437d383000097b2bad43d",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서는 연간제품품질평가(APQR) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "92dac99b1ad6f67a8d236517d9a010fd"
+ },
+ {
+  "finding_id": "finding-540d0b023b162d1b1d97cd5f",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The ongoing training of personnel was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력, 경력 및/또는 관리감독이 미흡했다. 작업자에 대한 지속적인 교육이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "65fead2b1d6802c06a4206b6104bc16c"
+ },
+ {
+  "finding_id": "finding-54b8f6342d6ee8c7df36cc78",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다. 작업자에 대한 GMP 교육 및 그 기록의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "47c1ff5a9ff02d47fb4955905200ca8a"
+ },
+ {
+  "finding_id": "finding-5513659179506c7570a56fd6",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-551b22dee746c7b3586eb8c8",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "품질관리부서의 원료·포장재·반제품·벌크 의약품에 대한 문서화·표시 및 격리보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "457a18f05e99c9d9846aee1b28c2635e"
+ },
+ {
+  "finding_id": "finding-55354d4061527354fdc1ecc8",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준서(specification)가 문서화되지 않았거나 품질관리부서 책임자 또는 지정된 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f13a89af3e93983fd93204ba03a25b2c"
+ },
+ {
+  "finding_id": "finding-5541c8b9fe0eba84059f1808",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b649d6b961a4435a42ef4dd6a5ea1bf0"
+ },
+ {
+  "finding_id": "finding-55d92660cd4d90fe6d642652",
+  "finding_text": "The quality control department's selection of a laboratory for testing and/or examination was inadequate.",
+  "finding_text_ko": "시험 및/또는 검사를 수행할 시험기관에 대한 품질관리부서의 선정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "33cb0ed18230bd25073f71630fab6306"
+ },
+ {
+  "finding_id": "finding-5626e09a384c6bdb4294598a",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b649d6b961a4435a42ef4dd6a5ea1bf0"
+ },
+ {
+  "finding_id": "finding-564e28f11876be2731398c6e",
+  "finding_text": "The establishment of specifications was inadequate for packaging materials approved by the quality control department.",
+  "finding_text_ko": "품질관리부서가 승인한 포장자재에 대한 기준규격 설정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "40122e9e96daaaf18344f4f36cbf613b"
+ },
+ {
+  "finding_id": "finding-569a89a774a0ede5fa768521",
+  "finding_text": "The quality control department did not undertake all of the required activities. The validation and/or the documentation of test methods was inadequate. The traceability, legibility, documentation, formatting, and/or the accuracy of records was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 시험방법의 밸리데이션(validation) 및/또는 문서화가 미흡했다. 기록의 추적성, 가독성, 문서화, 서식 및/또는 정확성이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ec16779f483cdf6764db26513dc15899"
+ },
+ {
+  "finding_id": "finding-56c9edd29cb78d656d6e1b54",
+  "finding_text": "The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "품질관리부서 또는 지정된 대리자가 품질관리 판정 사항에 서명 및/또는 일자를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7bca974cda01667eae47b5d7d3b9a4de"
+ },
+ {
+  "finding_id": "finding-587f2a5bbae575be34181a19",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90f5dde3fa4a9d164f9795b4b7ea4fa0"
+ },
+ {
+  "finding_id": "finding-5a71ed1313217d730ec2691b",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수된 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc4c8162b79057e5c384ffcd92bd04d8"
+ },
+ {
+  "finding_id": "finding-5b01243bf00b076661d1d820",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-5b560090a56b1950ef2a2730",
+  "finding_text": "There was no person on site and/or fully available to the quality control department who was responsible for making decisions for the quality control requirements. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The person responsible for making decisions about quality control requirements did not have adequate knowledge of on-site operations to fulfill the responsibilities of this position.",
+  "finding_text_ko": "품질관리 요건에 관한 결정을 책임지는 자가 현장에 없었거나 품질관리부서가 충분히 활용할 수 없었다. 품질경영시스템의 효과성을 이행·유지 및/또는 개선하기 위해 적절하고 충분한 자원을 결정 및/또는 제공하는 경영진의 역량이 미흡했다. 품질관리 요건에 관한 결정을 책임지는 자가 해당 직위의 책임을 수행하기에 충분한 현장 운영 지식을 갖추지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2434183635c42a839e0c70c8ca5edfbc"
+ },
+ {
+  "finding_id": "finding-5b7a210e0544b2c0f2999412",
+  "finding_text": "The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "품질관리부서 또는 지정된 대리자가 품질관리 결정사항에 서명 및/또는 날짜를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d67efa3d01b7fb3368c8da04e21e2770"
+ },
+ {
+  "finding_id": "finding-5bbedf22a0b8cdc986026dfc",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 부서와 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f3c3023be98d8ac4f5d1b07576dc1e2f"
+ },
+ {
+  "finding_id": "finding-5bf35aef0595d7bd8523bdef",
+  "finding_text": "The quality control department did not undertake all of the required activities. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 품질경영시스템의 실효성을 실행·유지 및/또는 개선하는 데 필요한 적절한 자원을 결정 및/또는 제공하는 경영진의 역량이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "00fc02dccc4c892617c5889301169c0a"
+ },
+ {
+  "finding_id": "finding-5c00286fcf0f7d13b07070fd",
+  "finding_text": "The sampling plan for raw materials was inadequate. A sample from each lot of raw materials was not fully tested against the specifications.",
+  "finding_text_ko": "원료의 검체 채취 계획이 미흡했다. 원료 각 로트의 검체를 기준규격 전 항목에 대해 시험하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bd7e3dc2be3b2bac1be584f4784a4fe8"
+ },
+ {
+  "finding_id": "finding-5c577e4eeec6605743d741ad",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중인 의약품, 벌크의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "35547694d63223ea2485b729caea1fd4"
+ },
+ {
+  "finding_id": "finding-5ca1203df48008ae94e07fea",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 교육·경력 및 관리감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "34faf06ebae0cfe8b4c054375c57580c"
+ },
+ {
+  "finding_id": "finding-5d2158e8d3d75d0fc92157ed",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-5d4267d20221e29c2911ab4c",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-5ea96be496b8d3575d3330d2",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 관리감독이 미흡했다. 직원에 대한 GMP 교육훈련 및/또는 기록 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "398a0e911b42503599b386abcea206e2"
+ },
+ {
+  "finding_id": "finding-5ed47629f8740a0d427158af",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서는 GMP 문서 및 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1c2cc3edc248c7a9b98e658eb1bd50b8"
+ },
+ {
+  "finding_id": "finding-5f303f285a48c926936015cb",
+  "finding_text": "The sampling plan for packaging materials was inadequate. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "포장재에 대한 검체 채취 계획이 미흡했다. 포장 또는 표시에 사용할 포장재에 대한 품질관리부서의 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9a863cb434317f3bb86c6e8312389ae9"
+ },
+ {
+  "finding_id": "finding-5f8e50dc71719d2180e8eaf6",
+  "finding_text": "Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "일탈(deviation)·보고 및/또는 후속조치에 대한 조사가 미흡했다. 품질관리부서가 결함 가능성이 있는 제품에 관한 불만에 대해 철저한 조사 및/또는 평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a715b6851b896cb188962bb122b342e4"
+ },
+ {
+  "finding_id": "finding-616b9e93141ca2951190293e",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-62bf4b9d9c5062457df17ca1",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-6320ccdc7bb89f1dc89f83e1",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및/또는 의약품 품질 관련 정보의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "29cdd35eb3e774d9915d614b839e391d"
+ },
+ {
+  "finding_id": "finding-645b0823828bcd94c8a64f52",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-646bb227deb4cd32bb942746",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및 감독이 미흡했다. 작업자의 직무기술서, 부여된 권한 및 업무 위임이 미흡하거나 문서화되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f223908098cdedca9a9399dd6a9258b2"
+ },
+ {
+  "finding_id": "finding-64e49a45295cdb137e895a43",
+  "finding_text": "The drug fabricator's specifications for raw materials were inadequate. The test methods were not validated and/or the results were not documented. The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "의약품 제조자의 원료 기준규격이 미흡했다. 시험방법이 밸리데이션(validation)되지 않았거나 그 결과가 문서화되지 않았다. 원료 검체 채취 계획이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c7317c8451e985c881d402051b287a0d"
+ },
+ {
+  "finding_id": "finding-653efb19a94446e1fcc8bf8e",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The ongoing training of personnel was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다. 직원에 대한 지속적인 교육훈련이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "817d453509628fc9f08bd737fba8a48b"
+ },
+ {
+  "finding_id": "finding-65b3c390abda84a618ebc501",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. The handling of standard operating procedures for good manufacturing practices was inadequate.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인, 서명 및/또는 날짜 기재하지 않았다. GMP 관련 표준작업지침서(SOP)의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9b39e6005690f5af9050b6184dd9d676"
+ },
+ {
+  "finding_id": "finding-670e5352d6ae4adc67ffa6ae",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수된 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc4c8162b79057e5c384ffcd92bd04d8"
+ },
+ {
+  "finding_id": "finding-671b885831a4096ebd27958f",
+  "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "품질관리부서의 포장 또는 표시 공정에 사용할 포장재에 대한 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fe157ea22e1c0c9bb3d418e1dbc1bb41"
+ },
+ {
+  "finding_id": "finding-673cd58f3636cdfd546b22ae",
+  "finding_text": "The annual product quality review procedure was inadequate. The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "연간제품품질평가(annual product quality review) 절차가 미흡했다. 품질관리부서가 연간제품품질평가 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a1ab6e80fe722e3f23c7963e434b0bf3"
+ },
+ {
+  "finding_id": "finding-680c9ba6239be562c626783a",
+  "finding_text": "The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "의약품 제조에 사용되는 모든 원료에 대해 품질관리부서가 승인한 기준규격이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bfaff86d0d5d04a4d3748583274ec766"
+ },
+ {
+  "finding_id": "finding-68555f6a6ee191b99a22e8b9",
+  "finding_text": "Each container of a lot of raw materials was not tested to identify its contents with a specific, discriminating test.",
+  "finding_text_ko": "원료 로트의 각 용기에 대해 내용물을 확인하기 위한 특이적이고 식별력 있는 시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e29cf5b39ca37df3d731ea9152072533"
+ },
+ {
+  "finding_id": "finding-68570fe4379681947cce6c04",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. Documents were not available on the premises.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명하지 않았거나 일자를 기재하지 않았다. 문서가 현장에 비치되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "329fa3b0ca33567d63165a47eb9befdc"
+ },
+ {
+  "finding_id": "finding-6ac911ec2b6806a9c350cfcb",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-6bbe23e424175de16eab48d5",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate. Investigations into deviations, reports, and/or follow-up actions were inadequate.",
+  "finding_text_ko": "품질관리부서의 의약품 품질 관련 불만 및/또는 접수 정보에 대한 처리가 미흡했다. 일탈(deviation)·보고 및/또는 후속조치에 대한 조사가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "510fa5f236f4011e1b4200a0b30e82e7"
+ },
+ {
+  "finding_id": "finding-6be47b7aa5c30a58dc1e3c25",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조, 포장, 표시, 시험, 보관 및/또는 운송 방법과 절차에 대한 품질관리부서 책임자의 시행 전 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7e9a56dd612d16d350be96af85a914c4"
+ },
+ {
+  "finding_id": "finding-6cfefc8356c0481dc7fbadab",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-6d5c84efc86f1c2bd98c7081",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료·제조 중 의약품·벌크 의약품 및/또는 완제품 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "304f9ed49d0cfab97735b3b28d872fd0"
+ },
+ {
+  "finding_id": "finding-6d6c490a6f1d3e4ec912735f",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-6e1b5cbcdf77b861aa78b223",
+  "finding_text": "The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "품질관리부서는 결함 가능성이 있는 제품에 관한 불만의 철저한 조사 및/또는 평가를 보증하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6d72090543efb594894c92bb13b6f924"
+ },
+ {
+  "finding_id": "finding-6f269f4b0cdb820355a92aeb",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "97ca758092553d3d14e08d14da864d98"
+ },
+ {
+  "finding_id": "finding-7040d4c195f4c3c7e9abf89e",
+  "finding_text": "The quality control department did not undertake all of the required activities. The qualifications, the number of laboratory personnel, and/or the individual in charge was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 시험실 인력의 자격, 인원 수 및 책임자 지정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "afd5d513d8842b5b8b581b4c2a6af86b"
+ },
+ {
+  "finding_id": "finding-70ea79e19962e96a7183f15d",
+  "finding_text": "The assessment, recording, follow-up, and/or investigation of complaints and/or other information about potentially defective products was inadequate. The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "불만 및 결함 가능성이 있는 제품에 관한 정보의 평가·기록·후속조치·조사가 미흡했다. 의약품 품질에 관해 접수된 불만 및 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "53f288de9380c38d6f28841b2dcb45da"
+ },
+ {
+  "finding_id": "finding-71cbc9005fa6ca097c9d25bb",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-72020e736b3b6e109476cac4",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9e36671cfc362ee35479702ed3c83e00"
+ },
+ {
+  "finding_id": "finding-721eabc5e238cde480a7a1ef",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-7354d3ec2721b26eaa579b67",
+  "finding_text": "Specific identity testing was not conducted on all lots of raw materials received on the premises.",
+  "finding_text_ko": "작업소에 입고된 모든 원료 로트에 대해 특이적 확인시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "570ce9a2c143af66a930d07138ac2bac"
+ },
+ {
+  "finding_id": "finding-775cb311d29eae4879dbf585",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate. The protection of products and/or materials from contamination was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차나 지시에 따른 원료·제품 또는 포장자재의 취급이 미흡했다. 제품 및/또는 자재의 오염 방지가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8f4bee06c3071073369e0408fc157f7f"
+ },
+ {
+  "finding_id": "finding-77a209565c0fc2282a2be800",
+  "finding_text": "The segregation, rotation of stock, and/or the transportation of raw materials, packaging materials, intermediates, bulk drugs, and/or finished products was inadequate.",
+  "finding_text_ko": "원료, 포장재, 중간제품, 벌크의약품 및/또는 완제품의 구획 보관, 재고 순환(rotation of stock) 및/또는 운송이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cf924e50648b6fe2291b96d4eaba344b"
+ },
+ {
+  "finding_id": "finding-77fef6cc9adf79db1f02fed7",
+  "finding_text": "The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate.",
+  "finding_text_ko": "사용 전 원료 및/또는 포장재의 격리보관·검체 채취·시험·사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f1f8b01dfa4f8af5083f88c9cea25237"
+ },
+ {
+  "finding_id": "finding-78005c04d3c12f18ce3bd41c",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. There was no evidence of a functioning and/or independent quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 품질관리부서가 실제로 기능하고/하거나 독립적으로 운영된다는 증거가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab8706131a7c6f6849ed18152a480301"
+ },
+ {
+  "finding_id": "finding-79f46324d52290a57f30e370",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료·제품 또는 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "997313af160973ecace3944b9a09fd2d"
+ },
+ {
+  "finding_id": "finding-7ac0b160f288c7785d800e59",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product. The assessment to release finished products was inadequate.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 의사결정에 참여하지 않았다. 완제품 출하를 위한 평가가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "723447a3cbaa386e17c706802bfac2d4"
+ },
+ {
+  "finding_id": "finding-7b245c47b3cb5b12784fe4ee",
+  "finding_text": "The specifications for any packaging materials were incomplete or inadequate. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "포장재에 대한 기준규격이 불완전하거나 미흡했다. 품질관리부서의 포장 또는 표시용 포장재 사용 승인(release)이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab9bc810c7570117c392b3b6f31bc280"
+ },
+ {
+  "finding_id": "finding-7dd2024d9e2dc47d200be039",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 시행 전에 제조·포장·표시·시험·보관·운송 방법 및 절차를 검토하거나 승인하는 것이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ee6b35c2c4a33d3ceb5948c3f5979f55"
+ },
+ {
+  "finding_id": "finding-7e32c9ac5e6a572ed7ac5d31",
+  "finding_text": "An audit report was not available or was inadequate under the raw material vendor certification program.",
+  "finding_text_ko": "원료 공급업체 인증(vendor certification) 프로그램에 따른 감사보고서가 확보되어 있지 않거나 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "41612fe578ad27ececfc6bbe8fdf1b08"
+ },
+ {
+  "finding_id": "finding-7e7bcad8493853026f41388d",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 판정을 문서화하기 위한 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "13f0507392a7183d6c66960b1585f785"
+ },
+ {
+  "finding_id": "finding-7ea8c0cc814d6ce6f44b2d7c",
+  "finding_text": "The annual product quality review procedure was inadequate. The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "연간제품품질평가(APQR) 절차가 미흡했다. 품질관리부서가 연간제품품질평가(APQR) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f11dbe792c4d869e60eeb751f41a9f6a"
+ },
+ {
+  "finding_id": "finding-7f1254a330d2b935e4e86815",
+  "finding_text": "The quality control department's ability to recognize and forward complaints about the quality of a drug to the appropriate person in charge was inadequate.",
+  "finding_text_ko": "품질관리부서가 의약품 품질에 관한 불만을 인지하여 담당 책임자에게 전달하는 체계가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c36d8f44d772c85f67d8b2b775e356a1"
+ },
+ {
+  "finding_id": "finding-804de84279168589a0e3fcc4",
+  "finding_text": "The segregation, rotation of stock, and/or the transportation of raw materials, packaging materials, intermediates, bulk drugs, and/or finished products was inadequate.",
+  "finding_text_ko": "원료, 포장재, 중간체, 벌크의약품 및/또는 완제품의 분리보관, 재고 순환 및/또는 운송 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "15ab3ca2dbd7e530b749416c4d6cc9e8"
+ },
+ {
+  "finding_id": "finding-8131aaf655e6cdb77616eb19",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate.",
+  "finding_text_ko": "품질관리부서(quality control department)의 원료·포장재·반제품 및/또는 벌크 의약품에 대한 문서화, 표시 및/또는 격리보관(quarantine)이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "54f52791fbdf1e4673e44967de47c0f5"
+ },
+ {
+  "finding_id": "finding-81954012e3e47036df7d0b54",
+  "finding_text": "The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+  "finding_text_ko": "원료·포장재·표시자재·완제품 및/또는 재처리 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "67a2b342125d5dca95bdf7b6141aa0a3"
+ },
+ {
+  "finding_id": "finding-85247da01c1cecdeea921f53",
+  "finding_text": "The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug. The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "보관 및/또는 운송 조건이 해당 의약품의 품질과 안전한 유통을 유지하도록 보장하는 데 지침 및/또는 절차가 미흡했다. 품질관리부서가 결함 가능성이 있는 제품에 관한 불만에 대해 철저한 조사 및/또는 평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7b45df347ae52b11b91ed10032b670b7"
+ },
+ {
+  "finding_id": "finding-85a08d9c602b321b97b014e9",
+  "finding_text": "Each container of a lot of raw materials was not tested to identify its contents with a specific, discriminating test.",
+  "finding_text_ko": "원료 로트의 각 용기에 대해 내용물을 확인하는 특이적·식별력 있는 시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1c2cd5219161fb4820d6c4b3e8b5d0cd"
+ },
+ {
+  "finding_id": "finding-85e9e5510968340766843c85",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및 의약품 품질 관련 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4dfcd5f675d5b1137db4295eab98e81f"
+ },
+ {
+  "finding_id": "finding-860e8cad9844348d629d00de",
+  "finding_text": "Testing was not performed after raw materials were received on the premises of the drug fabricator.",
+  "finding_text_ko": "원료가 의약품 제조자의 사업장에 입고된 후 시험이 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d5104f5563c457bb3551fcde2a4baf78"
+ },
+ {
+  "finding_id": "finding-87d7422bc57c1110b79c81fa",
+  "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "품질관리부서의 포장 또는 표시(labelling)용 포장재 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "83111288c2f184f3465bf7731f8953c7"
+ },
+ {
+  "finding_id": "finding-89599d9938370158543d8ed1",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-898da325e17d8a387ecd72b8",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba1bfd63b3fc7d1b0e2921bff3ffec51"
+ },
+ {
+  "finding_id": "finding-8a49d13edcbbcfeabea6be89",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료·제품·포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "50fc6237393c5587083ce0e06d33f843"
+ },
+ {
+  "finding_id": "finding-8ab7e478e1569beb5e5364b0",
+  "finding_text": "The training, experience, and/or delegated duties for the individual responsible for labelling operations and/or the quality control department of a secondary labeller were inadequate.",
+  "finding_text_ko": "2차 표시업체(secondary labeller)의 표시작업 책임자 및/또는 품질관리부서에 대한 교육·경력 및/또는 위임된 업무가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bdc88abce0ae7257abd0c7bb6e9d7fd7"
+ },
+ {
+  "finding_id": "finding-8ab877760f0e23f6f2894d83",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-8aca160887582416216af86b",
+  "finding_text": "The quality control department did not undertake all of the required activities. The written procedures for recalls were inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 회수(recall)에 관한 문서화된 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "43492b5e4613bcde4bf2d9685d0794bc"
+ },
+ {
+  "finding_id": "finding-8c1f47c0b10b7940e663d1df",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 실시 전에 제조·포장·표시·시험·보관 및/또는 운송 방법과 절차를 검토·승인하는 것이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2f439674d138192ad5b0b14e3289cf0f"
+ },
+ {
+  "finding_id": "finding-8dd2acf382c6ac6edcc4ca16",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자가 실시 전에 제조, 포장, 표시, 시험, 보관 및/또는 운송 방법과 절차를 검토 및/또는 승인하는 것이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b2551a8eeb8755d77e2c40c823720c56"
+ },
+ {
+  "finding_id": "finding-8df109299ed2159a533b2367",
+  "finding_text": "Packaging operations were not performed in keeping with the written operating procedures or specifications. The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "포장작업이 문서화된 작업절차 또는 기준규격에 따라 수행되지 않았다. 시행 전 품질관리부서 책임자에 의한 제조, 포장, 표시, 시험, 보관 및/또는 운송 방법 및 절차의 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b4dba47d84293b027dfd69ab1884b23f"
+ },
+ {
+  "finding_id": "finding-8e8a65792a6aca2121c626e6",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료, 제품, 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bd3ef4fa4a7903f6e6a3a5123b70a090"
+ },
+ {
+  "finding_id": "finding-8f1cc17232dc39c6a004833c",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료, 제품 또는 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "64741ae6038aef11c251dc7f07ba433c"
+ },
+ {
+  "finding_id": "finding-8f1cd892480ef505e59ccfe4",
+  "finding_text": "The assessment to release finished products was inadequate. The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch. The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+  "finding_text_ko": "완제품 출하 판정을 위한 평가가 미흡했다. 품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가 및/또는 문서화하지 않았다. 원료·포장재·표시자재·완제품 및/또는 재처리 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "da26a65254aa514fe9e6db2aeb79a4f3"
+ },
+ {
+  "finding_id": "finding-8fdbb7b50b5e136ea1eb986c",
+  "finding_text": "A sample from each lot of raw materials was not fully tested against the specifications.",
+  "finding_text_ko": "원료 각 로트에서 채취한 검체를 규격에 대해 전항목 시험하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0b394ef5a2d6b8293800dd9eded19aac"
+ },
+ {
+  "finding_id": "finding-8fea2fcaad6ccc044795a6bf",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89892579b28ac993c0fadd5fc6ab63a8"
+ },
+ {
+  "finding_id": "finding-9031b2ce9b3a60132d4d1bf2",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(reworking)을 적절히 승인·평가 및/또는 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90de8cc78829466facc51a1f1f5cbd83"
+ },
+ {
+  "finding_id": "finding-909f621046f28db788f46a28",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-90c977da3054ad273a0e0a11",
+  "finding_text": "The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "원료에 대한 검체 채취 계획(sampling plan)이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4c5a961c53092bcd0c5ee7ad5f665437"
+ },
+ {
+  "finding_id": "finding-91f141bbc7f2ff3b36c1b21a",
+  "finding_text": "The creation, maintenance, processing, and/or review of laboratory data was inadequate. The traceability, legibility, documentation, formatting, and/or the accuracy of records was inadequate. The controls were inadequate for creating, modifying, reviewing, storing, and/or retrieving records. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "시험실 데이터의 생성·유지·처리 및/또는 검토가 미흡했다. 기록의 추적성·가독성·문서화·서식 및/또는 정확성이 미흡했다. 기록의 생성·수정·검토·보관 및/또는 검색에 대한 통제가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4ea7414ad9b69f676518332765ce224a"
+ },
+ {
+  "finding_id": "finding-91f5fdeb728a3e8a6da5be48",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료의 출고 및 입고에 대한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0b6e2ddef482b81ad941b272677d5f71"
+ },
+ {
+  "finding_id": "finding-922cd2dd4ae5b9f98b9cc012",
+  "finding_text": "The duties of the individual in charge of the quality control department were delegated to an unqualified individual. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
+  "finding_text_ko": "품질관리부서 책임자의 업무가 자격을 갖추지 못한 자에게 위임되었다. 작업자의 직무기술서·부여된 권한 및/또는 업무 위임이 미흡하거나 문서화되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8456d9b33d40e2bf13ea202bdcf96298"
+ },
+ {
+  "finding_id": "finding-9237f839aa389f8205fa57f1",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-92893fadd3bf4a8a9877bd79",
+  "finding_text": "The product was made available for sale without the approval of the quality control department.",
+  "finding_text_ko": "품질관리부서의 승인 없이 제품이 판매 가능한 상태로 제공되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e2cd024c7f234e85f4310221617b057a"
+ },
+ {
+  "finding_id": "finding-92bcaa773656ad8589039a3c",
+  "finding_text": "The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "품질관리부서 또는 지정된 대리자가 품질관리 결정사항에 서명 및/또는 일자를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3907216e997535aba1f3f3f2be527bc8"
+ },
+ {
+  "finding_id": "finding-93201ba25b978387a9d64345",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조, 포장, 표시, 시험, 보관 및/또는 운송 방법과 절차에 대하여 시행 전 품질관리부서 책임자의 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7f53c6dd0e8df1619a7be7e7ebb730f5"
+ },
+ {
+  "finding_id": "finding-934814f54e95f72ccbf5c80d",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다. 직원에 대한 GMP 교육훈련 및 그 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "342758a858cbe9b149c3b62bbfbb6d7a"
+ },
+ {
+  "finding_id": "finding-942ccada4f4bd5ca242ad309",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-946a3f3d64da2831eacac052",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-957433a41d39812752820304",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-95bde6be95a261ad4849ddd8",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-963a47c2c1c15c02f0f24ce0",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department. There was no person on site and/or fully available to the quality control department who was responsible for making decisions for the quality control requirements.",
+  "finding_text_ko": "기능하는 및/또는 독립적인 품질관리부서가 존재한다는 증빙이 없었다. 품질관리 요건에 대한 의사결정을 책임지는 인원으로서 현장에 상주하는 및/또는 품질관리부서가 온전히 활용할 수 있는 인원이 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0b1d3a0c7b62ec47d56c095d958c76e7"
+ },
+ {
+  "finding_id": "finding-9742b32f5badda4ed8e66f57",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-97cd75d9a51ce9ff2f397960",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질경영시스템의 실행·유지 및/또는 효과성 개선에 필요한 적절한 자원을 파악하고 제공하는 경영진의 역량이 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0c6755c3a32b370ef38d180d08f1914"
+ },
+ {
+  "finding_id": "finding-98123e558162a75d5c0f6c17",
+  "finding_text": "All in-process and finished products were not quarantined until the quality control department released them. The calibration, inspection, and/or qualification of the equipment, including computerized systems, was inadequate.",
+  "finding_text_ko": "모든 반제품 및 완제품을 품질관리부서가 출하승인할 때까지 격리 보관하지 않았다. 컴퓨터화시스템을 포함한 설비의 교정·점검·적격성평가(qualification)가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1d985b439007cf95a4a941ac111cd1d0"
+ },
+ {
+  "finding_id": "finding-98f77513e1375b16c3758ed1",
+  "finding_text": "The quality control department did not undertake all of the required activities. The protection of products and/or materials from contamination was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 제품 및 자재의 오염 방지가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bbcb92696c2c80690e92b3a1036da80d"
+ },
+ {
+  "finding_id": "finding-990a039bed4e4a3d89aa8eeb",
+  "finding_text": "The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "원료에 대한 검체 채취 계획(sampling plan)이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4c5a961c53092bcd0c5ee7ad5f665437"
+ },
+ {
+  "finding_id": "finding-994335738620fb640221fc38",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 의사결정에 참여하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7e7f84b0d943e189c203547d929df159"
+ },
+ {
+  "finding_id": "finding-9952a788d13470f048d7deb4",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-996e8831f3c614ceb0964e8b",
+  "finding_text": "The calibration, inspection, and/or qualification of the equipment, including computerized systems, was inadequate. The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "컴퓨터화시스템을 포함한 설비의 교정·점검 및/또는 적격성평가(qualification)가 미흡했다. 품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4263704400f601baf930ff95feffaaa1"
+ },
+ {
+  "finding_id": "finding-9a393e97e8ab24b005513e46",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-9bf09ade84a9216315a53248",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질경영시스템(quality management system)의 효과성을 실행·유지 및/또는 개선하는 데 필요한 충분하고/또는 적절한 자원을 결정 및/또는 제공하는 최고경영진의 역량이 미흡했다. 품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3ef324d8afb831366408f746b60e39a4"
+ },
+ {
+  "finding_id": "finding-9bfa39ead69784eedbb41164",
+  "finding_text": "The verification and dispensing of raw materials by qualified staff was inadequate. As the manufacturing steps were completed, the information was not recorded in the manufacturing batch record.",
+  "finding_text_ko": "적격한 인력에 의한 원료의 확인 및 칭량·불출이 미흡했다. 제조 공정 단계가 완료되는 시점에 해당 정보가 제조기록서(batch record)에 기록되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9b2d86be62d8e437ecd192b15145cfc2"
+ },
+ {
+  "finding_id": "finding-9c3404c896355a4dc5d746ea",
+  "finding_text": "The drug fabricator's specifications for raw materials were inadequate.",
+  "finding_text_ko": "의약품 제조자의 원료 기준규격이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9394c2862345d6e2b210f48c29a99ec6"
+ },
+ {
+  "finding_id": "finding-9cc3ed6c57da33a49da71c8a",
+  "finding_text": "The assessment to release finished products was inadequate. The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+  "finding_text_ko": "완제품 출하 판정을 위한 평가가 미흡했다. 원료·포장재·표시재료·완제품·재처리 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a968add5a50f21d361c4cb675857a3b5"
+ },
+ {
+  "finding_id": "finding-9ccc6d52fe6b4663c0d280fb",
+  "finding_text": "The quality control department did not undertake all of the required activities. The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fe48f85266c6b8aa891ba5ecf71f4e90"
+ },
+ {
+  "finding_id": "finding-9ccd46822ff7c727a3902b41",
+  "finding_text": "The maintenance of the premises was inadequate. The premises were not designed, constructed, operated, and/or maintained to allow clean and orderly conditions. The segregation, rotation of stock, and/or the transportation of raw materials, packaging materials, intermediates, bulk drugs, and/or finished products was inadequate.",
+  "finding_text_ko": "제조소 시설의 유지관리가 미흡했다. 청결하고 정돈된 상태가 유지되도록 제조소 시설을 설계·건축·운영·유지관리하지 않았다. 원료·포장재·중간제품·벌크 의약품·완제품의 구획 분리, 재고 순환(rotation of stock), 운송이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "51f2ea2e45604d713bbcf2b4d78c1d5a"
+ },
+ {
+  "finding_id": "finding-9e2625aa0d443856707853a9",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질경영시스템의 효과성을 실행·유지 및/또는 개선하기 위해 적절하고 타당한 자원을 결정하고 제공하는 경영진의 역량이 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fa8c825577aaaa337fabed44f003a3db"
+ },
+ {
+  "finding_id": "finding-9e87f4515932f1f71c9280b3",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-9eecc15bba57a404cc9ab0c4",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate. Packaging operations were not performed in keeping with the written operating procedures or specifications.",
+  "finding_text_ko": "품질관리부서의 원료, 포장재, 반제품 및/또는 벌크 의약품에 대한 문서화, 표시 및/또는 격리보관이 미흡했다. 포장 작업이 문서화된 작업절차 또는 기준규격에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e47e2234c57da2963b140fc3e054e689"
+ },
+ {
+  "finding_id": "finding-9fb812baecea482171363a55",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d78d098d62d0d29ba93679ff39e2bf43"
+ },
+ {
+  "finding_id": "finding-a0a9b15066c92dc1f1cad216",
+  "finding_text": "The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "원료에 대한 검체 채취 계획이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ac89a683b688622676441836d5504e54"
+ },
+ {
+  "finding_id": "finding-a29badb07569400aaaf40693",
+  "finding_text": "The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "원료에 대한 검체 채취 계획(sampling plan)이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6b809f75a7f9b952f0c6082faf4ad661"
+ },
+ {
+  "finding_id": "finding-a29d4117864edbb7a3278d6e",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate. The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug.",
+  "finding_text_ko": "원료의 출하 및 입고에 관한 표준작업지침서(SOP) 또는 기록이 미흡했다. 보관 및/또는 운송 조건이 의약품의 품질과 안전한 유통을 유지하도록 보장하는 지침 및/또는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f567137520a4c09c5a59dec0a5dc31c2"
+ },
+ {
+  "finding_id": "finding-a32e15ccdbdccc23e6c68421",
+  "finding_text": "The product was made available for sale without the approval of the quality control department. The assessment to release finished products was inadequate. The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서의 승인 없이 제품이 판매 가능한 상태로 제공되었다. 완제품 출하판정을 위한 평가가 미흡했다. 품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9d5625177a1b33653cabc0b0302bdc20"
+ },
+ {
+  "finding_id": "finding-a3dee196ab3c8dd0011ff475",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-a4b89e67c9c3fb38a99b9912",
+  "finding_text": "The availability, content and/or maintenance of the quality agreements between the supplier, fabricator, tester, packager, labeller, distributor, importer, and/or wholesaler was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "공급자·제조자·시험자·포장자·표시자·유통업자·수입자 및/또는 도매상 간 품질계약서(quality agreement)의 구비·내용 및/또는 유지관리가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dbe80a9213c3adbf2ea830fd31bcd2e0"
+ },
+ {
+  "finding_id": "finding-a4db9658f84c5902b2c1ed98",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 처리 및 의약품 품질 관련 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "26838313576263d08e3ba58832f8faad"
+ },
+ {
+  "finding_id": "finding-a542f0268f537afb222e6b65",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-a598c8723157825c544da0a7",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The education, experience, and/or oversight of the individual in charge of the manufacturing department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및 감독 수행이 미흡했다. 제조부서 책임자의 학력·경력 및 감독 수행이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9d5d6c82be3fa2a80e859785c11a7716"
+ },
+ {
+  "finding_id": "finding-a5c38402469931546cd6a8f5",
+  "finding_text": "There was no person on site and/or fully available to the quality control department who was responsible for making decisions for the quality control requirements.",
+  "finding_text_ko": "품질관리 요구사항에 대한 의사결정 책임자가 현장에 없거나 품질관리부서가 상시 활용할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3d734c2fc68886d181d23bbb95750ee8"
+ },
+ {
+  "finding_id": "finding-a6244541aa5a3dc54178b954",
+  "finding_text": "The duties of the individual in charge of the quality control department were delegated to an unqualified individual.",
+  "finding_text_ko": "품질관리부서 책임자의 업무가 자격을 갖추지 못한 사람에게 위임되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ca81da9f0670ceb186ccbd7dc875a88c"
+ },
+ {
+  "finding_id": "finding-a6a82fa0d32da256d175ff9d",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-a6c3b2e82e3126a5af0ac19c",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 타 부서와 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "65a9ffe04eb36c0c26d323454557ec56"
+ },
+ {
+  "finding_id": "finding-a6e1ca557bd875cd04ca5300",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 규정된 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "788c6a20087238b4b8b0be607a8b3043"
+ },
+ {
+  "finding_id": "finding-a919985491b7d42c6e8e8281",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product. The evaluation was inadequate for cases where there was a deviation from the norm and/or where products were on the borderline of the acceptable range.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 결정에 참여하지 않았다. 기준에서 벗어난 경우 및 제품이 허용범위 경계값(borderline)에 있는 경우에 대한 평가가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b69769ad25a3aa1a9e658aece6faddb9"
+ },
+ {
+  "finding_id": "finding-a94240e8b91811e825cf8cee",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing)·재작업(reworking)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c77273bd4df063ced2fa423c1c32e2a0"
+ },
+ {
+  "finding_id": "finding-aa519fb62ce3b4f767097980",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The duties of the individual in charge of the quality control department were delegated to an unqualified individual.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 품질관리부서 책임자의 직무가 자격을 갖추지 못한 자에게 위임되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6344c8187c8e313b09251cd7f9479478"
+ },
+ {
+  "finding_id": "finding-aa6ac90ced24134a46209794",
+  "finding_text": "There was no person on site and/or fully available to the quality control department who was responsible for making decisions for the quality control requirements.",
+  "finding_text_ko": "품질관리 요건에 관한 의사결정을 책임지는 자가 현장에 없었거나 품질관리부서가 충분히 활용할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3c16258c8479df6365eb14862ee0f0ae"
+ },
+ {
+  "finding_id": "finding-aa89172e858b2eaad9651738",
+  "finding_text": "The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "의약품 제조에 사용된 모든 원료에 대해 품질관리부서가 승인한 기준규격이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "beef9715dc06a599693d31fe6d501f86"
+ },
+ {
+  "finding_id": "finding-aad2cd77d6ad274f0444139e",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review. The annual product quality review procedure was inadequate.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다. 연간 제품품질평가(annual product quality review) 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba9d272743f7a5547addf3b6dd6abfcb"
+ },
+ {
+  "finding_id": "finding-aaf141465edc0ec6bc79c8a8",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만(complaint) 및/또는 접수된 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "be22c3a1f4dd08e196056e731d6e0813"
+ },
+ {
+  "finding_id": "finding-abbcd4e9aeb285f67ccdf4a4",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 활동을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d95cc9a02a941b1cc66e0bfaf451449d"
+ },
+ {
+  "finding_id": "finding-abfc61bedf08219891bb15ca",
+  "finding_text": "The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "의약품 제조에 사용된 모든 원료에 대해 품질관리부서가 승인한 기준규격이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "beef9715dc06a599693d31fe6d501f86"
+ },
+ {
+  "finding_id": "finding-acd07c590e9d55792e375214",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-acd40b945be1fbfa6ffd48ff",
+  "finding_text": "The quality control department did not undertake all of the required activities. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다. 품질경영시스템의 효과성을 이행·유지·개선하는 데 필요한 적절한 자원을 결정하거나 제공하는 경영진의 역량이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5458697cffa4148576af267857763d15"
+ },
+ {
+  "finding_id": "finding-adc35cc4b0727ab4063e21de",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가 및/또는 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "73c67d418fe7e5776435cf0c283c58d0"
+ },
+ {
+  "finding_id": "finding-ae3e5edf832a2ddd1386d3ac",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate. The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug.",
+  "finding_text_ko": "제조·포장·표시·시험·보관 및/또는 운송 방법과 절차에 대해 시행 전 품질관리부서 책임자의 검토 및/또는 승인이 미흡했다. 보관 및/또는 운송 조건이 의약품의 품질과 안전한 유통을 유지하도록 보장하는 지침·절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "231da2455c6d5e22f64c39567ae3b2cc"
+ },
+ {
+  "finding_id": "finding-aecbec01b775f8be0eea33f1",
+  "finding_text": "The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "의약품 제조에 사용되는 모든 원료에 대해 품질관리부서가 승인한 기준규격이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "92ec0d8f46245744fb0449302f447c7b"
+ },
+ {
+  "finding_id": "finding-aed7c6ca24622a603a1a7e53",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d78d098d62d0d29ba93679ff39e2bf43"
+ },
+ {
+  "finding_id": "finding-af60ea630c14319321c3562f",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0063301b8e7bce164b8cc90204aa953"
+ },
+ {
+  "finding_id": "finding-b00c9110a2eb065e5e39cb45",
+  "finding_text": "The system for reviewing, revising, and approving standard operating procedures was inadequate. The quality control department or the designated alternate did not sign and/or date quality control decisions.",
+  "finding_text_ko": "표준작업지침서(SOP)의 검토·개정·승인 체계가 미흡했다. 품질관리부서 또는 지정 대리자가 품질관리 결정사항에 서명 및/또는 날짜 기재를 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3c3c0d37fea4737aa47b18e273c6a267"
+ },
+ {
+  "finding_id": "finding-b0292e78f777d84501657910",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control personnel did not have adequate access to the production areas for sampling and/or investigating.",
+  "finding_text_ko": "품질관리부서가 기능하고 있거나 독립적으로 운영된다는 증거가 없었다. 품질경영시스템의 유효성을 실행·유지·개선하기 위한 충분하고 적절한 자원을 결정하고 제공하는 최고경영진의 역량이 미흡했다. 품질관리 담당자가 검체 채취 및 조사를 위해 제조구역에 충분히 접근할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "12e5b0bbba77de5d103dd9af302a05da"
+ },
+ {
+  "finding_id": "finding-b11551622e778d4874f5abcf",
+  "finding_text": "The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "품질관리부서는 결함 가능성이 있는 제품에 관한 불만(complaint)에 대해 철저한 조사 및/또는 평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "db9652b6a5070da1b809c5fc65c62207"
+ },
+ {
+  "finding_id": "finding-b179ef1c6268f0be6f48bb5a",
+  "finding_text": "The quality control department did not undertake all of the required activities. Investigations into deviations, reports, and/or follow-up actions were inadequate. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 일탈(deviation)에 대한 조사, 보고, 후속조치가 미흡했다. 변경이 적절히 문서화·평가·승인되도록 보장하는 변경관리(change control) 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "20e3d1d9aa196600c4cff749cdeadb93"
+ },
+ {
+  "finding_id": "finding-b2d218b9f42eab8858d62dca",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0063301b8e7bce164b8cc90204aa953"
+ },
+ {
+  "finding_id": "finding-b3140b5152bd1bdef9f611bc",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준규격이 문서화되지 않았거나 품질관리부서 책임자 또는 지정된 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1a5389e58e9235a5c50a70bdf19fbcd4"
+ },
+ {
+  "finding_id": "finding-b363f486d97e15922ef9fbdd",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-b38a5d95a9e2cc38a091d1a6",
+  "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification.",
+  "finding_text_ko": "원료 공급업체 인증(vendor certification) 없이 원료 재시험 축소 프로그램이 운영되고 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c25f5ab5297038d0614b079bb4f1897c"
+ },
+ {
+  "finding_id": "finding-b3b2fdfc74415af1307ba0eb",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및 재작업(reworking)을 적절하게 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "349dcb097d350d424941eb478623291a"
+ },
+ {
+  "finding_id": "finding-b3f32f66d1b3108dbc66a5c0",
+  "finding_text": "The quality control department's selection of a laboratory for testing and/or examination was inadequate.",
+  "finding_text_ko": "품질관리부서의 시험·검사 수행 시험실 선정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7c8939b9a7631c13ddc3903ef0b17826"
+ },
+ {
+  "finding_id": "finding-b5b8f295d2fc14d51b1b3c69",
+  "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification.",
+  "finding_text_ko": "원료 공급업체(vendor) 인증 없이 원료 재시험 축소 프로그램을 운영했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "757ffc42ecd5f6a7626a9449e5605d19"
+ },
+ {
+  "finding_id": "finding-b63eff33aa9dbdb7d1f8e25b",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-b6781b37cb39e0dfae5cab4f",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4e769e746dc6a7c17199908e4cbc99cb"
+ },
+ {
+  "finding_id": "finding-b6a8f94be2ba10f099eab16a",
+  "finding_text": "The duties of the individual in charge of the quality control department were delegated to an unqualified individual.",
+  "finding_text_ko": "품질관리부서 책임자의 업무가 자격을 갖추지 않은 사람에게 위임되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "97cbc13ac5396bd6ef26a707898c22d0"
+ },
+ {
+  "finding_id": "finding-b71daa35be4b633748047002",
+  "finding_text": "The written procedures and records for retaining samples were inadequate. The company did not store a sample from each lot or batch of a drug, raw material, and/or an active ingredient under the proper conditions.",
+  "finding_text_ko": "검체 보관(retention sample)에 관한 문서화된 절차 및 기록이 미흡했다. 회사는 의약품, 원료 및/또는 주성분의 각 로트 또는 배치에서 채취한 검체를 적절한 조건에서 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d5b6b4e0bd84b916d734b8b47f9115fb"
+ },
+ {
+  "finding_id": "finding-b771086a13819ba052e208e2",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-b923824122ec3c4e5060e750",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-b9a9f33440fdc20a7deadd3d",
+  "finding_text": "The written procedures and records for retaining samples were inadequate. The company did not retain a sample of each lot or batch of a drug, raw material, and/or an active ingredient for the required amount of time.",
+  "finding_text_ko": "보관용 검체(retention sample)에 관한 문서화된 절차와 기록이 미흡했다. 해당 업소는 의약품, 원료 및/또는 주성분(active ingredient)의 각 로트 또는 배치 검체를 요구되는 기간 동안 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ed484ede5a7ebc83199051e066563308"
+ },
+ {
+  "finding_id": "finding-b9fd3a269669e37ca50a5b77",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0063301b8e7bce164b8cc90204aa953"
+ },
+ {
+  "finding_id": "finding-ba36681c0a5aab719a3a80df",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-ba3db07d705d8b06b5093a9c",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·관리감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ff1dda672180c97755d017944c9c298"
+ },
+ {
+  "finding_id": "finding-ba7b887dd753aac58305652c",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The education, experience, and/or oversight of the individual in charge of the manufacturing department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 제조부서 책임자의 학력·경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "eb00a8099c1c94c2ff42ca5b3453ad25"
+ },
+ {
+  "finding_id": "finding-bb2728fa35cc1a512cb46b23",
+  "finding_text": "Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "일탈(deviation)에 대한 조사, 보고 및/또는 후속조치가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3f39ead2ac39092261c5a7deb60544b3"
+ },
+ {
+  "finding_id": "finding-bbab416fcb407901ed4826f2",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 처리 및 의약품 품질 관련 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "26838313576263d08e3ba58832f8faad"
+ },
+ {
+  "finding_id": "finding-bbc4f459596ad5323d71d105",
+  "finding_text": "Changes to production processes, systems, equipment, materials, and/or suppliers were not validated before they were implemented. The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "제조공정, 시스템, 설비, 자재 및/또는 공급자에 대한 변경을 시행 전에 밸리데이션(validation)하지 않았다. 품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd0e3ae209ea9681f3f7b58fbd5534bb"
+ },
+ {
+  "finding_id": "finding-bbe6a7755029a7e52b808d5c",
+  "finding_text": "As the manufacturing steps were completed, the information was not recorded in the manufacturing batch record. Specific identity testing was not conducted on all lots of raw materials received on the premises. Printed packaging materials were not stored in an area with restricted access.",
+  "finding_text_ko": "제조 단계가 완료되는 시점에 해당 정보가 제조기록서(batch record)에 기재되지 않았다. 제조소에 입고된 모든 원료 로트에 대해 특이적인 확인시험이 실시되지 않았다. 인쇄된 포장재가 출입이 제한된 구역에 보관되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "33095376d286c29b9e8bd8326ee0ed16"
+ },
+ {
+  "finding_id": "finding-bc0bf6e4b3b1778e0d5ae8d5",
+  "finding_text": "The quality control department's access to adequate facilities, trained personnel, materials, and/or equipment was inadequate to fulfill its duties and responsibilities.",
+  "finding_text_ko": "품질관리부서가 그 임무와 책임을 수행하기에 적절한 시설·교육된 인력·자재 및/또는 설비에 대한 접근이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0983e0200967ebe61892fbf7cecc5d21"
+ },
+ {
+  "finding_id": "finding-bcf1c64b353fdcd805a392c6",
+  "finding_text": "The investigation, handling, and/or reporting of test results that were out-of-specification was inadequate. Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "기준일탈(OOS) 시험결과의 조사·처리·보고가 미흡했다. 일탈(deviation)에 대한 조사·보고·후속조치가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0cf48a648abcdd2f3684d6f173b54fb7"
+ },
+ {
+  "finding_id": "finding-c00677e1506f5baddb6a3418",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate. Investigations into deviations, reports, and/or follow-up actions were inadequate. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다. 일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다. 변경이 적절히 문서화·평가 및/또는 승인되도록 보장하는 변경관리(change control) 체계가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd5b453c4c809bf1b8bbb2e90e063ccc"
+ },
+ {
+  "finding_id": "finding-c04ea23ea42daa89c82acbdb",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7be81a24da92ec1c4b2250fe48d1ef82"
+ },
+ {
+  "finding_id": "finding-c06ae6e8320a640801f4e909",
+  "finding_text": "During the inspection, 24 deficiencies against EU GMP were identified. Of these, based on a number of major EU GMP failures that could potentially lead to contamination/cross-contamination of the final APIs produced, and as a risk for the patient’s safety cannot be excluded, a general deficiency was raised as critical. The major GMP failures were observed in the areas of raw materials contamination/degradation and mix-up control, advanced intermediates contamination/cross contamination control, APIs contamination/cross contamination control, design, cleaning and maintenance of equipment, cleaning validation, change control management and quality risk management, deviation management, data integrity and quality control.\n\nAction taken/proposed by the NCA: Requested Variation of the marketing authorisation(s) It is recommended to assess the opportunity of requesting variation to the marketing authorisation in order to delete or substitute this manufacturer of active substances and intermediates. Recall of batches already released If there are alternative suppliers and there is no risk of shortage, recall of medicinal product should be evaluated by involved NCA’s following assessment conducted in conjunction with MAHs. Given the nature of non-compliances, assessment should include a complete retest of all imported batches of active substance. Prohibition of supply Due to the nature of the non-compliance prohibition of supply is recommended, unless there are no alternative suppliers and there is a risk of shortage. Suspension or voiding of CEP (action to be taken by EDQM) CEP 2021-360 / Biperiden hydrochloride, CEP 2020-317 / Biperiden hydrochloride were suspended by EDQM December 25, 2024, and CEP 2022-168 / Sumatriptan succinate application was closed.",
+  "finding_text_ko": "실사 중 EU GMP에 위배되는 24건의 결함이 확인되었다. 그중, 최종 제조 API의 오염/교차오염을 잠재적으로 초래할 수 있는 여러 주요 EU GMP 실패에 근거하고 환자 안전에 대한 위험을 배제할 수 없어, 일반 결함 1건이 중대(critical)로 제기되었다. 주요 GMP 실패는 다음 영역에서 관찰되었다: 원료의 오염/분해 및 혼동 관리, 후기 중간체의 오염/교차오염 관리, API의 오염/교차오염 관리, 장비의 설계·세척 및 유지보수, 세척밸리데이션, 변경관리 및 품질위험관리, 일탈관리, 데이터 완전성 및 품질관리.\n\n당국(NCA)이 취한/제안한 조치: 품목허가 변경(Variation) 요청 — 이 원료의약품 및 중간체 제조원을 삭제하거나 대체하기 위해 품목허가 변경을 요청할 기회를 평가할 것을 권고한다. 이미 출하된 배치의 회수(Recall) — 대체 공급처가 있고 공급부족 위험이 없는 경우, 관련 당국(NCA)이 MAH와 함께 수행한 평가에 따라 의약품 회수를 검토해야 한다. 비준수의 성격을 고려할 때, 평가에는 수입된 모든 원료의약품 배치의 전항목 재시험이 포함되어야 한다. 공급 금지(Prohibition of supply) — 비준수의 성격상, 대체 공급처가 없어 공급부족 위험이 있는 경우를 제외하고 공급 금지를 권고한다. CEP 정지 또는 무효화(EDQM 조치사항) — CEP 2021-360/비페리덴 염산염, CEP 2020-317/비페리덴 염산염이 2024년 12월 25일 EDQM에 의해 정지되었고, CEP 2022-168/수마트립탄 숙신산염 신청은 종결되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c9a191f4ea1febbcd4bff47f41135a44"
+ },
+ {
+  "finding_id": "finding-c111318a4b7daad2f8fcdc33",
+  "finding_text": "The sampling plan for raw materials was inadequate.",
+  "finding_text_ko": "원료에 대한 샘플링 계획이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "73b0391fc8b6dcfc0c6b0e48dcf020d4"
+ },
+ {
+  "finding_id": "finding-c15c1ab7ca25f0d1fa74c3c6",
+  "finding_text": "The quality control department's documentation, labelling, and/or quarantining of raw materials, packaging materials, in-process drugs, and/or bulk drugs was inadequate. Packaging operations were not performed in keeping with the written operating procedures or specifications.",
+  "finding_text_ko": "원료, 포장재, 반제품 및/또는 벌크 의약품에 대한 품질관리부서의 문서화, 표시 및/또는 격리보관이 미흡했다. 포장작업이 문서화된 작업절차 또는 기준규격에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "463ba2392bbfbb2883901d30282e3edd"
+ },
+ {
+  "finding_id": "finding-c232f55d614bc18e9730573e",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및/또는 의약품 품질에 관해 접수된 정보의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b4d7b9bb73e5f2fcd0ec81539529e793"
+ },
+ {
+  "finding_id": "finding-c2b05802c4475731f94f3188",
+  "finding_text": "Each container of a lot of raw materials was not tested to identify its contents with a specific, discriminating test.",
+  "finding_text_ko": "원료 로트의 각 용기에 대해 내용물을 확인하기 위한 특이적이고 식별력 있는 확인시험을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a9ac1c3f83cf81dd61cd4996fbb8f624"
+ },
+ {
+  "finding_id": "finding-c34a840524c543a955e28cdf",
+  "finding_text": "The controls put in place for electronic signatures were inadequate. The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "전자서명에 대해 마련된 통제가 미흡했다. 품질관리부서는 GMP 문서 및 표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ca8dc37d3c21a526e1243b146104bb18"
+ },
+ {
+  "finding_id": "finding-c3509d365e766ff6e1271d6e",
+  "finding_text": "The number of personnel with the necessary qualifications and/or on-site experience was inadequate. The duties of the individual in charge of the quality control department were delegated to an unqualified individual. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate. The maintenance of personnel records was inadequate. The effectiveness of the training was not assessed by the firm.",
+  "finding_text_ko": "필요한 자격 및/또는 현장 경험을 갖춘 인력의 수가 부족했다. 품질관리부서 책임자의 업무가 자격을 갖추지 못한 자에게 위임됐다. 작업자에 대한 GMP 교육훈련 및/또는 그 기록의 유지관리가 미흡했다. 인사기록의 유지관리가 미흡했다. 업체가 교육훈련의 유효성을 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0582bb132a235be07f722cb2a4cbef5f"
+ },
+ {
+  "finding_id": "finding-c360614e6f4114168a3a0964",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-c3a4d5c6b61794f0d831d27c",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90f5dde3fa4a9d164f9795b4b7ea4fa0"
+ },
+ {
+  "finding_id": "finding-c4b85492da7b8157ec1bbf10",
+  "finding_text": "The annual product quality review procedure was inadequate. The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "연간제품품질평가(annual product quality review) 절차가 미흡했다. 품질관리부서가 연간제품품질평가 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a1ab6e80fe722e3f23c7963e434b0bf3"
+ },
+ {
+  "finding_id": "finding-c4f0eb94e57283c4615f3822",
+  "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification. The establishment of specifications was inadequate for packaging materials approved by the quality control department. The procedures to prevent mix-ups between irradiated and non-irradiated materials were inadequate. The company did not adequately validate how the sterilizer was loaded.",
+  "finding_text_ko": "원료 공급업체 인증 없이 원료에 대한 축소 재시험 프로그램을 운영했다. 품질관리부서가 승인한 포장재에 대한 기준(specification) 설정이 미흡했다. 방사선 조사 자재와 미조사 자재 간 혼동을 방지하기 위한 절차가 미흡했다. 멸균기의 적재 방식을 적절히 밸리데이션(validation)하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "214317ca90105b8b1e22870e5b6900a0"
+ },
+ {
+  "finding_id": "finding-c5195101b2b6aef42ada7bb5",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90f5dde3fa4a9d164f9795b4b7ea4fa0"
+ },
+ {
+  "finding_id": "finding-c532f47e79d3f506a57a7ac9",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조·포장·표시·시험·보관·운송 방법 및 절차에 대한 품질관리부서 책임자의 실행 전 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "13135079855b420465cd3c4a0da416c3"
+ },
+ {
+  "finding_id": "finding-c69d3db0f1bff1ddb931e80b",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시사항에 따른 원료, 제품 또는 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2b1c339405e19da10c05cae03652869f"
+ },
+ {
+  "finding_id": "finding-c6d4e4387f5df660c5a95484",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-c80bc674f9b2148f296b70ac",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "97ca758092553d3d14e08d14da864d98"
+ },
+ {
+  "finding_id": "finding-c8292adfcb6cf1c0301ca7ac",
+  "finding_text": "Precautions were not taken to ensure that containers were free from contamination by foreign material. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "용기가 이물에 의해 오염되지 않도록 하는 예방조치가 취해지지 않았다. 품질관리부서의 포장·표시용 포장재 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a2a010a6f59fa8d0de9a36ea8e84f855"
+ },
+ {
+  "finding_id": "finding-c9204509cb4c710a8011c5d3",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90f5dde3fa4a9d164f9795b4b7ea4fa0"
+ },
+ {
+  "finding_id": "finding-c931228b5045e9dd5e2c0dec",
+  "finding_text": "Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "일탈(deviation)에 대한 조사·보고·후속조치가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3f5707da30806ca3051cc340f7f64fe2"
+ },
+ {
+  "finding_id": "finding-c97ce0a31dcf1298c03372e8",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate. The assessment, recording, follow-up, and/or investigation of complaints and/or other information about potentially defective products was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다. 결함 가능성이 있는 제품에 관한 불만 및/또는 기타 정보의 평가·기록·후속조치 및/또는 조사가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "29512f894a4011bebb3ba01c190004b4"
+ },
+ {
+  "finding_id": "finding-ca4e8fbade9ff347a15d77d9",
+  "finding_text": "The establishment of specifications was inadequate for packaging materials approved by the quality control department.",
+  "finding_text_ko": "품질관리부서가 승인한 포장자재에 대한 기준(specification) 설정이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77c940ae9fbacddf4a6fa5c15f7e6ed4"
+ },
+ {
+  "finding_id": "finding-cae6e7aa4b9ca51131a66b98",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조·포장·표시·시험·보관 및/또는 운송의 방법과 절차에 대한 시행 전 품질관리부서 책임자의 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "97d2f1aac1cc426d19a70aeeabdd43c5"
+ },
+ {
+  "finding_id": "finding-cbf1a91159d7a733a7cde72f",
+  "finding_text": "The company did not store a sample from each lot or batch of a drug, raw material, and/or an active ingredient under the proper conditions. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+  "finding_text_ko": "업체는 의약품·원료·주성분의 각 로트 또는 배치별 검체를 적절한 조건에서 보관하지 않았다. 품질관리부서의 포장·표시용 포장재 사용 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "681120949b4d9c38902c650ee4fbff21"
+ },
+ {
+  "finding_id": "finding-cc4d06fe14ef81dbd3a641f7",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 판정을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5bc5158a474f60538a2680dc114a7b3e"
+ },
+ {
+  "finding_id": "finding-cc9d353958ad1b0cc281ebfc",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·관리감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ff1dda672180c97755d017944c9c298"
+ },
+ {
+  "finding_id": "finding-cd0d956bde164e4e61480ef6",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c1cca4136bea64d77b298488d16d4e"
+ },
+ {
+  "finding_id": "finding-cf0c27c515dd7a37eff813ae",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지는 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "17e37c5e6fcc660264277398b4067bb0"
+ },
+ {
+  "finding_id": "finding-cf5f593d173b61a9c570d75a",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료·공정 중 의약품·벌크 의약품 및/또는 완제품 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "336f93beb1831a9f2092a93877fb5ec8"
+ },
+ {
+  "finding_id": "finding-cff6663e4166a8b9e19d218f",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및 접수 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cfb1c8c7736efb68dd26dc5ed36a667f"
+ },
+ {
+  "finding_id": "finding-d0d7688d23e87adfeb79a6b3",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-d0f33cc5c4f9b79311cd2e3e",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-d215ec89ffbd7a2eca78c138",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures. The handling of standard operating procedures for good manufacturing practices was inadequate.",
+  "finding_text_ko": "품질관리부서가 GMP 문서·표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다. GMP 표준작업지침서(SOP)의 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d97774e85b449246ff7b63d35a25ccf3"
+ },
+ {
+  "finding_id": "finding-d2d7e62ecd15a655641ff2f3",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications and test procedures designed to assure that components and raw materials conform to appropriate standards of identity.",
+  "finding_text_ko": "시험실 관리에 원료 및 원자재가 적절한 동일성 기준에 적합함을 보증하기 위한 과학적으로 타당하고 적절한 규격 및 시험 절차의 수립이 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c8e6279a65c990b1dc621f72914e0f30"
+ },
+ {
+  "finding_id": "finding-d3bae2909eb23241a5684ddf",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 관리감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6604f81fcceb1965a18b03d5a4d27081"
+ },
+ {
+  "finding_id": "finding-d51f1d070c303ee7b1ef3dd7",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-d7a1e96bcca4697e98980d89",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관해 접수된 불만 및 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0f13694d5621e53e08627442a9d83035"
+ },
+ {
+  "finding_id": "finding-d823225e074b893f3c286535",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료, 제품 또는 포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "64741ae6038aef11c251dc7f07ba433c"
+ },
+ {
+  "finding_id": "finding-d83045b6108d8a5fae56c9a4",
+  "finding_text": "The quality control department did not undertake all of the required activities. Investigations into deviations, reports, and/or follow-up actions were inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 일탈(deviation)에 대한 조사·보고·후속조치가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "054abe19a880da9b059bda044f8b100a"
+ },
+ {
+  "finding_id": "finding-d88ab94c100d6d962078a3df",
+  "finding_text": "The quality control department did not undertake all of the required activities. Investigations into deviations, reports, and/or follow-up actions were inadequate. The company's oversight of the contracted party was inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다. 일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다. 수탁업체에 대한 회사의 관리·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0e56b3a8032fbbdaad11557e8590672c"
+ },
+ {
+  "finding_id": "finding-d9798fe2e6c869bb8e2ef984",
+  "finding_text": "The drug fabricator's specifications for raw materials were inadequate. The raw materials used to fabricate a drug were not tested against the specifications, did not comply with the specifications, and/or were expired.",
+  "finding_text_ko": "의약품 제조업자의 원료 기준이 미흡했다. 의약품 제조에 사용된 원료가 기준에 따라 시험되지 않았거나, 기준에 적합하지 않았거나, 사용기한이 경과했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "771157059b11b5786c9ea9f84c2fa640"
+ },
+ {
+  "finding_id": "finding-da7ef21b437289ba549adbd2",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및 표준작업지침서(SOP)를 승인·서명하지 않았거나 날짜를 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "607f8c552c58486af3627e7480913e05"
+ },
+ {
+  "finding_id": "finding-dbfe06d46bbc46af1d2f246a",
+  "finding_text": "A sample from each lot of raw materials was not fully tested against the specifications. The sampling plan for raw materials was inadequate. The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "원료 각 로트의 검체가 기준규격에 대해 전항목 시험되지 않았다. 원료에 대한 검체 채취 계획(sampling plan)이 미흡했다. 의약품 제조에 사용되는 모든 원료에 대해 품질관리부서가 승인한 기준규격이 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d06571954a02a83754a1427ca00970dd"
+ },
+ {
+  "finding_id": "finding-dc8033a3f3cfaf9b952cd950",
+  "finding_text": "The handling of standard operating procedures for good manufacturing practices was inadequate. Deficiencies were noted with the procedure for the assessment of returned drugs being considered for resale. The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved. The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "GMP 관련 표준작업지침서(SOP)의 관리가 미흡했다. 재판매를 검토 중인 반품 의약품의 평가 절차에서 미흡사항이 확인됐다. 변경사항이 적절히 문서화·평가·승인되도록 보장하는 변경관리(change control) 시스템이 미흡했다. 의약품 품질에 관하여 접수된 불만 및/또는 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "387a017fec9e5cce008b5ca5fb8514ad"
+ },
+ {
+  "finding_id": "finding-dc855eafb1ba77628b73b38c",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-dc9db395fb906529fd66044e",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-dd34945dd72f57ef5a47bfad",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review. The annual product quality review procedure was inadequate.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다. 연간 제품품질평가 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "107def78248ccad3cb923e5041928912"
+ },
+ {
+  "finding_id": "finding-dd7dd7ab8f740c7aa291d057",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준서(specification)가 문서로 작성되지 않았거나 품질관리부서 책임자 또는 지정 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6c59aba54f96833afc571f42808bfc63"
+ },
+ {
+  "finding_id": "finding-dd8ff4d73170826c9fab7dbc",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-ddd215a0a7b2675db306e3b3",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료의 출하 및 입고에 관한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e95803ffe13aea3547c97c800ee4a67d"
+ },
+ {
+  "finding_id": "finding-def35beacf8de18cbf3faa13",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "제조, 포장, 표시, 시험, 보관 및/또는 운송 방법과 절차에 대해 품질관리부서 책임자가 시행 전에 실시하는 검토 및/또는 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "130f1d1eada6157a49ebe014889dff0a"
+ },
+ {
+  "finding_id": "finding-e0a0ddfb2f7b9b6e9fc29904",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d78d098d62d0d29ba93679ff39e2bf43"
+ },
+ {
+  "finding_id": "finding-e0d93ad0d8407c12b905989d",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-e19379b258f208744f5cc7d7",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-e19d8503e29e5d56e2d4a682",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-e1c5427c48560feaf6ef96f6",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-e1f9ea1535897a77af8cd7d1",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가 및/또는 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "73c67d418fe7e5776435cf0c283c58d0"
+ },
+ {
+  "finding_id": "finding-e1fa90144d234fac76e22ed2",
+  "finding_text": "Investigations into deviations, reports, and/or follow-up actions were inadequate. The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다. 품질관리부서가 결함 가능성이 있는 제품에 관한 불만에 대해 철저한 조사 및/또는 평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c2c199790af9f70970c0bafaa24c6d42"
+ },
+ {
+  "finding_id": "finding-e273d958763dff6f659cb4d5",
+  "finding_text": "The company did not store a sample from each lot or batch of a drug, raw material, and/or an active ingredient under the proper conditions. The written procedures and records for retaining samples were inadequate.",
+  "finding_text_ko": "업체는 의약품·원료 및/또는 주성분의 각 로트 또는 제조단위(batch)별 검체를 적절한 조건에서 보관하지 않았다. 보관용 검체에 대한 문서화된 절차와 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5aba4b00142692b134cc0301af152c51"
+ },
+ {
+  "finding_id": "finding-e3bcff1056d2f71e7c4b8346",
+  "finding_text": "The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+  "finding_text_ko": "원료, 포장재, 표시(라벨링), 완제품 및/또는 재가공 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "17b3544bd0ab178a0251a39673f0b08c"
+ },
+ {
+  "finding_id": "finding-e3eb13e06d5dc4d382ccddc8",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및 의약품 품질 관련 접수 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "38848f584957cc5951fc56e70cd4f7ba"
+ },
+ {
+  "finding_id": "finding-e4875f1a341cc3c18e3cbca6",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products. The temperature and/or humidity control was inadequate.",
+  "finding_text_ko": "원료, 공정 중인 의약품, 벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다. 온도 및/또는 습도 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6facb1c59196b0376208b94a6397652d"
+ },
+ {
+  "finding_id": "finding-e4f14b27a5772e14200c807f",
+  "finding_text": "The product was made available for sale without the approval of the quality control department.",
+  "finding_text_ko": "품질관리부서의 승인 없이 제품이 판매 가능한 상태로 제공됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e837fe07ed4e532e8a7cfa5606fd259c"
+ },
+ {
+  "finding_id": "finding-e5431fbbdb05fd49bf80f593",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-e65671d472408ee2c6221916",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-e6851fef74b54bfade11ebfb",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수된 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc4c8162b79057e5c384ffcd92bd04d8"
+ },
+ {
+  "finding_id": "finding-e77410a136eca4039fbb2236",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department. The evaluation was inadequate for cases where there was a deviation from the norm and/or where products were on the borderline of the acceptable range.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 판정 사항을 문서화하기 위한 절차가 미흡했다. 기준에서 벗어난 경우 및/또는 제품이 허용범위 경계에 있는 경우에 대한 평가가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dd5f5f85eebf9f7ccec8925ada90872d"
+ },
+ {
+  "finding_id": "finding-e7bdc8947d746654af410ff6",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-e7fe0160cf2e24a85ba3ed86",
+  "finding_text": "The quality control department did not release the materials that were used.",
+  "finding_text_ko": "사용된 자재에 대하여 품질관리부서가 출고 승인을 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d0edd11ef72d04c27e133e109c5333ca"
+ },
+ {
+  "finding_id": "finding-e8313a33509b8808a02cb1ee",
+  "finding_text": "The quality control department did not undertake all of the required activities. The written procedures for recalls were inadequate.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다. 회수(recall)에 관한 문서화된 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "43492b5e4613bcde4bf2d9685d0794bc"
+ },
+ {
+  "finding_id": "finding-e8385ae079ab72ffcacb33c3",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 시행 전 제조·포장·표시·시험·보관·운송 방법 및 절차에 대한 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e69075910754a10a69110dd862825757"
+ },
+ {
+  "finding_id": "finding-e88ce7f8e75f8bf54f57681a",
+  "finding_text": "The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "품질관리부서는 결함 가능성이 있는 제품에 관한 불만의 철저한 조사·평가를 보장하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a90b873b40870293be550bdf0a86116c"
+ },
+ {
+  "finding_id": "finding-e8a58b6b73876d4d0bcfe993",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서는 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(reworking)을 적절히 승인·평가 및/또는 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d7285665878eeb6011709bef35cf8876"
+ },
+ {
+  "finding_id": "finding-e90465c1cebc12724c33995a",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "의약품 품질에 관한 불만 및/또는 접수된 정보에 대한 품질관리부서의 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc4c8162b79057e5c384ffcd92bd04d8"
+ },
+ {
+  "finding_id": "finding-e93d2c2ab23289886a11cb98",
+  "finding_text": "The quality control department's access to adequate facilities, trained personnel, materials, and/or equipment was inadequate to fulfill its duties and responsibilities.",
+  "finding_text_ko": "품질관리부서가 그 임무와 책임을 수행하기에 적절한 시설·교육받은 인력·자재 및/또는 설비를 이용할 수 있는 여건이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "af0f5792676fa5b5f23dbc3bbeffb86f"
+ },
+ {
+  "finding_id": "finding-e97bd4aa815aa85069afb134",
+  "finding_text": "The handling of raw materials, products, or packaging materials in keeping with pre-approved written procedures or instructions was inadequate.",
+  "finding_text_ko": "사전 승인된 문서화된 절차 또는 지시에 따른 원료·제품·포장재의 취급이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "50fc6237393c5587083ce0e06d33f843"
+ },
+ {
+  "finding_id": "finding-ea05668ffd524707c921d23c",
+  "finding_text": "The written procedures for recalls were inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "회수(recall)에 관한 문서화된 절차가 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cdbed215491e35d4096d95abc6463268"
+ },
+ {
+  "finding_id": "finding-ec185482bf63ea9e650a3487",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a95d42597e88a18c21d96c15d10215a"
+ },
+ {
+  "finding_id": "finding-ec54f5d40b1e8eeef432b7ef",
+  "finding_text": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
+  "finding_text_ko": "원료의 입고·출고에 대한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b86d6511e44a559d4e51b577a3b7b731"
+ },
+ {
+  "finding_id": "finding-ed4ce279a219be105b5f39f9",
+  "finding_text": "The specifications for raw materials used to produce drugs did not meet pharmacopoeial standards. The purified water system was inadequate with the potential for water not meeting the appropriate requirements for chemical and microbial purity.",
+  "finding_text_ko": "의약품 제조에 사용되는 원료의 기준이 공정서 기준을 충족하지 않았다. 정제수 시스템이 미흡하여 화학적·미생물학적 순도에 대한 적정 요건을 충족하지 못하는 물이 공급될 가능성이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5b5a1964c9977382ab0ab580654c659c"
+ },
+ {
+  "finding_id": "finding-ed5b6f7ef1502eda96706245",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-ed81f9e8abe708c6d1a5e6ac",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 교육·경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9dd379c165ce282d9563b3790c9b2de3"
+ },
+ {
+  "finding_id": "finding-ed90ff4d2d971aa7e2741b0d",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준(specification)이 문서화되지 않았거나 품질관리부서 책임자 또는 지정 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0865bb8e43386f9f2add11bb986a8a4"
+ },
+ {
+  "finding_id": "finding-edb5d4b9c02d9aaf3014b525",
+  "finding_text": "The raw materials used to fabricate a drug were not tested against the specifications, did not comply with the specifications, and/or were expired.",
+  "finding_text_ko": "의약품 제조에 사용된 원료가 규격에 따라 시험되지 않았거나, 규격에 부적합했거나, 사용기한이 경과했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0f9f8aade8d7841667a62f56da34a864"
+ },
+ {
+  "finding_id": "finding-edeeb7a19a70d1d153f9e496",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-ee35470b9d6579e037f79bf9",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질경영시스템의 실효성을 실행·유지 및/또는 개선하는 데 필요한 충분하고 적절한 자원을 결정하고/하거나 제공하는 경영진의 역량이 미흡했다. 품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "510ff9e0e017bc581cf33494e2854601"
+ },
+ {
+  "finding_id": "finding-ef1e8f695cecf368e7b1c8f8",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60cc3e8216fca4ec7bd9dbc3383ceb29"
+ },
+ {
+  "finding_id": "finding-ef968c35ba524c0152e1df27",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료·공정 중 의약품·벌크 의약품 및/또는 완제품에 대한 검체의 취급 및/또는 보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "02160ed03c5043faee262b46075f7da5"
+ },
+ {
+  "finding_id": "finding-efdb1665c89e8674201780b0",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 활동을 모두 수행하지는 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "17e37c5e6fcc660264277398b4067bb0"
+ },
+ {
+  "finding_id": "finding-f10ad8970ba1f1dc14225732",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate.",
+  "finding_text_ko": "기능하고 있거나 독립적인 품질관리부서가 존재한다는 증거가 없었다. 품질경영시스템의 실효성을 실행·유지 및/또는 개선하기 위해 충분하고 적절한 자원을 결정 및/또는 제공하는 최고경영진의 역량이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2731208326eb06fe344a436008f7ce24"
+ },
+ {
+  "finding_id": "finding-f12d45bfe3e7177b2eb65dcf",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업지침서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2edf413ec34e0c035f7ddc934531644e"
+ },
+ {
+  "finding_id": "finding-f18a9d2459c46bfaf0ff2ad6",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및/또는 의약품 품질 관련 접수 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dfd041fe1892cf4506ec3c767b1f585d"
+ },
+ {
+  "finding_id": "finding-f18d25ce6491b9f89b7f18c6",
+  "finding_text": "The sampling plan for raw materials was inadequate. The raw materials used to fabricate a drug were not tested against the specifications, did not comply with the specifications, and/or were expired.",
+  "finding_text_ko": "원료에 대한 샘플링 계획이 미흡했다. 의약품 제조에 사용된 원료가 기준규격에 따라 시험되지 않았거나, 기준규격에 적합하지 않았거나, 사용기한이 경과했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b580ebebd82a3e107007b7d3f3f7b9c3"
+ },
+ {
+  "finding_id": "finding-f27fad6390c6031ab970ff40",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89892579b28ac993c0fadd5fc6ab63a8"
+ },
+ {
+  "finding_id": "finding-f2851eac36febca9456d71df",
+  "finding_text": "There was no evidence of a functioning and/or independent quality control department. Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control personnel did not have adequate access to the production areas for sampling and/or investigating.",
+  "finding_text_ko": "품질관리부서가 기능하고 있거나 독립적으로 운영된다는 증거가 없었다. 품질경영시스템의 유효성을 실행·유지·개선하기 위한 충분하고 적절한 자원을 결정하고 제공하는 최고경영진의 역량이 미흡했다. 품질관리 담당자가 검체 채취 및 조사를 위해 제조구역에 충분히 접근할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "12e5b0bbba77de5d103dd9af302a05da"
+ },
+ {
+  "finding_id": "finding-f35887149bf309cdfc4b692b",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89892579b28ac993c0fadd5fc6ab63a8"
+ },
+ {
+  "finding_id": "finding-f39180f9ece0ae983e4b6bbb",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 또는 배치의 재처리(reprocessing)·재작업(reworking)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a3f918517062824e4f6e67abfb0fa9d3"
+ },
+ {
+  "finding_id": "finding-f4e66e97f54933c240a1c158",
+  "finding_text": "The quality control department did not ensure a thorough investigation and/or evaluation of complaints concerning potentially defective products.",
+  "finding_text_ko": "품질관리부서가 결함 가능성이 있는 제품에 관한 불만에 대해 철저한 조사·평가가 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ef61aa48a73eb32b3ba78cfc4b35c090"
+ },
+ {
+  "finding_id": "finding-f53b4df3096083d6607edd76",
+  "finding_text": "The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질관리부서가 요구되는 업무를 모두 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "60c56d7ab7c22f04de48f02a8decff30"
+ },
+ {
+  "finding_id": "finding-f5b387e8565dcaac29573e19",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서·표준작업지침서(SOP)를 승인·서명·일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a8b646490f275173080d03906aff4561"
+ },
+ {
+  "finding_id": "finding-f609d1b0a029cbdfca44d2e4",
+  "finding_text": "The specifications were not in writing and/or approved by the person in charge of the quality control department or the designated alternative.",
+  "finding_text_ko": "기준규격이 문서화되지 않았거나 품질관리부서 책임자 또는 지정 대리인의 승인을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "818dda8c56b2d28ebbaf7c984c3edbb6"
+ },
+ {
+  "finding_id": "finding-f648ad9d786f06ff84c2b396",
+  "finding_text": "The quality control department did not approve, sign, and/or date the good manufacturing practices documents and/or the standard operating procedures.",
+  "finding_text_ko": "품질관리부서가 GMP 문서 및/또는 표준작업절차서(SOP)를 승인·서명 및/또는 일자 기재하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8e2c7ab25b8f9754f3ee02876461dd7c"
+ },
+ {
+  "finding_id": "finding-f673d36fac01fbb225ec26c2",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·관리감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ff1dda672180c97755d017944c9c298"
+ },
+ {
+  "finding_id": "finding-f76fbee2dadb889384e43284",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력·경력·감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89892579b28ac993c0fadd5fc6ab63a8"
+ },
+ {
+  "finding_id": "finding-f7c8897e935645544f20f7fa",
+  "finding_text": "Complete confirmatory testing was not conducted on raw materials from each vendor. Specific identity testing was not conducted on all lots of raw materials received on the premises. The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
+  "finding_text_ko": "각 공급업체로부터 입고된 원료에 대해 완전한 확인시험이 수행되지 않았다. 사업장에 입고된 모든 원료 로트에 대해 특이적인 확인시험이 수행되지 않았다. 의약품 제조에 사용되는 모든 원료에 대해 품질관리부서가 승인한 기준서가 구비되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "304db9cec59bf0b9a485c4de6c480f59"
+ },
+ {
+  "finding_id": "finding-f920925c3f5e4fc8623070d9",
+  "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The training of personnel in good manufacturing practices and/or the maintenance of records was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 학력, 경력 및/또는 감독이 미흡했다. 직원에 대한 GMP 교육훈련 및/또는 그 기록의 유지관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ee6b449e269e6c7e9e073dfc9e23ddd6"
+ },
+ {
+  "finding_id": "finding-f9c00ff01b9c36e1f81bcd0b",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(rework)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "90f5dde3fa4a9d164f9795b4b7ea4fa0"
+ },
+ {
+  "finding_id": "finding-f9d2cd052e6ecedc09275108",
+  "finding_text": "The quality control department did not evaluate the results of the annual product quality review.",
+  "finding_text_ko": "품질관리부서가 연간 제품품질평가(annual product quality review) 결과를 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a74aad2578d685abfc8bf5439e170c"
+ },
+ {
+  "finding_id": "finding-f9f7be1964eba8ad99fa43d5",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 결정에 참여하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2e2d71a98b1ed2268e2095add81eabbe"
+ },
+ {
+  "finding_id": "finding-fa7364c4164b3862ab23b78f",
+  "finding_text": "Qualified personnel did not adequately supervise the fabrication, packaging, labelling, testing, and/or storage of drugs. The number of personnel with the necessary qualifications and/or on-site experience was inadequate. The duties of the individual in charge of the quality control department were delegated to an unqualified individual. The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate.",
+  "finding_text_ko": "적격한 인력이 의약품의 제조, 포장, 표시, 시험 및/또는 보관을 적절히 감독하지 않았다. 필요한 자격 및/또는 현장 경험을 갖춘 인력의 수가 부족했다. 품질관리부서 책임자의 업무가 자격을 갖추지 못한 자에게 위임됐다. 품질관리부서 책임자의 학력, 경력 및/또는 감독이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3978e91276f0593f2c4f1aad566a733b"
+ },
+ {
+  "finding_id": "finding-fa9c0a4eece18fbb2e6cb19a",
+  "finding_text": "The examination and/or approval of fabrication, packaging, labelling, testing, storage, and/or the transportation method and procedures by the person in charge of the quality control department before implementation was inadequate.",
+  "finding_text_ko": "품질관리부서 책임자의 시행 전 제조·포장·표시·시험·보관·운송 방법 및 절차에 대한 검토·승인이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e69075910754a10a69110dd862825757"
+ },
+ {
+  "finding_id": "finding-faa64cfb49b6053ca154195e",
+  "finding_text": "The handling and/or storage of samples was inadequate for raw materials, drugs being processed, bulk drugs, and/or finished products.",
+  "finding_text_ko": "원료, 공정 중 의약품, 벌크 의약품, 완제품의 검체 취급·보관이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6c34d1249eadf8e4a14c5a7fa5db1f5f"
+ },
+ {
+  "finding_id": "finding-fb34808cefdeacf104b833a2",
+  "finding_text": "The quality control department was not a distinct unit that functioned independently and reported to management independent of any other unit.",
+  "finding_text_ko": "품질관리부서가 독립적으로 기능하고 다른 어떤 부서와도 독립적으로 경영진에 보고하는 별도의 조직이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0063301b8e7bce164b8cc90204aa953"
+ },
+ {
+  "finding_id": "finding-fb895ce147dcfb48fb01aaf9",
+  "finding_text": "The quality control department's handling of complaints and/or information received about drug quality was inadequate.",
+  "finding_text_ko": "품질관리부서의 불만 및 의약품 품질 관련 접수 정보 처리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "38848f584957cc5951fc56e70cd4f7ba"
+ },
+ {
+  "finding_id": "finding-fc0d6937837b5ec62676da72",
+  "finding_text": "An audit report was not available or was inadequate under the raw material vendor certification program.",
+  "finding_text_ko": "원료 공급업체 인증(vendor certification) 프로그램에 따른 감사보고서가 구비되어 있지 않았거나 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "796c51f43f5fe8aff57407c5aad367dd"
+ },
+ {
+  "finding_id": "finding-fc7b4275d23ef917ae557362",
+  "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch.",
+  "finding_text_ko": "품질관리부서가 로트 및/또는 배치의 재처리(reprocessing) 및/또는 재작업(reworking)을 적절히 승인·평가·문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "19bf5c4ca211a79ff00c2c6d1ce18fe1"
+ },
+ {
+  "finding_id": "finding-fcb2dbc1805cbb062fd4d5ba",
+  "finding_text": "The procedure was inadequate for documenting quality control decisions by the person in charge of the quality control department.",
+  "finding_text_ko": "품질관리부서 책임자의 품질관리 결정사항을 문서화하는 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba1bfd63b3fc7d1b0e2921bff3ffec51"
+ },
+ {
+  "finding_id": "finding-febade78c95511d61d9bae16",
+  "finding_text": "Senior management's ability to determine and/or provide adequate and/or appropriate resources to implement, maintain and/or improve the effectiveness of the quality management system was inadequate. The quality control department did not undertake all of the required activities.",
+  "finding_text_ko": "품질경영시스템의 실행·유지 및/또는 효과성 개선에 필요한 적절한 자원을 파악하고 제공하는 경영진의 역량이 미흡했다. 품질관리부서가 요구되는 모든 업무를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c0c6755c3a32b370ef38d180d08f1914"
+ },
+ {
+  "finding_id": "finding-fedbf406293954c474017456",
+  "finding_text": "The quality control department was not involved in all decisions for the quality of the product.",
+  "finding_text_ko": "품질관리부서가 제품 품질에 관한 모든 결정에 참여하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2e2d71a98b1ed2268e2095add81eabbe"
+ }
+]

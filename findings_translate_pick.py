@@ -22,6 +22,8 @@ import json
 import sys
 from typing import Any
 
+import ko_held_ledger
+
 DEFAULT_MAX_CHARS = 40_000
 DEFAULT_MAX_ROWS = 100
 ALERT_DAYS = 5
@@ -42,14 +44,20 @@ def effective_budget(total_chars: int, base: int = DEFAULT_MAX_CHARS,
 
 
 def pick(items: list[dict[str, Any]], max_chars: int = DEFAULT_MAX_CHARS,
-         max_rows: int = DEFAULT_MAX_ROWS) -> dict[str, Any]:
-    """plan items → {"items": 고른 행, "remaining_rows", "remaining_chars", "backlog_alert"}. 순수 함수."""
+         max_rows: int = DEFAULT_MAX_ROWS, first: set[str] | None = None) -> dict[str, Any]:
+    """plan items → {"items": 고른 행, "remaining_rows", "remaining_chars", "backlog_alert"}. 순수 함수.
+    first = 전에 공개 전 검사에 걸려 미룬 번호 — 예산 안에서 오래된 것부터 먼저 넣는다(ko_held_ledger)."""
     key = lambda x: (x.get("published_date") or "", x.get("finding_id") or "")  # noqa: E731
     newest = sorted(items, key=key, reverse=True)
     oldest = list(reversed(newest))
     chosen: list[dict[str, Any]] = []
     seen: set[str] = set()
     used = 0
+    for item in (x for x in oldest if x["finding_id"] in (first or set())):
+        if len(chosen) < max_rows and (not chosen or used + _len(item) <= max_chars):
+            chosen.append(item)
+            seen.add(item["finding_id"])
+            used += _len(item)
     lanes = [newest, oldest]
     pos = [0, 0]
     blocked = [False, False]
@@ -92,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     ap.add_argument("--catchup-cap", type=int, default=DEFAULT_CATCHUP_CAP,
                     help="적체(잔여>예산 5일치)일 때 그날 예산 상한. 0 이면 따라잡기 끔")
+    ap.add_argument("--held-list", default=ko_held_ledger.DEFAULT_PATH, help="먼저 다시 옮길 보류 명단(없으면 빈 명단)")
     ap.add_argument("--max-rows", type=int, default=DEFAULT_MAX_ROWS)
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -100,8 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         plan = json.load(fh)
     plan_items = plan.get("items") or []
     budget = effective_budget(sum(_len(x) for x in plan_items), args.max_chars, args.catchup_cap)
-    result = pick(plan_items, budget, args.max_rows)
+    result = pick(plan_items, budget, args.max_rows, {r["finding_id"] for r in ko_held_ledger.load(args.held_list)})
     result["budget_chars"] = budget
+    # 채운 파일을 그대로 --apply 에 넣을 수 있게 — 이 칸이 없으면 적용 도구가 배치 전체를 거부한다.
+    result["schema_version"] = plan.get("schema_version")
     result["backlog_alert"] = result["remaining_chars"] > args.max_chars * ALERT_DAYS
     with open(args.output, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=2)

@@ -71,6 +71,9 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IN_DAYS: ${{ inputs.days || '14' }}
           REPORT: ${{ github.event_name == 'schedule' || inputs.report == true }}
           APPLY: ${{ (github.event_name == 'schedule' && vars.ENABLE_PRODUCT_CHANGE_SIGNALS == 'true') || inputs.apply == true }}

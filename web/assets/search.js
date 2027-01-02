@@ -192,6 +192,7 @@
   var compact = W.compact, bareFirm = W.bareFirm, koKey = W.koKey, enWords = W.enWords, spell = W.spell, KO_TAIL = W.KO_TAIL,
     IS_CHO = W.IS_CHO, HAN = W.HAN, TOO_WIDE = W.TOO_WIDE, firmKo = W.firmKo, readNames = W.readNames, nearFirms = W.nearFirms,
     rankEntities = W.rankEntities, narrow = W.narrow, altsOf = W.altsOf, clauseGroups = W.clauseGroups, buildPlan = W.buildPlan, groupRx = W.groupRx;
+  Q = W.plain(Q);   // 입력칸은 친 그대로 둔다
   var FN = null, firmIdx = [], SW = null;   // 업체 이름표 · 표기 묶음(부팅 때 W.open 이 건다)
 
   function entityHref(e) {
@@ -203,12 +204,13 @@
   }
   var KIND_LABEL = { term: _t("용어"), firm: _t("업체"), clause: _t("조항"),
     doc: _t("조항 원문"), agency: _t("기관") };
+  function kindLabel(e) { return e.kind === "doc" && /^library\//.test(e.item.p) ? _t("가이던스") : KIND_LABEL[e.kind]; }
 
   function renderBest(e) {
     bestEl.textContent = "";
     if (!e) { bestEl.hidden = true; return; }
     var it = e.item;
-    bestEl.appendChild(el("span", "sr-kind", KIND_LABEL[e.kind]));
+    bestEl.appendChild(el("span", "sr-kind", kindLabel(e)));
     var a = el("a", "sr-best-t", it.n);
     a.href = entityHref(e);
     if (e.kind === "term" && it.s) a.appendChild(el("span", "", it.s));
@@ -245,7 +247,7 @@
       if (++shown > 10) return;
       var a = el("a", "", e.item.n);
       a.href = href;
-      a.appendChild(el("small", "", KIND_LABEL[e.kind]));
+      a.appendChild(el("small", "", kindLabel(e)));
       pillsEl.appendChild(a);
     });
     moreEl.hidden = !pillsEl.childNodes.length;
@@ -975,6 +977,8 @@
     });
   }
   // 함께 있는 글이 없으면 낱말을 빼 본다: 표에 없는 말부터, 그다음 하나씩. 남은 것 가운데 가장 좁은 말(3건 이상 먼저)이 답이다.
+  // 그 답이 너무 넓으면(WIDE_LEFT 초과) 한두 건뿐이어도 드문 용어를 고른다: 'pupsit risk assessment' 는 risk assessment 901건이 아니라 PUPSIT.
+  var WIDE_LEFT = 200;
   function relax(groups, plan) {
     if (groups.some(function (g) { return g.up; })) {   // 211.192(a) → 211.192
       var up = groups.map(function (g) { return g.up || g; });
@@ -992,6 +996,9 @@
     return Promise.all(sets.map(function (s) { return termRows(s, plan); })).then(function (res) {
       var top = null, cost = function (n) { return n < 3 ? 1e6 - n : n; };
       res.forEach(function (rows, i) { if (rows.length && (!top || cost(rows.length) < cost(top.rows.length))) top = { rows: rows, groups: sets[i] }; });
+      if (top && top.rows.length > WIDE_LEFT) res.some(function (rows, i) {
+        return rows.length && rows.length < 3 && sets[i].every(function (g) { return g.term; }) && (top = { rows: rows, groups: sets[i], rare: true });
+      });
       return top || (sets[0].length > 1 ? relax(sets[0], plan) : null);
     });
   }
@@ -1136,6 +1143,7 @@
       if (barEl && !keepHits) barEl.style.visibility = "";
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
+      if (r.rare && r.groups.length === 1) renderBest({ kind: "term", item: W.termOf(lk, r.groups[0].w) });   // 위의 답도 고른 말로
       var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));
       var o = opts(r.groups); o.note = used; o.near = nearOf(lk, r.to || Q, r.rows);
       return rowList(r.rows, o);

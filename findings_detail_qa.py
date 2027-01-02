@@ -294,6 +294,8 @@ def _outside(spans: list[tuple[int, int]], pos: int) -> bool:
     return not any(a <= pos < b for a, b in spans)
 
 
+_MEDWATCH_RE = re.compile(r"www\.fda\.gov/medwatch(?![A-Za-z0-9_/-])", re.I)
+
 def readability(ko: str, kept: Any = None) -> list[str]:
     """국문이 읽히는 글인지 — 영문 찌꺼기 검사(strict 전용). 순수 함수.
 
@@ -302,7 +304,8 @@ def readability(ko: str, kept: Any = None) -> list[str]:
     kept_set = {str(t) for t in kept} if isinstance(kept, list) else set()
     plain = str(ko or "").replace(_REDACTED, " ")
     problems: list[str] = []
-    m = FORM_BLOCK_RE.search(plain)
+    # 라벨에 빠졌다고 지적한 이상사례 보고 주소는 본문이다 — 이 주소만 정확히 지우고 본다.
+    m = FORM_BLOCK_RE.search(_MEDWATCH_RE.sub(" ", plain))
     if m:
         problems.append("form_block:" + m.group(0)[:30])
     m = ESTAB_HEADER_RE.search(plain)

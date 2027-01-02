@@ -721,6 +721,10 @@ def _validate_cases(
         q = entry.get("q")
         if not isinstance(q, str) or not q.strip():
             report.add("CASES_ITEM_Q", location, "'q'는 비어 있지 않은 문자열이어야 합니다")
+        alts = entry.get("alts", [])
+        if not isinstance(alts, list) or len(alts) > 15 or not all(
+                isinstance(a, str) and a.strip() == a and 0 < len(a) <= 64 for a in alts):
+            report.add("CASES_ITEM_ALTS", location, "'alts'는 앞뒤 공백 없는 64자 이하 문자열 15개까지의 배열이어야 합니다")
         for count_field in ("findings", "documents"):
             value = entry.get(count_field)
             valid = isinstance(value, int) and not isinstance(value, bool) and value >= 1

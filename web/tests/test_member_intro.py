@@ -55,7 +55,7 @@ class SwitchTest(unittest.TestCase):
             self.assertEqual(foot[0].count(f'<a href="me/index.html">{label}</a>'), 1)
             self.assertNotIn(label, foot[1])
             box = on.split('id="grm-mb"')[1].split('<script>')[0]
-            self.assertEqual(box.count('href="me/index.html"'), 2)          # 회사 등록과 규제 현황 보기
+            self.assertEqual(box.count('href="me/index.html"'), 2)          # 회사 등록과 규제 현황 조회
             for word in ("grm-mb", "has-mb", "member-home", "member-company"):
                 self.assertNotIn(word, off, word)
             for page in (on, off):
@@ -126,7 +126,7 @@ class ExampleTest(unittest.TestCase):
         self.assertEqual(KINDS["cases"], ("동일 성분 회수", "Recalls of same-ingredient products"))
 
     def test_says_it_is_an_example(self):
-        self.assertIn('T("등록 후 조회 항목", "What you will see")', EXAMPLE)
+        self.assertIn('T("등록 후 조회 항목", "Shown after registration")', EXAMPLE)
         self.assertIn('T("예시", "Example")', EXAMPLE)
         for name in re.findall(r"[가-힣]+(?:제약|현탁액|정|겔)(?![가-힣])", " ".join(r[1] + " " + r[3] for r in ROWS)):
             if not name.endswith(("지정", "규정")):

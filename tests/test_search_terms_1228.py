@@ -128,6 +128,20 @@ class TermSearchTests(unittest.TestCase):
         self.assertEqual(r["head"], "지적 문장 2건")
         self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["fix"])
 
+    def test_rare_term_beats_a_very_wide_one(self) -> None:
+        """함께 있는 글이 없을 때, 남는 말이 너무 넓으면(200건 초과) 한두 건뿐인 드문 용어 쪽을 보인다."""
+        term = {"s": "", "e": "", "q": "", "r": [], "g": []}
+        look = {**LOOKUP, "terms": [*LOOKUP["terms"], {"id": "pupsit", "n": "PUPSIT", "m": "pupsit", "c": 1, **term},
+                                    {"id": "risk", "n": "위험성 평가", "m": "risk assessment", "c": 588, **term}]}
+        def rows(n):
+            return [("pup", "FDA", "2026-01-01", "-", "PUPSIT was not performed.", [])] + [
+                (f"r{i}", "FDA", "2026-02-01", "-", "The risk assessment was late.", []) for i in range(n)]
+        wide = self.go("pupsit risk assessment", lookup=look, rows=rows(201))["end"]
+        self.assertEqual((wide["head"], "PUPSIT" in wide["best"]), ("지적 문장 1건", True))
+        self.assertIn("‘pupsit’(으)로 찾았습니다.", wide["fix"])
+        self.assertEqual(self.go("pupsit risk assessment", lookup=look, rows=rows(200))["end"]["head"], "지적 문장 200건")   # 넓지 않으면 종전대로
+        self.assertEqual(self.go("gloves risk assessment", lookup=look, rows=rows(201))["end"]["head"], "지적 문장 201건")     # 용어가 아닌 말로는 바꾸지 않는다
+
     # ── 비슷한 지적: 찾은 글이 적을 때 목록 아래에 이어 보인다 ──
     NEAR = [["glove", "작업자의 장갑이 찢어져 있었다."], ["far", "벽을 청소했다."], ["tape", "설비가 손상되어 교체했다."], ["swap", "장갑을 교체하지 않았다."]]
 

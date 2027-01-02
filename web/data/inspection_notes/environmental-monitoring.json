@@ -39,7 +39,7 @@
         {
           "finding_id": "finding-2f42b3a63c15b5e5acd9047a", "raw_signal_id": "rawsig-f549a46831c9c201a545862c", "document_id": "e68818062d22",
           "source": "FDA Warning Letter", "firm": "Rohto Pharmaceutical Co., Ltd.", "date": "2026-10-20",
-          "quote_ko": "마찬가지로 무균공정실에서 작업한 생산 및 엔지니어링 인원에 대해서는 인원 모니터링 시료가 채취되지 않았다.",
+          "quote_ko": "마찬가지로 무균공정실에서 작업한 생산 및 엔지니어링 인원에 대해서는 인원 모니터링 검체가 채취되지 않았다.",
           "quote_en": "Similarly, personnel monitoring samples were not collected for production and engineering personnel who worked in the aseptic processing room."
         },
         {
@@ -57,7 +57,7 @@
         {
           "finding_id": "finding-bc114ba5be3e670fe4c107a5", "raw_signal_id": "rawsig-7f3dc14efa94922ce45a5583", "document_id": "8a404f9eaaf8",
           "source": "FDA Warning Letter", "firm": "Hanlim Pharm Co., Ltd.", "date": "2026-10-13",
-          "quote_ko": "귀사는 부유균 시료 채취, 표면 모니터링, 비생균 입자 시료 채취의 위치와 빈도가 오염 위험을 신속하게 검출하기에 적절히 정당화되고 충분함을 입증하지 못했다.",
+          "quote_ko": "귀사는 부유균 검체 채취, 표면 모니터링, 비생균 입자 검체 채취의 위치와 빈도가 오염 위험을 신속하게 검출하기에 적절히 정당화되고 충분함을 입증하지 못했다.",
           "quote_en": "You failed to demonstrate that the locations and frequencies established for viable air sampling, surface monitoring, and non-viable particulate sampling were adequately justified and sufficient to promptly detect contamination risks."
         },
         {

@@ -2,7 +2,7 @@
  {
   "finding_id": "finding-463b15f7f3bfc3bba15981ae",
   "finding_text": "Your system for reprocessing of APIs and API intermediates is insufficient.",
-  "finding_text_ko": "귀사의 원료의약품(API) 및 원료의약품(API) 중간체 재가공 체계는 불충분하다.",
+  "finding_text_ko": "귀사의 원료의약품(API)과 그 중간체 재가공 체계는 불충분하다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -58,7 +58,7 @@
  {
   "finding_id": "finding-21fa6920cee5f2ec87c8ecee",
   "finding_text": "Procedures for the cleaning and maintenance of equipment are deficient regarding sufficient detail of the methods, equipment, and materials used in the cleaning and maintenance operation, and the methods of disassembly and reassembling equipment as necessary to assure proper cleaning and maintenance.",
-  "finding_text_ko": "설비 세척·유지보수 절차는 세척·유지보수 작업에 사용하는 방법, 설비, 자재와 적절한 세척·유지보수를 보장하기 위해 필요한 설비 분해·재조립 방법에 관한 세부사항이 충분하지 않다.",
+  "finding_text_ko": "설비 세척·유지관리 절차는 세척·유지관리 작업에 사용하는 방법, 설비, 자재와 적절한 세척·유지관리를 보장하기 위해 필요한 설비 분해·재조립 방법에 관한 세부사항이 충분하지 않다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -72,14 +72,14 @@
  {
   "finding_id": "finding-f8c6ea958b82da6cd975b9a0",
   "finding_text": "The suitability of all test methods used was not verified under actual conditions of use and documented.",
-  "finding_text_ko": "사용하는 모든 시험방법의 적합성이 실제 사용 조건에서 검증되고 기록되지 않았다.",
+  "finding_text_ko": "사용하는 모든 시험방법의 적합성이 실제 사용 조건에서 베리피케이션되고 기록되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
   "finding_id": "finding-27e034b29a4a9a0169156d73",
   "finding_text": "All specifications, sampling plans, and test procedures are not scientifically sound and appropriate to ensure that raw materials, intermediates, APIs, and labels and packaging materials conform to established standards of quality and/or purity.",
-  "finding_text_ko": "원료, 중간체, 원료의약품(API), 라벨과 포장 자재가 수립된 품질 및/또는 순도 기준에 적합함을 보장하기 위한 모든 규격, 검체 채취 계획, 시험 절차가 과학적으로 타당하고 적절하지 않다.",
+  "finding_text_ko": "원자재, 중간체, 원료의약품(API), 표시자재와 포장 자재가 수립된 품질 및/또는 순도 기준에 적합함을 보장하기 위한 모든 규격, 검체 채취 계획, 시험 절차가 과학적으로 타당하고 적절한 것은 아니다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -128,7 +128,7 @@
  {
   "finding_id": "finding-9327bb2538848d86fae9226a",
   "finding_text": "There is a lack of adequate control data with regard to manufacturing of viral vector [illegible].",
-  "finding_text_ko": "바이러스 벡터 (판독 불가) 제조에 관한 적절한 관리 자료가 부족하다.",
+  "finding_text_ko": "바이러스 벡터 (판독 불가) 제조에 관한 적절한 관리 데이터가 부족하다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

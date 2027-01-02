@@ -2839,6 +2839,39 @@
     }
    ],
    "rest": []
+  },
+  {
+   "document_id": "admin-2026009644",
+   "raw_signal_id": "rawsig-248d532e1165ac116567350f",
+   "finding_id": "finding-46b744b69e7fb4fbb033832a",
+   "published_date": "2026-12-14",
+   "apply_from": "2027-01-05",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "6a868d76c0ba88b95306610667b1d296",
+   "finding_text_ko_md5": null,
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a0df386a32b39107cca06f0e",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8]"
+     ],
+     "text": "○ 문서점검기록서를 작성하지 아니하여 자사 기준서를 미준수한 사실이 있음",
+     "text_ko": "문서점검기록서를 작성하지 않아 자사 기준서를 준수하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a8cebeec2219e352549f40cd",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표 8]"
+     ],
+     "text": "○ 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 미준수한 사실이 있음",
+     "text_ko": "출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 준수하지 않았다."
+    }
+   ],
+   "rest": []
   }
  ]
 }

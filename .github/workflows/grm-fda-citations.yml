@@ -30,6 +30,10 @@ on:
         description: '안전판 페이지 상한(5000행/페이지). 꽉 찬 페이지로 소진하면 실패한다. 비우면 수집기 기본값.'
         type: string
         default: ''
+      chain:
+        description: '자동 전용 — 쓰기 한도로 미룬 줄을 이어 싣는 몇 번째 실행인지. 사람이 돌릴 때는 비운다.'
+        type: string
+        default: ''
       program_areas:
         description: '쉼표로 구분한 ProgramArea. 비우면 수집기 기본값(Drugs,Biologics).'
         type: string
@@ -39,7 +43,7 @@ env:
   FAILURE_ISSUE_TITLE: 'GRM FDA 지적 조항 월간 갱신 실패'
 
 permissions:
-  actions: read
+  actions: write   # 한도에 걸려 남은 줄이 있으면 같은 워크플로를 한 번 더 부른다
   contents: read
   issues: write
 
@@ -113,6 +117,9 @@ jobs:
           IN_DRY_RUN: ${{ inputs.dry_run }}
           IN_MAX_PAGES: ${{ inputs.max_pages }}
           IN_PROGRAM_AREAS: ${{ inputs.program_areas }}
+          IN_CHAIN: ${{ inputs.chain }}
+          GH_TOKEN: ${{ github.token }}
+          CHAIN_MAX: '20'   # 한 번에 2,000줄 — 창 전체(약 4만 줄)를 다 바꿔 써도 되는 횟수
         run: |
           set -euo pipefail
           ARGS=(--output citations_report.json)
@@ -127,7 +134,22 @@ jobs:
           fi
           printf 'mode=%s\n' "$MODE" >> "$GITHUB_OUTPUT"
           echo "event=$GRM_EVENT_NAME mode=$MODE args=${ARGS[*]}"
-          python collect_fda_citations.py "${ARGS[@]}"
+          code=0
+          python collect_fda_citations.py "${ARGS[@]}" || code=$?
+          # 남은 일이 '한도로 미룬 줄'뿐이고 이번에 실은 것이 있으면, 이어 부르고 성공으로 끝낸다.
+          if [ "$code" = "1" ] && [ "$MODE" = "apply" ] && jq -e '(.errors | length > 0) and (.errors | all(startswith("write_deferred:"))) and .upserted > 0 and .normalize_failed == 0 and .upsert_chunk_failed == 0 and (.duplicate_keys | length == 0)' citations_report.json >/dev/null; then
+            chain="${IN_CHAIN:-0}"
+            [[ "$chain" =~ ^[0-9]+$ ]] || { echo "::error::chain 은 숫자여야 합니다"; exit 2; }
+            if [ "$chain" -ge "$CHAIN_MAX" ]; then
+              echo "::error::이어 부르기 상한 ${CHAIN_MAX}회 — 남은 줄이 있습니다"; exit 1
+            fi
+            gh workflow run grm-fda-citations.yml --ref "$GITHUB_REF_NAME" -f dry_run=false -f chain=$((chain + 1)) \
+              -f max_pages="$IN_MAX_PAGES" -f program_areas="$IN_PROGRAM_AREAS"
+            echo "deferred=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::미룬 줄을 이어 싣는 실행을 불렀습니다($((chain + 1))/${CHAIN_MAX})"
+            exit 0
+          fi
+          exit "$code"
 
       - name: Write step summary
         if: always()
@@ -158,7 +180,7 @@ jobs:
           retention-days: 30
 
       - name: Open or update the monthly refresh failure issue
-        if: (failure() || cancelled()) && github.event_name == 'schedule'
+        if: (failure() || cancelled()) && (github.event_name == 'schedule' || (inputs.chain != null && inputs.chain != ''))
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -193,7 +215,7 @@ jobs:
             }
 
       - name: Close the failure issue on a successful apply
-        if: success() && steps.collect.outputs.mode == 'apply'
+        if: success() && steps.collect.outputs.mode == 'apply' && steps.collect.outputs.deferred != 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |

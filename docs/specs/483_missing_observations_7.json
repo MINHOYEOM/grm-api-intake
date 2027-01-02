@@ -15,23 +15,20 @@
     {
      "number": "5",
      "deficiency": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform.",
-     "detail": "Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ASO8 classified areas. The general gowning for entry into the ISO 5/1SO7 classified areas consists ofthe following that are not sterile and not lint free: asingle pair of shoe covers, a single lab coat, a sirigle hair net and a single ear-loop face mask. The operator aiso used a single pair of sieriie gioves which are donned inside the iSO 5 iaminar flow hood. On 3/4/15, empioyeeonwas observed preparing (GBM steritizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25me/mL injectable on 3/4/13 {lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves ofher gown rolied up to her elbows, exposiag bare skinfrom the wrist tothe elbow while underthe ISO 4 laminar flaw haad Thegeneral oowning requirements leave exposed skin around the eyes, forehead andneck ofthe person preparing the sterile drug product.",
+     "detail": "Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ISO 8 classified areas. The general gowning for entry into the ISO 5/ISO 7 classified areas consists of the following that are not sterile and not lint free: a single pair of shoe covers, a single lab coat, a single hair net and a single ear-loop face mask. The operator also used a single pair of sterile gloves which are donned inside the ISO 5 laminar flow hood. On 3/4/15, employee [redacted] was observed preparing ([redacted] sterilizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25mg/mL injectable on 3/4/13 (lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves of her gown rolled up to her elbows, exposing bare skin from the wrist to the elbow while under the ISO 4 laminar flow hood. The general gowning requirements leave exposed skin around the eyes, forehead and neck of the person preparing the sterile drug product.",
      "finding_id": "finding-2a4d0b5113cc37f29f560185"
     }
    ],
    "dropped": [
-    "OBSERVATIONS"
+    "OBSERVATIONS",
+    "1SO7 classified areas consists ofthe",
+    "empioyeeonwas observed preparing GBM steritizing",
+    "exposiag bare skinfrom the wrist tothe elbow while underthe ISO 4 laminar flaw haad Thegeneral oowning"
    ]
   },
   {
    "document_id": "fda483-196273",
    "cut": [
-    {
-     "number": "7",
-     "deficiency_md5": "2016b04ece5f111a9b2cf75f9686d5d1",
-     "detail_before": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12. 8. ree type apparatuses used te) a the product in the ‘a [redacted] step,’ generate noticeably different 4. despile,)4. apparatuses being essentially the same. No investigation or experiment has been done to determine why the 4,4 from these apparatuses look different. j i",
-     "detail_after": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12."
-    },
     {
      "number": "10",
      "deficiency_md5": "0540e0027b6cfe28197f258977b438d7",
@@ -55,36 +52,32 @@
    "add": [
     {
      "number": "6",
-     "deficiency": "The incoming 4a solvent used in the process is not tested for purity/potency.",
+     "deficiency": "The incoming [redacted] solvent used in the process is not tested for purity/potency.",
      "detail": "",
-     "finding_id": "finding-4c65c14c783d5dbb03f9436d"
-    },
-    {
-     "number": "8",
-     "deficiency": "ree type apparatuses used te) a the product in the ‘a [redacted] step,’ generate noticeably different 4. despile,)4. apparatuses being essentially the same.",
-     "detail": "No investigation or experiment has been done to determine why the 4,4 from these apparatuses look different.",
-     "finding_id": "finding-ca7d67aa767b315dc261bf83"
+     "finding_id": "finding-b00eb224d00b5634f399ee4b"
     },
     {
      "number": "11",
-     "deficiency": "Anentry in pagew of the BPR for the 4 processing step documents that 9 ofthe aes were collected and measured.",
-     "detail": "However. while auestioning this BPR entry itwasreported that the operator measures the amount of The measurement is done oe The actual steps as to how the operator came up with the 4 value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
-     "finding_id": "finding-59fc8a059fd3b807fe575882"
+     "deficiency": "An entry in page [redacted] of the BPR for the [redacted] processing step documents that 9 of the aes were collected and measured.",
+     "detail": "However, while questioning this BPR entry it was reported that the operator measures the amount of [redacted] The measurement is done [redacted] The actual steps as to how the operator came up with the [redacted] value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
+     "finding_id": "finding-90ffdde8ae0fc37e838b0374"
     },
     {
      "number": "13",
-     "deficiency": "A physical inspection of thegs water system revealed the following:",
-     "detail": "Oo Oe type valves Were MOUNLEC) in the water distribution line installed. after the Watley a storage tank. These 4oy valves were installed in such a way that may not allow for complete drainage. 7 All valves observed at the use water use points are they, valve type. The was a water leak al the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
-     "finding_id": "finding-53230598e6e85d02f6ff7b57"
+     "deficiency": "A physical inspection of the [redacted] water system revealed the following: [redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank.",
+     "detail": "These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+     "finding_id": "finding-957d881fb07ee0efdd299e90"
     },
     {
      "number": "16",
-     "deficiency": "There were several undated loose pages ofpartially completed batch production records for processing stages Oa steps) in a drawer of a desk in the office used by production operators and management.",
+     "deficiency": "There were several undated loose pages of partially completed batch production records for processing stages ([redacted] steps) in a drawer of a desk in the office used by production operators and management.",
      "detail": "",
-     "finding_id": "finding-5267459a0ff8aa0bc8108f23"
+     "finding_id": "finding-5eb027b83898b4943e3ea40b"
     }
    ],
-   "dropped": []
+   "dropped": [
+    "auestioning this BPR entry itwasreported"
+   ]
   },
   {
    "document_id": "fda483-196274",
@@ -99,27 +92,21 @@
    "add": [
     {
      "number": "1",
-     "deficiency": "During the previous inspection on 1/25/2013, it was found that no study protoco! had been generated for impurity profile characterization of(j@",
+     "deficiency": "During the previous inspection on 1/25/2013, it was found that no study protocol had been generated for impurity profile characterization of [redacted]",
      "detail": "It had been stated in the firm’s response of 3/1/2013 that a draft protocol would be submitted to the FDA in 1-2 months. During the current inspection, although your firm presented some draft data (not in English), but your firm did not produce a conclusive impurity summary results in English. Further, your firm stated that as of date, no response has been submitted to the FDA as the impurity studies are still in- progress.",
-     "finding_id": "finding-afef0112317d84586561264c"
-    },
-    {
-     "number": "2",
-     "deficiency": "ious inspection on 1/25/2013, it was found that the rom the@@ were noticeably different According to your irm’s response, these different re within range and do not impact the product quality.",
-     "detail": "According to our conversation, you have added anothe but none of these 4) have been qualified to assure that its wea is accurate, precise, linear, and robust.",
-     "finding_id": "finding-97eba849c6edd39214d33754"
+     "finding_id": "finding-60539373fe28a1f7ecfa1150"
     },
     {
      "number": "4",
-     "deficiency": "The firm explained that the sed during step is replaced according to the manufacturer ince the qualification of the none ofthe@ replacement frequencies are specified in the maintenance schedule and it is unclear how the replacement will occur in the batch record instructions.",
+     "deficiency": "The firm explained that the [redacted] used during [redacted] step is replaced according to the manufacturer since the qualification of the none of the [redacted] replacement frequencies are specified in the maintenance schedule and it is unclear how the replacement will occur in the batch record instructions.",
      "detail": "",
-     "finding_id": "finding-e7a8a9e2692ba3facc12bfa3"
+     "finding_id": "finding-f349366da82c837828d23bfc"
     },
     {
      "number": "11",
-     "deficiency": "On 4/20/16, during the walkthrough ofthe buildin [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
+     "deficiency": "On 4/20/16, during the walkthrough of the building [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
      "detail": "",
-     "finding_id": "finding-11e05968e8164bcfa096a2a0"
+     "finding_id": "finding-0f030fe4d1321fac34b46e75"
     }
    ],
    "dropped": [

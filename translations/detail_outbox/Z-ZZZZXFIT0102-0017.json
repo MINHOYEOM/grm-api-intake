@@ -1,0 +1,20 @@
+[
+ {
+  "finding_id": "finding-68a34177d05ac520e9876f20",
+  "finding_text_md5": "4f96f5c5d7b0a2adfd92aad9a795544e",
+  "detail_text": "Specifically: There is no established contact time for the sporicidal agent used to disinfect the aseptic processing areas.",
+  "detail_text_ko": "구체적으로: 무균 공정 구역 소독에 사용하는 살포자제의 접촉 시간을 설정하지 않았다."
+ },
+ {
+  "finding_id": "finding-01618d3fe4529710e0027d97",
+  "finding_text_md5": "b4f92991e3fa007628985034eb45f566",
+  "detail_text": "There is no SOP for preparing the solution and there are no records regarding the preparation of the solution. Your monthly packaging line cleaning record identifies that and water is used for cleaning packaging line equipment including the interior of the I vial washer and conveyors. ere is no documentation to justify the day expiration date assigned to the and water.",
+  "detail_text_ko": "이 용액을 조제하는 SOP가 없고 용액 조제에 관한 기록도 없다. 귀사의 월간 포장 라인 세척 기록은 (판독 불가)와 물을 바이알 세척기 내부와 컨베이어를 포함한 포장 라인 설비 세척에 사용한다고 기록하고 있다. (판독 불가)와 물에 지정된 (판독 불가)일 사용기한을 뒷받침하는 문서가 없다."
+ },
+ {
+  "finding_id": "finding-4a48f05a6bced5cde5ec2783",
+  "finding_text_md5": "cb60ac18cb810d8b481070332801bcfb",
+  "detail_text": "The manufacturers specifications state that the blue colored squeegee is constructed of \"reinforced PP and rubber! suitable for \"sweeping wet and smooth floors to remove large amounts of dirt\". However; a. ·The Ml-'K fo 101 #21 ~u88b was· found to contain 4 copies of the Start~Up Check Sheet, document number 03 SOP-CC-20 GFRM 001, for the sterilizat checks performed on Freeze Dryer located in the class 100 area of fill su dated 4/26/2011, 5/3/2011 (0340 hr), 5/3/2011 (1826 hr) 5/11/2011. The Production Manager of th orth Complex confirmed that operators performed several cleanings of Freeze Dr ue to blue specs found in the chamber after the initial cleaning performed on 4/26/2011; b. Although a deviation was not initiated, the Production Manager North Facility attributed the blue specs found in the lyopholizer cham to the use of the blue colored squeegee during the cleaning of Freeze Drye and, c. A study has not been performed to qualify the use of the blue colored squeegee during the cleaning p he6 Remediated Freeze Dryers in the aseptic core of both building",
+  "detail_text_ko": "제조업체 규격에는 파란색 스퀴지가 “강화 PP와 고무”로 만들어졌으며 “많은 양의 먼지를 제거하기 위해 젖고 매끄러운 바닥을 쓰는 데” 적합하다고 되어 있다. 그러나\na. 101(판독 불가) #21(판독 불가)의 (판독 불가)에는 문서 번호 03(판독 불가) SOP-CC-20 GFRM 001 「가동 개시(Start-Up) 점검표」 4부가 들어 있었다. 이 점검표는 충전 (판독 불가)의 Class 100 구역에 있는 동결건조기 (판독 불가)에 대해 수행한 (판독 불가) 점검에 관한 것으로, 날짜는 4/26/2011, 5/3/2011(0340시), 5/3/2011(1826시), 5/11/2011이었다. (판독 불가) North 복합시설의 생산 관리자는 4/26/2011에 실시한 최초 세척 후 챔버에서 파란색 반점이 발견되어 작업자들이 동결건조기를 여러 차례 세척했다고 확인했다.\nb. 일탈을 개시하지 않았지만, North 시설 생산 관리자는 동결건조기 챔버에서 발견된 파란색 반점의 원인을 동결건조기 세척 중에 사용한 파란색 스퀴지로 돌렸다.\nc. 두 건물의 무균 핵심 구역에 있는 개선된 동결건조기를 세척하는 동안 파란색 스퀴지를 사용하는 것을 적격성평가하기 위한 시험을 수행하지 않았다."
+ }
+]

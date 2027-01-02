@@ -103,6 +103,8 @@ end;
 $$;
 
 -- 지금 쓰는 판의 줄(끝까지 받은 마지막 판에서 본 품목)
+-- ★다른 함수 안에서 부르지 않는다: security definer 함수는 펼쳐지지 않아 표 전체(6만여 줄)를 훑는다(2027-01-01 운영 적용 때 회원 목록이 9초를 넘김).
+--   안에서는 표를 품목코드로 바로 읽고 판 날짜(full_on)와 견준다(renewals·품목 상세). '>=' 라서 다음 판을 받는 도중(일부만 오늘 날짜)에도 줄이 빠지지 않는다.
 create or replace function public.mfds_permit_validity_current()
 returns setof public.mfds_permit_validity
 language sql
@@ -124,9 +126,10 @@ set search_path = public
 as $$
   with v as (
     select v.item_seq, v.renew_due, i.entp_key
-      from public.mfds_permit_validity_current() v
+      from public.mfds_permit_validity v
       join public.mfds_permit_item i on i.item_seq = v.item_seq and btrim(i.cancel_name) = '정상'
      where v.item_seq = any(p_seqs)
+       and v.last_seen_on >= (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')
        and v.renew_due between (now() at time zone 'Asia/Seoul')::date - 365 and (now() at time zone 'Asia/Seoul')::date + 400
   ), g as (
     select renew_due, jsonb_agg(item_seq order by item_seq) as seqs, jsonb_agg(distinct entp_key) as keys from v group by 1
@@ -173,7 +176,8 @@ as $$
       -- 245: 자료에 적힌 유효기간 만료일·갱신 신청 기한. 끝까지 받은 마지막 판에 없으면 null
       'validity', (select jsonb_build_object('valid_until', v.valid_until, 'valid_until_raw', v.valid_until_raw,
                                              'renew_due', v.renew_due, 'renew_due_raw', v.renew_due_raw, 'seen_on', v.last_seen_on)
-                     from public.mfds_permit_validity_current() v where v.item_seq = i.item_seq))
+                     from public.mfds_permit_validity v where v.item_seq = i.item_seq
+                       and v.last_seen_on >= (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'validity')))
   end
   from (select 1) one
   left join public.mfds_permit_item i on i.item_seq = p_item_seq;

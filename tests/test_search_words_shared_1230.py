@@ -61,6 +61,25 @@ class SharedWords(unittest.TestCase):
         self.assertNotRegex("protective apparel", o[2]["rx"][0])
         self.assertTrue(all(r == r.lower() for x in o[:4] for r in x["rx"]))   # 서버는 소문자로 바꾼 글과 견준다
 
+    def test_asking_words_are_not_searched(self) -> None:
+        """'oos 뜻'·'차압 영어로' 는 앞의 말을 찾는다(실제 방문자 검색어 2027-01-01). 낱말 속이나 가운데의 같은 글자는 그대로 둔다."""
+        q = {"oos 뜻": "oos", "차압 영어로": "차압", "pest control meaning": "pest control", "mpcr full form": "mpcr", "ae 의학용어": "ae",
+             "what is aseptic processing": "aseptic processing", "contemporaneous meaning in pharma": "contemporaneous",
+             "뜻": "뜻", "의미": "의미", "장갑 손상": "장갑 손상", "영어로 쓴 기록": "영어로 쓴 기록", "용어 정의 없음": "용어 정의 없음", "meaningful review": "meaningful review"}
+        o = self.words("process.stdout.write(JSON.stringify(" + json.dumps(list(q)) + ".map(W.plain)))")
+        self.assertEqual(dict(zip(q, o)), q)
+
+    def test_firm_with_document_type_is_split(self) -> None:
+        """업체 이름 + 문서 종류는 그 업체의 그 문서만 묻는다. 업체가 없으면 종전대로 나누지 않는다."""
+        o = self.words("process.stdout.write(JSON.stringify(['한올바이오파마 483','한올바이오파마 warning letter','장갑 손상 483','한올바이오파마 장갑'].map(q=>W.splitWords(lk,q))))")
+        self.assertEqual([x and x["source"] for x in o], ["FDA 483", "FDA Warning Letter", None, ""])
+        self.assertEqual(o[0]["firms"], ["한올바이오파마(주)"])
+
+    def test_media_fill_interventions(self) -> None:
+        o = self.words("process.stdout.write(JSON.stringify(W.splitWords(lk,'배지충전 중재 작업 누락')))")
+        for text in ("무균공정 모의시험이 통상적 개입을 포괄하지 않았다", "the media fill does not represent routine interventions"):
+            self.assertTrue(all(re.search(r, text) for r in o["rx"]), text)
+
     # ── 비슷한 지적(결과가 적을 때 이어 보이는 칸) ──
     def test_near_words_drop_common_words(self) -> None:
         """흔한 말(작업·시험·기록)은 빼고 핵심 낱말로 찾는다. 셋 이상이면 하나까지 빠져도 된다."""
@@ -174,7 +193,7 @@ process.stdout.write(JSON.stringify([run(0, true), run(2, true), run(3, true), r
         body = self.finding_js("  function askRanked(page, lk, q)", "  function fetchRanked(page, q, alts, split, over)")
         o = node("""
 const run = async (status, sp) => { const sent = [];
-  const W = { phrases: (lk, q) => ({ q, alts: [], show: [] }), splitWords: () => sp };
+  const W = { phrases: (lk, q) => ({ q, alts: [], show: [] }), splitWords: () => sp, plain: q => q };
   const ask = new Function('W', 'fetchRanked', 'var SPLIT_OFF = false;' + BODY + ';return askRanked;')(W, (p, q, alts, split) => {
     sent.push([q, split ? split.firms : null]);
     return split && status ? Promise.reject({ status }) : Promise.resolve({ totals: { findings: 1 } }); });

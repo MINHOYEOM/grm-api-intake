@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import re
 import urllib.parse
+from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 from datetime import date
 from typing import Any
@@ -303,6 +304,24 @@ def _fetch_body_excerpt(
         return "", masked_url, _mask_oc(str(e))
 
 
+HOLD_REASON = "body_unavailable_hold"   # 본문을 못 읽어 판정하지 않은 행정규칙 — 다음 수집에서 다시 본다
+
+
+def _page_body(document_id: str) -> str:
+    """이용자 ID 없이 열리는 공개 화면의 본문. 못 읽으면 ''(판정을 미룬다)."""
+    import mfds_attachment as ma
+    url = ma.law_page_url(SimpleNamespace(document_id=document_id, official_url=""))
+    if not url:
+        return ""
+    try:
+        html = ma.fetch(url).decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001 — 한 문서의 실패가 수집을 멈추지 않는다
+        log("WARN", f"법령정보 공개 화면 읽기 실패 doc={document_id}: {type(e).__name__}")
+        return ""
+    text = ma.html_text(html)
+    return text if "조회 실패" not in html and re.search(r"\[시행\s", text) else ""
+
+
 def _to_item(
     target: str,
     fields: dict[str, str],
@@ -322,12 +341,14 @@ def _to_item(
             break
     if not title or not date_iso:
         return None
-    if start is not None and end is not None and not _within_window(date_iso, start, end):
+    document_id = _document_id(target, fields, title, date_iso)
+    # 보류한 행정규칙은 수집 창이 지나가도 판정할 때까지 다시 본다.
+    held = document_id in _xl.LEDGER.ids_with_reason(SOURCE_MFDS, HOLD_REASON)
+    if start is not None and end is not None and not held and not _within_window(date_iso, start, end):
         return None
     if not _is_mfds(fields):
         return None
 
-    document_id = _document_id(target, fields, title, date_iso)
     # dedup 을 본문 fetch **이전**으로: 같은 admrul 이 여러 query term 에 걸쳐 반복돼도
     # _fetch_body_excerpt(네트워크)를 문서당 1회만 수행(옛 코드는 마지막에 dedup → 최대 11회 낭비).
     if seen_ids is not None:
@@ -342,6 +363,17 @@ def _to_item(
         log("WARN", f"law.go.kr 본문 fetch 실패 doc={document_id}: {body_error}")
     relevance = _mfds_relevance(title, body)
     official_url = _absolute_detail_url(_first(fields, *meta["detail_keys"])) or DATASET_URL
+    # 행정규칙은 본문 없이 제목만으로 버리지 않는다: 공개 화면을 읽어 다시 판정하고, 그래도 없으면 보류한다.
+    if relevance == "Pending" and target == "admrul" and not body_excerpt:
+        body_excerpt = _page_body(document_id)
+        if not body_excerpt:
+            log("WARN", f"본문 없이 보류(제외 아님, 다음 수집에서 다시 판정) doc={document_id}")
+            _xl.record(source=SOURCE_MFDS, document_id=document_id, official_url=official_url, title=title,
+                       published_date=date_iso, reason_code=HOLD_REASON,
+                       rule_version=_exclusion_rule_version(), basis=_xl.BASIS_TEXT_MISSING)
+            return None
+        body = "\n".join(part for part in (body, f"본문 발췌:\n{body_excerpt}") if part)
+        relevance = _mfds_relevance(title, body)
     if relevance == "Pending":
         # 다른 부처 법령·창 밖 날짜는 위에서 이미 걸렀다. 여기는 식약처 법령인데 의약품 신호가 없어 버리는 자리다.
         basis = (_xl.BASIS_TEXT if body_excerpt else _xl.BASIS_TEXT_MISSING if body_query_url
@@ -361,7 +393,7 @@ def _to_item(
         raw_payload["law_go_kr_body_query"] = body_query_url
         raw_payload["law_go_kr_body_fetch_ok"] = bool(body_excerpt)
     if body_excerpt:
-        raw_payload["law_go_kr_body_excerpt"] = body_excerpt
+        raw_payload["law_go_kr_body_excerpt"] = body_excerpt   # 새 문서면 enrich_items 가 별표까지 다시 채운다
     if body_error:
         raw_payload["law_go_kr_body_error"] = body_error
     return IntakeItem(

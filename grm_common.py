@@ -211,18 +211,161 @@ def kr_proxy_circuit_open(now: float | None = None) -> bool:
     return (now - _kr_proxy_tripped_at) < KR_PROXY_CIRCUIT_COOLDOWN_SECONDS
 
 
-def kr_egress_get(url: str, **kwargs: Any) -> requests.Response:
-    """`requests.get` + KR egress 프록시 홉 실패 시 직결 1회 폴백(+회로차단기).
+# ── [2027-01] 서울 중계 함수(supabase/functions/kr-egress) — 프록시를 대신하는 통로 ───────────
+# 순서: 중계 함수 → 기존 프록시(남아 있는 동안) → 직결 1회. `GRM_KR_RELAY=1` 일 때만 켜진다.
+# 대상 주소(인증키 포함)는 POST 본문으로 보낸다 — 함수 접속 기록에 남지 않게. 로그에는 호스트만 적는다.
+KR_RELAY_REGION = "ap-northeast-2"
+KR_RELAY_CONNECT_TIMEOUT = 15
+# 원 서버 한 곳의 사정인 실패 — 다음 요청은 다시 중계로 보낸다(그 밖은 중계 자체가 고장).
+_KR_RELAY_PER_REQUEST = {"upstream_timeout", "upstream_unreachable", "redirect_blocked",
+                         "too_many_redirects", "target_not_allowed", "bad_request",
+                         "gateway-504", "gateway-546", "read-timeout",
+                         "truncated", "ChunkedEncodingError", "ContentDecodingError"}
+# 다시 불러도 같은 답인 거절 — 재시도 없이 바로 회로를 연다.
+_KR_RELAY_NO_RETRY = {"unauthorized", "not_configured", "gateway-401", "gateway-403"}
+KR_RELAY_RETRY_SECONDS = 2
+# 프록시가 없으면 중계를 쉬는 동안 직결뿐이라 짧게 쉰다.
+KR_RELAY_COOLDOWN_WITHOUT_PROXY_SECONDS = 60
+_kr_relay_tripped_at: float | None = None
 
-    KR 호스트가 아니거나 `MFDS_HTTP_PROXY` 가 비어 있으면 `requests.get` 과 동일하다
-    (`proxies=None` 을 그대로 넘기므로 종전 호출부의 동작이 보존된다).
-    회로가 열려 있으면(최근 홉 실패) 프록시 시도 없이 곧장 직결로 나간다.
+
+class KrRelayError(requests.exceptions.RequestException):
+    """원 서버가 아니라 중계의 실패. 글에는 이유 코드만 담는다."""
+
+    def __init__(self, reason: str):
+        super().__init__(f"KR 중계 실패: {reason}")
+        self.reason = reason
+
+
+def kr_relay_config() -> tuple[str, str] | None:
+    """(함수 주소, service_role) — 꺼져 있거나 값이 비면 None."""
+    if not env_flag("GRM_KR_RELAY"):
+        return None
+    base = os.environ.get("GRM_KR_RELAY_URL", "").strip().rstrip("/")
+    key = os.environ.get("GRM_KR_RELAY_KEY", "").strip()
+    return (f"{base}/functions/v1/kr-egress", key) if base and key else None
+
+
+def _kr_relay_headers(key: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {key}", "apikey": key, "x-region": KR_RELAY_REGION}
+
+
+def _kr_relay_cooldown() -> int:
+    if os.environ.get("MFDS_HTTP_PROXY", "").strip():
+        return KR_PROXY_CIRCUIT_COOLDOWN_SECONDS
+    return KR_RELAY_COOLDOWN_WITHOUT_PROXY_SECONDS
+
+
+def kr_relay_circuit_trip(reason: str = "") -> None:
+    global _kr_relay_tripped_at
+    if _kr_relay_tripped_at is None:
+        log("WARN", f"KR 중계 회로 차단 — {_kr_relay_cooldown()}초 동안 건너뛴다"
+                    f"{(' (' + reason + ')') if reason else ''}")
+    _kr_relay_tripped_at = time.monotonic()
+
+
+def kr_relay_circuit_reset() -> None:
+    global _kr_relay_tripped_at
+    _kr_relay_tripped_at = None
+
+
+def kr_relay_circuit_open(now: float | None = None) -> bool:
+    if _kr_relay_tripped_at is None:
+        return False
+    now = time.monotonic() if now is None else now
+    return (now - _kr_relay_tripped_at) < _kr_relay_cooldown()
+
+
+def _kr_relay_request(relay: tuple[str, str], method: str, url: str, *, params: Any = None,
+                      headers: Any = None, timeout: Any = 30, stream: bool = False,
+                      allow_redirects: bool = True) -> requests.Response:
+    endpoint, key = relay
+    target = requests.Request("GET", url, params=params).prepare().url
+    wait = timeout[1] if isinstance(timeout, tuple) else timeout
+    wait = float(wait or 60)
+    try:
+        resp = requests.post(
+            endpoint, headers=_kr_relay_headers(key), stream=stream, allow_redirects=False,
+            timeout=(KR_RELAY_CONNECT_TIMEOUT, wait + 10),
+            json={"url": target, "method": method, "headers": dict(headers or {}),
+                  "timeout": wait, "redirect": bool(allow_redirects)})
+    except requests.exceptions.ReadTimeout:
+        raise KrRelayError("read-timeout") from None
+    except requests.RequestException as e:
+        raise KrRelayError(type(e).__name__) from None
+    if resp.headers.get("x-kr-relay") != "1":
+        reason = resp.headers.get("x-kr-relay-error") or f"gateway-{resp.status_code}"
+        resp.close()
+        raise KrRelayError(reason)
+    expected = resp.headers.get("x-kr-content-length")
+    if expected and not stream and len(resp.content) != int(expected):
+        raise KrRelayError("truncated")     # 덜 받은 것은 성공이 아니다 — 다음 통로로
+    # 호출부는 원 주소를 본다(raise_for_status·최종 주소 판정).
+    resp.url = resp.headers.pop("x-kr-final-url", None) or target
+    return resp
+
+
+def kr_relay_get(url: str, *, params: Any = None, timeout: float = 120) -> requests.Response:
+    """중계로만 받는다(폴백 없음) — 배포 뒤 확인 도구용. 꺼짐 표시(GRM_KR_RELAY)는 보지 않는다."""
+    base = os.environ.get("GRM_KR_RELAY_URL", "").strip().rstrip("/")
+    key = os.environ.get("GRM_KR_RELAY_KEY", "").strip()
+    if not base or not key:
+        raise KrRelayError("not-configured")
+    return _kr_relay_request((f"{base}/functions/v1/kr-egress", key), "GET", url,
+                             params=params, timeout=timeout)
+
+
+def kr_relay_call(payload: dict[str, Any], token: str | None, *, apikey: str | None = None,
+                  timeout: float = 90) -> requests.Response:
+    """함수를 그대로 부른다 — 거절 확인용. token 이 None 이면 인증 머리 없이 보낸다."""
+    base = os.environ.get("GRM_KR_RELAY_URL", "").strip().rstrip("/")
+    headers = {"x-region": KR_RELAY_REGION}
+    if token is not None:
+        headers["Authorization"] = f"Bearer {token}"
+    if apikey:
+        headers["apikey"] = apikey
+    return requests.post(f"{base}/functions/v1/kr-egress", headers=headers, json=payload,
+                         timeout=timeout, allow_redirects=False)
+
+
+def kr_egress_request(method: str, url: str, *, session: Any = None, **kwargs: Any) -> requests.Response:
+    """국내 기관 요청 한 곳: 중계 → 프록시 → 직결 1회. 그 밖의 호스트는 종전 그대로.
+
+    `session` 을 주면 프록시·직결 경로를 `session.request` 로 보낸다(세션 머리는 중계에도 싣는다).
     """
+    host = (urlparse(url).hostname or "").lower()
+    relay = kr_relay_config() if host in MFDS_EGRESS_HOSTS else None
+    if relay and not kr_relay_circuit_open():
+        extra = {k: kwargs[k] for k in ("params", "timeout", "stream", "allow_redirects") if k in kwargs}
+        headers = {**(getattr(session, "headers", None) or {}), **(kwargs.get("headers") or {})}
+        for attempt in (1, 2):
+            try:
+                resp = _kr_relay_request(relay, method, url, headers=headers, **extra)
+            except KrRelayError as e:
+                log("WARN", f"KR 중계 실패({attempt}회) host={host} reason={e.reason}")
+                if e.reason in _KR_RELAY_PER_REQUEST:
+                    break
+                if attempt == 1 and e.reason not in _KR_RELAY_NO_RETRY:
+                    time.sleep(KR_RELAY_RETRY_SECONDS)     # 잠깐의 장애에 회로를 열지 않는다
+                    continue
+                kr_relay_circuit_trip(e.reason)
+                break
+            else:
+                kr_relay_circuit_reset()
+                return resp
+
+    def send(target: str, *, proxies: Any, **kw: Any) -> requests.Response:
+        if session is not None:
+            if proxies:
+                kw["proxies"] = proxies
+            return session.request(method, target, **kw)
+        return getattr(requests, method.lower())(target, proxies=proxies, **kw)
+
     proxies = proxies_for(url)
     if proxies and kr_proxy_circuit_open():
-        return requests.get(url, proxies=None, **kwargs)
+        return send(url, proxies=None, **kwargs)
     try:
-        resp = fda_checked_request(requests.get, url, proxies=proxies, **kwargs)
+        resp = fda_checked_request(send, url, proxies=proxies, **kwargs)
     except requests.RequestException as e:
         proxy = (proxies or {}).get("https") or (proxies or {}).get("http") or ""
         if not proxy or not _is_proxy_hop_failure(e, proxy):
@@ -230,10 +373,15 @@ def kr_egress_get(url: str, **kwargs: Any) -> requests.Response:
         log("WARN", f"KR egress 프록시 홉 실패 — 직결로 1회 폴백 "
                     f"url={mask_service_key(url)} err={mask_service_key(str(e))}")
         kr_proxy_circuit_trip("홉 실패")
-        return requests.get(url, proxies=None, **kwargs)
+        return send(url, proxies=None, **kwargs)
     if proxies:
         kr_proxy_circuit_reset()     # 프록시가 응답했다 = 살아 있다
     return resp
+
+
+def kr_egress_get(url: str, **kwargs: Any) -> requests.Response:
+    """`requests.get` 자리에 쓰는 국내 기관 통로(`kr_egress_request`)."""
+    return kr_egress_request("GET", url, **kwargs)
 
 
 # ── [2026-09-14] KR egress 프록시 **도달** preflight ───────────────────────────
@@ -266,6 +414,28 @@ def kr_egress_proxy_endpoint(proxy: str | None = None) -> tuple[str, int] | None
     return host, port
 
 
+def _probe_kr_relay(relay: tuple[str, str], timeout: float) -> tuple[str, str]:
+    endpoint, key = relay
+    for attempt in (1, 2):
+        try:
+            resp = requests.post(endpoint, headers=_kr_relay_headers(key), json={"ping": True},
+                                 timeout=timeout, allow_redirects=False)
+            if resp.headers.get("x-kr-relay") != "1":
+                reason = resp.headers.get("x-kr-relay-error") or f"gateway-{resp.status_code}"
+            else:
+                region = str(resp.json().get("region") or "")
+                if region == KR_RELAY_REGION:
+                    return KR_EGRESS_PROXY_REACHABLE, f"중계 함수 응답 region={region}"
+                reason = f"region={region or '?'}"
+        except (requests.RequestException, ValueError) as e:
+            reason = type(e).__name__
+        if attempt == 2 or reason in _KR_RELAY_NO_RETRY:
+            break
+        time.sleep(KR_RELAY_RETRY_SECONDS)
+    kr_relay_circuit_trip("preflight")
+    return KR_EGRESS_PROXY_UNREACHABLE, f"중계 함수 사용 불가 ({reason})"
+
+
 def probe_kr_egress_proxy(
     timeout: float = KR_EGRESS_PROXY_PROBE_TIMEOUT_SECONDS,
     *,
@@ -275,7 +445,11 @@ def probe_kr_egress_proxy(
 
     status 는 `KR_EGRESS_PROXY_*` 셋 중 하나. detail 은 host:port 와 소요/오류만 담는다.
     `connect` 는 테스트 주입용(`socket.create_connection` 시그니처).
+    중계가 켜져 있으면 함수에 ping 을 보내 통로·열쇠·실행 리전을 확인한다(원 서버는 안 친다).
     """
+    relay = kr_relay_config()
+    if relay is not None:
+        return _probe_kr_relay(relay, timeout)
     endpoint = kr_egress_proxy_endpoint()
     if endpoint is None:
         return KR_EGRESS_PROXY_UNCONFIGURED, "MFDS_HTTP_PROXY 미설정"
@@ -377,6 +551,16 @@ def http_get_json(
     raise RuntimeError(f"HTTP GET final failure: {masked_url} ({mask_service_key(str(last_err))})")
 
 
+def describe_non_xml(content: bytes) -> str:
+    """XML 이 아닌 응답이 무엇이었는지 한 줄로 — 쪽 제목만 싣고 이용자 ID·인증키는 지운다."""
+    page = content.decode("utf-8", errors="replace")
+    kind = "HTML 쪽" if re.search(r"(?i)<!doctype html|<html", page) else "XML 아님"
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
+    title = " ".join(m.group(1).split()) if m else ""
+    title = re.sub(r"(?i)\b(oc|servicekey)=[^&\s]+", r"\1=***", title)[:60]
+    return f"{kind} {len(content)}바이트" + (f" 제목={title!r}" if title else "")
+
+
 def http_get_xml(
     url: str,
     *,
@@ -434,7 +618,8 @@ def http_get_xml(
             try:
                 return ET.fromstring(content)
             except ET.ParseError as e:
-                raise RuntimeError(f"XML parse failed: {masked_url} - {mask_service_key(str(e))}") from e
+                raise RuntimeError(f"XML parse failed: {masked_url} - {mask_service_key(str(e))} "
+                                   f"[{describe_non_xml(content)}]") from e
         except HTTPClientError:
             raise
         except requests.RequestException as e:

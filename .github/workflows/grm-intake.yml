@@ -257,6 +257,9 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           LAW_GO_KR_OC: ${{ secrets.LAW_GO_KR_OC }}
           # [FIND-1 M4a] collect_intake → Supabase 직행 append. SUPABASE_URL 은 vars(웹 배포와 동일 공개
           # 프로젝트 URL), SERVICE_ROLE_KEY 는 secrets(기존 admin-backend-deploy 와 동일 키 재사용) — 신규 secret 아님.

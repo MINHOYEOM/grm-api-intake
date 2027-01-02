@@ -5,7 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -317,9 +317,14 @@ class BlobTest(unittest.TestCase):
 class FakeStore:
     def __init__(self, row, live, broken=False):
         self.row, self.table, self.broken, self.log = row, {f["finding_id"]: f for f in live}, broken, []
+        self.has_watcher = True
 
     def rows(self, doc_ids):
         return {"TEST": self.row}
+
+    def watched(self, row):
+        self.log.append("watched")
+        return self.has_watcher
 
     def findings(self, rid):
         return [dict(f) for f in self.table.values()]
@@ -494,6 +499,26 @@ class ChosenTextTest(unittest.TestCase):
                 store.log.clear()
                 rep = go(store, self.NEW, expect={"TEST": want})
                 self.assertEqual((rep["items"][0]["outcome"], len(rep["restore_items"]), store.log), ("글 바꾸기 남음", 1, []))
+
+    def test_mail_window_stops_only_when_someone_watches_the_firm(self):
+        recent = date.fromisoformat(str(self.row["published_date"])[:10]) + timedelta(days=5)
+        for has, outcome in ((True, "막음"), (False, "넣을 예정")):
+            store = FakeStore(self.row, self.live)
+            store.has_watcher = has
+            with mock.patch.object(tool.recollect, "plan_recollect", return_value={"kind": "update", "raw_json": payload(self.NEW)}):
+                rep = tool.run(["TEST"], store, lambda d: None, mode="preview", today=recent)
+            self.assertEqual((rep["items"][0]["outcome"], store.log), (outcome, ["watched"]))
+
+    def test_watcher_lookup_matches_the_mail_service_and_fails_closed(self):
+        store = tool.Store("https://x", "k")
+        ok = {"people": ([{"user_id": "u", "firm_key": "별칭"}], ""), "alias": ({"별칭": "정본"}, "")}
+        for change, keys, want in (({}, ["정본"], True), ({}, ["다른 업체"], False), ({}, [], True), ({"people": ([], "timeout")}, ["다른 업체"], True),
+                                   ({"alias": ({}, "empty")}, ["다른 업체"], True)):
+            got = {**ok, **change}
+            with mock.patch.object(tool.watchlist, "fetch_all_watchlist", return_value=got["people"]), \
+                    mock.patch.object(tool.watchlist, "fetch_firm_aliases", return_value=got["alias"]), \
+                    mock.patch.object(store, "findings", return_value=[{"firm_key": k} for k in keys]):
+                self.assertIs(store.watched({"raw_signal_id": "r"}), want)
 
     def test_prepared_texts_match_the_bundle(self):
         folder = Path(tool.__file__).parent / "docs" / "specs"

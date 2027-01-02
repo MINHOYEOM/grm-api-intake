@@ -49,9 +49,29 @@ class Law(_Ledger):
         fields = {"행정규칙일련번호": "888", "행정규칙명": "식품등의 표시기준", "발령일자": "20261215",
                   "소관부처명": "식품의약품안전처"}
         for got, basis in ((("표시 기준 본문", "u", ""), "text"), (("", "u", "timeout"), "text_missing")):
-            with self.subTest(basis), patch.object(law, "_fetch_body_excerpt", return_value=got):
+            with self.subTest(basis), patch.object(law, "_fetch_body_excerpt", return_value=got), \
+                    patch.object(law, "_page_body", return_value=""):
                 self.assertIsNone(self._item(fields, target="admrul"))
                 self.assertEqual(self.rows()["admrul-888"]["basis"], basis)
+
+    def test_admrul_without_body_is_read_from_the_public_page_or_held(self):
+        fields = {"행정규칙일련번호": "888", "행정규칙명": "식품등의 표시기준", "발령일자": "20261215",
+                  "소관부처명": "식품의약품안전처"}
+        with patch.object(law, "_fetch_body_excerpt", return_value=("", "u", "timeout")):
+            with patch.object(law, "_page_body", return_value=""):
+                self.assertIsNone(self._item(fields, target="admrul"))
+            row = self.rows()["admrul-888"]
+            self.assertEqual((row["reason_code"], row["basis"]), (law.HOLD_REASON, "text_missing"))
+            with patch.object(law, "_page_body", return_value="[시행 2026] 의약품 제조 및 품질관리기준"):
+                item = self._item(fields, target="admrul")
+        self.assertIn("의약품 제조", item.body)
+
+    def test_held_admrul_is_seen_again_after_the_window(self):
+        fields = {"행정규칙일련번호": "888", "행정규칙명": "의약품 안전에 관한 규정", "발령일자": "20260101",
+                  "소관부처명": "식품의약품안전처"}
+        self.assertIsNone(self._item(fields, target="admrul"))
+        self.led._known[(law.SOURCE_MFDS, "admrul-888")] = xl.KnownEntry("v", law.HOLD_REASON, "text_missing")
+        self.assertIsNotNone(self._item(fields, target="admrul"))
 
     def test_not_our_documents_and_kept_ones_are_not_recorded(self):
         self.assertIsNone(self._item(_law_fields("공중위생관리법", org="보건복지부")))

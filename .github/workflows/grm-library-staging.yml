@@ -144,6 +144,9 @@ jobs:
       # 보드 선택(MFDS_RSS_BOARD_MODE)은 **의도적으로 넘기지 않는다** — 자료실은 7개 보드
       # 전부가 대상이고, intake 의 residual(3개)을 상속하면 커버리지가 조용히 좁아진다.
       MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+      GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+      GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+      GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:

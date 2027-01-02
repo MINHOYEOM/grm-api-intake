@@ -1,0 +1,30 @@
+[
+ {
+  "finding_id": "finding-ff930185dcc0e716ab40a782",
+  "finding_text": "The identity of each component of a drug product is not verified by conducting at least one test to verify the identity, using specific identity tests if they exist.",
+  "finding_text_ko": "의약품의 각 원료(component)에 대해, 특정 확인시험이 있는 경우 이를 사용하여 최소 1회 이상의 확인시험을 실시하는 방식으로 확인(identity)을 검증하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9c6386553af98c33539546558a69fb46"
+ },
+ {
+  "finding_id": "finding-ffbf57606a9393983a1ca0b5",
+  "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity ofthe drug product.",
+  "finding_text_ko": "장비 및 기구는 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하기 위해 적절한 주기로 세척, 유지관리 및 위생처리되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ed36a602c019f7b45b22551bd2422d93"
+ },
+ {
+  "finding_id": "finding-ffd77824822d471f7448c2d9",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에는 의약품이 적절한 확인, 함량, 품질 및 순도 기준에 적합하도록 보장하기 위한 과학적으로 타당하고 적절한 규격의 설정이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "33f0e86c77b6adb5c22041a28b747874"
+ },
+ {
+  "finding_id": "finding-ffe7da2b1b8a76a19d3c185a",
+  "finding_text": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release.",
+  "finding_text_ko": "유통용 의약품의 시험 및 출하에, 출하 전에 최종 규격과 각 유효성분의 확인 및 함량에 적합한지를 판정하는 적절한 시험실 시험이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1417290abe412b2e7ff6a8aaf4e67333"
+ }
+]

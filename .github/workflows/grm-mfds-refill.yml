@@ -63,8 +63,11 @@ jobs:
         if: inputs.mode != 'rollback'
         env:
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          if [ -z "$MFDS_HTTP_PROXY" ]; then
+          if [ -z "$MFDS_HTTP_PROXY" ] && [ "$GRM_KR_RELAY" != "1" ]; then
             echo "::error::MFDS_HTTP_PROXY 미설정 — nedrug 는 러너 IP 를 차단하므로 전건 실패한다"
             exit 1
           fi
@@ -75,6 +78,9 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ENABLE_GMP_DEFICIENCY_TABLE: 'true'
           IN_MODE: ${{ inputs.mode }}
           IN_DOC_IDS: ${{ inputs.doc_ids }}

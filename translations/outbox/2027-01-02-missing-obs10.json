@@ -1,0 +1,44 @@
+[
+ {
+  "finding_id": "finding-11658fc1368bdb528fc24821",
+  "finding_text": "Your validation process for several ofyour products reviewed is inadequate in that it fails to provide documented evidence that you are capable ofproducing a product with a high degree of assurance that the specific pracesses will consistently produce a product meeting it’s predetermined specifications and qualfty attributes, for example:",
+  "finding_text_ko": "검토한 귀사 여러 제품의 밸리데이션 절차는, 특정 공정이 미리 정한 규격과 품질 특성을 충족하는 제품을 일관되게 생산할 것이라는 높은 수준의 보증을 가지고 제품을 생산할 수 있다는 문서화된 증거를 제공하지 못한다는 점에서 부적절하다. 예를 들면 다음과 같다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-77c241abf84cde929d2e406a",
+  "finding_text": "Written records of investigations into the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
+  "finding_text_ko": "배치 또는 해당 배치의 원료가 규격을 충족하지 못한 원인에 대한 서면 조사 기록에 결론과 후속 조치가 항상 포함되는 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-65e8b88edce1cecfef07a276",
+  "finding_text": "Control and maintenance of [redacted] are deficient.",
+  "finding_text_ko": "[redacted]의 관리 및 유지보수가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d05f7e130335b936db60c59e",
+  "finding_text": "The sterilized reusable microfiber cleaning cloths used to clean and disinfect the interior of [redacted] restricted access barrier system used to aseptically [redacted] and seal canisters of [redacted] sterile drug substance on line [redacted] have been shown to shed [redacted] during qualification study V-C-(R)-660102700008 and are stored in open bowls in the Grade B environment before being brought into the unit for cleaning.",
+  "finding_text_ko": "[redacted] 라인에서 [redacted] 무균 원료의약품 캐니스터를 무균적으로 [redacted]하고 밀봉하는 데 사용하는 [redacted] 제한접근장벽시스템의 내부를 청소·소독하는 데 쓰는 멸균 재사용 극세사 청소포는, 적격성평가 시험 V-C-(R)-660102700008에서 [redacted]이 떨어져 나오는 것으로 확인되었으며, 청소를 위해 장치 안으로 반입하기 전까지 B등급 환경의 개방 용기에 보관된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7e0ef0e727ff58956b1de384",
+  "finding_text": "Airflow visualization studies used to qualify the operation of the restricted access barrier system used to aseptically fill and seal canisters of [redacted] sterile drug substance on line [redacted] do not allow adequate visualization of the airflow patterns at critical areas at the filling and capping stations.",
+  "finding_text_ko": "[redacted] 라인에서 [redacted] 무균 원료의약품 캐니스터를 무균 충전·밀봉하는 데 사용하는 제한접근장벽시스템의 작동을 적격성평가하기 위해 수행한 기류 가시화 시험은 충전 및 캡핑 스테이션의 중요 구역에서 기류 패턴을 충분히 보여 주지 못한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-51c7692d82f3bf6943d747bd",
+  "finding_text": "Records that FDA requires to be maintained for a particular investigation are not all accurate, complete and current.",
+  "finding_text_ko": "특정 임상시험에 대해 FDA가 보관을 요구하는 기록이 모두 정확하고 완전하며 최신 상태인 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

@@ -9,6 +9,8 @@
   식약처 = 공식 게시판 목록(`source_reconcile.mfds_board_list_docs`, KR egress 경로) + `collect_mfds` 의
   RSS 수집 게이트(`_mfds_relevance`·안전성 서한 예외)와 `_build_item`. 목록에는 본문이 없어 제목으로 판정한다.
   수집기가 제외하는 글은 넣지 않고, 그 사유를 보고한다. 제외 장부에는 쓰지 않는다.
+  식약처 행정규칙·법령(`admrul-`·`law-`) = `collect_mfds_law.collect_mfds_law` + `mfds_attachment.enrich_items`.
+  `--until` 을 주고 번호를 비우면 `--since`~`--until` 의 행정규칙·법령을 훑어 정본에 없는 것을 보여 준다(쓰기 없음).
 - 적재는 `findings_supabase_append.append_intake_item_with_findings_to_supabase` 하나뿐이다.
   식약처·EU·MHRA 백필과 같은 길이다.
 
@@ -29,7 +31,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
 import sys
 from collections import Counter
 from contextlib import contextmanager
@@ -112,7 +116,52 @@ def read_ema(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str
 MFDS_LIST_MAX_PAGES = 40     # 쪽당 10건 — 지정한 글의 가장 이른 날짜까지 넘긴다
 
 
+LAW_PREFIXES = ("admrul-", "law-")
+
+
+def _read_mfds_law(start: date, end: date) -> tuple[list[Any], dict[str, str]]:
+    """매일 수집의 법령 수집기 그대로. 기록은 stderr 로 보내 결과 JSON 과 섞지 않는다."""
+    import collect_mfds_law as law
+    service_key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
+    with captured_exclusions() as reasons, contextlib.redirect_stdout(sys.stderr):
+        items, err = law.collect_mfds_law(start, end, service_key,
+                                          law_go_kr_oc=os.environ.get("LAW_GO_KR_OC", "").strip())
+    if err:
+        raise RuntimeError(err)
+    return items, dict(reasons)
+
+
+def _fill_bodies(items: list[Any]) -> None:
+    if items:
+        import mfds_attachment
+        with contextlib.redirect_stdout(sys.stderr):
+            mfds_attachment.enrich_items(items)   # 매일 수집과 같은 본문·별표 채우기
+
+
+def law_columns(item: Any) -> dict[str, Any]:
+    """미리보기 표에 더하는 칸: 시행일·본문 글자 수·별표(첨부) 수."""
+    raw = item.raw_payload
+    return {"effective_date": str(raw.get("시행일자") or ""),
+            "body_chars": len(str(raw.get("law_go_kr_body_excerpt") or "")),
+            "annexes": len(raw.get("mfds_attachments") or [])}
+
+
 def read_mfds(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str, str]]:
+    law_ids = {i for i in ids if i.startswith(LAW_PREFIXES)}
+    items, reasons = [], {}
+    if law_ids:
+        found, why = _read_mfds_law(start, end)
+        items = [i for i in found if i.document_id in law_ids]
+        _fill_bodies(items)
+        reasons = {k: v for k, v in why.items() if k in law_ids}
+        ids = ids - law_ids
+    if ids:
+        more, why = _read_mfds_boards(ids, start, end)
+        items, reasons = items + more, {**reasons, **why}
+    return items, reasons
+
+
+def _read_mfds_boards(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str, str]]:
     import collect_mfds as m
     import source_reconcile as sr
     boards = sorted({i.split("-", 1)[0] for i in ids if "-" in i})
@@ -138,9 +187,7 @@ def read_mfds(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[st
             title=d.title, link=d.url, date_iso=d.published, body="",
             raw={"brdId": brd_id, "title": d.title, "link": d.url, "date": d.published,
                  "description": "", "format": "board_list"}))
-    if items:
-        import mfds_attachment
-        mfds_attachment.enrich_items(items)   # 매일 수집과 같은 본문 채우기
+    _fill_bodies(items)
     return items, reasons
 
 
@@ -165,6 +212,8 @@ def plan(ids: list[str], items: list[Any], reasons: dict[str, str], existing: se
         rid = raw_signal_id_for(it.source, it.document_id)
         row = {"document_id": doc, "raw_signal_id": rid, "date": it.date_iso,
                "title": it.headline, "tier": it.signal_tier, "relevance": it.qa_relevance}
+        if doc.startswith(LAW_PREFIXES):
+            row.update(law_columns(it))
         if rid in existing:
             row["status"] = "exists"
         elif it.date_iso >= recent_cut and not allow_recent:
@@ -202,6 +251,29 @@ def _public(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
 
 
+def scan_law(base: str, key: str, start: date, end: date) -> int:
+    """기간 안의 행정규칙·법령 가운데 정본에 없는 것 — 읽기만 한다."""
+    try:
+        items, reasons = _read_mfds_law(start, end)
+    except Exception as exc:  # noqa: BLE001
+        print(json.dumps({"mode": "scan", "ok": False, "error": f"원천 읽기 실패: {type(exc).__name__}"},
+                         ensure_ascii=False))
+        return 2
+    existing = (fsa.existing_raw_signal_ids(base, key, [raw_signal_id_for(i.source, i.document_id) for i in items])
+                if items else set())
+    if existing is None:
+        print(json.dumps({"mode": "scan", "ok": False, "error": "정본 조회 실패"}, ensure_ascii=False))
+        return 2
+    missing = [i for i in items if raw_signal_id_for(i.source, i.document_id) not in existing]
+    _fill_bodies(missing)
+    rows = [{"document_id": i.document_id, "date": i.date_iso, "title": i.headline,
+             "relevance": i.qa_relevance, **law_columns(i)} for i in missing]
+    print(json.dumps({"mode": "scan", "ok": True, "since": start.isoformat(), "until": end.isoformat(),
+                      "collected": len(items), "missing": len(rows), "rows": rows,
+                      "excluded": reasons}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -214,6 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--ids-file", type=Path, help="한 줄에 document_id 하나")
     p.add_argument("--since", default="", help="수집기 창 시작(YYYY-MM-DD). 기본 365일 전")
     p.add_argument("--apply", action="store_true", help="대표 승인 뒤에만")
+    p.add_argument("--until", default="", help="식약처 법령 훑기 끝 날짜(번호 없이, 미리보기만)")
     p.add_argument("--allow-recent", action="store_true", help="21일 이내 글도 넣는다(알림에 걸릴 수 있음)")
     p.set_defaults(supabase_url="", service_role_key="")
     args = p.parse_args(argv)
@@ -222,7 +295,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.ids_file:
         ids += [s.strip() for s in args.ids_file.read_text(encoding="utf-8").splitlines() if s.strip()]
     ids = list(dict.fromkeys(ids))
-    if not ids:
+    scan = bool(args.until)
+    if scan and (args.source != "mfds" or ids or args.apply or not args.since):
+        p.error("--until 은 --source mfds 와 --since 만 함께 쓴다(번호·--apply 불가)")
+    if not ids and not scan:
         p.error("--ids 또는 --ids-file 이 필요합니다")
     today = datetime.now(timezone.utc).date()
     start = date.fromisoformat(args.since) if args.since else today - timedelta(days=365)
@@ -232,6 +308,8 @@ def main(argv: list[str] | None = None) -> int:
     if base is None:
         p.error("SUPABASE_URL(https)과 SUPABASE_SERVICE_ROLE_KEY가 필요합니다")
     key = creds[1]
+    if scan:
+        return scan_law(base, key, start, date.fromisoformat(args.until))
 
     try:
         items, reasons = READERS[args.source](set(ids), start, today)

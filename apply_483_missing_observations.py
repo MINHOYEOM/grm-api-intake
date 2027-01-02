@@ -96,6 +96,8 @@ def load_input(path: str | Path) -> list[dict[str, Any]]:
         for a in d["add"]:
             if not str(a.get("number") or "").isdigit() or not _norm(a.get("deficiency")) or not a.get("finding_id"):
                 raise InputError(f"{doc}: add 에 number·deficiency·finding_id 필요")
+        if not all(re.fullmatch(r"[0-9a-f]{32}", str(x)) for x in d.get("dropped_md5") or []):
+            raise InputError(f"{doc}: dropped_md5 형식 오류")
         for x in d.get("cut") or []:
             if not x.get("number") or not x.get("deficiency_md5") or not {"detail_before", "detail_after"} <= set(x):
                 raise InputError(f"{doc}: cut 에 number·deficiency_md5·detail_before·detail_after 필요")
@@ -153,7 +155,10 @@ def plan(observations: list[dict[str, Any]], entry: dict[str, Any], *, revert: b
                    {"number": str(a["number"]), "deficiency": a["deficiency"], "detail": a.get("detail") or ""})
     import collect_fda_483 as c
     dropped = {_norm(x) for x in entry.get("dropped") or []}
-    lost = [x for x in c.lost_483_text(observations, out) if c._is_lost_prose(x) and _norm(x) not in dropped]
+    # 버리는 토막에 개인 이름이 있으면 공개 저장소에 글을 적지 않고 `dropped_md5`(공백 정리한 토막의 md5)로 적는다.
+    hidden = set(entry.get("dropped_md5") or [])
+    lost = [x for x in c.lost_483_text(observations, out) if c._is_lost_prose(x) and _norm(x) not in dropped
+            and hashlib.md5(_norm(x).encode("utf-8")).hexdigest() not in hidden]
     if lost:
         raise PlanError(f"text-lost:{lost[0][:60]}")
     return out

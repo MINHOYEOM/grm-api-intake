@@ -1,0 +1,26 @@
+[
+ {
+  "finding_id": "finding-e64a8b818c01966b8b4ef0a7",
+  "kind": "restore",
+  "finding_text_old_md5": "6c068e471f753905b69ab51d7b42c559",
+  "expected_ko_md5": "f9ea3413f17e16b01dcd5da92a9217c4",
+  "finding_text": "O Test procedures relative to appropriate laboratory testing for sterility and pyrogens are not written.",
+  "finding_text_ko": "무균시험 및 발열성물질 시험에 대한 적절한 실험실 시험 관련 시험 절차가 문서화되지 않았다."
+ },
+ {
+  "finding_id": "finding-a717199fd10e977e84e352a9",
+  "kind": "restore",
+  "finding_text_old_md5": "97e9fe3fbac26681784169d90dbd66d4",
+  "expected_ko_md5": "883292a47d88623a51418d080d46bd37",
+  "finding_text": "requency to confirm the (b) (41= currently has no requirements for (b) (4) Equipment used to clean drug product not adequately maintained.",
+  "finding_text_ko": "[redacted] 확인 주기 (판독 불가) 현재 [redacted]에 대한 요건이 없다. 의약품 세척에 사용되는 설비가 적절히 유지관리되지 않는다."
+ },
+ {
+  "finding_id": "finding-391b16f56c45f0b8e8afe540",
+  "kind": "restore",
+  "finding_text_old_md5": "386a41128aaef628436ee9a44b17055c",
+  "expected_ko_md5": "9c0c83dd14ab93bc4cfc23379c8b3d5d",
+  "finding_text": "On February I 1 2022, we WS and JM) observed the simulated fill process (b) <4> ~imulation of thelbll 4 > 1drug substance into ~b iterE_\"> bottles, with the drug substance dispensed by(bf{4 fill ~b) < ) Yia (bll4) umo. There 1s no RPM specification for the pump nor is there documentation o t c PM setting, with mitigation oflbH4) during drug substance dispense to be avoided.",
+  "finding_text_ko": "2022년 2월 (판독 불가)일, 실사관들은 [redacted]에 의해 [redacted] 원료의약품을 [redacted] 병에 분주하는 [redacted] 모의 충전 공정을 관찰했다. 펌프에 대한 RPM 규격이 없고 PM 설정에 대한 문서도 없다. (판독 불가)"
+ }
+]

@@ -22,6 +22,20 @@
       return r.data;
     });
   }
+  // 나눠 받기 — page(offset) 를 total 까지(많아야 PAGES 번). 빈 쪽이 오면 멈춘다(덜 받은 것은 rows.length < total 로 드러난다)
+  function paged(page) {
+    return page(0).then(function (first) {
+      first = first || {};
+      var rows = first.items || [], next = function (n) {
+        if (rows.length >= (first.total || 0) || n >= PAGES) return null;
+        return page(n * PAGE).then(function (r) {
+          if (!r || !r.items || !r.items.length) return null;
+          rows = rows.concat(r.items); return next(n + 1);
+        });
+      };
+      return Promise.resolve(next(1)).then(function () { return { first: first, rows: rows }; });
+    });
+  }
   // ── 해외 허가 제품(249) ──
   // 해외 회사의 열쇠는 "US:<holder_key>" 꼴이다. 국내 업체 키에는 쌍점이 없다.
   function abroad(id) { var m = /^(US|EU):([\s\S]+)$/.exec(id || ""); return m ? { country: m[1], holder: m[2] } : null; }
@@ -82,8 +96,9 @@
     var seen = {};
     return (list || []).map(function (n) { return { no: n.entp_no || "-", name: n.entp_name }; }).filter(function (n) { return seen[n.no] ? false : (seen[n.no] = true); });
   }
-  function firm(x) {
-    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
+  // quasi_on: 회사 찾기 함수가 의약외품 판을 끝까지 받았다고 알릴 때만(quasi_synced). 그 전에는 지금 문구
+  function firm(x, qon) {
+    return { quasi: typeof x.quasi === "number" ? x.quasi : null, quasi_on: !!qon, id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
       permits: x.permits !== false, maker: x.permits === false && typeof x.certs === "number", recalls: x.recalls || 0, actions: x.actions || 0,
       certs: x.certs || 0, cert_kinds: x.cert_kinds || [], consigned: typeof x.consigned === "number" ? x.consigned : null,
       entps: numbers(x.numbers),
@@ -110,7 +125,7 @@
     },
     searchCompanies: function (q) {
       return call("member_firm_search", { p_query: q, p_limit: 20 }).then(function (r) {
-        var rows = ((r && r.items) || []).map(firm).filter(function (c) {
+        var rows = ((r && r.items) || []).map(function (x) { return firm(x, r.quasi_synced); }).filter(function (c) {
           if (!c.entps.length) return false;
           found[c.id] = c; return true;
         });
@@ -157,6 +172,18 @@
     },
     getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
+    // 253 의약외품·DMF — 고르는 회사의 업체 키로. 253 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
+    // 의약품 목록처럼 끝까지 나눠 받는다. 다 받지 못하면 rows 가 total 보다 적고, 화면이 받은 수와 전체 수를 함께 보인다.
+    listQuasi: function (c) {
+      if (abroad(c.id)) return Promise.resolve(null);
+      return paged(function (o) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: PAGE, p_offset: o }); })
+        .then(function (r) { return { total: r.first.total || 0, active: typeof r.first.active === "number" ? r.first.active : null, synced: r.first.synced || null, rows: r.rows }; });
+    },
+    listDmf: function (c) {
+      if (abroad(c.id)) return Promise.resolve(null);
+      return paged(function (o) { return call("mfds_dmf_for_firm", { p_entp_key: c.id, p_limit: PAGE, p_offset: o }); })
+        .then(function (r) { return { total: r.first.total || 0, rows: r.rows }; });
+    },
     // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
     listSignals: function (c) { return abroad(c.id) ? Promise.resolve({ sources: [], items: [] }) : call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },
     getNotes: function () {

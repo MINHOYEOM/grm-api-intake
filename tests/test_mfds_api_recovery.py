@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+from unittest.mock import patch
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -30,6 +31,22 @@ def _datago_page(item: dict, *, total: int = 1, page: int = 1, rows: int = 100) 
 
 
 class MfdsLawCollectorTest(unittest.TestCase):
+    def setUp(self) -> None:
+        # 공개 화면을 못 읽은 경우(본문 API 가 예비로 도는 길). 실제 통신 없음.
+        p = patch.object(law, "_page_body", return_value="")
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_admrul_public_page_is_read_first(self) -> None:
+        fields = {"행정규칙일련번호": "2000000999999"}
+        with patch.object(law, "_page_body", return_value="[시행 2026] 본문") as page, \
+                patch.object(law, "http_get_xml") as api:
+            text, url, error = law._fetch_body_excerpt("admrul", fields, "oc-secret")
+        page.assert_called_once_with("admrul-2000000999999")
+        api.assert_not_called()
+        self.assertEqual((text, error), ("[시행 2026] 본문", ""))
+        self.assertNotIn("oc-secret", url)
+
     def test_key_required(self) -> None:
         items, err = law.collect_mfds_law(date(2026, 6, 1), date(2026, 6, 30), "")
         self.assertEqual(items, [])

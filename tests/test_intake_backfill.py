@@ -53,6 +53,41 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(ib.raw_signal_id_for("WHO", "abc"), grm_queue.raw_signal_id_for("WHO", "abc"))
 
 
+class MfdsLawTest(unittest.TestCase):
+    """행정규칙·법령 번호는 매일 수집의 법령 수집기로 읽고, 표에 시행일·본문·별표 수를 낸다."""
+
+    def _law(self, doc: str) -> SimpleNamespace:
+        it = _item(doc, "2026-10-30", source="MFDS")
+        it.raw_payload = {"시행일자": "20261101", "law_go_kr_body_excerpt": "본문", "mfds_attachments": [{}, {}]}
+        return it
+
+    def test_named_law_ids_use_the_law_collector(self) -> None:
+        found = [self._law("law-1"), self._law("admrul-2"), self._law("law-9")]
+        with mock.patch.object(ib, "_read_mfds_law", return_value=(found, {"law-3": "relevance_pending"})), \
+                mock.patch.object(ib, "_fill_bodies"), mock.patch.object(ib, "_read_mfds_boards") as boards:
+            items, reasons = ib.read_mfds({"law-1", "admrul-2", "law-3"}, TODAY, TODAY)
+        self.assertEqual([i.document_id for i in items], ["law-1", "admrul-2"])
+        self.assertEqual(reasons, {"law-3": "relevance_pending"})
+        boards.assert_not_called()
+        row = ib.plan(["law-1"], items, {}, set(), today=TODAY, allow_recent=False)[0][0]
+        self.assertEqual((row["effective_date"], row["body_chars"], row["annexes"]), ("20261101", 2, 2))
+
+    def test_scan_lists_only_missing_and_never_writes(self) -> None:
+        found = [self._law("law-1"), self._law("law-2")]
+        have = {ib.raw_signal_id_for("MFDS", "law-1")}
+        with mock.patch.object(ib, "_read_mfds_law", return_value=(found, {})), mock.patch.object(ib, "_fill_bodies"), \
+                mock.patch.object(ib.fsa, "existing_raw_signal_ids", return_value=have), \
+                mock.patch.object(ib, "apply_rows") as write, mock.patch("builtins.print") as out:
+            self.assertEqual(ib.scan_law("https://x", "k", TODAY, TODAY), 0)
+        data = json.loads(out.call_args[0][0])
+        self.assertEqual([r["document_id"] for r in data["rows"]], ["law-2"])
+        write.assert_not_called()
+
+    def test_scan_refuses_apply(self) -> None:
+        with self.assertRaises(SystemExit):
+            ib.main(["--source", "mfds", "--since", "2026-07-01", "--until", "2026-10-03", "--apply"])
+
+
 class NoQueueTest(unittest.TestCase):
     """브리프 후보는 intake_queue 에서만 나온다 — 백필 도구는 대기열에 닿지 않는다."""
 

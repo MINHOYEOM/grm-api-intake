@@ -1,0 +1,9 @@
+[
+ {
+  "finding_id": "finding-ac045808357eec81f5b43374",
+  "finding_text_md5": "4a4fca98932f8d666e8cfa0d28014610",
+  "expected_detail_ko_md5": "07fbdfdaf87e98b342b2993556419d15",
+  "detail_text": "a) removal of product or cleaning agent from the [redacted] after [redacted] h as not been validated or v erified, and protocols do not state the requirements for bioburden and TOC limits post cleaning. b) cleaning procedures do not exist to provide sufficient instructions for the methods and materials used in the [redacted] cleaning of major equipment (e.g., [redacted]).",
+  "detail_text_ko": "a) [redacted] 후 [redacted]에서 제품이나 세척제가 제거되는지는 밸리데이션되지도 확인되지도 않았으며, 계획서에는 세척 후 바이오버든 및 TOC 한계에 대한 요건이 적혀 있지 않다.\nb) 주요 설비(예: [redacted])의 [redacted] 세척에 사용하는 방법과 재료에 대해 충분한 지침을 주는 세척 절차가 없다."
+ }
+]

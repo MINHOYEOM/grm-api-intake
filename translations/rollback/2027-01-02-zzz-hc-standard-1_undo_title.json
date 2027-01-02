@@ -25,7 +25,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 약정서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-00066a8976cbaef705bd3b20",
@@ -354,7 +354,7 @@
   "finding_text": "Yields and/or the reconciled quantities were not checked at appropriate stages. The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate.",
   "finding_text_ko": "수율 및 수불 대조 수량을 적절한 단계에서 확인하지 않았다. 사용 전 원료 및 포장재의 격리보관·검체채취·시험·출고 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1693f133b455aea9ac7a2508756bcad6"
+  "expected_ko_md5": "41fa7f54b3c7a624d527931e0000ed9a"
  },
  {
   "finding_id": "finding-015f320317b6cfdf21b2b4f5",
@@ -851,7 +851,7 @@
   "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. Measures to ensure the compliance of the contracted test laboratories were inadequate.",
   "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다. 수탁 시험기관의 적합성을 보증하기 위한 조치가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "f142fda46ef69b1ed0089ca09d249c8c"
+  "expected_ko_md5": "f8943d6b7ebfdd85b5d3df05fbad379e"
  },
  {
   "finding_id": "finding-0383cf0ea18963387982c4f9",
@@ -1551,7 +1551,7 @@
   "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
   "finding_text_ko": "포장 또는 표시 공정에 사용할 포장재에 대한 품질관리부서(quality control department)의 사용 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "462bea3f6907b624da2590eda2fd9f4c"
+  "expected_ko_md5": "a81da014562722398d5e19e8dd3cf6ae"
  },
  {
   "finding_id": "finding-068e2a953b2bd37da17327a8",
@@ -2727,7 +2727,7 @@
   "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch. The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate.",
   "finding_text_ko": "품질관리부서가 로트 또는 배치의 재처리(reprocessing)·재작업(rework)을 적절히 승인·평가·문서화하지 않았다. 사용 전 원료 및/또는 포장재의 격리보관·검체채취·시험·사용 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "940929a778fef6a6264357168f67d156"
+  "expected_ko_md5": "e02469f03c09885f7621355fd06a675a"
  },
  {
   "finding_id": "finding-0bbdd41912839122ec23e52a",
@@ -3525,7 +3525,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 계약의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-0f0d00693d68551352d0182c",
@@ -3658,7 +3658,7 @@
   "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
   "finding_text_ko": "포장 또는 표시에 사용할 포장자재에 대한 품질관리부서의 사용 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "462bea3f6907b624da2590eda2fd9f4c"
+  "expected_ko_md5": "a81da014562722398d5e19e8dd3cf6ae"
  },
  {
   "finding_id": "finding-0f8f40e1bb796569900e681f",
@@ -3749,7 +3749,7 @@
   "finding_text": "The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate. The assessment to release finished products was inadequate.",
   "finding_text_ko": "사용 전 원료 및/또는 포장재의 격리보관, 검체채취, 시험, 출고 승인이 미흡했다. 완제품 출하 판정을 위한 평가가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1af2fffcc9c2c4975dba009b83b0809a"
+  "expected_ko_md5": "4cb2a807456b060dc8d097704d27af46"
  },
  {
   "finding_id": "finding-0febfd7f1a850304fd936f05",
@@ -3770,7 +3770,7 @@
   "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification.",
   "finding_text_ko": "원료 공급업체 인증 없이 원료에 대한 축소 재시험 프로그램이 운영되고 있었다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "0574f6a2b6a80e0151d3e89c7fc8d0a3"
+  "expected_ko_md5": "19f088c7d822ed4038ccac3bd7e827e6"
  },
  {
   "finding_id": "finding-100da451b28dd14e09a4cf7a",
@@ -3826,7 +3826,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "무균공정(aseptic) 구역의 시설 및 설비에 대한 업체의 세척이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3e22fb299f24e69d43bdcb6840d41186"
+  "expected_ko_md5": "3ea161f3d342a2e0ff5af24a10f4aa55"
  },
  {
   "finding_id": "finding-1032d109b43441ed0f4d5a55",
@@ -4253,7 +4253,7 @@
   "finding_text": "The company did not justify the hold time for sterilized components, containers, or equipment.",
   "finding_text_ko": "회사가 멸균된 부품, 용기 또는 장비의 보관허용기간(hold time)에 대한 타당성을 입증하지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "19081197c830d87e9f51c7f66c19d22a"
+  "expected_ko_md5": "76d9fe36e0e7a230fa5e21628d64d2a5"
  },
  {
   "finding_id": "finding-12564cfafa83443b81d41990",
@@ -5093,7 +5093,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 계약의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-1595d98f18f4fc5b4d499ec6",
@@ -5499,7 +5499,7 @@
   "finding_text": "The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate.",
   "finding_text_ko": "사용 전 원료 및 포장재의 격리보관·검체채취·시험·출고승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "f8ae6be1cbeccf70319d504c0222b35b"
+  "expected_ko_md5": "f54976324ae2b7131341fbf59eebe43f"
  },
  {
   "finding_id": "finding-16eb07b368f174addf035142",
@@ -5555,7 +5555,7 @@
   "finding_text": "Lots and/or batches of packaging materials were not examined and/or tested against the written specifications before they were used. The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
   "finding_text_ko": "포장자재의 로트 또는 배치를 사용 전에 문서화된 기준규격에 따라 검사·시험하지 않았다. 포장 또는 표시 공정에 사용할 포장자재에 대한 품질관리부서의 사용 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "180829babdb77486443d24ec9ca44230"
+  "expected_ko_md5": "59d7f3f1c59d373938921be18a6ad39e"
  },
  {
   "finding_id": "finding-170ca2ec193b28d771a5a068",
@@ -5604,7 +5604,7 @@
   "finding_text": "The suitability of the culture media was not verified. The expiry date of the prepared culture media was not supported by the growth-promotion testing.",
   "finding_text_ko": "배지(culture media)의 적합성이 검증되지 않았다. 조제된 배지의 유효기한이 발육증진시험(growth-promotion testing)으로 뒷받침되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "05bb0baed6adc92162a0c5736f5a6b6a"
+  "expected_ko_md5": "c45438558353d76ad4e36b4d2e27b9a4"
  },
  {
   "finding_id": "finding-1741cee8266fe27b25e69f1a",
@@ -5751,7 +5751,7 @@
   "finding_text": "The expiry date of the prepared culture media was not supported by the growth-promotion testing.",
   "finding_text_ko": "조제된 배지의 사용기한이 성장촉진시험(growth-promotion testing)으로 뒷받침되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "4596dff349cd20d2ba49348d24f3342b"
+  "expected_ko_md5": "098ddf73422703854a5b256c41ecd433"
  },
  {
   "finding_id": "finding-17d022bc901a1f7d47a54363",
@@ -6045,14 +6045,14 @@
   "finding_text": "The written protocol and/or the assessment of the test method transfer was inadequate.",
   "finding_text_ko": "시험법 이전(test method transfer)에 관한 문서화된 프로토콜 및/또는 평가가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "f2bf1441242c295c763c62006b271bcc"
+  "expected_ko_md5": "4a1f482e8dcff899b4dd9fad41d2b633"
  },
  {
   "finding_id": "finding-1949501f681488d935511780",
   "finding_text": "The education, experience, and/or oversight of the individual in charge of the quality control department was inadequate. The education, experience, and/or oversight of the individual in charge of the manufacturing department was inadequate. The job descriptions for personnel, the authority given to personnel, and/or the delegation of duties was inadequate and/or undocumented.",
   "finding_text_ko": "품질관리부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 제조부서 책임자의 학력·경력 및/또는 감독이 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한 및/또는 업무 위임이 미흡했거나 문서화되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "d054cb27d2b9d95a22c58d7e8e1821d2"
+  "expected_ko_md5": "857ae54d278c0d6d0384f32e992c1645"
  },
  {
   "finding_id": "finding-194fe4bd050195c09c6c7002",
@@ -6171,7 +6171,7 @@
   "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification. The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
   "finding_text_ko": "원료 공급업체 인증(vendor certification) 없이 원료에 대한 재시험 축소 프로그램이 운영되고 있었다. 원료의 출하 및 입고에 관한 표준작업절차서(SOP) 또는 기록이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "29ff2beff4eccebcd50a6cc6208c970e"
+  "expected_ko_md5": "c4e6e72df882b41829f7779e8ed9959f"
  },
  {
   "finding_id": "finding-19db4d0feec0617caf0a2b0b",
@@ -6269,7 +6269,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 문서화된 계약서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-1a5d7befd6290c289b09d54d",
@@ -7235,7 +7235,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "무균구역(aseptic area) 내 시설 및 장비에 대한 세척이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3e22fb299f24e69d43bdcb6840d41186"
+  "expected_ko_md5": "3ea161f3d342a2e0ff5af24a10f4aa55"
  },
  {
   "finding_id": "finding-1e4f26150892ce7a6880d8ee",
@@ -7410,7 +7410,7 @@
   "finding_text": "The written protocol and/or the assessment of the test method transfer was inadequate.",
   "finding_text_ko": "시험법 이전(test method transfer)에 대한 문서화된 프로토콜 또는 그 평가가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "f2bf1441242c295c763c62006b271bcc"
+  "expected_ko_md5": "4a1f482e8dcff899b4dd9fad41d2b633"
  },
  {
   "finding_id": "finding-1f2c3826630b771565d2da7b",
@@ -7550,7 +7550,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 문서화된 계약서의 구비 및 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-1fb01a4fb3ca4d88d5c83271",
@@ -7935,7 +7935,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 서면 계약서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-215e311ee4b1bcda6aa31765",
@@ -8082,7 +8082,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조원 간 문서화된 협약의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-220f96e9cc68acecdfd04e18",
@@ -8215,7 +8215,7 @@
   "finding_text": "Measures to ensure the compliance of the contracted test laboratories were inadequate.",
   "finding_text_ko": "수탁 시험기관의 규정 준수를 보장하기 위한 조치가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "30576bf250411bbfcefa2cee288b3fd0"
+  "expected_ko_md5": "b296bc20c87d9c1e339a7f3b2c5058c2"
  },
  {
   "finding_id": "finding-22b03bc19683ff5b0d9728f8",
@@ -8579,7 +8579,7 @@
   "finding_text": "The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate. The sampling, testing, and/or specifications for total microbial count were inadequate.",
   "finding_text_ko": "원료 및 포장재의 사용 전 격리보관·검체채취·시험·출고승인이 미흡했다. 총 미생물수에 대한 검체채취·시험·기준규격이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "b1d28b539adf7ac27e2d56c2e4a196a1"
+  "expected_ko_md5": "285905c5bfbc77430de35ead61918744"
  },
  {
   "finding_id": "finding-2456bfc23725cdfcbdda3354",
@@ -8635,7 +8635,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업체(fabricator) 간 서면계약의 구비·내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-24934e888450242eec894e07",
@@ -9496,7 +9496,7 @@
   "finding_text": "Measures to ensure the compliance of the contracted test laboratories were inadequate.",
   "finding_text_ko": "위탁 시험기관의 규정 준수를 보장하기 위한 조치가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "30576bf250411bbfcefa2cee288b3fd0"
+  "expected_ko_md5": "b296bc20c87d9c1e339a7f3b2c5058c2"
  },
  {
   "finding_id": "finding-2810467921ba134138c3afc7",
@@ -10434,7 +10434,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "무균구역(aseptic area)의 작업소 및 설비에 대한 회사의 청소가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3e22fb299f24e69d43bdcb6840d41186"
+  "expected_ko_md5": "3ea161f3d342a2e0ff5af24a10f4aa55"
  },
  {
   "finding_id": "finding-2bbc2bdde95679f2777a4e05",
@@ -10728,7 +10728,7 @@
   "finding_text": "Specific identity testing was not conducted on all lots of raw materials received on the premises. Complete confirmatory testing was not conducted on raw materials from each vendor. The specifications approved by the quality control department were not available for all raw materials used to produce drugs.",
   "finding_text_ko": "제조소에 입고된 모든 로트의 원료에 대해 특이적인 확인시험을 실시하지 않았다. 각 공급업체의 원료에 대해 전항목 확인시험(confirmatory testing)을 실시하지 않았다. 의약품 제조에 사용된 모든 원료에 대해 품질관리부서가 승인한 기준(specification)이 구비되어 있지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "0ff351b401c579f1eee95b7c39593dcc"
+  "expected_ko_md5": "3b4c590f693087a802f8d703bf383654"
  },
  {
   "finding_id": "finding-2d4159f663d040ad8a1b79fe",
@@ -10812,7 +10812,7 @@
   "finding_text": "Complete confirmatory testing was not conducted on raw materials from each vendor.",
   "finding_text_ko": "각 공급업체로부터 입고된 원료에 대해 완전한 확인시험(confirmatory testing)을 실시하지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3eabe7e2a00e19f8c5f17dbdebcd8bd6"
+  "expected_ko_md5": "e3eaf141459725f13328bacf766350c4"
  },
  {
   "finding_id": "finding-2dafd40a976455fea444730c",
@@ -10952,7 +10952,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업자 간 서면 계약서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-2e49b3c58712c8c8d3b7d7bc",
@@ -11085,7 +11085,7 @@
   "finding_text": "A reduced retesting program for raw materials was in place without the raw material vendor certification. The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
   "finding_text_ko": "원료 공급업체 인증(vendor certification) 없이 원료에 대한 축소 재시험 프로그램을 운영하고 있었다. 원료의 출고 및 입고에 관한 표준작업지침서(SOP) 또는 기록이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "29ff2beff4eccebcd50a6cc6208c970e"
+  "expected_ko_md5": "c4e6e72df882b41829f7779e8ed9959f"
  },
  {
   "finding_id": "finding-2ec6897bbced8fac0341eb43",
@@ -11183,7 +11183,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 계약의 구비 및 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-2f1e68cffdcf2a52d2675e07",
@@ -12100,7 +12100,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "무균구역 내 시설 및 설비에 대한 회사의 청소가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3e22fb299f24e69d43bdcb6840d41186"
+  "expected_ko_md5": "3ea161f3d342a2e0ff5af24a10f4aa55"
  },
  {
   "finding_id": "finding-3284d6af9a29bfe45e86a312",
@@ -12275,7 +12275,7 @@
   "finding_text": "The identity testing of primary packaging materials once they were received on the premises by a person that packages the drugs was inadequate.",
   "finding_text_ko": "의약품 포장자가 사업장에 입고한 1차 포장재에 대한 확인시험(identity test)이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3ea944828e670f3b8623b71e7263a152"
+  "expected_ko_md5": "bf3f359236e42e1850e02bbb97158ef9"
  },
  {
   "finding_id": "finding-33584c730a792dac41e6c9e4",
@@ -12380,21 +12380,21 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조업체 간 서면 계약의 구비·내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-33bdfb68eba59d23da6774aa",
   "finding_text": "The number of personnel with the necessary qualifications and/or on-site experience was inadequate.",
   "finding_text_ko": "필요한 자격 및/또는 현장 경험을 갖춘 인력의 수가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "e50249276c3b950f8fe7a5be3d4313b8"
+  "expected_ko_md5": "e1763b0c043ce8a334ede6926f2b8187"
  },
  {
   "finding_id": "finding-33c0bd83addd0414e88a29cb",
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 협약서의 구비 또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-33d42f794757d8f54779a2a2",
@@ -12422,14 +12422,14 @@
   "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
   "finding_text_ko": "품질관리부서의 포장 또는 표시(labelling)용 포장재 사용 승인이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "462bea3f6907b624da2590eda2fd9f4c"
+  "expected_ko_md5": "a81da014562722398d5e19e8dd3cf6ae"
  },
  {
   "finding_id": "finding-33f07919af3df8c5bfc11fc0",
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 계약서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-33f5bde57aed8236c5cec288",
@@ -12576,7 +12576,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "무균구역(aseptic area)의 작업소 및 설비에 대한 회사의 청소가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3e22fb299f24e69d43bdcb6840d41186"
+  "expected_ko_md5": "3ea161f3d342a2e0ff5af24a10f4aa55"
  },
  {
   "finding_id": "finding-34b07411656b28b1c0053548",
@@ -12688,7 +12688,7 @@
   "finding_text": "Measures to ensure the compliance of the contracted test laboratories were inadequate.",
   "finding_text_ko": "위탁 시험기관의 규정 준수를 보장하기 위한 조치가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "30576bf250411bbfcefa2cee288b3fd0"
+  "expected_ko_md5": "b296bc20c87d9c1e339a7f3b2c5058c2"
  },
  {
   "finding_id": "finding-3505127325df2b6f0624001b",
@@ -12800,7 +12800,7 @@
   "finding_text": "The quality control department did not release the materials that were used.",
   "finding_text_ko": "사용된 자재를 품질관리부서(quality control department)가 출고 승인(release)하지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "dae1872aea6f44d7bcef8610997bebaf"
+  "expected_ko_md5": "2dc0ff27b8cff444375f4e2d0552cce0"
  },
  {
   "finding_id": "finding-357016f94b18edd6205aa3b6",
@@ -12919,7 +12919,7 @@
   "finding_text": "Sterile disinfectants were not used in Grade A and B areas. The company's cleaning of the premises and the equipment in aseptic areas was inadequate.",
   "finding_text_ko": "A등급 및 B등급 구역에서 멸균된 소독제를 사용하지 않았다. 무균구역의 시설 및 장비에 대한 세척·청소가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "4b741651fee0817ac10b5531960e32fb"
+  "expected_ko_md5": "37a1d738762f6c1d576e81dc3d21a749"
  },
  {
   "finding_id": "finding-35b9bde40734315b425cd981",
@@ -13122,7 +13122,7 @@
   "finding_text": "Complete confirmatory testing was not conducted on raw materials from each vendor.",
   "finding_text_ko": "각 공급업체로부터 입고된 원료에 대해 완전한 확인시험(confirmatory testing)이 수행되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3eabe7e2a00e19f8c5f17dbdebcd8bd6"
+  "expected_ko_md5": "e3eaf141459725f13328bacf766350c4"
  },
  {
   "finding_id": "finding-36c342244d60b3f75eb6c8dd",
@@ -13668,7 +13668,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자 간 문서화된 계약서의 구비 및/또는 내용이 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "1a89338395b32a83f21ed41998cb07c2"
+  "expected_ko_md5": "aba61b0b856b2fdcabf6a0a338eee5d5"
  },
  {
   "finding_id": "finding-3907026d1691d5a0096e93ef",
@@ -14067,7 +14067,7 @@
   "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate. The specifications for any packaging materials were incomplete or inadequate.",
   "finding_text_ko": "포장 또는 표시에 사용되는 포장재에 대한 품질관리부서의 사용 승인이 미흡했다. 포장재에 대한 기준규격이 불완전하거나 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "b46c6528fad4cbec079f41ce0f6c31c8"
+  "expected_ko_md5": "757d4266f99b49acfe1d83bf82f99878"
  },
  {
   "finding_id": "finding-3ae49189df85dc5cc69e7066",
@@ -14347,7 +14347,7 @@
   "finding_text": "The written protocol and/or the assessment of the test method transfer was inadequate.",
   "finding_text_ko": "시험법 이관(test method transfer)에 대한 문서화된 프로토콜 및 평가가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "f2bf1441242c295c763c62006b271bcc"
+  "expected_ko_md5": "4a1f482e8dcff899b4dd9fad41d2b633"
  },
  {
   "finding_id": "finding-3c0fa891ea4fe4014f9689b0",
@@ -14851,7 +14851,7 @@
   "finding_text": "The company's cleaning of the premises and the equipment in aseptic areas was inadequate. The company did not take precautions to minimize contamination during all processing prior to sterilization. Sterile disinfectants were not used in Grade A and B areas.",
   "finding_text_ko": "회사의 무균구역(aseptic area) 시설 및 설비 세척이 미흡했다. 회사는 멸균 전 모든 공정 중 오염을 최소화하기 위한 예방조치를 취하지 않았다. Grade A 및 B 구역에서 멸균 소독제가 사용되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "0bb688cf2437d73e9dc782d4ec6a9737"
+  "expected_ko_md5": "95f1079a2dc31d1ebedc3ad139203031"
  },
  {
   "finding_id": "finding-3ea1a781a3bb7f1df40ec126",
@@ -14865,7 +14865,7 @@
   "finding_text": "The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate. The quality agreement outlining the responsibilities for fabricating, packaging or labelling, and/or testing was inadequate.",
   "finding_text_ko": "원료 공급업체와 의약품 제조자(fabricator) 간 문서화된 계약서의 구비 및 내용이 미흡했다. 제조, 포장 또는 표시, 시험에 대한 책임을 규정한 품질계약서(quality agreement)가 미흡했다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "65c7a193c5ec0c60c1b57bdab6503dfd"
+  "expected_ko_md5": "db37f32c7410e33e4c4b38d0ec6a0a2b"
  },
  {
   "finding_id": "finding-3ebc4b7e1cd20f524968dafc",
@@ -15229,7 +15229,7 @@
   "finding_text": "The sampling plan for raw materials was inadequate. The availability and/or the content of the written agreement between the raw material vendor and the drug fabricator was inadequate. Complete confirmatory testing was not conducted on raw materials from each vendor.",
   "finding_text_ko": "원료에 대한 검체채취 계획이 미흡했다. 원료 공급업체와 의약품 제조업자(fabricator) 간 문서화된 계약서의 구비 및/또는 내용이 미흡했다. 각 공급업체의 원료에 대한 전(全)항목 확인시험(confirmatory testing)이 실시되지 않았다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "3b72cf66eecbb36ab96bfb9a40e04dec"
+  "expected_ko_md5": "80dc0c351eb0d20b7c61ae7fed1b8a63"
  },
  {
   "finding_id": "finding-4066d931b916e6ccdd734a78",

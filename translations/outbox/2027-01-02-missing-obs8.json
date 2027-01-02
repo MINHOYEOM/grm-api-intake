@@ -1,0 +1,23 @@
+[
+ {
+  "finding_id": "finding-92c8be5e327318c88bb93cee",
+  "finding_text": "Adequate contamination control during the manufacture of drug product is not used when appropriate.",
+  "finding_text_ko": "의약품 제조 중 적절한 오염 관리가 필요한 때에 이루어지지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-20bee138b5925efab99663d9",
+  "finding_text": "The shipping validation of the final excipient gel product from BSM to the contract labeling facility under the [redacted] temperature at -20 C has not been validated.",
+  "finding_text_ko": "최종 부형제 겔 제품을 [redacted] 온도 -20 C에서 BSM으로부터 위탁 라벨링 시설까지 운송하는 것에 대한 밸리데이션이 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6c2699c86cb145e472a73911",
+  "finding_text": "Written procedures are not established for a manufacturing process step.",
+  "finding_text_ko": "한 제조 공정 단계에 대한 서면 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

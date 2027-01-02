@@ -19,6 +19,11 @@
 확인한 글만 적는다 — {finding_id, detail_text_md5, detail_text_ko_md5, reason}. **라이브 두 칸의 지문이 모두 같을 때만** 본문 판정
 거부를 넘긴다. 승인 명단·옛 지문 검사는 그대로다. reason 에는 이름·원문을 적지 않는다.
 
+옮겨진 본문 비우기: 상세가 통째로 다른 글(따로 넣은 관찰)의 본문일 때는 예외 항목에 "moved_to": [옮겨 간 글 번호, …] 를
+더한다. 이때는 ① 지금 영문·국문 지문이 적힌 값과 같고 ② moved_to 글이 모두 공개(scope ok · rejected 아님) 상태이며
+표제나 상세가 있고 ③ 비울 영문의 낱말이 그 글들의 표제·상세에 거의 다(MOVED_MIN_COVERAGE) 있을 때만 비운다. 하나라도
+어긋나면 그 글만 쓰지 않고 거부(실패)로 알린다 — 짧은 글 판정으로 되돌아가지 않는다.
+
 거부: 옛 지문이 하나라도 다름 · 위치가 겹치거나 범위 밖 · 한 자리/한 칸의 길이나 자리 수 상한 초과 · 바뀔 자리에 조항·날짜·
 두 자리 이상 숫자·가림 표시·본문 문장이 들어 있음 · 비울 글에 지적 본문으로 보이는 문장이 있음.
 
@@ -38,6 +43,7 @@ import json
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
@@ -53,6 +59,11 @@ DEFAULT_DIR = "translations/detail_edit"
 APPROVED_PATH = "translations/detail_hold.json"
 EXCEPTIONS_PATH = "translations/detail_clear_exceptions.json"
 EXCEPTION_KEYS = {"finding_id", "detail_text_md5", "detail_text_ko_md5", "reason"}
+MOVED_KEY = "moved_to"
+MOVED_SELECT = "finding_id,finding_text,detail_text,scope_status,review_status"
+# 판독 머리글(번호 등)은 숫자라 세지 않는다. 2027-01-02 실측 3건(99772·82039)은 1.0 이었다.
+MOVED_MIN_COVERAGE = 0.98
+_WORD_RE = re.compile(r"[a-z]{2,}")
 OUTBOX_DIR = "translations/detail_outbox"
 MASK, CLEAR = "mask_names", "clear_detail"
 MARKERS = {"detail_text": "[name omitted]", "detail_text_ko": "[이름 생략]"}
@@ -172,21 +183,61 @@ def load_exceptions(path: str = EXCEPTIONS_PATH) -> dict[str, tuple[str, str]]:
         return {}
     out: dict[str, tuple[str, str]] = {}
     for x in json.loads(p.read_text(encoding="utf-8")):
-        if set(x) != EXCEPTION_KEYS or x["finding_id"] in out:
+        if set(x) - {MOVED_KEY} != EXCEPTION_KEYS or x["finding_id"] in out:
             raise ValueError(f"{p.name}: 모양이 틀리거나 겹친 항목")
         out[x["finding_id"]] = (x["detail_text_md5"], x["detail_text_ko_md5"])
     return out
 
 
-def plan(item: dict[str, Any], live: Row,
-         exceptions: dict[str, tuple[str, str]] | None = None) -> tuple[Row, str]:
+def load_moved(path: str = EXCEPTIONS_PATH) -> dict[str, list[str]]:
+    """{비울 글: [본문이 옮겨 간 글]}. moved_to 모양이 틀리면 ValueError."""
+    p = Path(path)
+    out: dict[str, list[str]] = {}
+    for x in json.loads(p.read_text(encoding="utf-8")) if p.is_file() else []:
+        if MOVED_KEY not in x:
+            continue
+        ids = x[MOVED_KEY]
+        if not (isinstance(ids, list) and ids and len(set(map(str, ids))) == len(ids) and x["finding_id"] not in ids
+                and all(isinstance(i, str) and re.fullmatch(r"[\w-]+", i) for i in ids)):
+            raise ValueError(f"{p.name}: {MOVED_KEY} 모양이 틀린 항목")
+        out[x["finding_id"]] = ids
+    return out
+
+
+def moved_problem(body: str, ids: list[str], rows: list[Row]) -> str:
+    """옮겨 간 글들이 비울 본문을 대신하지 못하는 까닭(없으면 ""). 순수 함수."""
+    by_id = {str(r.get("finding_id")): r for r in rows}
+    have: Counter[str] = Counter()
+    for fid in ids:
+        r = by_id.get(fid)
+        if r is None:
+            return f"moved_to_missing:{fid}"
+        if r.get("scope_status") != "ok" or r.get("review_status") == "rejected":
+            return f"moved_to_not_public:{fid}"
+        text = f"{r.get('finding_text') or ''} {r.get('detail_text') or ''}".strip()
+        if not text:
+            return f"moved_to_empty:{fid}"
+        have.update(_WORD_RE.findall(text.lower()))
+    old = Counter(_WORD_RE.findall(body.lower()))
+    total = sum(old.values())
+    if not total or sum((old - have).values()) > total * (1 - MOVED_MIN_COVERAGE):
+        return "body_not_found_in_moved_to"
+    return ""
+
+
+def plan(item: dict[str, Any], live: Row, exceptions: dict[str, tuple[str, str]] | None = None,
+         moved: tuple[list[str], list[Row]] | None = None) -> tuple[Row, str]:
     """(PATCH 본문, 거부 사유). 라이브 옛 지문이 맞은 뒤에 부른다. 순수 함수."""
     old = {c: str(live.get(c) or "") for c in MARKERS}
     if item["op"] == CLEAR:
         en = old["detail_text"]
         words = gf.fda483_prose_words(en)
         confirmed = (exceptions or {}).get(item["finding_id"]) == (md5_text(en), md5_text(old["detail_text_ko"]))
-        if not confirmed and (len(en) > CLEAR_MAX_CHARS or words > CLEAR_MAX_PROSE
+        if moved is not None:
+            why = "moved_pins_differ" if not confirmed else moved_problem(en, *moved)
+            if why:
+                return {}, why
+        elif not confirmed and (len(en) > CLEAR_MAX_CHARS or words > CLEAR_MAX_PROSE
                               or words * 100 > CLEAR_MAX_PROSE_PER_100 * len(en)):
             return {}, "has_finding_body"
         return {"detail_text": None, "detail_text_ko": None}, ""
@@ -266,6 +317,7 @@ def ensure_backup(base: str, key: str, item: dict[str, Any], live: Row, body: Ro
 
 def apply_item(base: str, key: str, item: dict[str, Any], *, dry_run: bool = False,
                exceptions: dict[str, tuple[str, str]] | None = None,
+               moved_to: dict[str, list[str]] | None = None,
                send: Sender = _send_findings_request, send_backup: Sender = _send_backup_request) -> tuple[str, str]:
     """(결과, 사유) — 결과 ∈ succeeded·unchanged·planned·matched_zero·changed·refused·errored."""
     fid = item["finding_id"]
@@ -285,7 +337,14 @@ def apply_item(base: str, key: str, item: dict[str, Any], *, dry_run: bool = Fal
     for col, k in _OLD.items():
         if md5_text(str(live.get(col) or "")) != item[k]:
             return "changed", f"{fid}: live {col} changed since the item was prepared — not written"
-    body, why = plan(item, live, exceptions)
+    moved = None
+    ids = (moved_to or {}).get(fid) if item["op"] == CLEAR else None
+    if ids:
+        _s, rows, err = send("get", base, key, params={"finding_id": f"in.({','.join(ids)})", "select": MOVED_SELECT})
+        if err:
+            return "errored", f"{fid}: GET moved_to {err}"
+        moved = (ids, rows or [])
+    body, why = plan(item, live, exceptions, moved)
     if why:
         return "refused", f"{fid}: {why}"
     if dry_run:
@@ -326,7 +385,8 @@ def superseded(items: list[dict[str, Any]], outbox: list[dict[str, Any]]) -> lis
 
 
 def run(paths: list[Path], base: str, key: str, approved: set[str], *, dry_run: bool = False,
-        exceptions: dict[str, tuple[str, str]] | None = None, **senders: Sender) -> dict[str, Any]:
+        exceptions: dict[str, tuple[str, str]] | None = None, moved_to: dict[str, list[str]] | None = None,
+        **senders: Sender) -> dict[str, Any]:
     items, errors = load_items(paths)
     report: dict[str, Any] = {"mode": "dry_run" if dry_run else "apply", "files": [p.name for p in paths],
                               "items_total": len(items), "invalid": 0, "succeeded": 0, "unchanged": 0, "planned": 0,
@@ -341,7 +401,8 @@ def run(paths: list[Path], base: str, key: str, approved: set[str], *, dry_run: 
             report["errors"].append(f"{str(item.get('finding_id', '?'))[:40]}: {why}")
             continue
         seen.add(item["finding_id"])
-        outcome, detail = apply_item(base, key, item, dry_run=dry_run, exceptions=exceptions, **senders)
+        outcome, detail = apply_item(base, key, item, dry_run=dry_run, exceptions=exceptions,
+                                     moved_to=moved_to, **senders)
         report[outcome] += 1
         if detail:
             report["errors"].append(detail)
@@ -374,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
         print("findings_detail_edit: Supabase 자격 증명(https URL) 필요", file=sys.stderr)
         return 1
     report = run(paths, base, creds[1], load_approved(args.approved), dry_run=args.dry_run,
-                 exceptions=load_exceptions(args.exceptions))
+                 exceptions=load_exceptions(args.exceptions), moved_to=load_moved(args.exceptions))
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     print(payload)
     if args.output:

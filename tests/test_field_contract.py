@@ -6,8 +6,13 @@
 from __future__ import annotations
 
 import json
+import re
+import shutil
+import subprocess
+import textwrap
 import unittest
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import Mock
 
 import field_contract as fc
@@ -243,6 +248,50 @@ class SaveTest(unittest.TestCase):
         body = http.post.call_args.kwargs["json"]
         self.assertEqual(body["mfds_admin"], {"measurement_status": "not_measured"})
         self.assertEqual(body["incomplete"], {"a": 1})
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class CrashIssueTest(unittest.TestCase):
+    """칸 대조가 혼자 실패해도 알린다 — 워크플로에 적힌 스크립트를 그대로 돌려 본다."""
+    CONTENT = "[content-completeness] 내용 완전성 감시 자체가 실패했습니다"
+    FIELD = "[content-completeness] 칸 대조 감시 자체가 실패했습니다"
+
+    def run_step(self, content, field, open_titles=()):
+        wf = (Path(__file__).resolve().parent.parent / ".github/workflows/grm-source-reconcile.yml").read_text(encoding="utf-8")
+        job = wf.split("\n  content:\n")[1].split("\n  source_run:\n")[0]
+        step = job.split("      - name: Monitor crash issue\n")[1]
+        self.assertTrue(step.startswith("        if: always()\n"))
+        env = {}
+        for key, sid in re.findall(r"^          (\w+): \$\{\{ steps\.(\w+)\.outcome \}\}$", step, re.M):
+            self.assertIn(f"\n        id: {sid}\n", job)
+            env[key] = {"content": content, "field_contract": field}[sid]
+        self.assertEqual(len(env), 2)
+        script = textwrap.dedent(re.match(r"(?:            .*\n|\n)+", step.split("          script: |\n")[1]).group(0))
+        js = """
+const o=JSON.parse(require('fs').readFileSync(0,'utf8')),log=[];Object.assign(process.env,o.env);
+const issues={listForRepo:async()=>({data:o.open.map((title,i)=>({title,number:i+1}))}),
+ create:async a=>{log.push(['create',a.title,a.labels])},createComment:async a=>{log.push(['comment',a.issue_number])},
+ update:async a=>{log.push([a.state,a.issue_number])}};
+new (Object.getPrototypeOf(async function(){}).constructor)('github','context','core',o.script)
+ ({rest:{issues}},{repo:{owner:'o',repo:'r'},runId:7},{}).then(()=>process.stdout.write(JSON.stringify(log)));"""
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8", timeout=30,
+                             input=json.dumps({"env": env, "open": list(open_titles), "script": script}))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return json.loads(out.stdout)
+
+    def test_field_contract_alone_opens_its_own_issue(self):
+        self.assertEqual(self.run_step("success", "failure"),
+                         [["create", self.FIELD, ["content-completeness", "reconcile-monitor"]]])
+
+    def test_each_watch_opens_repeats_and_closes_by_itself(self):
+        self.assertEqual([x[1] for x in self.run_step("failure", "failure")], [self.CONTENT, self.FIELD])
+        self.assertEqual(self.run_step("success", "failure", [self.CONTENT, self.FIELD]),
+                         [["comment", 1], ["closed", 1], ["comment", 2]])
+        self.assertEqual(self.run_step("success", "success", [self.FIELD]), [["comment", 1], ["closed", 1]])
+
+    def test_quiet_when_fine_or_not_run(self):
+        self.assertEqual(self.run_step("success", "success"), [])
+        self.assertEqual(self.run_step("skipped", "cancelled", [self.CONTENT, self.FIELD]), [])
 
 
 if __name__ == "__main__":

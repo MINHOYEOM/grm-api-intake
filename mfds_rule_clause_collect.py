@@ -167,9 +167,9 @@ def hwp_paragraphs(data: bytes) -> list[str]:
 
 def _download(seq: str) -> bytes:
     import requests
-    from grm_common import proxies_for       # law.go.kr 는 해외 IP 를 막을 수 있다 — KR egress 프록시(설정 시)
+    from grm_common import kr_egress_get     # law.go.kr 는 해외 IP 를 막을 수 있다 — 국내 통로(설정 시)
     url = DOWNLOAD_URL.format(seq=seq)
-    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, proxies=proxies_for(url))
+    r = kr_egress_get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
     r.raise_for_status()
     return r.content                                    # 디스크에 쓰지 않는다(MIP 회피)
 

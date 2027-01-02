@@ -1,0 +1,16 @@
+{
+ "schema_version": "grm-findings-not-finding/v1",
+ "created": "2027-01-01",
+ "basis": "저장 원문과 공개 글 대조. 분야와 조항만 있고 지적 내용 칸이 비어 있다.",
+ "items": [
+  {
+   "finding_id": "finding-5d7729fd88df6ddcd140058d",
+   "expected_raw_signal_id": "rawsig-48bd93dcc424f362ccb7077c",
+   "document_id": "gmpinspect-1PW-FqEJKfs",
+   "firm_name": "",
+   "reason": "no_readable_text",
+   "allow_last_public_row": true,
+   "evidence": "분야 6곳의 지적 요약 칸이 모두 '-' 뿐이다. 이 문서의 하나뿐인 공개 행."
+  }
+ ]
+}

@@ -272,6 +272,10 @@ class ExclusionLedger:
         self._skipped_known[source] = self._skipped_known.get(source, 0) + 1
         return ent
 
+    def ids_with_reason(self, source: str, reason_code: str) -> set[str]:
+        """그 사유로 장부에 남아 있는 문서 번호(보류 문서를 다시 볼 때 쓴다)."""
+        return {d for (s, d), e in self._known.items() if s == source and e.reason_code == reason_code}
+
     # ── 쓰기 ──────────────────────────────────────────────────────────────
     def record(self, *, source: str, document_id: str, official_url: str = "",
                title: str = "", published_date: str = "", reason_code: str,

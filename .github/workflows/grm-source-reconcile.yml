@@ -96,6 +96,9 @@ jobs:
         env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # 식약처 회수·행정처분(data.go.kr) — 수집기와 같은 시크릿. 읽기(GET)만 한다.
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_RSS_BOARD_MODE: ${{ vars.MFDS_RSS_BOARD_MODE || 'all' }}
@@ -373,32 +376,42 @@ jobs:
             }
 
       # 감시 자체가 죽으면 별도 이슈(개발팀 — reconcile-monitor 라벨 규칙). 정상 실행이면 닫는다.
+      # 내용 완전성과 칸 대조는 따로 죽는다(2027-01-01: 칸 대조만 실패한 날은 그날 결손 기록이 조용히 비었다).
       - name: Monitor crash issue
         if: always()
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          OUTCOME: ${{ steps.content.outcome }}
+          CONTENT_OUTCOME: ${{ steps.content.outcome }}
+          FIELD_CONTRACT_OUTCOME: ${{ steps.field_contract.outcome }}
         with:
           script: |
             const { owner, repo } = context.repo;
-            const title = '[content-completeness] 내용 완전성 감시 자체가 실패했습니다';
             const labels = ['content-completeness', 'reconcile-monitor'];
-            const outcome = process.env.OUTCOME;
-            if (outcome !== 'failure' && outcome !== 'success') return;
+            const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+            const watches = [
+              { outcome: process.env.CONTENT_OUTCOME,
+                title: '[content-completeness] 내용 완전성 감시 자체가 실패했습니다',
+                body: 'content_completeness.py 실행이 실패했습니다(Supabase 읽기 실패·미처리 예외 등). 비차단 감시라 이 자체가 이상 신호입니다. 실행: ' + runUrl },
+              { outcome: process.env.FIELD_CONTRACT_OUTCOME,
+                title: '[content-completeness] 칸 대조 감시 자체가 실패했습니다',
+                body: 'field_contract.py 실행이 실패했습니다(Supabase 읽기·저장 실패, 미처리 예외 등). 그날의 칸 결손 기록(coverage_daily.incomplete)이 비어 있을 수 있습니다. '
+                  + '같은 날 check=content 로 다시 돌리면 채워집니다. 실행: ' + runUrl },
+            ];
             const { data: open } = await github.rest.issues.listForRepo({
               owner, repo, state: 'open', labels: 'reconcile-monitor', per_page: 20 });
-            const existing = open.find(i => i.title === title);
-            const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
-            if (outcome === 'failure') {
-              const body = 'content_completeness.py 실행이 실패했습니다(Supabase 읽기 실패·미처리 예외 등). 비차단 감시라 이 자체가 이상 신호입니다. 실행: ' + runUrl;
-              if (existing) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `다시 실패 — 실행 ${context.runId}` });
-              } else {
-                await github.rest.issues.create({ owner, repo, title, body, labels, assignees: [owner] });
+            for (const { outcome, title, body } of watches) {
+              if (outcome !== 'failure' && outcome !== 'success') continue;
+              const existing = open.find(i => i.title === title);
+              if (outcome === 'failure') {
+                if (existing) {
+                  await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `다시 실패 — 실행 ${context.runId}` });
+                } else {
+                  await github.rest.issues.create({ owner, repo, title, body, labels, assignees: [owner] });
+                }
+              } else if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `정상 실행으로 복귀해 닫습니다 (실행 ${context.runId}).` });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
               }
-            } else if (existing) {
-              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `정상 실행으로 복귀해 닫습니다 (실행 ${context.runId}).` });
-              await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
             }
 
   # 늦게 온 예약이 '이미 수집됨'으로 끝난 실행(grm-intake.yml gate)이면 다시 대조하지 않는다 — 그날 수집 뒤에 이미 돌았거나

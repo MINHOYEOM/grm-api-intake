@@ -12,10 +12,10 @@
   "detail_text_ko": "그러나 이 BPR 기재 사항을 질문하는 과정에서, 작업자가 [redacted]의 양을 측정한다는 보고가 있었다. 측정은 [redacted] 수행된다. BPR에 기록된 [redacted] 값을 작업자가 실제로 어떤 단계를 거쳐 산출했는지는 BPR에 기록되어 있지 않고, 작업 지침 절차에도 설명되어 있지 않다."
  },
  {
-  "finding_id": "finding-957d881fb07ee0efdd299e90",
-  "finding_text_md5": "b5977b3ecdb45cb7339f0048c89c4aa8",
-  "detail_text": "These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
-  "detail_text_ko": "이들 [redacted] 밸브는 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 용수 사용 지점에서 관찰한 모든 밸브는 (판독 불가) 유형이었다. [redacted] 뒤의 압력계와 배관 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다."
+  "finding_id": "finding-bbfbff131a552cf07c861b4b",
+  "finding_text_md5": "fbeda3d99357fd03cb2b065252d83ffb",
+  "detail_text": "[redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank. These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+  "detail_text_ko": "[redacted] 유형의 밸브가 (판독 불가) 저장 탱크 뒤에 설치된 용수 분배 배관에 장착되어 있었다. 이들 [redacted] 밸브는 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 용수 사용 지점에서 관찰한 모든 밸브는 (판독 불가) 유형이었다. [redacted] 뒤의 압력계와 배관 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다."
  },
  {
   "finding_id": "finding-60539373fe28a1f7ecfa1150",

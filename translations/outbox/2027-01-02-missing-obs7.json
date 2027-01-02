@@ -21,9 +21,9 @@
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
-  "finding_id": "finding-957d881fb07ee0efdd299e90",
-  "finding_text": "A physical inspection of the [redacted] water system revealed the following: [redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank.",
-  "finding_text_ko": "[redacted] 용수 시스템을 현장 점검한 결과 다음 사항이 확인되었다. [redacted] 유형의 밸브가 (판독 불가) 저장 탱크 뒤에 설치된 용수 분배 배관에 장착되어 있었다.",
+  "finding_id": "finding-bbfbff131a552cf07c861b4b",
+  "finding_text": "A physical inspection of the [redacted] water system revealed the following:",
+  "finding_text_ko": "[redacted] 용수 시스템을 현장 점검한 결과 다음 사항이 확인되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

@@ -730,6 +730,22 @@ class SupersededByNewerFileTest(unittest.TestCase):
              "kind": "restore", "finding_text_old_md5": "0" * 32}]), set())
 
 
+class LogLinesTest(unittest.TestCase):
+    def test_summary_carries_ids_and_rule_names_only(self):
+        report = {"items_succeeded": 2, "items_unchanged": 1, "items_ko_wording_held": 2, "items_ko_changed": 1,
+                  "incomplete": False, "errors": [
+                      "a.json: finding_id=f1 ko wording held (ko_source_check: paren (SECRET WORD); "
+                      "term:capa (본문조각)) — skipped, not written",
+                      f"a.json: finding_id=f2 ko wording held ({svc.ko_wording_guard.DEMAND_LOST}) — skipped, not written",
+                      "a.json: finding_id=f3 live finding_text_ko changed since the batch was prepared (x) — skipped, not written"]}
+        lines = svc.log_lines(report)
+        self.assertEqual(lines[0], "합계: 적용 2 · 그대로 1 · held 3 · errors 3 · incomplete False")
+        self.assertEqual(lines[1], "f1 paren term:capa")
+        self.assertEqual(lines[2], f"f2 {svc.ko_wording_guard.DEMAND_LOST}")
+        self.assertEqual(lines[3], "f3 ko_changed")
+        self.assertNotIn("SECRET", "".join(lines))
+
+
 class CredentialsTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

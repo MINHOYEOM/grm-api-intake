@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T08:21:07Z",
+ "generated_at": "2027-01-02T10:17:58Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53283253018,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2027-01-02T10:14:40Z",
+    "updatedAt": "2027-01-02T10:14:44Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 용어 맞춤 18글 (확인시험·방치시간·위탁시설) (초안, 합치면 운영 적용) (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53283253018"
+   },
+   {
+    "databaseId": 53281235246,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T09:55:23Z",
+    "updatedAt": "2027-01-02T10:00:17Z",
+    "headBranch": "data/wl-term-fix-0102",
+    "displayTitle": "data(findings): 경고서한 국문 용어 맞춤 18글 (확인시험·방치시간·위탁시설)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53281235246"
+   },
+   {
     "databaseId": 53270667409,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "시험: PyYAML 이 없어 CI 에서 늘 건너뛰던 것을 yaml 없이 돌린다 (#3072)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53260730360"
-   },
-   {
-    "databaseId": 53257110495,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T05:57:54Z",
-    "updatedAt": "2027-01-02T06:03:24Z",
-    "headBranch": "fix/tests-without-yaml-0101",
-    "displayTitle": "시험: PyYAML 이 없어 CI 에서 늘 건너뛰던 것을 yaml 없이 돌린다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53257110495"
-   },
-   {
-    "databaseId": 53249253743,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T04:38:28Z",
-    "updatedAt": "2027-01-02T04:44:32Z",
-    "headBranch": "fix/rum-day-rule-after-country",
-    "displayTitle": "fix(db): 방문 통계에서 하루를 빼기 전에 급증 나라부터 깎기 (257, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53249253743"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,59 +457,59 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
-    "databaseId": 53270668140,
-    "status": "pending",
+    "databaseId": 53283252969,
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2027-01-02T10:14:40Z",
+    "updatedAt": "2027-01-02T10:14:44Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 용어 맞춤 18글 (확인시험·방치시간·위탁시설) (초안, 합치면 운영 적용) (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53283252969"
+   },
+   {
+    "databaseId": 53281533288,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T09:58:29Z",
+    "updatedAt": "2027-01-02T10:05:07Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 1묶음 새 관찰 국문·앞 글 꼬리 걷기 (#3139)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53281533288"
+   },
+   {
+    "databaseId": 53278694448,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T09:30:36Z",
+    "updatedAt": "2027-01-02T09:35:14Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 70765 새 관찰 국문·224fcf 꼬리 걷기 (#3137)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53278694448"
+   },
+   {
+    "databaseId": 53273103484,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T08:36:08Z",
+    "updatedAt": "2027-01-02T08:39:38Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 깨진 표제 3건 복원(표제·상세) (#3123)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53273103484"
+   },
+   {
+    "databaseId": 53270668140,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
     "createdAt": "2027-01-02T08:12:34Z",
-    "updatedAt": "2027-01-02T08:12:35Z",
+    "updatedAt": "2027-01-02T08:25:40Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 국문 다듬기 101글 (2/3) (#3129)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53270668140"
-   },
-   {
-    "databaseId": 53270639312,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T08:12:17Z",
-    "updatedAt": "2027-01-02T08:14:44Z",
-    "headBranch": "main",
-    "displayTitle": "fix(findings): 사람이 정한 역할 표기를 저장된 국문 그대로 (경고서한 1글) (#3128)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53270639312"
-   },
-   {
-    "databaseId": 53269444003,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T08:00:42Z",
-    "updatedAt": "2027-01-02T08:09:38Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 입력 7 의 새 관찰 8건 국문·앞 글 꼬리 (#3122)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53269444003"
-   },
-   {
-    "databaseId": 53266033763,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T07:25:59Z",
-    "updatedAt": "2027-01-02T07:28:01Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 국문 다듬기 97글 (1/3) (#3125)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53266033763"
-   },
-   {
-    "databaseId": 53263924374,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T07:05:12Z",
-    "updatedAt": "2027-01-02T07:13:30Z",
-    "headBranch": "main",
-    "displayTitle": "fix(483): 224fcf 표제 다시 적용 + 786e63 항목의 표제 지문 갱신 + 시험 (#3120)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53263924374"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

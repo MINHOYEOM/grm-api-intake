@@ -1,0 +1,21 @@
+[
+ {
+  "finding_id": "finding-92c8be5e327318c88bb93cee",
+  "finding_text_md5": "a4dac2f001ffd89860e5d44cc81f0497",
+  "detail_text": "Specifically, there was no point of use sterile [redacted] for the product contact [redacted] in room [redacted] (filling room) during the drug product fill on January 18, 2023.",
+  "detail_text_ko": "구체적으로, 2023년 1월 18일 의약품 충전 중 [redacted]호실(충전실)의 제품 접촉 [redacted]에 사용 지점 멸균 [redacted]가 없었다."
+ },
+ {
+  "finding_id": "finding-6c2699c86cb145e472a73911",
+  "finding_text_md5": "053147151594c686ec0efb02fe11fd0d",
+  "detail_text": "Specifically, there is no written instruction on how long filled excipient gel vials can [redacted] before being transferred into storage at – 20 C.",
+  "detail_text_ko": "구체적으로, 충전된 부형제 겔 바이알을 -20 C 보관으로 옮기기 전에 얼마나 오래 [redacted]할 수 있는지에 대한 서면 지침이 없다."
+ },
+ {
+  "finding_id": "finding-ac045808357eec81f5b43374",
+  "finding_text_md5": "4a4fca98932f8d666e8cfa0d28014610",
+  "detail_text": "a) removal of product or cleaning agent from the [redacted] after [redacted] h as not been validated or v erified, and protocols do not state the requirements for bioburden and TOC limits post cleaning. b) cleaning procedures do not exist to provide sufficient instructions for the methods and materials used in the [redacted] cleaning of major equipment (e.g., [redacted]).",
+  "detail_text_ko": "a) [redacted] 후 [redacted]에서 제품이나 세척제가 제거되는지는 밸리데이션되지도 확인되지도 않았으며, 계획서에는 세척 후 바이오버든 및 TOC 한계에 대한 요건이 적혀 있지 않다.\nb) 주요 설비(예: [redacted])의 [redacted] 세척에 사용하는 방법과 재료에 대해 충분한 지침을 주는 세척 절차가 없다.",
+  "expected_detail_ko_md5": "07fbdfdaf87e98b342b2993556419d15"
+ }
+]

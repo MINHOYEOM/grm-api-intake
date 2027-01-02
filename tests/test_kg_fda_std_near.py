@@ -46,6 +46,27 @@ class Classify(unittest.TestCase):
         twin = near.build_phrases(ROWS + [{**ROWS[1], "citation_key": "21 CFR 211.100"}])
         self.assertIsNone(near.classify(NEAR_TEXT, twin)[1])
 
+    def test_drug_substance_text_is_not_linked_to_part_211(self):
+        """211 은 완제의약품 조항 — 관찰문의 drug product 를 drug substance·API 로 바꾼 글은 잇지 않는다."""
+        phrase = "There is no written testing program designed to assess the stability characteristics of drug products."
+        ph = near.build_phrases([{"pn": near.norm(phrase), "citation_key": "21 CFR 211.166", "citation_paragraph": "(a)", "act": ""}])
+        for other, linked in (("drug product", True), ("rapid drug products", True), ("drug substances", False), ("drug substances and intermediates", False)):
+            sim, clause = near.classify(phrase.replace("drug products", other), ph)
+            self.assertGreaterEqual(sim, near.LINK_SIM, other)
+            self.assertEqual(clause is not None, linked, other)
+        for batch, linked in (("a batch", True), ("an API batch", False), ("an APT batch", False)):
+            sim, clause = near.classify(NEAR_TEXT.replace("a batch", batch), PHRASES)
+            self.assertGreaterEqual(sim, near.LINK_SIM, batch)
+            self.assertEqual(clause is not None, linked, batch)
+
+    def test_missing_not_changes_the_paragraph(self):
+        phrase = "Procedures designed to prevent objectionable microorganisms in drug products not required to be sterile are not established."
+        ph = near.build_phrases([{"pn": near.norm(phrase), "citation_key": "21 CFR 211.113", "citation_paragraph": "(a)", "act": ""}])
+        self.assertEqual(near.classify(phrase.replace("are not", "were n ot"), ph)[1][1], "(a)")
+        sim, clause = near.classify(phrase.replace("not required", "required"), ph)
+        self.assertGreaterEqual(sim, near.LINK_SIM)
+        self.assertIsNone(clause)
+
     def test_similar_but_below_link_line_is_only_counted(self):
         text = "Employees engaged in the processing of a drug product lack the training required to perform their functions."
         sim, clause = near.classify(text, PHRASES)
@@ -75,6 +96,7 @@ class Run(unittest.TestCase):
         self.assertIn("25/25", line)
         self.assertEqual(len(sent), 25)
         self.assertEqual({r["basis"] for r in sent}, {"fda_std_citation_near"})
+        self.assertGreaterEqual(min(r["confidence"] for r in sent), 0.90)   # 조항 화면 RPC(189)의 문턱
 
     def test_gate_blocks_when_official_citations_differ(self):
         exc, sent = self._run(self.ROWS, {("1", "2026-01-01"): {"21 CFR 211.42"}})

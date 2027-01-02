@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 import mfds_validity_sync as v  # noqa: E402
 
 MAPPED = {"item_seq": "SEQ_X", "valid_until": "VALID_X", "renew_due": "RENEW_X"}
+UNNAMED = {"item_seq": None, "valid_until": None, "renew_due": None}
 TODAY = date(2026, 12, 31)
 
 
@@ -95,7 +96,8 @@ class Run(unittest.TestCase):
 
     def test_survey_counts_keys_without_values(self):
         pages = [page([item("200000001"), item("200000002", renew="")], 3), page([item("200000009", valid="")], 3)]
-        code, out = self.go(pages, store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
+        with mock.patch.dict(v.FIELDS, UNNAMED):
+            code, out = self.go(pages, store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
         self.assertEqual(code, 0)
         s = out["survey"]
         self.assertEqual((out["total"], out["received"], out["pages"], s["rows"]), (3, 3, 2, 3))
@@ -112,7 +114,8 @@ class Run(unittest.TestCase):
         with mock.patch.dict(v.FIELDS, MAPPED):
             code, out = self.go([page([item("200000001"), item("200000002")], 2)],
                                 store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
-        self.assertEqual(out["survey"]["permits"], {"permit_items": 3, "in_permits": 2, "in_permits_active": 1, "active_without_validity": 1})
+        self.assertEqual(out["survey"]["permits"], {"permit_items": 3, "permit_items_active": 2, "in_permits": 2, "in_permits_active": 1,
+                                                    "active_without_validity": 1})
 
     def test_survey_measures_deadlines_for_active_items(self):
         permits = {"200000001": (True, "가상"), "200000002": (True, "가상"), "200000003": (True, "다른"), "200000004": (True, "다른"),
@@ -134,8 +137,49 @@ class Run(unittest.TestCase):
         self.assertEqual(m["renew_past"]["items"], 0)
         self.assertEqual(m["days_from_renew_to_valid"]["n"], 3)
 
+    def test_fields_are_the_survey_names(self):
+        self.assertEqual(v.FIELDS, {"item_seq": "ITEM_SEQ", "valid_until": "VALID_TERM_DATE", "renew_due": "VALID_TERM_DATE_CUTLINE"})
+        self.assertEqual(v.missing_fields(), [])
+
+    def test_survey_measures_date_gaps_split_and_firm_lines(self):
+        """간격(정확히 6달 앞인지), 허가 자료에 없는 줄의 갈래, 회사 크기별 기한 줄(같은 날짜는 한 줄) — 숫자·분류 이름만."""
+        def row(seq, valid="", cut="", name="가상정", kind="허가", induty="의약품제조업"):
+            return {"ITEM_SEQ": seq, "ITEM_NAME": name, "ENTP_NAME": "가상제약(주)", "BIZRNO": "1234567890", "ITEM_PERMIT_DATE": "2015-03-02",
+                    "VALID_TERM_DATE": valid, "VALID_TERM_DATE_CUTLINE": cut, "PERMIT_KIND_CODE_NAME": kind, "INDUTY_CODE_NAME": induty,
+                    "ETC_OTC_CODE_NAME": "전문의약품"}
+        permits = {f"30000000{i}": (True, "큰회사") for i in range(1, 9)}
+        permits["300000009"] = (True, "작은회사")
+        rows = [row("300000001", "2027-03-31", "2026-09-30"),            # 말일 → 말일, 6달
+                row("300000002", "2027-08-31", "2027-02-28"),            # 8/31 의 6달 앞 = 2/28
+                row("300000003", "2027-08-31", "2027-02-28"),            # 같은 날짜 → 같은 줄
+                row("300000004", "2027-07-15", "2027-01-15"),
+                row("300000005", "2027-07-20", "2027-01-19"),            # 6달이 아니다
+                row("300000006"), row("300000007"), row("300000008"),
+                row("300000009", "2030-01-10", "2029-07-10"),
+                row("400000001", name="가상정(수출용)", kind="신고", induty="의약품수입업"),   # 허가 자료에 없다
+                row("400000002", "2028-01-05", "2027-07-05", kind="신고")]
+        with mock.patch.object(v, "PAGE_SIZE", 20):
+            code, out = v.run(args(), get_json=getter([page(rows, len(rows))]), store=FakeStore(permits), sleep=lambda s: None, today=date(2027, 1, 1))
+        self.assertEqual(code, 0, out)
+        s = out["survey"]
+        pair = s["date_pairs"]["VALID_TERM_DATE-VALID_TERM_DATE_CUTLINE"]
+        self.assertEqual((pair["both"], pair["exact_months"], pair["exact_months_none"], pair["days"]["negative"]), (7, {6: 6}, 1, 0))
+        self.assertEqual(pair["only_VALID_TERM_DATE"], 0)
+        sp = s["split"]
+        self.assertEqual((sp["in_permits"]["items"], sp["in_permits"]["dates_filled"], sp["not_in_permits"]["items"]), (9, 6, 2))
+        self.assertEqual((sp["not_in_permits"]["export_in_name"], sp["not_in_permits"]["PERMIT_KIND_CODE_NAME"], sp["not_in_permits"]["INDUTY_CODE_NAME"]),
+                         (1, {"신고": 2}, {"의약품수입업": 1, "의약품제조업": 1}))
+        self.assertEqual(sp["in_permits"]["permit_decade_items_filled"], {"2010s": [9, 6]})
+        m = s["measure"]
+        self.assertEqual(m["largest_firms"][0], {"items": 8, "items_90d": 4, "lines_90d": 3, "items_window": 5, "lines_window": 4})
+        self.assertEqual(m["firm_bands"]["8-15"]["firms"], 1)
+        text = json.dumps(out, ensure_ascii=False)
+        for secret in ("큰회사", "작은회사", "가상제약", "1234567890", "300000001", "2027-03-31"):
+            self.assertNotIn(secret, text)
+
     def test_apply_refuses_until_fields_are_named(self):
-        code, out = self.go([], store=FakeStore(), mode="full", apply=True)
+        with mock.patch.dict(v.FIELDS, UNNAMED):
+            code, out = self.go([], store=FakeStore(), mode="full", apply=True)
         self.assertEqual(code, 2)
         self.assertIn("칸 이름", out["error"])
         self.assertEqual(self.go([], mode="survey", apply=True)[0], 2)
@@ -147,7 +191,7 @@ class Run(unittest.TestCase):
                                 store=store, mode="full", apply=True)
         self.assertEqual(code, 0, out)
         self.assertEqual([c[0] for c in store.calls], ["mfds_permit_validity_upsert", "mfds_permit_validity_finish"])
-        self.assertEqual(store.calls[1][1], {"p_today": "2026-12-31", "p_total": 3, "p_distinct": 3})
+        self.assertEqual(store.calls[1][1], {"p_today": "2026-12-31", "p_total": 3, "p_distinct": 3, "p_seqs": ["200000001", "200000002", "200000003"]})
         self.assertEqual(out["rows"]["renew_due_text_only"], 1)
         self.assertEqual(out["rows"]["renew_due_past"], 1)
         self.assertNotIn("1234567890", json.dumps(store.calls, ensure_ascii=False))
@@ -164,6 +208,37 @@ class Run(unittest.TestCase):
             store = FakeStore()
             code, out = self.go([page([item("200000001"), item("200000002")], 9)], store=store, mode="full", apply=True, max_pages=1)
             self.assertEqual((code, store.calls), (2, []))
+
+    def test_survey_measures_duplicate_numbers(self):
+        """번호 중복: 같은 줄 둘(쪽을 건너감)·다른 줄 둘(한 쪽 안) — 숫자만."""
+        it = lambda seq, **k: item(seq, ITEM_SEQ=seq, **k)   # noqa: E731 — 칸 이름을 정하기 전은 ITEM_SEQ 로 센다
+        pages = [page([it("200000001"), it("200000002")], 5), page([it("200000002", renew="20280331"), it("200000001")], 5),
+                 page([it("200000003")], 5)]
+        code, out = self.go(pages)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["survey"]["dup"], {"item_seq": 2, "extra_rows": 2, "same_rows": 1, "different_rows": 1, "across_pages": 2})
+        self.assertEqual(out["survey"]["distinct_item_seq"], 3)
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000002", renew="20280331"), item("200000001")], 4)])
+        self.assertEqual((out["survey"]["distinct_item_seq"], out["survey"]["dup"]["different_rows"], out["survey"]["dup"]["same_rows"]), (2, 1, 1))
+        self.assertNotIn("200000001", json.dumps(out["survey"]["dup"]))
+
+    def test_full_apply_stops_before_saving_when_one_number_has_different_rows(self):
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            store = FakeStore()
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000003"), item("200000001", renew="20280331")], 4)],
+                                store=store, mode="full", apply=True)
+            self.assertEqual((code, store.calls), (2, []))
+            self.assertIn("넣기 전에 멈춤", out["error"])
+            self.assertEqual(out["rows"]["conflicting_item_seq"], 1)
+            store = FakeStore()                                       # 같은 줄이 두 번이면 넣는다
+            code, out = self.go([page([item("200000001"), item("200000002")], 4), page([item("200000003"), item("200000001")], 4)],
+                                store=store, mode="full", apply=True)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(store.calls[1][1]["p_distinct"], 3)
+            self.assertEqual(out["rows"]["conflicting_item_seq"], 0)
+            code, out = self.go([page([item("200000001"), item("200000001", renew="20280331")], 2)], store=FakeStore(), mode="full")
+            self.assertEqual((code, out["rows"]["conflicting_item_seq"]), (0, 1))   # 저장 없는 full 은 세기만
 
     def test_key_never_leaks_in_errors(self):
         def boom(url, **kw):
@@ -237,6 +312,33 @@ class KeyAndAuth(unittest.TestCase):
         self.assertEqual((code, out["error"]), (2, "AuthError: 등록되지 않은 키"))
         self.assertEqual(out["key_secret"], "DATA_GO_KR_SERVICE_KEY_2")
 
+    def test_probe_codes_and_auth_come_from_header_or_error_only(self):
+        """정상 응답의 제품 글에 든 영문 낱말·'SERVICE ACCESS DENIED' 같은 글은 코드·거절로 읽지 않는다."""
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+
+        class R:
+            def __init__(self, text, status=200):
+                self.text, self.status_code = text, status
+
+            def json(self):
+                return json.loads(self.text)
+
+        normal = R(json.dumps(page([item("200000001", ITEM_ENG_NAME="ACETAMINOPHEN_TABLETS", NOTE="SERVICE ACCESS DENIED")], 1)))
+        xml_ok = R("<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header><body><items><item>"
+                   "<DMF_NO>1</DMF_NO><INGR_ENG>MAGNESIUM_STEARATE SERVICE_KEY_IS_NOT_REGISTERED_ERROR</INGR_ENG></item></items>"
+                   "<totalCount>1</totalCount></body></response>")
+        refused = R('{"header": {"resultCode": "30", "resultMsg": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}}')
+        http500 = R("<html>INTERNAL_SERVER_ERROR</html>", 500)
+        g = lambda ans: (lambda url, **kw: ans)   # noqa: E731
+        for ans in (normal, xml_ok):
+            r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(ans))
+            self.assertEqual((r["ok"], r["codes"], r.get("auth"), r.get("error")), (True, [], None, None), r)
+            self.assertNotIn("ACETAMINOPHEN", json.dumps(r)); self.assertNotIn("MAGNESIUM", json.dumps(r))
+        r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(refused))
+        self.assertEqual((r["ok"], r["auth"], r["codes"]), (False, True, ["SERVICE_KEY_IS_NOT_REGISTERED_ERROR"]))
+        r = v.probe_one("dmf", v.PROBES["dmf"][1], "NEWKEY", http_get=g(http500))
+        self.assertEqual((r["ok"], r["error"], r["codes"], r.get("auth")), (False, "HTTP 500", ["INTERNAL_SERVER_ERROR"], None))
+
     def test_probe_reports_names_numbers_and_dates_only(self):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
 
@@ -281,6 +383,14 @@ class Contract(unittest.TestCase):
             self.assertIn(f"grant execute on function public.mfds_permit_validity_upsert(jsonb, date), public.mfds_permit_validity_finish(date, integer, integer) to service_role", self.SQL)
         for col in ("item_seq", "valid_until", "valid_until_raw", "renew_due", "renew_due_raw", "content_sha"):
             self.assertIn(col + " ", self.SQL)
+
+    def test_252_finish_takes_item_seqs(self):
+        sql = (ROOT / "web/migrations/252_mfds_permit_validity_no_rewrite.sql").read_text(encoding="utf-8")
+        self.assertIn("function public.mfds_permit_validity_finish(p_today date, p_total integer, p_distinct integer, p_seqs text[])", sql)
+        self.assertIn("drop function if exists public.mfds_permit_validity_finish(date, integer, integer);", sql)
+        self.assertIn("where v.item_seq = x.item_seq and (v.content_sha <> x.content_sha or v.gone_on is not null);", sql)   # 같은 줄은 쓰지 않는다
+        self.assertNotIn("do update set", sql.split("function public.mfds_permit_validity_upsert", 1)[1].split("$$;", 1)[0])   # 잠금도 남기지 않는다
+        self.assertIn('"p_seqs": sorted(r["item_seq"] for r in vals)', (ROOT / "mfds_validity_sync.py").read_text(encoding="utf-8"))
 
     def test_no_guessing_from_permit_date(self):
         code = re.sub(r"--[^\n]*", "", self.SQL)

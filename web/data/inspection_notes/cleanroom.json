@@ -19,7 +19,7 @@
           "quote_en": "Smoke studies conducted at your facility did not include a dynamic evaluation of LAFW or (b)(4) operations and therefore do not adequately demonstrate that unidirectional airflow effectively controls air quality during aseptic manufacturing." },
         { "finding_id": "finding-8dccd6db1fb17fdd179f46fb", "raw_signal_id": "rawsig-9cdf0872624d9d1a3ca50924", "document_id": "fda483-196833", "source": "FDA 483",
           "firm": "Strive Pharmacy LLC", "date": "2026-11-13",
-          "quote_ko": "연기 시험(smoke study)이 동적 조건(dynamic conditions)에서 충분히 수행되지 않았다.",
+          "quote_ko": "동적 조건에서 연기 시험이 부적절하게 수행되었다.",
           "quote_en": "Smoke studies were inadequately performed under dynamic conditions." }
       ]
     },

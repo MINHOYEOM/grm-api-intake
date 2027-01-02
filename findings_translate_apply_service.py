@@ -69,6 +69,7 @@ from typing import Any
 import requests
 
 import findings_hand_worded
+import ko_source_check
 import ko_wording_guard
 from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
@@ -342,6 +343,13 @@ def _apply_one_finding(
                 f"finding_id={finding_id} live finding_text_ko changed since the batch was prepared "
                 f"(expected md5 {expected_ko_md5}, live {live_ko_md5}) — skipped, not written"
             )
+    # [원문 대조 · 2027-01-01] 영문 원문과 숫자·확정 용어·부정문이 어긋난 국문은 어느 길로 들어와도 쓰지 않는다.
+    # unchanged 뒤에 두어 이미 반영된 옛 묶음은 다시 걸리지 않고, 공개된 국문을 고치는 묶음은 새로 생긴 흠만 막는다.
+    found = ko_source_check.held(finding_text, finding_text_ko, live_ko=str(live.get("finding_text_ko") or ""),
+                                 ok=item.get(ko_source_check.OK_KEY))
+    if found:
+        return "ko_wording_held", (f"finding_id={finding_id} ko wording held ({ko_source_check.HELD_REASON}: "
+                                   f"{ko_source_check.reason_text(found)}) — skipped, not written")
     _status, prows, perr = _send_findings_request(
         "patch",
         base_url,
@@ -462,6 +470,7 @@ def apply_outbox(
         "items_superseded_by_newer": 0,  # 2026-12-23: 더 새 파일에 같은 finding_id 가 있어 옛 파일의 행을 건너뜀(실패 아님)
         "items_ko_changed": 0,  # 2026-12-23: expected_ko_md5 가 라이브 국문과 달라 건너뜀(쓰기 0, 실행 실패)
         "items_ko_wording_held": 0,  # 2026-12-29: 식약처 요구가 사라졌거나 '원문 말미에…·미확인이다' 가 든 국문이라 건너뜀(쓰기 0, 실행 실패)
+        "items_source_check_noted": 0,  # 미리보기에서만: 처음 공개라면 원문 대조에 걸릴 항목 수(라이브를 안 읽어 확정은 아님)
         "items_errored": 0,
         "lookup_requests": 0,
         "incomplete": False,
@@ -525,6 +534,10 @@ def apply_outbox(
             if dry_run:
                 hold = ko_wording_guard.wording_hold_reason(
                     str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""))
+                # 라이브를 읽지 않는 미리보기라 이미 반영된 항목도 나올 수 있다 — 막지 않고 수만 센다.
+                report["items_source_check_noted"] += bool(ko_source_check.held(
+                    str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""),
+                    ok=item.get(ko_source_check.OK_KEY)))
                 if hold:   # 미리보기에서도 막힐 항목을 미리 보인다
                     report["items_ko_wording_held"] += 1
                     report["errors"].append(f"{path.name}: finding_id={fid} ko wording held ({hold}) — skipped, not written")

@@ -223,11 +223,11 @@
   // 성공 경로·세션 저장소(grm-public-auth-v1)·하트/스크랩 로직은 건드리지 않는다.
   var pop, resetEmail = "", pendingSignupEmail = "", pendingOptin = false, resendTimer = null, holdPop = false;
   var MODE_COPY = {
-    login:   { title: _t("로그인"),          sub: _t("이메일과 비밀번호만 있으면 됩니다.") },
-    signup:  { title: _t("회원가입"),        sub: _t("이메일과 비밀번호만 정하면 됩니다. 확인 코드는 메일로 보냅니다.") },
-    confirm: { title: _t("이메일 확인"),      sub: _t("메일로 받은 코드를 입력하면 가입이 끝납니다.") },
+    login:   { title: _t("로그인"),          sub: _t("이메일과 비밀번호를 입력해 주세요.") },
+    signup:  { title: _t("회원가입"),        sub: _t("이메일과 비밀번호로 가입합니다. 확인 코드를 이메일로 발송합니다.") },
+    confirm: { title: _t("이메일 확인"),      sub: _t("이메일로 받은 확인 코드를 입력하면 가입이 완료됩니다.") },
     done:    { title: _t("가입이 완료되었습니다"), sub: _t("스크랩·관심 업체·구름이가 이 계정에 보관됩니다.") },
-    reqcode: { title: _t("비밀번호 재설정"),   sub: _t("가입한 이메일로 재설정 코드를 보내드립니다.") },
+    reqcode: { title: _t("비밀번호 재설정"),   sub: _t("가입한 이메일로 재설정 코드를 발송합니다.") },
     newpw:   { title: _t("새 비밀번호 설정"),  sub: _t("메일로 받은 코드와 새 비밀번호를 입력하세요.") }
   };
 
@@ -316,11 +316,11 @@
       '<button type="submit" class="grm-login-primary">' + _t("가입 완료") + '</button></form>' +
       '<div class="grm-login-done" style="display:none"><div class="grm-done-ic" aria-hidden="true">✓</div>' +
       '<p class="grm-done-news" style="display:none"></p>' +
-      '<button type="button" class="grm-login-primary grm-done-go">' + _t("계속 둘러보기") + '</button></div>' +
+      '<button type="button" class="grm-login-primary grm-done-go">' + _t("닫기") + '</button></div>' +
       // 재설정 1단계: 이메일
       '<form class="grm-login-form grm-login-reqcode" style="display:none" novalidate>' +
       '<input type="email" required autocomplete="email" placeholder="' + _t("가입한 이메일") + '" aria-label="' + _t("이메일") + '" />' +
-      '<button type="submit" class="grm-login-primary">' + _t("재설정 코드 받기") + '</button></form>' +
+      '<button type="submit" class="grm-login-primary">' + _t("재설정 코드 발송") + '</button></form>' +
       // 재설정 2단계: 코드 + 새 비밀번호
       '<form class="grm-login-form grm-login-newpw" style="display:none" novalidate>' +
       '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="' + _t("메일로 받은 코드") + '" aria-label="' + _t("재설정 코드") + '" />' +
@@ -513,7 +513,7 @@
       call.then(function (res) {
         if (res && res.error) {
           m.textContent = classifyAuthError(res.error) === "rate_limit"
-            ? _t("메일 요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요.")
+            ? _t("메일 요청 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.")
             : _t("재전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
         }
       }).catch(function () {});
@@ -526,7 +526,7 @@
     switch (classifyAuthError(err)) {
       case "exists":         return _t("이미 가입된 이메일입니다. 로그인하거나 비밀번호를 재설정해 주세요.");
       case "weak_password":  return _t("비밀번호는 8자 이상, 영문과 숫자를 함께 넣어 주세요.");
-      case "rate_limit":     return _t("메일 요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요.");
+      case "rate_limit":     return _t("메일 요청 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.");
       case "unconfirmed":    return _t("가입 확인이 끝나지 않았습니다. 메일로 받은 확인 코드를 입력해 주세요.");
       default:               return signup ? _t("가입에 실패했습니다. 잠시 후 다시 시도해 주세요.")
                                            : _t("이메일 또는 비밀번호가 올바르지 않습니다.");
@@ -616,7 +616,7 @@
     nudgeEl.innerHTML =
       '<b>' + _t("주간 뉴스레터 구독") + '</b>' +
       '<p>' + _t("매주 월요일 규제 소식과 새 기능 안내를 보냅니다. 누르면 바로 구독되며, 메일 하단 수신거부 링크로 언제든 해지할 수 있습니다.") + '</p>' +
-      '<div class="grm-nudge-row"><button type="button" class="grm-nudge-yes">' + _t("구독하기") + '</button>' +
+      '<div class="grm-nudge-row"><button type="button" class="grm-nudge-yes">' + _t("구독 신청") + '</button>' +
       '<button type="button" class="grm-nudge-no">' + _t("받지 않음") + '</button></div>';
     document.body.appendChild(nudgeEl);
     lsSet(NUDGE_KEY);   // 보인 것으로 기록 — 닫거나 새로고침해도 다시 묻지 않는다
@@ -715,7 +715,7 @@
     if (isAuth) {
       var pwIn = authForm.querySelector(".grm-pw-wrap input");
       pwIn.setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
-      authForm.querySelector(".grm-login-primary").textContent = (mode === "signup") ? _t("가입하기") : _t("로그인");
+      authForm.querySelector(".grm-login-primary").textContent = (mode === "signup") ? _t("회원가입") : _t("로그인");
       authForm.querySelector(".grm-pw-wrap input").placeholder = (mode === "signup") ? _t("8자 이상, 영문+숫자") : "";
       authForm.querySelector(".grm-consents").style.display = (mode === "signup") ? "block" : "none";
       authForm.querySelector(".grm-pw-req").style.display = (mode === "signup") ? "flex" : "none";
@@ -744,15 +744,15 @@
       });
       alt.appendChild(b);
     }
-    if (mode === "login") { addLink(_t("회원가입"), "signup"); addLink(_t("비밀번호 찾기"), "reqcode"); }
-    else if (mode === "signup") { addLink(_t("계정이 있으면 로그인"), "login"); }
+    if (mode === "login") { addLink(_t("회원가입"), "signup"); addLink(_t("비밀번호 재설정"), "reqcode"); }
+    else if (mode === "signup") { addLink(_t("기존 계정 로그인"), "login"); }
     else if (mode === "confirm") {
       // 복원된 가입 흐름에서 빠져나갈 두 출구(막다른 길 0) — "다른 이메일"은 진행 상태를 버린다.
-      addLink(_t("로그인으로 돌아가기"), "login");
+      addLink(_t("로그인"), "login");
       addLink(_t("다른 이메일로 가입"), "signup", function () { clearSignupProgress(); pendingSignupEmail = ""; });
     }
     else if (mode === "done") { /* 마지막 단계 — 되돌아갈 곳 없음 */ }
-    else { addLink(_t("로그인으로 돌아가기"), "login"); }
+    else { addLink(_t("로그인"), "login"); }
 
     var focusForm = isAuth ? authForm
       : (mode === "confirm" ? confirmForm : (mode === "reqcode" ? reqcodeForm : (mode === "done" ? doneBox : newpwForm)));
@@ -901,7 +901,7 @@
     if (!session || !session.user) {
       // 누르려던 것을 기억해 두고 연다 — 로그인/가입이 끝나면 applyPendingReact 가 대신 누른다.
       savePendingReact(row.getAttribute("data-anchor"), btn.getAttribute("data-react"));
-      openLogin({ msg: _t("로그인하면 저장됩니다.") });
+      openLogin({ msg: _t("로그인 후 저장됩니다.") });
       return;
     }
     var kind = btn.getAttribute("data-react");
@@ -1007,8 +1007,8 @@
       '<div class="grm-me-email">' + _t("로그인 전") + '</div>' +
       '<p class="grm-me-guest-s">' + _t("가입하면 저장한 용어·스크랩·관심 업체·구름이가 계정에 보관되어 어느 기기에서든 이어집니다. 아래 구름이 기록은 지금도 이 브라우저에 쌓입니다.") + '</p>' +
       '<div class="grm-me-metaline">' +
-      '<button type="button" class="grm-me-signup">' + _t("가입하고 시작하기") + '</button>' +
-      '<button type="button" class="grm-me-out grm-me-login">' + _t("계정이 있으면 로그인") + '</button>' +
+      '<button type="button" class="grm-me-signup">' + _t("회원가입") + '</button>' +
+      '<button type="button" class="grm-me-out grm-me-login">' + _t("기존 계정 로그인") + '</button>' +
       '</div></div></div>';
     // 가입 의도가 분명한 진입점이라 로그인 화면을 한 번 거치지 않고 가입 폼으로 직행한다
     // (growth-sync.js 펫 CTA 와 동일 계약 — window.GRM_AUTH.open({mode:"signup"})).
@@ -1044,7 +1044,7 @@
     if (!session || !session.user) {
       // 로그인 버튼은 상단 게스트 카드 하나로 모았다(같은 화면에 CTA 난립 금지) —
       // 여기선 무엇이 모이는지만 알려 주고 조용히 폴백한다. 관심 업체 섹션과 동형.
-      myScrapsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인하면 스크랩한 카드를 이곳에 모아볼 수 있습니다.") + '</p>';
+      myScrapsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인 후 스크랩한 카드를 조회할 수 있습니다.") + '</p>';
       return;
     }
     myScrapsEl.innerHTML = '<p class="grm-my-note">' + _t("불러오는 중…") + '</p>';
@@ -1062,8 +1062,8 @@
         myScrapsEl.innerHTML =
           '<div class="grm-my-empty"><span class="grm-my-empty-ic"><i class="ti ti-bookmark" aria-hidden="true"></i></span>' +
           '<p class="grm-my-empty-t">' + _t("스크랩한 카드 없음") + '</p>' +
-          '<p class="grm-my-empty-s">' + _t("카드의 스크랩 버튼을 누르면 이곳에 모여요.") + '</p>' +
-          '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'archive/index.html">' + _t("규제뉴스 둘러보기") + '</a></div>';
+          '<p class="grm-my-empty-s">' + _t("카드에서 스크랩한 항목이 표시됩니다.") + '</p>' +
+          '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'archive/index.html">' + _t("규제뉴스 조회") + '</a></div>';
         renderMeHead(0);
         return;
       }
@@ -1081,7 +1081,7 @@
         li.className = "grm-my-item";
         if (e) {
           var a = document.createElement("a"); a.className = "grm-my-a"; a.href = e.href;
-          a.textContent = (e.target || "") + (e.issue ? (" — " + e.issue) : "") || _t("카드 보기");
+          a.textContent = (e.target || "") + (e.issue ? (" — " + e.issue) : "") || _t("저장한 카드");
           var meta = document.createElement("span"); meta.className = "grm-my-meta";
           meta.textContent = [e.agency, e.date].filter(Boolean).join(" · ");
           li.appendChild(a); li.appendChild(meta);
@@ -1115,7 +1115,7 @@
   function renderMyTerms() {
     if (!myTermsEl) return;
     if (!session || !session.user) {
-      myTermsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인하면 저장한 용어를 이곳에 모아볼 수 있습니다.") + '</p>';
+      myTermsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인 후 저장한 용어를 조회할 수 있습니다.") + '</p>';
       return;
     }
     myTermsEl.innerHTML = '<p class="grm-my-note">' + _t("불러오는 중…") + '</p>';
@@ -1131,8 +1131,8 @@
         myTermsEl.innerHTML =
           '<div class="grm-my-empty"><span class="grm-my-empty-ic"><i class="ti ti-bookmark" aria-hidden="true"></i></span>' +
           '<p class="grm-my-empty-t">' + _t("저장한 용어 없음") + '</p>' +
-          '<p class="grm-my-empty-s">' + _t("용어사전에서 저장 버튼을 누르면 이곳에 모여요.") + '</p>' +
-          '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'glossary/index.html">' + _t("용어사전 둘러보기") + '</a></div>';
+          '<p class="grm-my-empty-s">' + _t("용어사전에서 저장한 용어가 표시됩니다.") + '</p>' +
+          '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'glossary/index.html">' + _t("용어사전 조회") + '</a></div>';
         return;
       }
       saved.sort(function (a, c) { return (c.created_at || "").localeCompare(a.created_at || ""); });
@@ -1144,7 +1144,7 @@
         li.className = "grm-my-item";
         if (e) {
           var a = document.createElement("a"); a.className = "grm-my-a"; a.href = e.href;
-          a.textContent = e.term || _t("용어 보기");
+          a.textContent = e.term || _t("저장한 용어");
           li.appendChild(a);
         } else {
           // 정본에서 사라진 용어 — 지어내지 않고 그 사실만 적는다(스크랩 목록과 동형).
@@ -1182,7 +1182,7 @@
   function renderMyFirms() {
     if (!myFirmsEl) return;
     if (!session || !session.user) {
-      myFirmsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인하면 관심 업체를 모아볼 수 있습니다.") + '</p>';
+      myFirmsEl.innerHTML = '<p class="grm-my-note">' + _t("로그인 후 관심 업체를 조회할 수 있습니다.") + '</p>';
       return;
     }
     myFirmsEl.innerHTML = '<p class="grm-my-note">' + _t("불러오는 중…") + '</p>';
@@ -1197,9 +1197,9 @@
         if (!firms.length) {
           myFirmsEl.innerHTML =
             '<div class="grm-my-empty"><span class="grm-my-empty-ic"><i class="ti ti-building-factory-2" aria-hidden="true"></i></span>' +
-            '<p class="grm-my-empty-t">' + _t("아직 등록한 업체가 없습니다") + '</p>' +
+            '<p class="grm-my-empty-t">' + _t("등록한 업체 없음") + '</p>' +
             '<p class="grm-my-empty-s">' + _t("업체 프로파일에서 관심 업체로 등록하세요.") + '</p>' +
-            '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'findings/index.html">' + _t("규제 지적사항 검색하기") + '</a></div>';
+            '<a class="grm-my-cta" href="' + esc(cfgRoot) + 'findings/index.html">' + _t("규제 지적사항 검색") + '</a></div>';
           return;
         }
         firms.sort(function (a, c) { return (c.created_at || "").localeCompare(a.created_at || ""); });
@@ -1248,7 +1248,7 @@
   function renderMyInterests() {
     if (!myIntEl) return;
     if (!session || !session.user) {
-      myIntEl.innerHTML = '<p class="grm-my-note">' + _t("로그인하면 관심 범위를 저장할 수 있습니다.") + '</p>';
+      myIntEl.innerHTML = '<p class="grm-my-note">' + _t("로그인 후 관심 범위를 저장할 수 있습니다.") + '</p>';
       return;
     }
     var vocab = intVocab();
@@ -1340,7 +1340,7 @@
         });
         if (mineSubEl) {
           mineSubEl.textContent =
-            _t("관심 목록에서 고른 관심 범위와 관심 업체에 걸린 최근 공개입니다. ") +
+            _t("선택한 관심 범위와 관심 업체의 최근 공개 자료입니다. ") +
             // 날짜의 정체는 소스마다 다르다 — 캐나다 실사는 원천이 공개일을 주지 않아
             // 실사일이 이 자리에 들어간다(문서를 열면 둘 다 나온다).
             _t("날짜는 문서가 공개된 날이고, 캐나다 실사만 실사일입니다.");

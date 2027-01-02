@@ -17,25 +17,25 @@
   if (!url || !key || !root.fetch) return;
 
   function el(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
-  var box = el("section", "mc-sec mc-off"), h = el("h2", null, T("알림 메일 끄기", "Turn off email alerts"));
-  var say = el("p", "mc-m"), btn = el("button", "mc-ok", T("알림 메일 끄기", "Turn off email alerts"));
+  var box = el("section", "mc-sec mc-off"), h = el("h2", null, T("알림 메일 수신 해제", "Turn off email alerts"));
+  var say = el("p", "mc-m"), btn = el("button", "mc-ok", T("알림 메일 수신 해제", "Turn off email alerts"));
   box.setAttribute("aria-labelledby", "mc-off-h"); h.id = "mc-off-h"; h.tabIndex = -1;
   btn.type = "button"; say.setAttribute("role", "status");
   box.appendChild(h); box.appendChild(btn); box.appendChild(say);
   var busy = false;
   btn.addEventListener("click", function () {
     if (busy) return;
-    busy = true; btn.disabled = true; say.textContent = T("끄는 중", "Turning off");
+    busy = true; btn.disabled = true; say.textContent = T("해제 중", "Turning off");
     root.fetch(url + "/functions/v1/member-alert-off", {
       method: "POST", headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + key },
       body: JSON.stringify({ t: token })
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.ok) throw new Error("off");
       box.removeChild(btn);
-      say.textContent = T("알림 메일을 껐습니다. 마이페이지에서 다시 켤 수 있습니다.", "Email alerts are off. You can turn them on again on My page.");
+      say.textContent = T("알림 메일 수신이 해제되었습니다. 마이페이지에서 다시 설정할 수 있습니다.", "Email alerts are off. You can turn them on again on My page.");
     }).catch(function () {
       busy = false; btn.disabled = false;
-      say.textContent = T("끄지 못했습니다. 로그인한 뒤 아래 알림 메일에서 끌 수 있습니다.", "Could not turn them off. Sign in and turn them off under Email alerts below.");
+      say.textContent = T("수신 해제에 실패했습니다. 로그인 후 아래 알림 메일에서 해제할 수 있습니다.", "Could not turn them off. Sign in and turn them off under Email alerts below.");
     });
   });
   function mount() {

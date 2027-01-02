@@ -136,6 +136,9 @@ jobs:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           # 식약처는 해외 러너 IP 를 막는다 — 기존 수집기와 같은 프록시를 쓴다.
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IN_APPLY: ${{ github.event_name == 'workflow_run' && 'true' || inputs.apply }}
           IN_AUTO: ${{ github.event_name == 'workflow_run' }}
           IN_INTAKE_RUN_ID: ${{ inputs.intake_run_id }}
@@ -259,6 +262,9 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IN_APPLY: ${{ inputs.apply }}
           IN_MAX_LOOKUPS: ${{ inputs.max_lookups }}
           IN_DELAY: ${{ inputs.delay }}

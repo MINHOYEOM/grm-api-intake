@@ -71,8 +71,11 @@ jobs:
       - name: 프록시 도달성 선점검
         env:
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          if [ -z "$MFDS_HTTP_PROXY" ]; then
+          if [ -z "$MFDS_HTTP_PROXY" ] && [ "$GRM_KR_RELAY" != "1" ]; then
             echo "::error::MFDS_HTTP_PROXY 미설정 — nedrug 는 러너 IP 를 차단하므로 전건 실패한다"
             exit 1
           fi
@@ -83,6 +86,9 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -o pipefail
           # `inputs.*` 는 dispatch 에서만 채워진다 — 기본값을 표현식에서 못박지 않으면

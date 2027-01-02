@@ -65,9 +65,12 @@
  {
   "finding_id": "finding-83d44ddfcd15f0165f1ee393",
   "finding_text": "To perform the requisite.aseptic set up operations ofthe aseptic fill line. Parenteral, the production. operator accesses the Restricted Access Barrier'System (\"2ABS) via the fill equipment access pane] [ex., that.is approximately”",
-  "finding_text_ko": "주사제 무균 충전 라인에 필요한 무균 설치 작업을 수행하기 위해 생산 작업자는 충전 설비 접근 패널(예: 약 (판독 불가))을 통해 제한 접근 배리어 시스템(RABS, \"2ABS)에 접근한다.",
+  "finding_text_ko": "주사제 무균 충전 라인에 필요한 무균 설치 작업을 수행하기 위해 생산 작업자는 충전 설비 접근 패널(예: 약 (판독 불가))을 통해 제한 접근 배리어 시스템(RABS)에 접근한다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "\"2ABS 는 RABS 의 깨진 글자라 국문에서 뺌, 원문과 대조"
+  }
  },
  {
   "finding_id": "finding-8eae167d2b3e117ec82ae4cd",
@@ -86,23 +89,32 @@
  {
   "finding_id": "finding-a47c03b17f692eb700883d71",
   "finding_text": "The.Handling ofMicrobial Isolates, document number, ACM-QCM-004, dated 15 Jun 2022, the:general procédure/requirément establish that the “Microbial identification shall becarried out for data trending.",
-  "finding_text_ko": "미생물 분리균의 취급 문서(문서 번호 ACM-QCM-004, 15 Jun 2022자)의 일반 절차/요건은 “데이터 경향 분석을 위해 미생물 동정을 수행해야 한다”고 정하고 있다.",
+  "finding_text_ko": "미생물 분리균의 취급 문서(문서 번호 ACM-QCM-004, 2022년 6월 15일자)의 일반 절차/요건은 “데이터 경향 분석을 위해 미생물 동정을 수행해야 한다”고 정하고 있다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
  },
  {
   "finding_id": "finding-1894f76211fd913decc91645",
   "finding_text": "TheEnvironment Monitoring Program i Aseptic Manufacturing Are” dated 21 Mar 2017 describes the intent “is.to evaluate thepotential risk prominent toaseptic areas” and “to capture.the potential viable contaminants in theaseptic.areas with respectto, Riskidentification and justification for environment monitoring location and frequency” and “To evaluate the:existing and. additional Jocation-to. identify the. worst and representative location”.",
-  "finding_text_ko": "21 Mar 2017자 “무균 제조 구역 환경 모니터링 프로그램”은 그 의도를 “무균 구역에 두드러진 잠재 위험을 평가하는 것”, “위험 식별 및 환경 모니터링 위치와 빈도의 타당성과 관련하여 무균 구역의 잠재적 생균 오염원을 포착하는 것”, “기존 및 추가 위치를 평가하여 최악이면서 대표성 있는 위치를 식별하는 것”이라고 기술한다.",
+  "finding_text_ko": "2017년 3월 21일자 “무균 제조 구역 환경 모니터링 프로그램”은 그 의도를 “무균 구역에 두드러진 잠재 위험을 평가하는 것”, “위험 식별 및 환경 모니터링 위치와 빈도의 타당성과 관련하여 무균 구역의 잠재적 생균 오염원을 포착하는 것”, “기존 및 추가 위치를 평가하여 최악이면서 대표성 있는 위치를 식별하는 것”이라고 기술한다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
  },
  {
   "finding_id": "finding-2e82bd5e6365199e9329bec3",
   "finding_text": "The. 18 Dec.2020 QualityRisk Management — document Environment Monitoring Locationat” of - describes an evaluation was performed “to determine current rationalized sample locationsforviable and non-viablé.monitoring during environmental monitoring programme is adequate.”",
-  "finding_text_ko": "18 Dec.2020자 품질 위험 관리 문서인 (판독 불가)의 환경 모니터링 위치 문서는 “환경 모니터링 프로그램의 생균 및 비생균 모니터링을 위해 현재 타당화한 검체 채취 위치가 적절한지 판단하기 위한” 평가를 수행했다고 기술한다.",
+  "finding_text_ko": "2020년 12월 18일자 품질 위험 관리 문서인 (판독 불가)의 환경 모니터링 위치 문서는 “환경 모니터링 프로그램의 생균 및 비생균 모니터링을 위해 현재 타당화한 검체 채취 위치가 적절한지 판단하기 위한” 평가를 수행했다고 기술한다.",
   "translation_method": "llm_assisted",
-  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
  },
  {
   "finding_id": "finding-349678d001eee46353bf9f25",

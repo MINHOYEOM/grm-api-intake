@@ -22,5 +22,24 @@
   "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
   "detail_text_ko_md5": "24af139d818634ee7faff48e7ad41859",
   "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-1c55c8e5e021f2fc2a5ff70f",
+  "detail_text_md5": "775b192c748c2068fdd774ed19200bf8",
+  "detail_text_ko_md5": "5bfd583fe6b9c2b6b8baf4e39f205645",
+  "reason": "상세가 통째로 다음 관찰의 글이라 새 글로 옮김",
+  "moved_to": [
+   "finding-68a34177d05ac520e9876f20"
+  ]
+ },
+ {
+  "finding_id": "finding-90124eb23d23e3012d8c4de6",
+  "detail_text_md5": "494f98365dcbcf26e5950b97e5b36dc4",
+  "detail_text_ko_md5": "dba5191dc9bb971f52b10e83d575697a",
+  "reason": "상세가 통째로 다음 관찰의 글이라 새 글로 옮김",
+  "moved_to": [
+   "finding-01618d3fe4529710e0027d97",
+   "finding-4a48f05a6bced5cde5ec2783"
+  ]
  }
 ]

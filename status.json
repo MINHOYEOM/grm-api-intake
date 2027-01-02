@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T16:29:01Z",
+ "generated_at": "2027-01-02T17:03:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53327879597,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T16:54:15Z",
+    "updatedAt": "2027-01-02T17:03:10Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 제목 앞 양식 글자 5건 정리와 번호 고정 2개 문서 (#3172)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53327879597"
+   },
+   {
+    "databaseId": 53325254775,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T16:32:25Z",
+    "updatedAt": "2027-01-02T16:39:15Z",
+    "headBranch": "data/483-title-labels-0103",
+    "displayTitle": "data(483): 제목 앞 양식 글자 5건 정리와 지적 번호 고정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53325254775"
+   },
+   {
     "databaseId": 53323718504,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정 (#3170)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53318688764"
-   },
-   {
-    "databaseId": 53316484932,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T15:18:59Z",
-    "updatedAt": "2027-01-02T15:25:16Z",
-    "headBranch": "data/483-finding-order-0102",
-    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53316484932"
-   },
-   {
-    "databaseId": 53315174505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T15:07:54Z",
-    "updatedAt": "2027-01-02T15:14:43Z",
-    "headBranch": "data/483-finding-order-0102",
-    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53315174505"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53328960198,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T17:03:12Z",
+    "updatedAt": "2027-01-02T17:03:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53328960198"
+   },
+   {
     "databaseId": 53324752969,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53302956678"
-   },
-   {
-    "databaseId": 53284408352,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-02T10:25:34Z",
-    "updatedAt": "2027-01-02T10:25:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53284408352"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53327879639,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T16:54:15Z",
+    "updatedAt": "2027-01-02T16:59:42Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 제목 앞 양식 글자 5건 정리와 번호 고정 2개 문서 (#3172)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53327879639"
+   },
    {
     "databaseId": 53318688857,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(483): 표지 못 찾음 1묶음 국문·196544, 92044·195551 표제와 77278 양식 글자 고침 (#3…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53301992637"
-   },
-   {
-    "databaseId": 53297957282,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T12:33:21Z",
-    "updatedAt": "2027-01-02T12:35:23Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 추가 명단 16~18 국문·앞 글 꼬리 걷기, 70841 5번 국문 고침 (#3157)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53297957282"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

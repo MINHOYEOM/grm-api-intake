@@ -47,7 +47,7 @@
           "quote_en": "Specifically, Your firm failed to document and investigate the use of an out-of-calibration thermometer during the filling of [redacted] cylinders." },
         { "finding_id": "finding-971aa5b98f8c7d454054b459", "raw_signal_id": "rawsig-2403dee9aacb2956f09c7436", "document_id": "fda483-195545", "source": "FDA 483",
           "firm": "Clongen Laboratories, LLC", "date": "2026-10-30",
-          "quote_ko": "2025년 6월 16일 마이코플라스마 시험을 위한 추출 단계에서 시험원이 교정 상태를 벗어난 장비(피펫 및 가열 혼합기)를 사용하는 것이 관찰되었다.",
+          "quote_ko": "2025년 6월 16일 마이코플라스마 시험을 위한 추출 단계에서 시험원이 교정 상태를 벗어난 기기(피펫 및 가열 혼합기)를 사용하는 것이 관찰되었다.",
           "quote_en": "Technician was observed using out of calibration equipment (pipette and thermomixer) during the extraction step for mycoplasma testing on June 16, 2025." }
       ]
     },
@@ -61,7 +61,7 @@
           "quote_en": "Your scale calibration logs consisted of loose pages printed without unique identifiers." },
         { "finding_id": "finding-3906f538ce88e3836af85daa", "raw_signal_id": "rawsig-0db5d7a199fa47e23ccb2c52", "document_id": "fda483-196273", "source": "FDA 483",
           "firm": "Qingdao Kangyuan Pharmaceutical Co., LTD", "date": "2026-11-13",
-          "quote_ko": "원료 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
+          "quote_ko": "원자재 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
           "quote_en": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room." }
       ]
     },
@@ -71,7 +71,7 @@
       "quotes": [
         { "finding_id": "finding-e2c6cf1c8610bf85d69299b1", "raw_signal_id": "rawsig-592076ccf9007eb6d0c2704a", "document_id": "fda483-195473", "source": "FDA 483",
           "firm": "Biotest AG", "date": "2026-10-26",
-          "quote_ko": "중요 장비의 예방 유지보수가 없다.",
+          "quote_ko": "중요 기기의 예방 유지보수가 없다.",
           "quote_en": "Preventive maintenance of critical equipment is not established." },
         { "finding_id": "finding-be7c8e5c970038186dd78cfc", "raw_signal_id": "rawsig-feaf377ba22a2376f17a4579", "document_id": "fda483-195433", "source": "FDA 483",
           "firm": "SAFC Pharma Carlsbad", "date": "2026-10-26",

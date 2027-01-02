@@ -84,6 +84,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           ENABLE_FDA_483: ${{ vars.ENABLE_FDA_483 || 'true' }}
           ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL || 'true' }}

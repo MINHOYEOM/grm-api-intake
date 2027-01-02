@@ -1,0 +1,16 @@
+[
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-d64cb5d899ea9b575b9c37d5",
+  "finding_text_md5": "9f9b26c707d210cb0570668f7ea1c524",
+  "old_detail_md5": "6d3815b2ce8d7fe1592f5ae46cdae1cc",
+  "old_detail_ko_md5": "eec22d7b5bd54e40f54e802a5d301263"
+ },
+ {
+  "op": "clear_detail",
+  "finding_id": "finding-447130f15d2dbd0f4dc66bb8",
+  "finding_text_md5": "be42d98657a32435dc6ea097396959c6",
+  "old_detail_md5": "2acc13ad1da2ce808c72fb9b06b7a06a",
+  "old_detail_ko_md5": "c3c0248d27888bbeade9dd469996fd03"
+ }
+]

@@ -31,7 +31,8 @@ jobs:
             supabase/functions/newsletter-optin/index.ts \
             supabase/functions/newsletter-subscribe/index.ts \
             supabase/functions/account-delete/index.ts \
-            supabase/functions/member-alert-off/index.ts
+            supabase/functions/member-alert-off/index.ts \
+            supabase/functions/kr-egress/index.ts
           do
             for attempt in 1 2 3; do
               if deno check "$file"; then
@@ -48,3 +49,8 @@ jobs:
       - name: Test member-alert-off token logic
         shell: bash
         run: deno test --no-check supabase/functions/member-alert-off/logic_test.ts
+
+      # 국내 기관 중계 — 허용 호스트·열쇠 확인·리디렉션 거절
+      - name: Test kr-egress relay logic
+        shell: bash
+        run: deno test --no-check supabase/functions/kr-egress/logic_test.ts

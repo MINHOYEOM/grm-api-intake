@@ -1,0 +1,9 @@
+[
+ {
+  "finding_id": "finding-7058a79027160e611ae1bba2",
+  "finding_text_md5": "f74362394ebfe235deb46ea13f022814",
+  "detail_text": "(REPEAT OBSERVATION) Specifically, the Microbiology and Analytical Laboratory notebooks do not include complete records oftesting conducted.",
+  "detail_text_ko": "(REPEAT OBSERVATION) 구체적으로, 미생물 및 분석 시험실 노트북에는 수행된 시험에 대한 완전한 기록이 포함되어 있지 않다.",
+  "expected_detail_ko_md5": "b58fed2ac438c95e62b6c84509f5fbac"
+ }
+]

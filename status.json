@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T15:44:46Z",
+ "generated_at": "2027-01-02T16:29:01Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53323718504,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T16:19:51Z",
+    "updatedAt": "2027-01-02T16:28:23Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#3171)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53323718504"
+   },
+   {
+    "databaseId": 53321282654,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T16:00:02Z",
+    "updatedAt": "2027-01-02T16:06:27Z",
+    "headBranch": "automation/findings-refresh-bundle-53319415712",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53321282654"
+   },
+   {
     "databaseId": 53318688764,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "data/483-finding-order-0102",
     "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53315174505"
-   },
-   {
-    "databaseId": 53314164903,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T14:59:31Z",
-    "updatedAt": "2027-01-02T15:06:20Z",
-    "headBranch": "data/483-finding-order-0102",
-    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53314164903"
-   },
-   {
-    "databaseId": 53308081649,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T14:06:23Z",
-    "updatedAt": "2027-01-02T14:13:43Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#3165)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53308081649"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53324752969,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T16:28:24Z",
+    "updatedAt": "2027-01-02T16:28:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53324752969"
+   },
+   {
     "databaseId": 53319445053,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53284408352"
-   },
-   {
-    "databaseId": 53271486459,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-02T08:20:30Z",
-    "updatedAt": "2027-01-02T08:20:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53271486459"
    }
   ],
   "grm-findings-translate-apply.yml": [

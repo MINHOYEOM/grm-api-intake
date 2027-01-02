@@ -1,0 +1,16 @@
+[
+  {
+    "finding_id": "finding-9446188726f397742f6e37bf",
+    "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications and test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality, and <Redacted B4> purity.",
+    "finding_text_ko": "시험실 관리에는 의약품이 적절한 동일성, 함량, 품질 및 [redacted] 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격 및 시험 절차의 수립이 포함되어 있지 않다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "ac8549319f26f88c95bb7576bdf66eb3"
+  },
+  {
+    "finding_id": "finding-0f100766ab7cdc6ef7ed755d",
+    "finding_text": "Suitable reader or photocopying equipment was not made readily available for component records maintained using reduction techniques.",
+    "finding_text_ko": "축소 기술로 보관하는 원료 기록을 위한 적절한 판독 장치 또는 복사 기기를 쉽게 이용할 수 있도록 갖추지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "45dff500b98d667e1ae94bc382a985bc"
+  }
+]

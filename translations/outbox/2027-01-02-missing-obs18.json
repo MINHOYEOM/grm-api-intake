@@ -1,0 +1,135 @@
+[
+ {
+  "finding_id": "finding-ebbf4670288ca08b39543091",
+  "finding_text": "The labelled maximum reuse times for [redacted] for [redacted] OS manufacturing process are not supported by the actual [redacted] lifetime study results.",
+  "finding_text_ko": "[redacted] OS 제조 공정의 [redacted]에 대해 표시된 최대 재사용 횟수가 실제 [redacted] 수명 연구 결과로 뒷받침되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8f58f01d521a1aa8de95d5ce",
+  "finding_text": "The 2021 [redacted] Report of [redacted] Water System [redacted] does not discuss, explain, or propose corrections for the continual finding of Total Aerobic Microbial Count results [illegible] the feed water results for samples taken after the [redacted] after the [redacted] micron filter, and after the [redacted] despite the fact that these samples have average values above [redacted] CFU/mL and the point after the [redacted] has an average result of too numerous to count.",
+  "finding_text_ko": "[redacted] 용수 시스템 [redacted]에 대한 2021년 [redacted] 보고서는 [redacted] 이후, [redacted] 마이크론 필터 이후 및 [redacted] 이후에 채취한 검체의 총호기성미생물수 결과가 공급수 결과(판독 불가) 지속적으로 확인되는 것에 대해 논의하거나 설명하거나 시정 방안을 제시하지 않았다. 이 검체들의 평균값이 [redacted] CFU/mL를 넘고 [redacted] 이후 지점의 평균 결과가 계수 불능(too numerous to count)인데도 그러했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d5a484717ac38ca222ebf84a",
+  "finding_text": "Failure to establish adequate specifications, sampling plans, and testing procedures to ensure that raw materials and APIs meet accepted quality standards and are consistent with the manufacturing process.",
+  "finding_text_ko": "원자재와 원료의약품(API)이 인정된 품질 기준을 충족하고 제조 공정에 부합하도록 보장하는 적절한 규격, 검체 채취 계획 및 시험 절차를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-edefea46ba45db2e833f4103",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure to of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "설명되지 않은 불일치나 배치 또는 그 원료가 규격에 적합하지 않은 경우를, 해당 배치가 이미 출하되었는지와 관계없이 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-04c999df3a462880afe4886f",
+  "finding_text": "[redacted] [batches [redacted] were manufactured with a process that is different from the [redacted] process submitted under the [redacted]",
+  "finding_text_ko": "[redacted] [배치 [redacted]가 [redacted]에 따라 제출한 [redacted] 공정과 다른 공정으로 제조되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-db78abbf96ba5b77936d6d64",
+  "finding_text": "There is inadequate data in the [redacted] use validation study to support a comparable performance in the binding capacity of the [redacted] and removal of process impurities over the proposed lifetime of [redacted] for the [redacted] and [redacted]",
+  "finding_text_ko": "[redacted] 사용 밸리데이션 연구의 데이터가 [redacted]와 [redacted]의 제안된 수명 [redacted] 동안 [redacted]의 결합 용량과 공정 불순물 제거에서 동등한 성능을 뒷받침하기에 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a802babd5301af99a2ac9343",
+  "finding_text": "Identity testing is not conducted on the incoming drug substance used in the manufacture of the [redacted] drug product.",
+  "finding_text_ko": "[redacted] 완제의약품 제조에 사용하는 입고 원료의약품에 대해 확인시험을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-af0c5b6d9837fb9130dd96b1",
+  "finding_text": "Written procedures for sterility release testing of [redacted] drug product are deficient in that they do not specify a time frame for samples to be tested.",
+  "finding_text_ko": "[redacted] 완제의약품의 출하 무균시험에 관한 서면 절차는 검체를 시험해야 하는 기한을 정하지 않아 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c0dfa1f7b1f02df844c09d5d",
+  "finding_text": "The firm logged one deviation (NCR-24-81 14-8027) because in-house units collected from an [redacted] reactive and confirmed [redacted] donor during the [redacted] “look back” period [illegible] the donor's reactive screening and confirmatory tests which occurred on or about [redacted], were not quarantined and destroyed within [redacted] the donor’s test results were obtained.",
+  "finding_text_ko": "[redacted] 반응성 및 확인된 [redacted] 헌혈자에게서 [redacted] “look back” 기간 중에 채혈한 원내 보유 단위가, [redacted]경에 실시한 헌혈자의 반응성 선별검사 및 확인검사(판독 불가), 검사 결과를 입수한 후 [redacted] 이내에 격리·폐기되지 않아 귀사는 일탈 1건(NCR-24-81 14-8027)을 등록했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-df0dc6a533c3a35206494dad",
+  "finding_text": "On [redacted], donor [redacted] NDDR check was deemed unacceptable (NDDR [redacted] - exact match).",
+  "finding_text_ko": "[redacted]에 헌혈자 [redacted]의 NDDR 조회 결과가 부적합으로 판정되었다(NDDR [redacted] - 정확히 일치).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-52962eeaec2b4f6e0077cfc0",
+  "finding_text": "[illegible] type apparatuses used to [illegible] the product in the ‘[redacted] step,’ generate noticeably different [redacted] despite [redacted] apparatuses being essentially the same.",
+  "finding_text_ko": "‘[redacted] 단계’에서 제품을 (판독 불가)하는 데 사용하는 (판독 불가) 유형의 기구는, [redacted] 기구가 본질적으로 동일한데도 눈에 띄게 다른 [redacted]를 만들어 낸다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bfac6c5c0af08b1d5beaf2c9",
+  "finding_text": "During the previous inspection on 1/25/2013, it was found that the [redacted] from the [redacted] were noticeably different.",
+  "finding_text_ko": "2013년 1월 25일의 이전 실사에서 [redacted]에서 나온 [redacted]가 눈에 띄게 다른 것으로 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f8c107067dcd123261e73575",
+  "finding_text": "There is inadequate data in [redacted] [illegible] report approved on April 24, 2023 to support the maximum used number of uses for the [redacted] [illegible] for the [redacted] [illegible] for the [redacted] of [redacted].",
+  "finding_text_ko": "[redacted]의 2023년 4월 24일 승인 (판독 불가) 보고서는 [redacted]의 (판독 불가), [redacted]의 (판독 불가), [redacted]의 [redacted]에 대한 최대 사용 횟수를 뒷받침하기에 데이터가 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-17c75d5aa79f039d3fdd40f2",
+  "finding_text": "Procedures do not require a thorough investigation of the occurrence of a clinical Significant [illegible] infectious disease that occurs in a recipient of a blood product that could have resulted from transfusion and for which another, more likely, cause is not apparent (Consent Decree II.B.14).",
+  "finding_text_ko": "절차에서, 혈액제제 수혈자에게 발생하여 수혈로 인한 것일 수 있고 그보다 가능성이 높은 다른 원인이 분명하지 않은 임상적으로 유의한 (판독 불가) 감염성 질환에 대해 철저한 조사를 요구하지 않는다(동의명령 II.B.14).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f44f87096964022381485f71",
+  "finding_text": "IBHQ has failed to maintain an adequate inventory and distribution system by which the distribution of each plasma unit an be readily determined to facilitate recall, if necessary.",
+  "finding_text_ko": "BHQ는 필요한 경우 회수를 쉽게 할 수 있도록 각 혈장 단위의 분배를 바로 파악할 수 있는 적절한 재고 및 분배 시스템을 유지하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d06292a936468a415acfcee1",
+  "finding_text": "Blood products from approximately [illegible] donors were collected and distributed even though the donors had reported to the health historian information about taking certain medications.",
+  "finding_text_ko": "헌혈자가 특정 약물 복용에 관한 정보를 병력 문진 담당자에게 알렸는데도 약 (판독 불가)명의 헌혈자에게서 혈액제제를 채취하여 유통했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-687bf7b4afee46adae4e339b",
+  "finding_text": "The Monthly Summary Problem Reports from March of 2006 to the present documented an ongoing trend under BPD code (Records: Inappropriate review of one's work).",
+  "finding_text_ko": "2006년 3월부터 현재까지의 월간 문제 요약 보고서에는 BPD 코드(기록: 본인 업무에 대한 부적절한 검토)에 따른 지속적인 추세가 기록되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8ec1a40820ec2b3df765627a",
+  "finding_text": "Since February of 2006 American Red Cross Blood Services has documented an ongoing trend in problems under BPD code [redacted] (travel to malaria endemic area/history of malaria).",
+  "finding_text_ko": "American Red Cross Blood Services는 2006년 2월부터 BPD 코드 [redacted](말라리아 유행 지역 여행/말라리아 병력)에 해당하는 문제의 지속적인 추세를 기록해 왔다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3708bb0d658891f5c1a7a180",
+  "finding_text": "Corrective Action Plans developed to prevent the recurrence of problems submitted to the Quality Assurance Department within 30 days.",
+  "finding_text_ko": "문제의 재발을 방지하기 위해 수립한 시정조치 계획을 30일 이내에 품질보증부서에 제출(판독 불가).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "finding_id": "finding-093649073d16fb2d9a2e6fe9",
+  "finding_text_md5": "2378fbb26687d1f3d21798b3ff5c40e6",
+  "detail_text": "A. The military reported a death ofan individual who had received Anthrax vaccine lot FAVO031. The individual was inoculated on 3/14/00 and died on 6/14/00. The cause of death is reported as Aplastic Anemia and Invasive Aspergillosis. The firm received information in a Vaccine Adverse Event Reporting System (VAERS) form but there is no documentation as to when that report was received by the firm. 1. The firm has not reported the death to FDA ina \\S-day report",
+  "detail_text_ko": "A. 군은 탄저 백신 로트 # FAVO031을 접종받은 사람의 사망을 보고했다. 이 사람은 3/14/00에 접종받고 6/14/00에 사망했다. 사망 원인은 재생불량성 빈혈과 침습성 아스페르길루스증으로 보고되었다. 귀사는 백신 이상사례 보고 시스템(VAERS) 양식으로 정보를 받았으나 귀사가 그 보고를 언제 받았는지에 관한 문서가 없다.\n1. 귀사는 (판독 불가)일 보고로 FDA에 사망을 보고하지 않았다.",
+  "expected_detail_ko_md5": "10fc432ab0ac446989816ab4f56d755a"
+ }
+]

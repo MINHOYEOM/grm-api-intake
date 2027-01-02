@@ -31,6 +31,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
 6. `python3 findings_translate_pick.py /tmp/tr/plan.json --output /tmp/tr/pick.json` 으로 오늘 번역할 행을 고른다(출력 한 줄 요약을 결과에 옮긴다).
    `pick.json` 의 `items[]` **전부**에 `finding_text_ko` 를 채우고 `translation_method` 를 `"llm_assisted"` 로 둔 완성본을
    **별도 파일** `/tmp/tr/filled.json` 에 쓴다(고른 항목만 담는다). 한 행도 빼지 않는다.
+   **캐나다 표준 번역:** `finding_text_ko` 가 이미 채워진 항목(`standard_rows`)은 번역하지 말고 그대로 싣는다. `standard_sentences` 가 있는 항목은
+   그 영문 문장을 거기 적힌 국문 그대로 쓰고 새 문장만 번역한다. 8-1 의 대조에서도 표준 국문은 바꾸지 않는다(틀렸으면 결과에 적는다).
    `backlog_alert` 가 `true` 면(잔여 원문이 일일 예산 5일치 초과) 이슈를 연다 — 제목 `번역 적체 — 잔여 {remaining_rows}건·{remaining_chars}자`,
    라벨 `automation-warning`, 본문 = 출처별 건수·원문 길이 중앙값. 같은 제목의 열린 이슈가 있으면 본문만 갱신한다. 번역팀이 일괄 처리한다. `plan.json` 은 절대 고치지 않는다 — 적용 도구가 원문을 바이트로 대조해,
    한 글자라도 다르면 배치 전체를 거부한다. 번역 지침(반드시 지킨다):
@@ -79,7 +81,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
    파일마다 main 첫 부모 줄기의 머지 커밋에서 반영 체크(`Apply queued translation outbox → Supabase`) success 를 확인한 것만 `git mv` 로
    `translations/applied/` 에 옮긴다(판정은 코드가 한다 — 체크를 못 읽으면 남긴다). 출력의 `moved` 개수와 `keep:*` 이유를 결과에 한 줄로 남긴다.
    (2026-11-14~26 정리가 멈춘 원인: 옛 규칙의 `git log -1 -- translations/outbox` 가 머지 커밋이 아니라 PR 브랜치 커밋을 돌려줘 체크가 늘 없었다.)
-10. `git add translations/outbox/$D-batch.json translations/ko_held.json`(9 의 이동분은 이미 스테이징됨). 커밋 `chore(findings): 일일 번역 배치 $D - N건`. `git push -u origin $B`.
+9-1. 9 에서 옮긴 파일이 있으면 `python3 hc_standard_ko.py --learn translations/applied/<옮긴 파일> …` 로 캐나다 새 문장을 표준표에 더한다(라이브에 반영된 국문을 읽는다).
+10. `git add translations/standard/hc_inspection_ko.json translations/outbox/$D-batch.json translations/ko_held.json`(9 의 이동분은 이미 스테이징됨). 커밋 `chore(findings): 일일 번역 배치 $D - N건`. `git push -u origin $B`.
 11. PR(`gh api`) — 제목 **`chore(findings): 일일 번역 배치 $D`**, 본문: N건 번역(`findings_translate_pick.py` 선택, 원문 X자, 잔여 M건·Y자는 다음 실행, backlog_alert 값), dry-run 검증 통과(ready=true),
     머지되면 `grm-findings-translate-apply.yml` 이 Supabase 에 반영. **머지하지 않는다** — CI 초록 3시간 뒤 워치독이 머지한다.
 12. **번역 표본 판정(사후 확인):** `translations/applied/` 에서 오늘 것을 뺀 가장 최근 배치 파일(20행 미만이면 그 앞 파일까지, 최대 20행)을 읽어

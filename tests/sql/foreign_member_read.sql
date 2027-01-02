@@ -324,6 +324,100 @@ do $$ declare r jsonb; begin
   assert (select count(*) = 1 from jsonb_array_elements(public.foreign_signals_of('[{"country":"US","holder_key":"acme inc","name":"Acme, Inc.","grp":"own"},{"country":"US","holder_key":"acme inc","grp":"own","fei":"7000007"}]', 100, 100)->'items') i
            where i->>'id' = 'e6' and i->>'holder' = 'Acme, Inc.' and i->>'by' = 'fei'), 'holder kept';
 end $$;
+-- 255 같은 회사의 두 표기 묶기
+insert into public.foreign_permit_item (source, product_key, country, permit_no, product_name, holder_name, holder_key, is_active, is_original_packager, content_sha, first_seen, changed_on)
+select case when v.fda then 'us_drugsfda' else 'us_ndc' end, v.firm || '-' || n, 'US', 'ANDA9' || lpad(n::text, 5, '0'), 'P' || n, v.firm, public.foreign_holder_key(v.firm), true,
+       case when not v.fda then v.orig end, 'x', '2026-12-31', '2026-12-31'
+  from (values ('PAIR LAB', true, null, array[1, 2, 3]), ('Pair Lab, Inc.', false, true, array[1, 2, 4]),
+               ('Pair Lab USA Inc', false, true, array[1, 2, 5]),                                            -- 허가번호는 같지만 이름이 다르다
+               ('BOXIT', true, null, array[11, 12]), ('Boxit LLC', false, false, array[11, 12]),            -- 재포장 회사
+               ('TWIN', true, null, array[21, 22]), ('Twin Inc', false, true, array[21, 22]), ('Twin Ltd', false, true, array[21, 22]),   -- 짝이 둘
+               ('Forma SA', true, null, array[31, 32]), ('Forma SpA', false, true, array[31, 32]),          -- 법인 표기가 서로 다르다
+               ('ONLYONE', true, null, array[41, 42]), ('Onlyone Inc', false, true, array[41, 43])) v(firm, fda, orig, nos), unnest(v.nos) n;   -- 같은 번호가 하나
+create function pg_temp.fin() returns void language sql as $$
+  select public.foreign_permit_finish(s, '2027-01-01', '2026-12-31', (select count(*)::integer from public.foreign_permit_item i where i.source = s and i.gone_on is null))
+    from unnest(array['us_ndc', 'us_drugsfda']) s $$;
+create function pg_temp.found(q text) returns text language sql as $$
+  select string_agg(i->>'holder_key' || ':' || (i->>'n_permits'), ' ' order by i->>'holder_key') from jsonb_array_elements(public.foreign_firm_find(q)->'items') i $$;
+create function pg_temp.nos(k text) returns text language sql as $$
+  select string_agg(right(i->>'permit_no', 2), ' ' order by i->>'permit_no') from jsonb_array_elements(public.foreign_permit_items('US', k)->'items') i $$;
+select pg_temp.fin();
+insert into public.raw_signals values ('p1', 'OpenFDA Recall', 'D-90', '2026-08-03', 'recall', 'Pair Lab, Inc.', 'u', '{}'), ('p2', 'OpenFDA Recall', 'D-91', '2026-08-04', 'recall', 'Pair Lab', 'u', '{}');
+insert into public.foreign_firm_link values ('나', 'US', 'pair lab', 'same_company', 'confirmed', 'b', 'https://secret.test/11', '2026-12-31', null);
+create temp table link255 as select public.foreign_counts_for_entp('나') as c, public.foreign_items_for_entp('나', 'US') as i, public.foreign_signals_for_entp('나') as s, public.foreign_counts_for_entp('가') as g;
+create temp table find255 as select q, public.foreign_firm_find(q) as r from unnest(array['acme', 'boxit', 'twin', 'forma', 'onlyone']) q;
+create temp table before255 as select p.oid::regprocedure::text as f, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) as acl from pg_proc p
+  where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%';
+do $$ begin
+  assert pg_temp.found('pair lab') = 'pair lab:3 pair lab inc:3 pair lab usa inc:3', pg_temp.found('pair lab');
+end $$;
+\ir ../../web/migrations/255_foreign_firm_same.sql
+\ir ../../web/migrations/255_foreign_firm_same.sql
+do $$
+declare r jsonb; t text;
+begin
+  select string_agg(s.holder_key || '>' || s.group_key || ':' || s.status || ':' || s.shared_permits, ' ') into t from public.foreign_firm_same s;
+  assert t = 'pair lab>pair lab inc:auto:2', t;
+  assert pg_temp.found('pair lab') = 'pair lab inc:4 pair lab usa inc:3', pg_temp.found('pair lab');
+  assert pg_temp.nos('pair lab') = '01 02 03 04' and pg_temp.nos('pair lab inc') = '01 02 03 04' and pg_temp.nos('pair lab usa inc') = '01 02 05', pg_temp.nos('pair lab');
+  assert (select bool_and(jsonb_array_length(i->'products') = 2) from jsonb_array_elements(public.foreign_permit_items('US', 'pair lab')->'items') i where right(i->>'permit_no', 2) in ('01', '02')), 'one row per permit';
+  assert public.foreign_permit_items('US', 'pair lab') = public.foreign_permit_items('US', 'pair lab inc') and public.foreign_permit_items('US', '')->>'total' = '0', 'either name';
+  r := public.foreign_signals_for_firm('US', 'pair lab');
+  assert r = public.foreign_signals_for_firm('US', 'pair lab inc') and r->>'total' = '2' and public.foreign_signals_for_firm('US', 'pair lab usa inc')->>'total' = '0', r::text;
+  r := public.foreign_firm_find('pair lab')->'items'->0;
+  assert r->>'name' = 'Pair Lab, Inc.' and r->'entp_keys' = '["나"]' and jsonb_array_length(r->'samples') = 2, r::text;
+  assert jsonb_array_length(public.foreign_firm_find('pair lab', 1)->'items') = 1 and public.foreign_firm_find('p')->'items' = '[]', 'limit';
+  -- 묶이지 않은 회사와 국내 회사에 이어진 자료는 그대로다
+  assert not exists (select 1 from find255 x where x.r <> public.foreign_firm_find(x.q)), 'others unchanged';
+  assert (select c = public.foreign_counts_for_entp('나') and i = public.foreign_items_for_entp('나', 'US') and s = public.foreign_signals_for_entp('나') and g = public.foreign_counts_for_entp('가') from link255), 'links unchanged';
+end $$;
+-- 사람이 아니라고 하면 풀리고 다시 묶이지 않는다. 맞다고 하면 이름이 달라도 묶인다
+update public.foreign_firm_same set status = 'rejected', evidence_url = 'https://secret.test/12' where holder_key = 'pair lab';
+select pg_temp.fin();
+do $$ begin
+  assert pg_temp.found('pair lab') = 'pair lab:3 pair lab inc:3 pair lab usa inc:3' and pg_temp.nos('pair lab') = '01 02 03', pg_temp.found('pair lab');
+end $$;
+delete from public.foreign_firm_same;
+insert into public.foreign_firm_same (country, holder_key, group_key, status, evidence_url, checked_on) values ('US', 'pair lab usa inc', 'pair lab inc', 'confirmed', 'https://secret.test/13', '2027-01-01');
+do $$ begin assert pg_temp.nos('pair lab usa inc') = '01 02 04 05' and pg_temp.found('pair lab') = 'pair lab:3 pair lab inc:3', 'before refresh'; end $$;
+select pg_temp.fin();
+do $$ declare ok boolean := false; begin
+  assert pg_temp.found('pair lab') = 'pair lab inc:5' and pg_temp.nos('pair lab usa inc') = '01 02 03 04 05', pg_temp.found('pair lab');
+  assert (select count(*) from public.foreign_firm_keys('US', 'pair lab')) = 3 and (select array_agg(k) from public.foreign_firm_keys('US', 'none') k) = '{none}', 'keys';
+  begin   -- 대표 이름을 다시 다른 이름에 묶으면 멈춘다
+    insert into public.foreign_firm_same (country, holder_key, group_key, status, evidence_url, checked_on) values ('US', 'pair lab inc', 'twin inc', 'confirmed', 'https://secret.test/14', '2027-01-01');
+    perform public.foreign_firm_same_refresh('2027-01-01');
+  exception when raise_exception then ok := true; end;
+  assert ok, 'chain';
+end $$;
+-- 조건이 깨지면 자동 줄만 풀리고, 돌아오면 다시 묶인다
+update public.foreign_permit_item set gone_on = '2027-01-01' where source = 'us_ndc' and holder_key = 'pair lab inc' and permit_no = 'ANDA900002';
+select pg_temp.fin();
+do $$ begin assert (select string_agg(holder_key, ' ') from public.foreign_firm_same) = 'pair lab usa inc', 'auto dropped'; end $$;
+update public.foreign_permit_item set gone_on = null where holder_key = 'pair lab inc';
+set role service_role;
+select public.foreign_firm_same_refresh('2027-01-01');
+reset role;
+do $$ declare x text; ok boolean; begin
+  assert (select count(*) from public.foreign_firm_same) = 2, 'auto back';
+  assert not exists (select 1 from before255 b where not exists (select 1 from pg_proc p where p.oid::regprocedure::text = b.f
+    and (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) is not distinct from b.acl)), 'grants unchanged';
+  foreach x in array array['anon', 'authenticated'] loop
+    assert not has_table_privilege(x, 'public.foreign_firm_same', 'select') and not has_function_privilege(x, 'public.foreign_firm_keys(text, text)', 'execute')
+       and not has_function_privilege(x, 'public.foreign_firm_same_refresh(date)', 'execute'), x;
+  end loop;
+end $$;
+set role authenticated;
+do $$ begin assert public.foreign_firm_find('pair lab')->'items'->0->>'n_permits' = '5' and public.foreign_permit_items('US', 'pair lab')->>'total' = '5' and public.foreign_signals_for_firm('US', 'pair lab')->>'total' = '2', 'member reads'; end $$;
+reset role;
+\ir ../../web/migrations/rollback/255_foreign_firm_same_down.sql
+select pg_temp.fin();   -- 되돌린 함수로 회사별 수를 다시 센다
+do $$ begin
+  assert (select count(*) from before255) = (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%')
+     and not exists (select f, prosrc, acl from before255 except
+                     select p.oid::regprocedure::text, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) from pg_proc p where p.pronamespace = 'public'::regnamespace), 'back';
+  assert to_regclass('public.foreign_firm_same') is null and pg_temp.found('pair lab') = 'pair lab:3 pair lab inc:3 pair lab usa inc:3', 'dropped';
+end $$;
 \ir ../../web/migrations/rollback/251_member_firm_fda_down.sql
 do $$ begin
   assert not exists (select f, prosrc, acl from before251 except

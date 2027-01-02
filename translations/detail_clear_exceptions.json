@@ -41,5 +41,11 @@
    "finding-01618d3fe4529710e0027d97",
    "finding-4a48f05a6bced5cde5ec2783"
   ]
+ },
+ {
+  "finding_id": "finding-8a61efd7b7f371604ed80626",
+  "detail_text_md5": "11582325cb76c2d35a8d5cee5c581a29",
+  "detail_text_ko_md5": "15c3092549e2b0dd4f0ab7735d8ed610",
+  "reason": "쪽 바닥 양식 글자뿐이고 지적 문장 없음"
  }
 ]

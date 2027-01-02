@@ -32,7 +32,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from grm_common import proxies_for
+from grm_common import MFDS_EGRESS_HOSTS, kr_egress_request
 
 # v2(2026-08-11): status 어휘에 `blocked` 추가(모듈 docstring 참조). summary 에 동명 키 신설.
 # 기존 키(ok/broken/needs_review)는 이름·의미 그대로 — 다만 봇차단 건이 needs_review 에서
@@ -193,12 +193,11 @@ def _request(
         kwargs["stream"] = True
         if ranged:
             kwargs["headers"] = {"Range": "bytes=0-1023"}
-    # MFDS 계열 호스트만 KR egress 프록시를 태운다. 이 모듈은 grm_common 의 HTTP 헬퍼를
+    # MFDS 계열 호스트만 국내 통로(중계 → 프록시 → 직결)를 탄다. 이 모듈은 grm_common 의 HTTP 헬퍼를
     # 쓰지 않고 requests 를 직접 잡으므로, 여기서 명시적으로 거치지 않으면 워크플로가
-    # MFDS_HTTP_PROXY 를 넘겨도 **아무 효과가 없다**(env 전달 ≠ 배선).
-    proxies = proxies_for(url)
-    if proxies:
-        kwargs["proxies"] = proxies
+    # 값을 넘겨도 **아무 효과가 없다**(env 전달 ≠ 배선).
+    if (urlparse(url).hostname or "").lower() in MFDS_EGRESS_HOSTS:
+        return kr_egress_request(method, url, session=session, **kwargs)
     return session.request(method, url, **kwargs)
 
 

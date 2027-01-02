@@ -14,7 +14,7 @@
     사라지는 토막, 사람이 본 것)에 없는 관찰 글이 사라지면 거부한다.
   · 추출기가 옛 지적을 하나도 잃지 않고(`retired` 에 적은 "AMENDMENT 1" 같은 조각 표제만 예외) 새 지적을 입력과 같은 id·문장으로 내지 않으면 거부한다.
   · 옛 판 보관: `raw_versioning.replace_raw` 한 길로만 쓴다. 새 지적 행은 일일 적재와 같은 함수로 넣는다
-    (`raw_body_followup.followup`) — 국문·상세는 번역 적용 경로가 채운다.
+    (`raw_body_followup.followup`, 입력에 적은 id 만) — 국문·상세는 번역 적용 경로가 채운다.
 되돌리기(`--revert`): 넣은 관찰을 빼고 앞 관찰 상세를 입력의 옛 글로 돌린다. 이미 생긴 지적 행은 지우지 않는다 —
   `findings_exclude.py` 명단으로 숨긴다. 기본은 둘 다 미리보기다.
 
@@ -233,6 +233,34 @@ def run(entries: list[dict[str, Any]], rows: list[dict[str, Any]], *, revert: bo
     return rep
 
 
+def insert_added(base_url: str, service_key: str, entries: list[dict[str, Any]], old: dict[str, Any],
+                 new: dict[str, Any], *, changed_by: str = "", followup: Callable[..., Any] | None = None,
+                 get_rows: Callable[..., list[dict[str, Any]] | None] | None = None) -> int:
+    """입력의 `add` 에 적은 지적만 넣는다(2027-01-02).
+
+    · 그 문서의 다른 새 글은 넣지 않는다 — 전에 적재되지 않은 깨진 관찰이 함께 들어온 일이 있다(fda483-179134).
+    · 숨김(`scope_status='fragment'`) 옛 행은 짝에서 뺀다 — 새 글의 앞머리와 같으면 '고칠 글'로 짝지어져 새 지적이
+      안 생긴다(fda483-106519·85451). 옛 행은 건드리지 않는다.
+    """
+    import raw_body_followup as rbf
+
+    rows_of = get_rows or rbf._default_get_rows
+
+    def visible(*args: Any, **kwargs: Any) -> list[dict[str, Any]] | None:
+        got = rows_of(*args, **kwargs)
+        return None if got is None else [r for r in got if r.get("scope_status") != "fragment"]
+
+    ids = {str(a["finding_id"]) for e in entries if e["document_id"] == str(new.get("document_id") or "")
+           for a in e["add"]}
+    if not ids:
+        raise RuntimeError("add list empty for document")
+    summary, _plan = (followup or rbf.followup)(base_url, service_key, [(old, new)], dry_run=False,
+                                                changed_by=changed_by, insert_ids=ids, get_rows=visible)
+    if summary["errors"] or summary["write_errors"]:
+        raise RuntimeError(f"findings {summary['errors'][:1]}")
+    return int(summary["inserted"])
+
+
 def markdown(rep: Report) -> str:
     out = [f"### 483 빠진 관찰 넣기 — {rep.mode}", "",
            f"문서 {rep.documents} · 바꿀 문서 {rep.planned} · 관찰 {rep.added} · 앞 관찰 {rep.cut} · 이미 끝남 {rep.unchanged} · "
@@ -282,15 +310,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.apply:
         from functools import partial
 
-        import raw_body_followup as rbf
         import raw_versioning as rv
         replacer = partial(rv.replace_raw, base, key)
-
-        def insert(old: dict[str, Any], new: dict[str, Any]) -> int:
-            summary, _plan = rbf.followup(base, key, [(old, new)], dry_run=False, changed_by=rv.run_label(CHANGED_BY))
-            if summary["errors"] or summary["write_errors"]:
-                raise RuntimeError(f"findings {summary['errors'][:1]}")
-            return int(summary["inserted"])
+        insert = partial(insert_added, base, key, entries, changed_by=rv.run_label(CHANGED_BY))
     rep = run(entries, rows, revert=args.revert, replacer=replacer, insert_findings=insert)
     if args.report:
         Path(args.report).write_text(json.dumps(asdict(rep), ensure_ascii=False, indent=1), encoding="utf-8")

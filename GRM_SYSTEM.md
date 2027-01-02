@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.405` |
+| 문서 버전 | `v1.408` |
 | 최종 수정일 | 2027-01-01 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -525,7 +525,7 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
 - **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 2026-12-28 호부터 보이고(`FROM_ISSUE`) 그 전 호는 그대로입니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
 - **이 실사 뒤**(`web/doc_aftermath.py`, 자료 `web/data/doc_aftermath.json`): 483 문서 페이지의 지적 뒤(2026-12-28, 머리의 바로가기가 잇는다)에 그 실사의 FDA 판정·수입경보 등재·경고서한을 날짜순으로 보입니다. 연결 조건은 위와 같고 211 연결표(`firm_event_wl_link`)가 이은 서한을 더합니다(이름으로만 이은 쌍은 업체 키가 같을 때만, 공개 지적이 있는 서한만). `grm-findings-docs.yml` 이 `doc_aftermath_refresh.py` 로 다시 만들고, 읽기 실패면 지난 파일, 20% 넘게 줄면 그대로 두고 알림, 20% 넘게 늘면 사람 검토.
-- **FDA의 회신 평가**(`web/wl_reply_eval.py`, 명단 `web/data/wl_reply_eval.json`): 경고서한 53통의 문서 화면에서 FDA 가 회사 회신을 평가한 글을 지적 목록에서 떼어 문서 끝에 묶음별로 모으고, 어느 편지에나 있는 안내는 접습니다(건수 표기 '지적 n건 · 회신 평가 m건', `#finding_id` 앵커 유지). 자료·검색·분류 집계는 그대로입니다. 본문이 바뀌거나 숨겨진 글은 평소처럼 지적으로 보이고 주간 갱신(`grm-findings-docs.yml`)이 이슈로 알립니다.
+- **FDA의 회신 평가**(`web/wl_reply_eval.py`, 명단 `web/data/wl_reply_eval.json`): 경고서한 54통의 문서 화면에서 FDA 가 회사 회신을 평가한 글을 지적 목록에서 떼어 문서 끝에 묶음별로 모으고, 어느 편지에나 있는 안내는 접습니다(건수 표기 '지적 n건 · 회신 평가 m건', `#finding_id` 앵커 유지). 자료·검색·분류 집계는 그대로입니다. 본문이 바뀌거나 숨겨진 글은 평소처럼 지적으로 보이고 주간 갱신(`grm-findings-docs.yml`)이 이슈로 알립니다.
 - **매주 절차**는 `company/situation-room/reply-cards.md`(반납 전 회신 칸 기자·교열)입니다. `grm-reply-prep` 이 이번 호의 그 뒤 자료와 경고서한 본문(`reply_letters.py`, 공개 지적을 anon 키로 직접 읽음. `findings_docs.json` 은 지적 3건 미만 문서를 싣지 않습니다)을 준비하고, 발행 조립(`grm-web-publish`)이 교열이 통과시킨 카드만 `reply_cards.json` 에 넣습니다. 빈 카드와 까닭은 발행 PR 본문과 이슈에 나옵니다. `본문 통과` 뒤에 본문 세 파일이 바뀐 호는 반납 도구(`reply_stage.py finish`)와 브릿지가 막습니다(`return_body_check.py`, 기준은 마지막 `본문 통과` 커밋). 다시 통과시키는 길은 `reply_stage.py recheck` 입니다.
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 
@@ -611,7 +611,7 @@ grm-api-intake/
 ├─ backfill_mfds_admin_name_hide.py # 위반 내용 자리에 처분 이름이 실린 행정처분 줄 숨기기(docs/specs/mfds_admin_name_hide_1229.json 만 · preview 기본 · 옳은 줄이 공개일 때만 · rollback)
 ├─ backfill_mfds_masked_restore.py # 가린 글이 섞여 숨긴 식약처 실사 줄은 그대로 두고 막대 밖에 보이는 지적만 새 줄로(docs/specs/mfds_masked_restore_1228.json 만 · preview 기본 · 숨긴 줄이 하나라도 공개면 멈춤 · rollback)
 ├─ backfill_mfds_row_split.py     # 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로(docs/specs/mfds_row_split_1228.json 만 · preview 기본 · 새 줄이 모두 공개된 뒤에만 옛 줄을 숨김 · rollback)
-├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · preview 기본 · rollback)
+├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · 공개 21일 안의 문서는 그 업체를 관심 업체로 등록한 회원이 없을 때만 넣음 · preview 기본 · rollback)
 ├─ backfill_deep_483_past_weeks.py  # 483 심층분석 과거주차(07-12~07-27, 69장) 소급 — 과거 델타 → fan-out 작업 생성 / 응답 병합(placeholder 표지 삽입 + 운영 병합 경로 호출)
 ├─ backfill_deep_original_truncation.py  # D5b(원문 병기 절단)로 병합 보류된 483 심층분석 소급 병합 — 운영 병합 경로(inject_slots) 그대로 호출
 ├─ backfill_gmp_detail_0626.py     # 표 기능 탄생(07-02) 이전 발행 GMP실사 카드의 지적 표 소급 병합(raw_signals rows → 발행 브리프 JSON·card_scaffold 변환 함수 재사용)
@@ -625,6 +625,7 @@ grm-api-intake/
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별 — 처분은 주성분·제형까지 맞춘 갈래 따로, 원료 구분 값·허가 자료에 없는 코드·제형 처분 진단 숫자 포함). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
 ├─ mfds_validity_sync.py          # [245] 식약처 의약품 품목 유효기간 정보(공공데이터포털 15111775) 전체 받기 → mfds_permit_validity. survey = 저장 없이 건수·칸 채움률·연도 분포·허가 자료 대조(칸 이름과 숫자만). 응답 칸 이름은 포털 명세에 없어 survey 로 정한 뒤 FIELDS 에 적는다 — 정하기 전에는 full --apply 가 멈춘다. 날짜는 자료에 적힌 그대로(허가일로 셈하지 않음), 사업자번호 칸은 읽지 않는다. 끝까지 받고 줄 수가 맞을 때만 판을 닫는다. 시험 tests/test_mfds_validity_sync.py
+├─ mfds_quasi_dmf_sync.py         # [253] 식약처 의약외품 허가 품목(15095679)·원료의약품 등록 DMF(15057075) 전체 받기 → mfds_quasi_item·mfds_dmf. survey = 저장 없이 건수·칸 채움률·키 중복(같은 줄·저장할 글이 다른 줄·쪽 건너감)·포털 분류 이름·허가 자료 회사와 업체 키가 같은 수(칸 이름·숫자·분류 이름만). full --apply 는 끝까지 받은 뒤 한 키에 다른 줄이 있으면 넣기 전에 멈추고, 받은 수와 저장 수가 맞을 때만 판을 닫는다(mfds_quasi_dmf_finish). 사업자번호 칸은 읽지 않고, 효능·용법·주의 문서 칸은 저장하지 않는다. 시험 tests/test_mfds_quasi_dmf_sync.py full 은 번호 없는 줄·한 번호에 글이 다른 줄을 빼고(20줄·0.5% 넘으면 멈춤) 나머지를 넣는다. 이미 저장된 뺀 번호는 그대로 둔다.
 ├─ mfds_consign_stop.py            # [위탁 제조소 처분] 행정처분 글에서 제조가 멈추는 제형·기간을 읽는 순수 함수. link_mfds_signal_products.py 가 날마다 불러 표 mfds_signal_stop 을 바꾼다. 못 읽은 것은 회원에게 내지 않고 확인할 글 이슈로 간다(238)
 ├─ product_change_auto.py          # [새 규제 → 허가 제품] 날마다 식약처 공고·고시·행정예고 게시판, 연방관보(FDA), 이미 받은 글을 읽어 제품에 잇는다. 원문·이름·날짜 조건을 모두 지킨 것만 회원 시그널 표(237)에 넣고 나머지는 이슈 하나로(새 글은 댓글, 본문은 실행할 때마다 지금 남은 글만으로 새로 쓴다. 이슈에 적은 글은 옛 글 채우기와 규칙 파일이 바뀐 뒤 첫 실행 때만 다시 읽는다). 행정예고는 그 고시가 나오면(고시문의 예고 기간이 같을 때만) 고시의 근거로 접힌다. EMA 제품별 동등성 지침은 초안도 싣되 초안이라고 적고, 의견 마감일은 기한으로 세지 않는다. 성분과 제형이 같은 확정본이 의견 마감 뒤에 나오면 초안은 그 근거로 접힌다. 같은 고시의 전문 글과 법령정보센터 사본은 규정 이름·고시번호·날짜가 모두 같을 때만 접는다. 못 읽은 원천이 있으면 확인 시각을 올리지 않고 밀린 날부터 다시 읽는다. 스위치 둘 다 기본 꺼짐
 ├─ ema_nitrosamines.py            # [회원 시그널] EMA 니트로사민 허용량 표(Appendix 1 엑셀)를 끝까지 읽어 239 에 넣는다. 한 칸이라도 뜻을 모르면 넣지 않는다. 기본 읽기만, --apply 때만 쓴다
@@ -638,6 +639,7 @@ grm-api-intake/
 ├─ product_change_closed.json      # 위의 줄 목록: 까닭(품목 없음·대상 아님·제제를 짚지 않음·못 정함), 확인한 날, 지켜볼 조건, 견준 품목과 지문
 ├─ otc_standard_check.py            # 의약품 표준제조기준이 바뀔 때 손으로만 돌리는 측정 도구(grm-mfds-permit-sync.yml mode=otc). 후보 품목의 허가 문서를 읽어 효능·효과, 1일 양(외용제는 농도), 새 주의사항이 있는지를 가른다. DB 는 쓰지 않는다
    ├─ grm-mfds-validity-sync.yml       # 식약처 품목 유효기간 받기(기본 꺼짐 vars.ENABLE_MFDS_VALIDITY_SYNC — 매일 19:07 KST full 저장, dispatch survey|probe|full·기본 survey·저장은 apply, grm-db-heavy 줄)
+   ├─ grm-mfds-quasi-dmf-sync.yml      # 식약처 의약외품·DMF 받기(기본 꺼짐 vars.ENABLE_MFDS_QUASI_DMF_SYNC — 매일 19:37 KST full 저장, dispatch survey|full·기본 survey). 무거운 일(grm-db-heavy)과 한 줄로 선다
 ├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼내거나, 품목코드로 불러 그 품목의 효능·효과와 용법·용량을 통째로 읽는다. DB 는 쓰지 않는다
 ├─ otc_standard_targets.json        # 위 도구가 읽을 품목 {업체명: {품목기준코드: [장]}}. 지금 것은 제2026-57호용 57곳 250품목
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
@@ -653,7 +655,7 @@ grm-api-intake/
 ├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정
 ├─ gsc_quality_weekly.py           # GSC 색인 표본 주간 운영 보고서·단계별 기준일·빈 자료 경보
 ├─ ema_relevance_apply.py          # EMA 관련도 판정표·근거 일괄 반영 CLI(기본 dry-run)
-├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
+├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(식약처 행정규칙·법령 포함, --until 은 빠진 것 훑기. 수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
 ├─ raw_row_repair.py              # 승인된 정정표로 raw_signals.row_json 칸 정정(미리보기 기본·전수 대조 후 쓰기·`raw_signal_apply_version` 경유·label 로 되돌리기, `grm-data-fix-apply.yml`)
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부
 ├─ conftest.py                      # pytest/unittest 공통 진입에서 네트워크 가드 적용
@@ -713,16 +715,20 @@ grm-api-intake/
 ├─ fda_body_coverage.py             # 발행 전 FDA 카드 본문 결손 점검(483·WL·회수 건수·비율·임계 → ok/recover/alert) + handoff 상태 조회 — 판정 순수 함수
 ├─ verify_published_sources.py     # 발행 카드 ↔ 원문 대조(네트워크 검증층 — 수집 실패로 인한 누락 탐지; 발행 뒤에 추가된 지적은 참고로만 적고, 범위 밖으로 뺀 483 은 발행 격차로 세지 않음, 11-09)
 ├─ assemble_regression_guard.py    # 재조립 회귀 가드(발행본 대비 카드 소실·값 되돌림 판정) — `--carry-published-facts` 로 발행 뒤 정정한 facts 를 재조립이 되돌리지 않게 유지, grm-web-publish 는 `--carry-only` 로 호출(11-09)
+├─ check_kr_egress.py              # 서울 중계 함수(kr-egress) 배포 뒤 확인 — 인증·주소 제한, 허가 목록 전 쪽 받기(저장 없음)
 ├─ verify_gmp_redaction_guard.py   # GMP 지적 표 가림막 가드 회귀 코퍼스 실측(가드 on/off 산출 지문 대조 — §6.2 GMP-REDACTION)
 ├─ grm_findings.py                 # [FIND-1] 스키마 계약·taxonomy·validator·SQLite DDL
 ├─ findings_extractors.py          # raw_signal → findings 변환 (WL 조각: 표시 상한 6000·문장경계 절단 / **분류 상한 480 별도** — 아래 각주)
 ├─ findings_store.py, findings_views.py
 ├─ findings_supabase.py, findings_supabase_append.py   # Postgres DDL/로드 · 직행 append
 ├─ findings_translate.py, findings_translate_apply_service.py  # 번역 export/apply · CI 반영
+├─ ko_source_check.py    # 영문 원문 대조(숫자·확정 용어·부정문·괄호 영어) — 일일 번역 보류·적용 직전·483 상세 적용이 함께 씀. 용어 표 company/translation/fixed_terms.json
+├─ ko_held_ledger.py     # 공개 전 검사에 걸려 미룬 국문 명단(translations/ko_held.json) — 3일 넘으면 백로그 모니터가 알림
 ├─ ko_wording_guard.py   # 식약처 국문 검사(요구 사라짐·문서에 대한 말) — 일일 번역 보류와 적용 직전이 함께 씀 + 국문 칸이 빈 국문 원문을 화면 자료에 쓰는 public_ko_text
 ├─ mfds_person_names.py  # 식약처 글의 개인 이름 — 행정처분은 ○○○ 로 가림(지적·브리프·심층 분석 입력), 실사·회수는 읽을 문서 건수만 알림
 ├─ findings_outbox_archive.py  # 반영 끝난 outbox 배치 → translations/applied/ (머지 커밋의 반영 체크로 판정)
 ├─ findings_translate_pick.py  # 일일 번역 대상 고르기(글자 예산·두 줄 교대·건너뛰기 없음·적체 신호)
+├─ hc_standard_ko.py           # 캐나다 실사 국문 표준표 — 같은 영문 문장은 같은 국문. 일일 번역 선택기가 읽고, 적용된 새 문장을 --learn 으로 더함. 표 translations/standard/hc_inspection_ko.json
 ├─ findings_detail_export.py, findings_detail_apply.py, findings_detail_qa.py  # 483 관찰 상세 번역 대기열 내보내기(읽기 전용, finding↔raw 관찰 짝)·국문 배치 반영·결정론 번역 검증(수치·코드·가림 표시·한자·길이)
 ├─ findings_detail_edit.py         # 상세 칸 좁은 고침: 이름만 가리기(지문·위치로 확인)·양식 칸뿐인 상세 비우기(승인 명단). 옛 값은 axis_fix_backup
 ├─ findings_search_export.py, findings_search_page.py  # 검색 export · 오프라인 뷰어
@@ -752,7 +758,7 @@ grm-api-intake/
 ├─ library_brief_reconcile.py      # 발행 브리프 ↔ 자료실 카탈로그 대조(수록 대상 보드는 수집기×MFDS_TYPES 에서 유도)
 ├─ glossary_candidates.py         # [마케팅 2026-09-28] 주간 용어 추가 후보 — 최근 브리프의 괄호 병기 짝 중 사전에 없는 말(후보만, 정의는 세션이 공식 출처로)
 ├─ glossary_figs.py              # [용어 그림 2026-09-29] 일일 그림 배치 도구 — 후보 순서(queue, 카드 노출 순)·글자 실측(check, 헤드리스 Chrome+Pretendard: viewBox·겹침·상자)·검수 시트(sheet). 그릴지는 세션이 판정
-├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/excluded 무변형 · 0건은 종전 값 유지 · 20% 실패 시 중단)
+├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/alts/excluded 무변형 · alts 가 있는 항목은 findings_search_ranked 로 함께 찾는 표기까지 · 0건은 종전 값 유지 · 20% 실패 시 중단)
 ├─ findings_facets_refresh.py      # [검색 유입] 분류·국가·기관 모음 페이지 정본 재측정(findings_search RPC · anon=공개 RLS · 표본 미달 제외·모르는 기관 코드는 실패)
 ├─ findings_refresh_bundle.py      # [묶음 갱신 2026-12-28] 문서·집계·월간을 PR 하나로 낼 때의 판정(문지기 하나라도 걸리면 사람 검토)과 PR 본문. 네트워크·DB 없음 (grm-findings-refresh-bundle.yml)
 ├─ fda_citation_firms_refresh.py   # [지적 조항 × 업체 2026-11-10] 업체·조항 페이지 블록 정본 web/data/fda_citation_firms.json 재생성(fda_inspection_citations 133 · service_role 읽기 · 제조소(FEI+업체명) 단위 집계, 21 CFR 인용만 · 지적 본문·주소·inspection_id 없음 · 0행/형식/제조소 20% 급감 게이트 · 변경 없으면 exit 10)
@@ -776,6 +782,7 @@ grm-api-intake/
 ├─ gsc_index_sample.py          # [성장·유입] 구글 색인 표본 점검(주 1회, grm-gsc-index-sample.yml) — 문서 페이지를 render.is_thin_doc_page 로 얇음/두꺼움으로 나눠 주차 고정 표본을 URL Inspection API 로 확인. 용어사전(glossary, sitemap 기준 결정론 표본)·핵심 페이지(core, 고정 목록) 버킷을 함께 본다. Job Summary·아티팩트만, DB 쓰기 없음
 ├─ requirements-embed.txt          # S2 전용 의존성(sentence-transformers/torch) -- requirements.txt 와 분리
 ├─ backfill_mfds_gmp_assessment.py     # 저장 텍스트로 식약처 GMP 실사 첨부 지적 재판정
+├─ recollect_mfds_law_body.py         # 본문 없는 식약처 행정규칙·법령 행을 법령정보센터 공개 화면에서 다시 채움(dry 기본, 워크플로 grm-mfds-recollect-law-body)
 ├─ recollect_mfds_gmp_attachment.py    # 식약처 GMP 실사 기존 행의 첨부 본문 재수집 CLI(국내 IP PC 전용, dry 기본, --ids)
 ├─ recollect_mfds_admin_violation.py  # 식약처 행정처분 기존 행의 위반내용을 처분 번호로 공고에서 재채움(dry 기본, --ids, 쓰기는 R4 apply_updates)
 ├─ backfill_raw_signals_from_notion.py # Notion에만 남은 수집 행의 Supabase 사본 보충
@@ -806,7 +813,7 @@ grm-api-intake/
 ├─ kg_fda_std_clause.py               # FDA 483 지적을 FDA 표준 관찰문과 글자 대조해 조항에 연결(게이트·드라이런)
 ├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계. 483 조항은 표준 관찰문을 쓴 글만 분모로 본다
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
-├─ kg_fda_std_near.py                 # 표준 관찰문과 낱말 몇 개만 다른 483 지적을 같은 조항에 연결(겹침 0.90 이상·공식 인용 일치 98% 관문, basis fda_std_citation_near). 점검의 483 분모도 센다
+├─ kg_fda_std_near.py                 # 표준 관찰문과 낱말 몇 개만 다른 483 지적을 같은 조항에 연결(겹침 0.90 이상·원료의약품 글 제외·공식 인용 일치 98% 관문, basis fda_std_citation_near). 점검의 483 분모도 센다
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
 ├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
 ├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)
@@ -887,6 +894,8 @@ grm-api-intake/
 │  ├─ migrations/249_foreign_member_read.sql # (미적용) 해외 허가 제품 화면이 읽는 회원용 함수 — 246 읽기 함수 4개를 회원에게 열고, 국내 회사별 개수·허가 목록·해외 시그널(회수는 번호로 이어진 제품, 483·경고서한은 이름이 완전히 같은 회사, 수입경보는 확인된 시설)을 더한다
 │  ├─ migrations/250_foreign_source_checks.sql # (미적용) 249 의 해외 시그널 답에 자료별 확인 시각(checked)을 더한다 — FDA 483·경고서한·회수는 수집 끝에 record_fda_checks.py 가 목록을 끝까지 읽고 저장까지 된 때만 적고, 수입경보는 매일 스냅샷 날짜를 쓴다
 │  ├─ migrations/251_member_firm_fda.sql # (미적용) 국내 회사 ↔ FDA 시설번호(FEI) 표 member_firm_fda(공식 문서에 FEI 와 주소가 함께 적힌 것만 사람이 넣는다)와, 해외 허가가 없는 제조사에도 FEI 로 483·경고서한·수입경보를 잇는 foreign_signals_for_entp. 249·250 을 다시 적용하면 251 도 이어서 실행한다
+│  ├─ migrations/252_mfds_permit_validity_no_rewrite.sql # (미적용, 1월 2일 첫 예약 받기 뒤 받기 도구와 함께) 245 유효기간 표에 gone_on — 넣기는 새 줄·바뀐 줄만 쓰고, 판 닫기(p_seqs)가 받지 않은 줄에만 gone_on 을 적는다. 기한 줄·품목 상세는 gone_on 이 빈 줄. 시험 tests/sql/mfds_permit_validity_252.sql(245 시험 위, WAL 비교). 되돌리기 rollback/252_…
+│  ├─ migrations/253_mfds_quasi_dmf.sql # (초안·미적용) 의약외품 허가 품목 mfds_quasi_item·원료의약품 등록 mfds_dmf 저장층과 넣기·판 닫기(service_role, 252 와 같이 같은 줄은 다시 쓰지 않고 판 닫기가 받은 키 밖의 줄에만 gone_on). 회원 읽기 mfds_quasi_items_for_firm(의약품 목록과 같은 모양 + kind quasi)·mfds_quasi_item_detail·mfds_dmf_for_firm(신청인 업체 키가 같은 것만). 원료의약품 등록번호 정리 mfds_api_reg_nos(본체+가지번호, 영문 두 글자까지)를 두고 248 의 원료 처분 판정이 이것을 쓴다(목록 함수의 그 한 자리만, 248 뒤). 회원 화면: 제품 탭의 의약품·의약외품 묶음(의약외품 50개까지), 그 아래 등록한 원료(DMF). 의약품 허가가 없는 회사는 제품 탭을 그리지 않는다. 받기 도구 mfds_quasi_dmf_sync.py. 되돌리기 rollback/253_…
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
@@ -958,6 +967,7 @@ grm-api-intake/
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
 │  ├─ detail_edit/                 # 이름만 가리기·상세 비우기 항목(글 번호·지문·위치만, 이름·원문 없음). 배치 적용 뒤 늘 다시 맞춘다
+│  ├─ ko_held.json                # 공개 전 검사에 걸려 미룬 국문 — finding_id·처음 미룬 날·규칙 이름
 │  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)
@@ -1007,6 +1017,7 @@ grm-api-intake/
 │  ├─ specs/483_missing_observations_3.json      # 빠진 483 관찰 2차 입력(24문서·62건·표제가 쪽 맨 아래에 걸렸거나 번호 목록 꼴이라 버려진 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음
+│  ├─ specs/483_missing_observations_6.json      # 빠진 483 관찰 5차 입력(30문서·33건·깨진 글자를 사람이 읽어 되살린 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
@@ -1040,7 +1051,7 @@ grm-api-intake/
    ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
-   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] 매월 2일 16:13 UTC + dispatch — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-clause-outcome-refresh.yml # [조항별 결과 통계] dispatch 전용 — clause_outcome_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
    ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지
@@ -1132,6 +1143,7 @@ grm-api-intake/
 - **자료실 자동 갱신:** `library_staging_build.py`(수집·게이트·스왑) + `library_updates.py`(변경 이력) — 워크플로 `grm-library-staging.yml`.
 - **MFDS KR-egress 배선(2026-08-10 수리):** `MFDS_HTTP_PROXY` secret 은 2026-07-05 부터 있었고 `grm_common.proxies_for` 가 MFDS 계열 호스트만 태우는 층도 있었지만, **그 secret 을 넘기는 워크플로가 `grm-intake.yml` 하나뿐이었다.** 그래서 8/10 브리프에는 실린 식약처 지침(`data0010-15270`)이 자료실에는 없었다. 실측이 원인을 못 박는다 — 같은 날 같은 시각, 프록시를 넘긴 intake 는 같은 RSS 를 피드당 2초에 받았고(3/3) 안 넘긴 자료실 갱신은 7개 피드 × 재시도 3회가 전부 connect timeout(0/21), **새 러너로 재디스패치해도 또 0/21** 이었다(러너 복불복이 아니다). 수리 = `grm-library-staging.yml`·`grm-library-linkcheck.yml` 에 secret 배선 + `library_linkcheck.py`·`brief_lint.verify_url_live` 가 `proxies_for` 를 실제로 거치게 수정(**env 전달 ≠ 배선** — 이 둘은 `requests` 를 직접 잡아 env 만 받으면 무효였다). ★자료실은 `MFDS_RSS_BOARD_MODE` 를 **의도적으로 상속하지 않는다**(intake 의 `residual` 3보드를 물려받으면 커버리지가 조용히 좁아진다). 배선 표류는 `tests/test_mfds_egress_wiring.py` 가 호출 그래프·카탈로그 데이터에서 유도해 두 층(워크플로 env / 코드가 헬퍼 경유) 모두 막는다.
 - **KR egress 프록시 단일 장애점 + 소스 무음 감시(2026-09-14 수리):** `MFDS_EGRESS_HOSTS` 4종이 전부 `MFDS_HTTP_PROXY` **한 대**(AWS 서울 EC2)를 탔고 폴백이 없어, 그 프록시가 connection timeout 이 되자(09-08~) MFDS RSS·자료실·회수·행정처분·GMP실사·법령이 **동시에** 0건이 됐다(#983·#956 공통 원인). 한국 IP·러너 양쪽 실측으로 원천은 정상임을 확인했다. 수리 = ① `grm_common.kr_egress_get` — 프록시 **홉 자체**가 실패한 경우에만 같은 요청을 직결로 1회 재시도(원 서버 4xx/5xx 는 폴백 아님; 러너 실측상 mfds.go.kr·nedrug·law.go.kr 직결은 열리지만 `apis.data.go.kr` 은 간헐 차단이라 회수·행정처분 API 는 프록시 없이 불안정) ② `probe_kr_egress_proxy` — 설정 여부가 아니라 **도달 여부**를 TCP 연결 1회로 재서 health `kr-egress-proxy-unreachable` warning(사람이 할 일 = EC2 재기동 또는 Secret 교체, 코드로 대체 불가) ③ `source_silence` — `*_error` 는 오류를 낸 소스만 잡으므로, 200 + 빈 응답·스키마 변경·원천 정지는 경보 0건이었다(PIC/S 46일·MHRA 25/35일·EU NCR 20일·WHO 12/16일·HC 13일·ICH 60일+). Supabase의 소스별 마지막 수집일 가 레지스트리 `silence_days`(주 1회 이상 10일 / 월 1회꼴 21일 / 산발 35일 / 분기 1회꼴 60~90일 · 스냅샷 diff 소스는 0=제외)를 **초과**하면 `source-silent:{Source}` warning(실패 아님 — 발행을 막지 않는다). MFDS 하위 6종은 같은 `Source="MFDS"` 라 구분 못 하고 그쪽은 `*_error` 가 잡는다 ④ handoff `coverage_collected_md` 는 무음 소스를 `PIC/S 0(점검필요)` 로 찍어 한산한 주와 구별하고, `brief_lint` 파서가 그 표식을 읽는다 ⑤ 자료실 격리 이슈는 사유가 프록시 홉 실패면 🔌 원인 배너(파서 문제 아님·사람 작업)를 달고, 일 단위 에스컬레이션(3일째 🚨)·재시도 회차 코멘트 생략·**프록시 홉 실패면 새 러너 재디스패치 생략**(같은 죽은 프록시를 탄다) ⑥ Health Canada 는 `Organization` 3기관(주기관 + Communications and Public Affairs Branch + Marketed health products)으로 넓혀 public advisory 유실을 막았다(Category 토큰으로 의약품/건강제품만). ★ICH 는 섹션 제목 스냅샷 diff(dedup 창 1095일)라 변동 없으면 0건이 설계상 정상 — 임계를 두면 상시 경고가 되므로 무음 감시에서 **제외**(`silence_days=0`, 수집 고장은 `ich_error` 가 잡는다). 러너 도달 판정은 `grm-source-probe.yml` 의 `targets=silent`·`kr_egress=true` 로 남긴다.
+- **서울 중계 함수(2027-01):** `supabase/functions/kr-egress` 가 위 네 호스트만 GET·HEAD 로 대신 받는다(서울 실행 `x-region: ap-northeast-2`, 대상 주소는 POST 본문, service_role 확인, 다른 호스트 리디렉션 거절, 로그 없음). 저장소 변수 `GRM_KR_RELAY=1` 일 때만 켜지고 순서는 중계 → `MFDS_HTTP_PROXY`(남아 있는 동안) → 직결 1회다(`grm_common.kr_egress_request`). 워크플로는 `GRM_KR_RELAY`·`GRM_KR_RELAY_URL`·`GRM_KR_RELAY_KEY` 를 넘긴다(새 비밀값 없음). 배포는 자동 배포 목록 밖이라 사람이 한다.
 - **무음 임계:** PIC/S 90일·MHRA GMP NCR 90일·EU GMP NCR 60일. 임계는 프로브로 원천이 정상임을 확인한 무음 기간보다 길게 둡니다(`tests/test_source_silence.py::test_thresholds_exceed_probe_verified_healthy_silence`). 임계 도달 전에는 `*_error` 보고와 러너 프로브로 점검합니다.
 - **자료실 격리 복구 자동화:** 소스 격리가 감지되면 ① **새 러너로 최대 2회 즉시 재시도**(`retry_attempt` 입력 — 같은 프로세스의 HTTP 재시도 3회는 같은 IP 라 IP 거부에 무력) ② 격리 이슈가 열려 있는 동안 **매일 03:23 KST 재시도**(평상시 주 1회 → `decide` 잡이 요일·이슈 상태로 판정, 복구되면 자동으로 주 1회 복귀). 주 1회 cadence 에서는 1회 실패가 곧 7일 결손이었다.
 - **브리프 ↔ 자료실 대조:** `library_brief_reconcile.py` — 발행 브리프의 식약처 카드 문서번호가 자료실 카탈로그에 있는지 매 갱신마다 대조하고 격차를 전용 이슈로 남긴다(격리 이슈와 **분리** — 원인이 다르다). 판정 기준은 분류 결과가 아니라 **보드 id** 이고, 수록 대상 보드는 `collect_mfds.MFDS_RSS_BOARDS ∩ library_staging_build.MFDS_TYPES` 에서 유도한다(목록을 다시 적지 않는다). 브리프는 일일 intake, 자료실은 주간 갱신이라 두 경로는 원리상 어긋날 수 있는데 2026-08-10 까지 이를 대조하는 층이 없어 **사람이 발행본을 눈으로 보고 탐지**했다.

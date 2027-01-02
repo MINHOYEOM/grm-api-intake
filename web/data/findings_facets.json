@@ -1,10 +1,10 @@
 {
   "schema_version": "grm-findings-facets/v2",
-  "measured_on": "2026-12-31",
+  "measured_on": "2027-01-01",
   "min_findings": 20,
   "totals": {
-    "findings": 29817,
-    "documents": 7058
+    "findings": 29844,
+    "documents": 7059
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -21,12 +21,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4215,
+          "findings": 4219,
           "documents": 1548,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3854
+              "c": 3858
             },
             {
               "v": "HC",
@@ -49,7 +49,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 65
+              "c": 66
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -59,7 +59,7 @@
             {
               "firm_name": "ProRx, LLC",
               "firm_key": "prorx",
-              "c": 30
+              "c": 32
             },
             {
               "firm_name": "US Specialty Formulations, LLC",
@@ -217,7 +217,8 @@
             },
             {
               "finding_id": "finding-cb3661c56c388cca155ef372",
-              "text_ko": "자사 제조·품질관리기준서 미준수(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
+              "text_ko": "자사 제조·품질관리기준서를 준수하지 않았다(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
+              "text_orig": "자사 제조·품질관리기준서 미준수(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
               "agency": "MFDS",
               "firm_name": "삼보제약",
               "published_date": "2026-12-17",
@@ -264,12 +265,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 2455,
+          "findings": 2458,
           "documents": 1712,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1742
+              "c": 1745
             },
             {
               "v": "HC",
@@ -380,12 +381,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2183,
+          "findings": 2184,
           "documents": 1789,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1241
+              "c": 1242
             },
             {
               "v": "HC",
@@ -434,7 +435,8 @@
           "samples": [
             {
               "finding_id": "finding-1761805d325fa6210787a763",
-              "text_ko": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
+              "text_ko": "시험실 기타 [별표 1] 제4.2호에 따라 기준일탈(OOS) 영향평가 및 관리 기준서를 마련할 것",
+              "text_orig": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
               "agency": "MFDS",
               "firm_name": "성이바이오제약주식회사",
               "published_date": "2026-12-30",
@@ -503,12 +505,12 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 2054,
-          "documents": 1284,
+          "findings": 2057,
+          "documents": 1285,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1335
+              "c": 1338
             },
             {
               "v": "MFDS",
@@ -623,8 +625,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1866,
-          "documents": 1503,
+          "findings": 1869,
+          "documents": 1505,
           "by_agency": [
             {
               "v": "HC",
@@ -632,11 +634,11 @@
             },
             {
               "v": "FDA",
-              "c": 439
+              "c": 441
             },
             {
               "v": "MFDS",
-              "c": 165
+              "c": 166
             },
             {
               "v": "EMA",
@@ -694,6 +696,16 @@
               "document_id": "gmpinspect-1QAzYo83-Bi"
             },
             {
+              "finding_id": "finding-46b744b69e7fb4fbb033832a",
+              "text_ko": "○ 문서점검기록서를 작성하지 아니하여 자사 기준서를 미준수한 사실이 있음 ○ 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 미준수한 사실이 있음",
+              "agency": "MFDS",
+              "firm_name": "(주)대원알디티",
+              "published_date": "2026-12-14",
+              "category_label_ko": "문서화/기록관리",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009644",
+              "document_id": "admin-2026009644"
+            },
+            {
               "finding_id": "finding-5f02c614354c260726999781",
               "text_ko": "시설장비 기타 [별표 1] 2.2 데이터를 변경하거나 삭제할 때 그 사유를 문서화할 것",
               "text_orig": "시설장비 기타 [별표 1] 2.2 데이터를 변경하거나 삭제할 때 그에 대한 사유를 문서화할 것",
@@ -725,17 +737,6 @@
               "category_label_ko": "문서화/기록관리",
               "evidence_url": "https://www.fda.gov/media/196563/download",
               "document_id": "fda483-196563"
-            },
-            {
-              "finding_id": "finding-1e6f9ce83786a6178d077abf",
-              "text_ko": "배치 생산 및 관리 기록에 제조상 중요한 각 단계의 수행에 대한 문서화가 포함되어 있지 않아 미흡하다.",
-              "text_orig": "The batch production and control records are deficient in that they do not include documentation ofthe accomplishment of each significant step in manufacturing.",
-              "agency": "FDA",
-              "firm_name": "TCI Co., Ltd - BioCosme PABP BRANCH",
-              "published_date": "2026-12-01",
-              "category_label_ko": "문서화/기록관리",
-              "evidence_url": "https://www.fda.gov/media/196568/download",
-              "document_id": "fda483-196568"
             }
           ]
         },
@@ -743,12 +744,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1864,
+          "findings": 1865,
           "documents": 1555,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1016
+              "c": 1017
             },
             {
               "v": "HC",
@@ -924,7 +925,8 @@
             },
             {
               "finding_id": "finding-00235541f294cd9e598e7384",
-              "text_ko": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준 초과에 따른 영업자 회수",
+              "text_ko": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준을 초과하여 영업자가 회수했다",
+              "text_orig": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준 초과에 따른 영업자 회수",
               "agency": "MFDS",
               "firm_name": "(주)휴온스",
               "published_date": "2026-12-24",
@@ -982,12 +984,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1694,
+          "findings": 1695,
           "documents": 1441,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1077
+              "c": 1078
             },
             {
               "v": "HC",
@@ -1102,7 +1104,7 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1599,
+          "findings": 1600,
           "documents": 1376,
           "by_agency": [
             {
@@ -1111,7 +1113,7 @@
             },
             {
               "v": "FDA",
-              "c": 638
+              "c": 639
             },
             {
               "v": "MFDS",
@@ -1127,7 +1129,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 9
+              "c": 10
             },
             {
               "firm_name": "Isologic Innovative Radiopharmaceuticals of Ontario Limited",
@@ -1218,12 +1220,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 1374,
+          "findings": 1378,
           "documents": 1151,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1087
+              "c": 1091
             },
             {
               "v": "HC",
@@ -1241,6 +1243,16 @@
               "c": 11
             },
             {
+              "firm_name": "GenoGenix LLC",
+              "firm_key": "genogenix",
+              "c": 11
+            },
+            {
+              "firm_name": "ProRx LLC",
+              "firm_key": "prorx",
+              "c": 11
+            },
+            {
               "firm_name": "PharMEDium Services, LLC",
               "firm_key": "pharmedium services",
               "c": 10
@@ -1248,16 +1260,6 @@
             {
               "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
               "firm_key": "dr sankunni’s ayurvedic research foundation",
-              "c": 9
-            },
-            {
-              "firm_name": "GenoGenix LLC",
-              "firm_key": "genogenix",
-              "c": 9
-            },
-            {
-              "firm_name": "ProRx LLC",
-              "firm_key": "prorx",
               "c": 9
             }
           ],
@@ -1806,7 +1808,7 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 748,
+          "findings": 750,
           "documents": 727,
           "by_agency": [
             {
@@ -1815,7 +1817,7 @@
             },
             {
               "v": "FDA",
-              "c": 166
+              "c": 168
             },
             {
               "v": "MFDS",
@@ -1863,7 +1865,8 @@
             },
             {
               "finding_id": "finding-f15def9c29cf0ac19225ef03",
-              "text_ko": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우에는 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출하여야 하나, 변경 사항을 등록하지 않은 사실이 있음",
+              "text_ko": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출해야 하나, 변경 사항을 등록하지 않은 사실이 있다",
+              "text_orig": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우에는 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출하여야 하나, 변경 사항을 등록하지 않은 사실이 있음",
               "agency": "MFDS",
               "firm_name": "신풍제약(주)",
               "published_date": "2026-12-23",
@@ -2165,12 +2168,12 @@
           "key": "validation_qualification",
           "slug": "validation-qualification",
           "label_ko": "밸리데이션/적격성평가",
-          "findings": 294,
-          "documents": 257,
+          "findings": 295,
+          "documents": 258,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 145
+              "c": 146
             },
             {
               "v": "MFDS",
@@ -2285,12 +2288,12 @@
           "key": "environmental_monitoring",
           "slug": "environmental-monitoring",
           "label_ko": "환경모니터링",
-          "findings": 238,
+          "findings": 241,
           "documents": 204,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 162
+              "c": 165
             },
             {
               "v": "HC",
@@ -2312,23 +2315,23 @@
               "c": 6
             },
             {
+              "firm_name": "ProRx LLC",
+              "firm_key": "prorx",
+              "c": 5
+            },
+            {
               "firm_name": "Allergy Laboratories, Inc.",
               "firm_key": "allergy laboratories",
               "c": 4
             },
             {
+              "firm_name": "Apollo Care, LLC",
+              "firm_key": "apollo care",
+              "c": 3
+            },
+            {
               "firm_name": "Carolina Infusion LLC",
               "firm_key": "carolina infusion",
-              "c": 3
-            },
-            {
-              "firm_name": "Contract Pharmaceuticals Limited Canada",
-              "firm_key": "contract pharmaceuticals canada",
-              "c": 3
-            },
-            {
-              "firm_name": "Edmonton Radiopharmaceutical Centre (Alberta Health Services)",
-              "firm_key": "edmonton radiopharmaceutical centre (alberta health services)",
               "c": 3
             }
           ],
@@ -2412,12 +2415,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 13525,
+          "findings": 13550,
           "documents": 2706,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 13120
+              "c": 13145
             },
             {
               "v": "HC",
@@ -2436,7 +2439,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 209
+              "c": 212
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -2652,12 +2655,12 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 2871,
-          "documents": 1519,
+          "findings": 2873,
+          "documents": 1521,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2667
+              "c": 2669
             },
             {
               "v": "FDA",
@@ -2694,7 +2697,8 @@
           "samples": [
             {
               "finding_id": "finding-1761805d325fa6210787a763",
-              "text_ko": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
+              "text_ko": "시험실 기타 [별표 1] 제4.2호에 따라 기준일탈(OOS) 영향평가 및 관리 기준서를 마련할 것",
+              "text_orig": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
               "agency": "MFDS",
               "firm_name": "성이바이오제약주식회사",
               "published_date": "2026-12-30",
@@ -5125,7 +5129,7 @@
       "excluded": [
         {
           "key": "",
-          "findings": 139,
+          "findings": 138,
           "reason": "국가 미상(원문에 표기 없음)"
         },
         {
@@ -5219,12 +5223,12 @@
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "AW",
-          "findings": 4,
+          "key": "BR",
+          "findings": 5,
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "BR",
+          "key": "AW",
           "findings": 4,
           "reason": "표본 미달(<20)"
         },
@@ -5313,19 +5317,19 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 17193,
+          "findings": 17219,
           "documents": 3646,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 17193
+              "c": 17219
             }
           ],
           "top_firms": [
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 209
+              "c": 212
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -5529,12 +5533,12 @@
           "key": "MFDS",
           "slug": "mfds",
           "label_ko": "식품의약품안전처",
-          "findings": 2949,
-          "documents": 1588,
+          "findings": 2950,
+          "documents": 1589,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2949
+              "c": 2950
             }
           ],
           "top_firms": [
@@ -5567,7 +5571,8 @@
           "samples": [
             {
               "finding_id": "finding-1761805d325fa6210787a763",
-              "text_ko": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
+              "text_ko": "시험실 기타 [별표 1] 제4.2호에 따라 기준일탈(OOS) 영향평가 및 관리 기준서를 마련할 것",
+              "text_orig": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
               "agency": "MFDS",
               "firm_name": "성이바이오제약주식회사",
               "published_date": "2026-12-30",
@@ -5864,13 +5869,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3854,
+        "findings": 3858,
         "documents": 1346,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 65
+            "c": 66
           },
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -5880,7 +5885,7 @@
           {
             "firm_name": "ProRx, LLC",
             "firm_key": "prorx",
-            "c": 30
+            "c": 32
           },
           {
             "firm_name": "US Specialty Formulations, LLC",
@@ -5970,7 +5975,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1742,
+        "findings": 1745,
         "documents": 1171,
         "top_firms": [
           {
@@ -6182,8 +6187,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1335,
-        "documents": 762,
+        "findings": 1338,
+        "documents": 763,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
@@ -6394,7 +6399,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1241,
+        "findings": 1242,
         "documents": 984,
         "top_firms": [
           {
@@ -6606,12 +6611,22 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1087,
+        "findings": 1091,
         "documents": 890,
         "top_firms": [
           {
             "firm_name": "Amazon.com, Inc.",
             "firm_key": "amazoncom",
+            "c": 11
+          },
+          {
+            "firm_name": "GenoGenix LLC",
+            "firm_key": "genogenix",
+            "c": 11
+          },
+          {
+            "firm_name": "ProRx LLC",
+            "firm_key": "prorx",
             "c": 11
           },
           {
@@ -6622,16 +6637,6 @@
           {
             "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
             "firm_key": "dr sankunni’s ayurvedic research foundation",
-            "c": 9
-          },
-          {
-            "firm_name": "GenoGenix LLC",
-            "firm_key": "genogenix",
-            "c": 9
-          },
-          {
-            "firm_name": "ProRx LLC",
-            "firm_key": "prorx",
             "c": 9
           }
         ],
@@ -6712,7 +6717,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1077,
+        "findings": 1078,
         "documents": 938,
         "top_firms": [
           {
@@ -6818,7 +6823,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1016,
+        "findings": 1017,
         "documents": 867,
         "top_firms": [
           {
@@ -6967,7 +6972,8 @@
           },
           {
             "finding_id": "finding-00235541f294cd9e598e7384",
-            "text_ko": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준 초과에 따른 영업자 회수",
+            "text_ko": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준을 초과하여 영업자가 회수했다",
+            "text_orig": "아모부로펜주(이부프로펜): 유연물질시험(Ibuprofen related compoundC) 기준 초과에 따른 영업자 회수",
             "agency": "MFDS",
             "firm_name": "(주)휴온스",
             "published_date": "2026-12-24",
@@ -7347,13 +7353,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 638,
+        "findings": 639,
         "documents": 594,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 9
+            "c": 10
           },
           {
             "firm_name": "Auro Pharmacies, Inc.",
@@ -8132,7 +8138,8 @@
           },
           {
             "finding_id": "finding-8892af60e325234d995665ee",
-            "text_ko": "○ 의약품 제조업자의 제조관리 의무 규정 등 위반",
+            "text_ko": "○ 의약품 제조업자의 제조관리 의무 규정 등을 위반했다",
+            "text_orig": "○ 의약품 제조업자의 제조관리 의무 규정 등 위반",
             "agency": "MFDS",
             "firm_name": "큐앤큐팜(주)",
             "published_date": "2026-12-17",
@@ -8406,13 +8413,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 439,
-        "documents": 380,
+        "findings": 441,
+        "documents": 381,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 9
+            "c": 10
           },
           {
             "firm_name": "Care-Tech Labs Inc.",
@@ -9403,7 +9410,8 @@
           },
           {
             "finding_id": "finding-cb3661c56c388cca155ef372",
-            "text_ko": "자사 제조·품질관리기준서 미준수(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
+            "text_ko": "자사 제조·품질관리기준서를 준수하지 않았다(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
+            "text_orig": "자사 제조·품질관리기준서 미준수(저울 검교정 관리주기 미준수, 포장용 용기 시험결과서 미보관)",
             "agency": "MFDS",
             "firm_name": "삼보제약",
             "published_date": "2026-12-17",
@@ -9465,12 +9473,17 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 166,
+        "findings": 168,
         "documents": 147,
         "top_firms": [
           {
             "firm_name": "Empower Clinic Services LLC dba Empower Pharmacy",
             "firm_key": "empower clinic services empower pharmacy",
+            "c": 5
+          },
+          {
+            "firm_name": "GenoGenix LLC",
+            "firm_key": "genogenix",
             "c": 5
           },
           {
@@ -9481,11 +9494,6 @@
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 4
-          },
-          {
-            "firm_name": "GenoGenix, LLC",
-            "firm_key": "genogenix",
             "c": 4
           },
           {
@@ -9571,8 +9579,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 165,
-        "documents": 133,
+        "findings": 166,
+        "documents": 134,
         "top_firms": [
           {
             "firm_name": "동국제약(주)",
@@ -9624,6 +9632,16 @@
             "document_id": "gmpinspect-1QAzYo83-Bi"
           },
           {
+            "finding_id": "finding-46b744b69e7fb4fbb033832a",
+            "text_ko": "○ 문서점검기록서를 작성하지 아니하여 자사 기준서를 미준수한 사실이 있음 ○ 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 미준수한 사실이 있음",
+            "agency": "MFDS",
+            "firm_name": "(주)대원알디티",
+            "published_date": "2026-12-14",
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009644",
+            "document_id": "admin-2026009644"
+          },
+          {
             "finding_id": "finding-5f02c614354c260726999781",
             "text_ko": "시설장비 기타 [별표 1] 2.2 데이터를 변경하거나 삭제할 때 그 사유를 문서화할 것",
             "text_orig": "시설장비 기타 [별표 1] 2.2 데이터를 변경하거나 삭제할 때 그에 대한 사유를 문서화할 것",
@@ -9655,17 +9673,6 @@
             "category_label_ko": "문서화/기록관리",
             "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008415",
             "document_id": "admin-2026008415"
-          },
-          {
-            "finding_id": "finding-9b6384ad2be3539517154896",
-            "text_ko": "<업무정지기간 중 정지된 업무 수행> 1) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)에 대하여 2026. 3. 3.자로 제조업무정지 3개월(2026. 3. 17. ∼ 2026. 6. 16.) 행정처분을 받았으나, 제조업무정지 기간 중 충전, 포장, 출하 등의 정지된 제조업무를 수행한 사실이 있다. 2) 또한 위 패키지제품(신고번호: 제466호)에 대하여 2025. 9. 3.자로 광고업무정지 2개월(2025. 9. 17. ~ 2025. 11. 16.) 행정처분을 받았으나, 광고업무정지기간 중 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 제조 시(2025. 9. 18.) 직접용기(1차포장) 및 외부박스(2차포장) 상에 ‘99.9% antibacterial Agent’라는 광고문구를 사용하여 주식회사 아이디코퍼레이션에 판매(2025. 10. 24.)하는 등의 정지된 업무를 수행한 사실이 있다. <제조·관리 의무 미준수 2차 위반> 3) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 및 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매함에 있어, 제조기록서 일부(충·포장공정 등)를 미작성하였고, 품목신고증 상의 기준 및 시험방법에 따른 ‘확인시험, 함량시험’을 실시하지 않은 사실이 있다. <변경사항 미신고> 4) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)와 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매하면서, pH조정제(중화제) 원료인 ‘과산화수소수35%’의 분량(0.10g)을 변경(임의 증량)하였음에도 이에 대한 변경신고를 하지 아니하고 제조·판매한 사실이 있다.",
-            "text_orig": "<업무정지기간 중 정지된 업무 수행> 1) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)에 대하여 2026. 3. 3.자로 제조업무정지 3개월(2026. 3. 17. ∼ 2026. 6. 16.) 행정처분을 받았으나 - 제조업무정지 기간 중 충전, 포장, 출하 등의 정지된 제조업무를 수행한 사실이 있음 2) 또한, 위 패키지제품(신고번호: 제466호)에 대하여 2025. 9. 3.자로 광고업무정지 2개월(2025. 9. 17. ~ 2025. 11. 16.) 행정처분을 받았으나 - 광고업무정지기간 중 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 제조 시(2025. 9. 18.) 직접용기(1차포장) 및 외부박스(2차포장) 상에 ‘99.9% antibacterial Agent’라는 광고문구를 사용하여 주식회사 아이디코퍼레이션에 판매(2025. 10. 24.)하는 등의 정지된 업무를 수행한 사실이 있음 <제조·관리 의무 미준수 2차 위반> 3) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 및 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매함에 있어 - 제조기록서 일부(충·포장공정 등)를 미작성하였고, 품목신고증 상의 기준 및 시험방법에 따른 ‘확인시험, 함량시험’ 을 실시하지 않은 사실이 있음 <변경사항 미신고> 4) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)와 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매하면서, pH조정제(중화제) 원료인 ‘과산화수소수35%’의 분량(0.10g)을 변경(임의 증량)하였음에도 이에 대한 변경신고를 하지 아니하고 제조·판매한 사실이 있음",
-            "agency": "MFDS",
-            "firm_name": "(주)동방코스메틱",
-            "published_date": "2026-11-12",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008255",
-            "document_id": "admin-2026008255"
           }
         ]
       },
@@ -9677,7 +9684,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 162,
+        "findings": 165,
         "documents": 132,
         "top_firms": [
           {
@@ -9686,23 +9693,23 @@
             "c": 6
           },
           {
+            "firm_name": "ProRx LLC",
+            "firm_key": "prorx",
+            "c": 5
+          },
+          {
             "firm_name": "Allergy Laboratories, Inc.",
             "firm_key": "allergy laboratories",
             "c": 4
           },
           {
+            "firm_name": "Apollo Care, LLC",
+            "firm_key": "apollo care",
+            "c": 3
+          },
+          {
             "firm_name": "Carolina Infusion LLC",
             "firm_key": "carolina infusion",
-            "c": 3
-          },
-          {
-            "firm_name": "ProRx, LLC",
-            "firm_key": "prorx",
-            "c": 3
-          },
-          {
-            "firm_name": "Revive Rx LLC",
-            "firm_key": "revive rx",
             "c": 3
           }
         ],
@@ -9995,8 +10002,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 145,
-        "documents": 129,
+        "findings": 146,
+        "documents": 130,
         "top_firms": [
           {
             "firm_name": "Schering-Plough Products, LLC",
@@ -10250,7 +10257,8 @@
           },
           {
             "finding_id": "finding-f15def9c29cf0ac19225ef03",
-            "text_ko": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우에는 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출하여야 하나, 변경 사항을 등록하지 않은 사실이 있음",
+            "text_ko": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출해야 하나, 변경 사항을 등록하지 않은 사실이 있다",
+            "text_orig": "의약품 제조업자는 허가받거나 신고한 사항을 변경하려는 경우에는 허가증 또는 신고서와 변경 사유서 및 근거 서류를 첨부하여 식품의약품안전처장에게 제출하여야 하나, 변경 사항을 등록하지 않은 사실이 있음",
             "agency": "MFDS",
             "firm_name": "신풍제약(주)",
             "published_date": "2026-12-23",
@@ -10929,7 +10937,8 @@
           },
           {
             "finding_id": "finding-21334c947d3dcbcd10d290db",
-            "text_ko": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보 미흡, 공급업체 평가 판정 결과 누락",
+            "text_ko": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보가 미흡했고, 공급업체 평가 판정 결과가 누락되었다",
+            "text_orig": "품질 기타 [별표 1] 제3.3호 하목 공급업체 평가 및 감사 체계의 객관적 근거 확보 미흡, 공급업체 평가 판정 결과 누락",
             "agency": "MFDS",
             "firm_name": "나주신일가스주식회사",
             "published_date": "2026-08-18",
@@ -11191,7 +11200,8 @@
         "samples": [
           {
             "finding_id": "finding-1761805d325fa6210787a763",
-            "text_ko": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
+            "text_ko": "시험실 기타 [별표 1] 제4.2호에 따라 기준일탈(OOS) 영향평가 및 관리 기준서를 마련할 것",
+            "text_orig": "시험실 기타 [별표 1] 제4.2 차. 기준일탈(OOS) 영향평가 및 관리 기준서 마련",
             "agency": "MFDS",
             "firm_name": "성이바이오제약주식회사",
             "published_date": "2026-12-30",

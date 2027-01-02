@@ -1,0 +1,1150 @@
+[
+ {
+  "finding_id": "finding-d8da4299182890ed2d6432f4",
+  "finding_text": "Personnel touched equipment or other surfaces located outside of the ISO 5 classified aseptic processing area with gloved hands and then engaged in aseptic processing without changing or sanitizing gloves.",
+  "finding_text_ko": "직원이 장갑을 낀 손으로 ISO 5 등급 무균 처리(aseptic processing) 구역 밖의 장비 또는 기타 표면을 만진 후 장갑을 교체하거나 소독하지 않고 무균 처리에 종사했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9bd2afc05614b9b48096cced0dff1ac3"
+ },
+ {
+  "finding_id": "finding-d8da572be6cc10ad44854e56",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-d91a92cc24f0f3b09c96e8db",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-d920526522dd86dabd1afb42",
+  "finding_text": "There is a failure to thoroughly review a batch or any of its components to meet any of its specifications Whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치 또는 그 구성 성분이 규격(specification)을 충족하지 못한 건에 대해, 해당 배치의 출하 여부와 관계없이 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9a1a768ca89c1f29d33829efab9ff7a7"
+ },
+ {
+  "finding_id": "finding-d920922ce0afa8fea086e6b1",
+  "finding_text": "Each lot in each shipment received was not identified with a <tistinctive code for each container or grouping of containers for components.",
+  "finding_text_ko": "입고된 각 입고분의 각 로트는 구성품의 각 용기 또는 용기 묶음에 대해 고유 코드로 식별되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d6aa1907e16613157465a86158742f19"
+ },
+ {
+  "finding_id": "finding-d98e157096e0bf73b4e3825b",
+  "finding_text": "Procedures to prevent contamination ofequipment or product by substances that may have an adverse effect on product quality have not been adequately established.",
+  "finding_text_ko": "제품 품질에 악영향을 줄 수 있는 물질로 인한 장비 또는 제품 오염을 방지하기 위한 절차가 적절히 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "554669d5ce605747d6423e1dd9567703"
+ },
+ {
+  "finding_id": "finding-d9a9b769e1da862b2899b1fd",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 장비 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06b9eafb357b95a7fdfc262f58a3ff33"
+ },
+ {
+  "finding_id": "finding-d9d53768c3e74655a7751c24",
+  "finding_text": "Reserve drug product samples are not retained and stored under conditions consistent with product labeling.",
+  "finding_text_ko": "보관용 의약품 검체(reserve sample)가 제품 표시에 부합하는 조건으로 보관되고 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1a874b9bb0761be17a27f4cc1634ef1c"
+ },
+ {
+  "finding_id": "finding-da77398f5c4a33af376cb67b",
+  "finding_text": "Control procedures are not established which monitor the output and validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성의 변동을 유발할 수 있는 제조 공정의 산출물을 모니터링하고 성능을 밸리데이션(validation)하는 관리 절차가 확립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f9f4500b7a5904269005fa09501a10ee"
+ },
+ {
+  "finding_id": "finding-da9fd849254e43bf747e7f29",
+  "finding_text": "Routine checking of automatic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "자동 장비의 정기 점검이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a4a02196c8dde069890582e46b33b0f"
+ },
+ {
+  "finding_id": "finding-dabf25e6a57e7cd47fcf1d8c",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design and suitabl y located to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 맞는 작업을 용이하게 할 수 있는 적절한 설계와 적절한 배치를 갖추지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ea1897734d30d3d1b24433a361c0b740"
+ },
+ {
+  "finding_id": "finding-dacde0f2aac6570062f32ad4",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비가 의도한 용도에 맞는 작업을 용이하게 하는 적절한 설계로 되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-daebdc12b0af4036cac3705e",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of dmg products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 사용 작업을 용이하게 하기에 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-db3e98469728cc25dbedc1fa",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not ofappropriate design to facilitate operations for its intended use and cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도와 세척 및 유지관리를 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3fd0d2788c9421b2cab697816801e556"
+ },
+ {
+  "finding_id": "finding-db40c6686ed0a0b5d34fca8f",
+  "finding_text": "Routine calibration of equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "장비의 정기 교정이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3e46fd92dce6d12cea6b8babf1bf422a"
+ },
+ {
+  "finding_id": "finding-db463c649bc9128cf6f09032",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-dbe7001a4f4f314e2c116ec9",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-dc0284660f1d0dba59685c0f",
+  "finding_text": "Written procedures are not established for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용하는 기구를 포함한 장비의 세척 및 유지관리를 위한 서면 절차가 확립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c7037f0022a45545b68652b47591cf20"
+ },
+ {
+  "finding_id": "finding-dc4a8e0c5acb37c7d9d65691",
+  "finding_text": "(FACILITIES & EQUIPMENT) Equipment cleaning and maintenance procedures are inadequate to prevent contamination of drug substance and drug products.",
+  "finding_text_ko": "(시설 및 장비) 장비 세척 및 유지관리 절차가 원료의약품 및 의약품의 오염을 방지하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d2d25a13c6214485fadfcd2f3c627516"
+ },
+ {
+  "finding_id": "finding-dc55018622e5242f4bd0dbc4",
+  "finding_text": "Quality oversight is inadequate to assure (b) (4) has the identity and purity it purports or is | represented to possess.",
+  "finding_text_ko": "[redacted]이(가) 표방하거나 표시된 확인과 순도를 갖는다고 보증하기에 품질 감독이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fdbf93075d391f4a7d3a92d4582cf826"
+ },
+ {
+  "finding_id": "finding-dc6feabc52df08dbc29b9f68",
+  "finding_text": "Procedures for the cleaning and maintenance of equipment are deficient regarding sufficient detail of the methods, equipment, and materials used in the cleaning and maintenance operation, and the methods of disassembly and reassembling equipment as necessary to assure proper cleaning and maintenance.",
+  "finding_text_ko": "장비 세척 및 유지관리 절차는 세척 및 유지관리 작업에 사용되는 방법, 장비 및 자재의 충분한 상세 내용과 적절한 세척 및 유지관리를 보장하기 위해 필요한 장비 분해 및 재조립 방법과 관련하여 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "597e923bdf2655d14b680659741d7234"
+ },
+ {
+  "finding_id": "finding-dcacb98230df001ad5e45052",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-dcb684af93547782c006ae2c",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-dcc5d021bf5cf6e38844292b",
+  "finding_text": "Routine calibration of mechanical and electronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "기계식 및 전자식 장비의 정기 교정이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0829244957dc3a34bfb9345f47589caf"
+ },
+ {
+  "finding_id": "finding-dcc8d48be4ac423a112403df",
+  "finding_text": "Cleaning of production and processing areas, equipment and utensils used for the production of highly potent and hazardous drugs are inadequate to prevent cross contamination.",
+  "finding_text_ko": "고활성 및 유해 의약품 생산에 사용되는 생산 및 가공 구역, 장비와 기구의 세척은 교차오염을 방지하기에 부적절했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "880fc3170150e98117fbbfbe77bdff80"
+ },
+ {
+  "finding_id": "finding-dcd4167ca0c1788738e6b6fc",
+  "finding_text": "Routine calibration ofelectronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "전자 장비의 정기 교정이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e3fcadbba05d3f286fc05dfda8584028"
+ },
+ {
+  "finding_id": "finding-dcff72071ca02889ae8628e5",
+  "finding_text": "Written procedures are not followed for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 장비의 세척 및 유지관리에 대한 문서화된 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "133de012e501d2fc82043d32f74e3bb9"
+ },
+ {
+  "finding_id": "finding-dd4e38b627f8e3b435305370",
+  "finding_text": "Non-sterilized and Non-depyrogenated equipment was used in sterile drug production.",
+  "finding_text_ko": "무균 의약품 생산에 멸균 및 발열성물질 제거 처리가 되지 않은 장비가 사용되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4aeebf2e95b450fd3d760587b3dd67d5"
+ },
+ {
+  "finding_id": "finding-dd90a4136a22ca13d4ce6022",
+  "finding_text": "Written procedures are lacking which describe in sufficient detail the receipt, identification, approval, and rejection ofcomponents.",
+  "finding_text_ko": "구성품의 입고, 식별, 승인 및 불합격 처리를 충분히 상세히 설명하는 서면 절차가 결여되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "92781e0c4f64799e1e9ee8c7009ef949"
+ },
+ {
+  "finding_id": "finding-ddc5cde1b5d7cd05270ee4c2",
+  "finding_text": "Written procedures are not established for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 장비의 세척 및 유지관리에 대한 문서화된 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c7037f0022a45545b68652b47591cf20"
+ },
+ {
+  "finding_id": "finding-ddc6ed97464ad90ebe599dcb",
+  "finding_text": "(REPEAT OBSERVATION) There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
+  "finding_text_ko": "(반복 지적) 의약품이 표방하거나 표시된 확인, 함량, 품질 및 순도를 갖도록 보장하기 위한 생산 및 공정관리 서면 절차가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fc5fe43a71f3e073a6dff9b510055a64"
+ },
+ {
+  "finding_id": "finding-ddd28edfb55bb11d6338a99d",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-ddd3f5ddd8f2167d6f61b5e9",
+  "finding_text": "The building lacks adequate space for the orderly placement of equipment and materials to prevent mix-ups between in-process materials and to prevent contamination.",
+  "finding_text_ko": "건물은 공정 중 물질 간 혼동을 방지하고 오염을 방지하기 위해 장비와 자재를 질서 있게 배치할 충분한 공간이 부족했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4b863fed5d80eb289ea6059a948a98d7"
+ },
+ {
+  "finding_id": "finding-ddedc1f5ce382e0d027db4c0",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drng products is not of appropriate design to facilitate operations for its cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 세척 및 유지관리를 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "00497422007f31b754e99be0489cc209"
+ },
+ {
+  "finding_id": "finding-ddf9094e9c87b0b4dea0ec61",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce a septic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-de1eab62324062a5c5372c66",
+  "finding_text": "Donors were not screened by a review of relevant medical records for risk factors and clinical evidence of communicable disease agents and diseases.",
+  "finding_text_ko": "공여자에 대해 감염성 질병 인자 및 질병의 위험 요인과 임상적 증거를 확인하기 위한 관련 의무기록 검토를 통한 선별(screening)을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "809252135cf0cfe585cf071beb7777c5"
+ },
+ {
+  "finding_id": "finding-de733923c9531f5ee3c2f9b3",
+  "finding_text": "Test results from component suppliers are accepted without testing each component according to the established specification without evaluating the reliability of the supplier's analyses.",
+  "finding_text_ko": "구성품 공급업체의 시험 결과는 공급업체 분석의 신뢰성을 평가하지 않고, 각 구성품을 확립된 규격에 따라 시험하지 않은 채 수락되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e2a6ecbeced003695446700720243df4"
+ },
+ {
+  "finding_id": "finding-de8b18a1f1b9fd043fd3b022",
+  "finding_text": "Written procedures are not established and followed for the cleaning and maintenance of equipment, including utensils, used in the manufacture, ptocessing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 장비의 세척 및 유지관리에 대한 문서화된 절차가 수립 및 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cec7371173ba683ec81ad218c27ecf42"
+ },
+ {
+  "finding_id": "finding-debafd0c043e76f2e72aab80",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriare design to facilitate op eration s for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 맞는 작업을 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-dee35edd09605c18322bddd9",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-e05779984e5324661ca89402",
+  "finding_text": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification as a condition for their approval and release.",
+  "finding_text_ko": "품질관리부서가 수행하는 샘플링 및 시험의 승인 기준은 의약품 배치가 승인 및 출하 조건으로서 각각의 적절한 규격을 충족함을 보장하기에 충분하지 않다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "d03232de21d2d7402feedcc975bfd536"
+ },
+ {
+  "finding_id": "finding-e071a1a1a16507ac070dc23b",
+  "finding_text": "Aseptic process ing areas are deficient regarding the system for cleaning and dis infecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-e07cfd8fdd6f6eaec7687845",
+  "finding_text": "Written procedures are lacking which describe in sufficient detail the storage of components, diug product containers and closures.",
+  "finding_text_ko": "구성품, 의약품 용기 및 마개의 보관을 충분히 상세히 설명하는 문서화된 절차가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c82ff91809e758d2578a4b02766a739f"
+ },
+ {
+  "finding_id": "finding-e0c50fbebd45294afdce18fd",
+  "finding_text": "Personnel touched equipment or other surfaces located outside of the ISO 5 classified aseptic processing area with gloved hands and then engaged in aseptic processing without changing or sanitizing gloves.",
+  "finding_text_ko": "작업자는 장갑을 낀 손으로 ISO 5 등급 무균공정(aseptic) 구역 밖의 장비 또는 기타 표면을 만진 후 장갑을 교체하거나 소독하지 않은 채 무균공정(aseptic) 작업을 수행했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9bd2afc05614b9b48096cced0dff1ac3"
+ },
+ {
+  "finding_id": "finding-e128a3c864517fde18417bf9",
+  "finding_text": "Written procedures are not established for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 장비의 세척 및 유지관리에 대한 문서화된 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c7037f0022a45545b68652b47591cf20"
+ },
+ {
+  "finding_id": "finding-e1e10110c79abde0b854c010",
+  "finding_text": "In July 2001, the North Central Region discovered that Red Blood Cell components were not being manufactured within eight hours of collection when held at room temperature.",
+  "finding_text_ko": "2001년 7월 North Central Region은 적혈구 구성품이 실온에서 보관될 때 채혈 후 8시간 이내에 제조되지 않은 사실을 발견했다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "d45743d302e90e76908db08abb73dd0e"
+ },
+ {
+  "finding_id": "finding-e21914c49a05e467d6d22d52",
+  "finding_text": "Routine calibration of mechanical and electronic equipment is not performed according to a written program designed t o assure proper perfonnance.",
+  "finding_text_ko": "기계식 및 전자식 장비의 정기 교정이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0829244957dc3a34bfb9345f47589caf"
+ },
+ {
+  "finding_id": "finding-e24be77157dc2bc74e5cfacd",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use and cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도와 세척 및 유지관리를 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3fd0d2788c9421b2cab697816801e556"
+ },
+ {
+  "finding_id": "finding-e2efb17e0d2c7b17db9b9874",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design and suitably located to facilitate operations for its intended use and cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 따른 작업과 세척 및 유지보수를 용이하게 하도록 적절히 설계되고 배치되어 있지 않다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "83ee154ce38be79f5ec5d07b558ffe82"
+ },
+ {
+  "finding_id": "finding-e304c28aa0fba1633ea8614b",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비가 의도된 용도에 맞는 작업을 용이하게 하는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-e322702b76cbc06c1531d138",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations fo r its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 맞는 작업을 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-e3309ca35e834628f710aba4",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use and cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도와 세척 및 유지관리를 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3fd0d2788c9421b2cab697816801e556"
+ },
+ {
+  "finding_id": "finding-e35c350e6ed8eb93b351954b",
+  "finding_text": "Procedures designed to prevent microbiological contarnination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염 방지를 위한 절차에 무균공정(aseptic process) 및 멸균공정의 적절한 밸리데이션이 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "388b010458962ed6b1128fc4386901bb"
+ },
+ {
+  "finding_id": "finding-e373d3141c5e908df12386ac",
+  "finding_text": "Smoke studies were inadequately performed under dynamic conditions.",
+  "finding_text_ko": "연기 시험(smoke study)이 동적 조건에서 부적절하게 수행되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b7123f53e3ff5c05ebfc2544277fed0e"
+ },
+ {
+  "finding_id": "finding-e470c46a6e4935cfb5c2f2ca",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-e49d698a94c65a545b9e4a08",
+  "finding_text": "Failure to appropriately and regularly clean and disinfect or sterilize equipment located in the ISO 5 area.",
+  "finding_text_ko": "ISO 5 구역에 위치한 장비를 적절하고 정기적으로 세척 및 소독하거나 멸균하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "51e569c866f604997f0a46ed767b7992"
+ },
+ {
+  "finding_id": "finding-e4a188858f95be25b2dbb57b",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비가 의도한 용도에 맞는 작업을 용이하게 하는 적절한 설계로 되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-e4b0bd38d821e11dff2be3c4",
+  "finding_text": "Routine calibration of automatic and electronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "자동 및 전자 장비의 정기 교정이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "23f12e038360ae7834fa9d3a6670669d"
+ },
+ {
+  "finding_id": "finding-e4c9741ab371a5b9dcdbe20a",
+  "finding_text": "Non-depyrogenated tools were used in sterile drug production.",
+  "finding_text_ko": "무균의약품 생산에 발열성물질 제거(depyrogenation) 처리가 되지 않은 기구가 사용되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "697ab144151b5dce4eae3030234af9d0"
+ },
+ {
+  "finding_id": "finding-e55c618bc08c323f0d59ebee",
+  "finding_text": "Records are not kept for the maintenance and inspection of equipment.",
+  "finding_text_ko": "장비의 유지관리 및 점검에 대한 기록이 보관되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "090eb17f6a7fc2a5e3faace443c515f5"
+ },
+ {
+  "finding_id": "finding-e57eec6edb0f2d80fa1e819e",
+  "finding_text": "Verification of the suitability of the testing methods is deficient in that they are not performed under actual conditions of use.",
+  "finding_text_ko": "시험법의 적합성 확인(verification of suitability)이 실제 사용 조건에서 수행되지 않는다는 점에서 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c4ba59e199a065a1fd9535fc94e61d9a"
+ },
+ {
+  "finding_id": "finding-e5aeb991b23be454986eb207",
+  "finding_text": "Smoke studies were inadequately performed under dynamic conditions.",
+  "finding_text_ko": "연기 시험(smoke study)이 동적 조건에서 부적절하게 수행되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b7123f53e3ff5c05ebfc2544277fed0e"
+ },
+ {
+  "finding_id": "finding-e5e46fd6f036b7511f4ede4e",
+  "finding_text": "The firm does not conduct on-going stability studies for any finished drug products which are manufactured and distributed to provide assurance that the established expiry dates of 15 days, 30 days, and 45 days remain valid.",
+  "finding_text_ko": "업체는 제조·유통되는 완제의약품에 대해 설정된 15일, 30일, 45일의 유효기간이 계속 유효함을 보증하기 위한 진행 중 안정성시험(on-going stability study)을 수행하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "44284847d8f3c234a35eba6c4e71ce8b"
+ },
+ {
+  "finding_id": "finding-e5ee431e7d314a372cb91ee7",
+  "finding_text": "Laboratory instruments are inadequately qualified for their intended use.",
+  "finding_text_ko": "시험실 기기가 의도된 용도에 대해 적절히 적격성평가(qualification)되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6e1ce5ee0dbbcef3b0b26e46797fbb0a"
+ },
+ {
+  "finding_id": "finding-e6500df59d1aa078b21849ea",
+  "finding_text": "BHQ has failed to implement adequate labeling procedures to prevent mix ups such as discrepant blood pes, reported and determined to be caused by test tube mix up at collection; two different blood donor records with the same whole blood number; the whole blood number on primary bags not matching the whole blood number on the satellite bags and the mix during the sterile docking procedure of filters used for the leukoreduction ofblood components, During he previous inspection ofBHQ in April 2000, system problem # 419 was reviewed.",
+  "finding_text_ko": "BHQ는 채혈 시 시험관 혼동으로 발생한 것으로 보고·확인된 상이한 혈액형, 동일한 전혈 번호를 가진 서로 다른 두 공여자 기록, 1차 백의 전혈 번호와 위성 백의 전혈 번호 불일치, 혈액 구성품 백혈구감소에 사용되는 필터의 무균 접속 절차 중 혼동과 같은 문제를 방지할 충분한 라벨링 절차를 이행하지 못했다. 2000년 4월 BHQ의 이전 점검에서는 시스템 문제 #419가 검토되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b15ae06c29b2db9d23b90ed610774fa4"
+ },
+ {
+  "finding_id": "finding-e66d4e47d60424c5cff834d6",
+  "finding_text": "Laboratory controls are not adequately established and do not include scientifically sound test procedures and sampling plans designed to assure that AVANCE drug product conform to appropriate standards of identity, strength, quality, and purity.",
+  "finding_text_ko": "시험실 관리가 적절히 수립되지 않았으며, AVANCE 의약품이 확인·함량·품질·순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당한 시험법과 검체채취 계획이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "82342ff281fafb85cb95a7d08b7da2a5"
+ },
+ {
+  "finding_id": "finding-e71bde5a7f9eceb592630cce",
+  "finding_text": "There is no quality control unit with the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling, and drug products.",
+  "finding_text_ko": "모든 구성품, 의약품 용기, 마개, 공정 중 물질, 포장 자재, 표시 자재 및 의약품을 승인 또는 부적합 처리할 책임과 권한을 가진 품질관리부서가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "24206417a7f5b0d25603e9324b204791"
+ },
+ {
+  "finding_id": "finding-e74ae79e2becb177d70f54b2",
+  "finding_text": "You failed to test samples of each component for confo1mity with all appropriate written specifications for purity, sti-ength, and quality.",
+  "finding_text_ko": "각 구성품 검체가 순도, 함량 및 품질에 관한 모든 적절한 문서화 규격에 부합하는지 시험하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "455e2aa6b8fc0ca11ec20284d9a7fb7a"
+ },
+ {
+  "finding_id": "finding-e75cec43ec7455bbd69d5727",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-e77e71a63cd4c6bb93997b4f",
+  "finding_text": "Non-sterilized and Non-depyrogenated equipment was used in sterile drug production.",
+  "finding_text_ko": "비멸균 및 비탈피로젠 처리(non-depyrogenated) 장비가 무균 의약품 생산에 사용되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4aeebf2e95b450fd3d760587b3dd67d5"
+ },
+ {
+  "finding_id": "finding-e7a02eac3968ecd081e76785",
+  "finding_text": "Failure to adequately document cleaning and sanitization activities for non-dedicated aseptic processing equipment and areas.",
+  "finding_text_ko": "전용으로 사용하지 않는 무균공정(aseptic) 장비 및 구역의 세척과 위생처리 작업을 적절히 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2a008811e375c7d773189382caff49d2"
+ },
+ {
+  "finding_id": "finding-e7a0c5826778e205e10020ba",
+  "finding_text": "Procedures designed to prevent microbiological contamination of diug products pmpo1iing to be sterile did not include adequate validation of the aseptic and sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염 방지를 위한 절차에 무균공정(aseptic process) 및 멸균공정의 적절한 밸리데이션이 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "388b010458962ed6b1128fc4386901bb"
+ },
+ {
+  "finding_id": "finding-e7b190ebd0196dc42bb5fac1",
+  "finding_text": "Writteu procedures are not established for the cleaning and maintenance ofequipment, including utensils, used in the manufacture, processing, packing or holding ofa drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 장비의 세척 및 유지관리에 대한 문서화된 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c7037f0022a45545b68652b47591cf20"
+ },
+ {
+  "finding_id": "finding-e7cc3c4e746ef00516da0833",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-e8732a3fad99f57d5db7ccb8",
+  "finding_text": "Schedules for the adjustment, cleaning, and other maintenance of equipment have not been adequately established.",
+  "finding_text_ko": "장비 조정, 세척 및 기타 유지관리 일정이 적절히 확립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "136ad77813852a7e884641fb316bad57"
+ },
+ {
+  "finding_id": "finding-e8a63ffb50f12cd74c217f55",
+  "finding_text": "The ISO 5 classified aseptic processing areas had difficult to clean and visibly dirty equipment or surface.",
+  "finding_text_ko": "ISO 5 등급 무균공정(aseptic) 구역에 세척하기 어렵고 육안으로 오염이 확인되는 장비 또는 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ccde46111445e56e13e9e62d2d7acd33"
+ },
+ {
+  "finding_id": "finding-e9b053560c016124240b136f",
+  "finding_text": "Appropriate controls are not exercised over computers or related systems to assme that changes in master production and contrnl records or other records are instituted only by authorized personnel.",
+  "finding_text_ko": "마스터 생산·관리 기록서(master production and control records)나 기타 기록의 변경이 승인된 직원에 의해서만 이루어지도록 보증하기 위한 컴퓨터 또는 관련 시스템에 대한 적절한 관리가 이루어지지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "87786cdc548106034249dba50392fcce"
+ },
+ {
+  "finding_id": "finding-e9cb11e22e08642cf7e1439f",
+  "finding_text": "Equipment for adequate control over air pressure, micro-organisms, dust, humidity, and temperature is not provided when appropriate for the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 적절한 경우 공기압, 미생물, 먼지, 습도 및 온도를 적절히 관리하기 위한 장비가 제공되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "665e9d6d24069dec92e9ed9327f3c586"
+ },
+ {
+  "finding_id": "finding-ea0bb769d79e1220d72f6eb8",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균공정 구역은 무균 조건을 조성하기 위한 실내 및 장비의 세척·소독 시스템과 관련하여 미흡하다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-ea12eaa76277bb8a2b9cbeb5",
+  "finding_text": "Equipment and utensils are not maintained at appropriate intervaJs to prevent malfunctions and contamination that would alter the safety, identity, strength, quaJity or purity of the drug product S~c.ifically, your firm has never conducted preventive maintenance oo or lyophilizer used for the processing of•_nJectable ~rug p~oducts.",
+  "finding_text_ko": "장비와 기구는 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변경할 수 있는 오작동과 오염을 방지하기 위해 적절한 주기로 유지관리되지 않았다. 구체적으로 귀사는 주사용 의약품 가공에 사용되는 동결건조기에 대해 예방정비를 수행한 적이 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bec8463e3f554111231457165a48dde3"
+ },
+ {
+  "finding_id": "finding-ea615e2c36b4503de1da52d3",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 맞는 작업을 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-eb5e8545d07d03df253c4f3b",
+  "finding_text": "[redacted] for the various bulk manufacturing areas that include for example the purification process areas, cell culture rooms, media preparation and buffer preparation rooms, are calculated with considerations of the overall room dimensions of the respective target zones with production equipment.",
+  "finding_text_ko": "정제 공정 구역, 세포배양실, 배지 조제실, 완충액 조제실 등 여러 원액 제조 구역의 [redacted]은 생산 장비가 있는 각 목표 구역의 전체 실내 치수를 고려해 계산된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9fbc82521eafd68862f549a9aaeab72d"
+ },
+ {
+  "finding_id": "finding-eb72fde87aaef0216d093fbe",
+  "finding_text": "Procedures designed to prevent microbiological contamination of diug products pmpo1ting to be sterile did not include adequate validation of the aseptic process.",
+  "finding_text_ko": "무균 의약품의 미생물학적 오염을 방지하기 위해 고안된 절차에는 무균공정(aseptic processing)에 대한 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dec1bed5f4707ac1537f066be05f7816"
+ },
+ {
+  "finding_id": "finding-ebc5bc60570b2079005bcd89",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 장비 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06b9eafb357b95a7fdfc262f58a3ff33"
+ },
+ {
+  "finding_id": "finding-ebe122e4d4c26eb4bc91c82a",
+  "finding_text": "Routine calibration and checking ofelectronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "전자 장비의 정기 교정 및 점검이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9dcf4cc8db2f5eba2a251661e18cc330"
+ },
+ {
+  "finding_id": "finding-ec1f008d15518c5799fd6890",
+  "finding_text": "Drug products are not stored under appropriate conditions of light so that their identity, strength, quality, and purity are not affected.",
+  "finding_text_ko": "의약품은 확인, 함량, 품질 및 순도에 영향을 받지 않도록 적절한 광(光) 조건에서 보관되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c3bd3aefb03ae0ae5e38d514c55c8184"
+ },
+ {
+  "finding_id": "finding-ec4854269cdb66f67b2d2489",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-ec5f7a2794bdd486c3b03089",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding ofdrug products is not ofappropriate design to facilitate operations for its cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 세척 및 유지관리를 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "00497422007f31b754e99be0489cc209"
+ },
+ {
+  "finding_id": "finding-ec97b9da231d00d1799bdd54",
+  "finding_text": "A sample which is representative ofeach lot in each shipment of each active ingredient is not retained.",
+  "finding_text_ko": "각 활성 성분의 배송 시 각 로트를 대표하는 샘플은 보관되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d7420d1eef24689581935f8f7f029b28"
+ },
+ {
+  "finding_id": "finding-ecb0ac677eb93429b67e87ba",
+  "finding_text": "The master production and control records are deficient in that they do not include a statement concerning any calculated excess of component.",
+  "finding_text_ko": "마스터 제조 및 관리 기록은 구성품의 계산된 과잉량에 관한 설명을 포함하지 않아 미흡하다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "8d62cf8146c6d6976b8c1bfa3ae66948"
+ },
+ {
+  "finding_id": "finding-ecd1b420ca660a96479b9674",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 사용된 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3125e0f1dccc7fa2490e0955ed47aba2"
+ },
+ {
+  "finding_id": "finding-ed7231a80924de81e894488b",
+  "finding_text": "Routine calibration and checking of automatic and mechanical equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "자동 및 기계 장비의 정기 교정 및 점검이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e96d02d16d3cc1fe8697fb07b9b2e9aa"
+ },
+ {
+  "finding_id": "finding-eda70b943b36628fb2368b7c",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 장비 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06b9eafb357b95a7fdfc262f58a3ff33"
+ },
+ {
+  "finding_id": "finding-ee017b1f001fde2bdf4fd7b2",
+  "finding_text": "Equipment for adequate contro!",
+  "finding_text_ko": "적절한 관리를 위한 장비",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6217cc4c514d6caaf246fb48d27660ef"
+ },
+ {
+  "finding_id": "finding-ee2d79a4519e512b37a0a283",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염 방지를 위한 절차에 무균공정(aseptic process) 및 멸균 공정의 적절한 밸리데이션이 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "14bbf5bf09d2a3416d942e96dbf99d06"
+ },
+ {
+  "finding_id": "finding-ee81c0fe972fb948db66504e",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-ee82ae659a6a74003461d443",
+  "finding_text": "Specificall according to management from approximately 11114/2007 to 212112008 the finn had numerous problems with the HPLC instrumentation.",
+  "finding_text_ko": "구체적으로 경영진에 따르면 약 11/14/2007부터 2/21/2008까지 업체는 HPLC 장비와 관련해 다수의 문제가 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9e8abf82a0a193051be096edd21357a9"
+ },
+ {
+  "finding_id": "finding-eec9d27a7d674bb11d46b1a7",
+  "finding_text": "Written standard operating procedures including all steps to be followed in the collection of blood and blood components for homologous transfusion are not always followed.",
+  "finding_text_ko": "동종수혈용 혈액 및 혈액성분 채혈에서 따라야 할 모든 단계를 포함한 문서화된 표준작업절차가 항상 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4568aac7da4267ee2783767919742572"
+ },
+ {
+  "finding_id": "finding-ef14cc8b8cc27c9915c9a17a",
+  "finding_text": "Each lot ofcomponents, drug product containers, aud closmes is not withheld from use until the Jot has been sampled.",
+  "finding_text_ko": "각 구성품, 의약품 용기 및 마개 로트는 해당 로트가 검체 채취될 때까지 사용 보류되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8164ab3b17eefaef260930e2fd12d3f1"
+ },
+ {
+  "finding_id": "finding-ef1ce90ae30561926895f653",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and e quipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6c8e5ce394cf81c67f26a90f961efd50"
+ },
+ {
+  "finding_id": "finding-ef251e4ef0d6c1ef0cb53156",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-ef6db2534d0dd33be27caed0",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 관리하는 데 사용되는 장비의 유지관리 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-efb6c2a3de2196b42fdf9d56",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f0ee6c40f8f025e191d057f7",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess, Specifically, A.",
+  "finding_text_ko": "의약품이 표방하거나 표시된 확인(identity), 함량, 품질 및 순도를 갖도록 보증하기 위한 생산 및 공정 관리에 관한 문서화된 절차가 없다. 구체적으로, A.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b9ea0fb1c7d667a2d4b35148e3b78de7"
+ },
+ {
+  "finding_id": "finding-f1194942a5a2eedf1c717e8c",
+  "finding_text": "Your firm failed to establish an adequate system for maintaining equipment used to control the aseptic conditions.",
+  "finding_text_ko": "귀사는 무균 상태를 관리하는 데 사용되는 장비를 유지관리하기 위한 적절한 시스템을 수립하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "53a2223ef679f30c94cfdf40b4393fa8"
+ },
+ {
+  "finding_id": "finding-f12c0ddff39e6567800846f6",
+  "finding_text": "Equipment for adequate control over air pressure is not provided when appropriate for the manufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관 시 기압을 적절히 관리할 필요가 있는 경우에도 해당 관리에 필요한 장비를 갖추지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8cfbf73e1c5260f79d2868218e80832a"
+ },
+ {
+  "finding_id": "finding-f12fde97866df8e9e9ffb49a",
+  "finding_text": "Personnel were observed touching equipment or other surfaces located outside of the ISO 5 area with gloved hands and then proceeding with aseptic processing without changing or sanitizing gloves.",
+  "finding_text_ko": "작업자가 장갑을 낀 손으로 ISO 5 구역 밖에 위치한 장비 또는 기타 표면을 만진 뒤 장갑을 교체하거나 소독하지 않고 무균 공정(aseptic processing)을 계속한 것이 관찰되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "14eddaf217aee6d7c70745b12770fc4e"
+ },
+ {
+  "finding_id": "finding-f15bd9d5d082e0cb585baf01",
+  "finding_text": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity.",
+  "finding_text_ko": "귀사는 구성품, 의약품 용기, 마개, 공정 중 물질, 표시재 및 의약품이 적절한 확인, 함량, 품질 및 순도 기준에 적합하도록 보장하기 위한 과학적으로 타당하고 적절한 규격, 기준, 검체채취 계획 및 시험 절차를 포함하는 시험실 관리를 확립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "67e6f17afe29a5254ec25ab181e764c8"
+ },
+ {
+  "finding_id": "finding-f162a24135b470b114698779",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f1b59a5df2031121896bea25",
+  "finding_text": "The aseptic processing areas had difficult to clean equipment or surfaces.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역에는 세척이 어려운 장비 또는 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "67cfc9b64066dc6a6178e5653cb2afe5"
+ },
+ {
+  "finding_id": "finding-f1c2e81abd61addb3f70a611",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f205badc2072902d738c650f",
+  "finding_text": "Routine calibration of equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "적절한 성능을 보장하도록 설계된 서면 프로그램에 따라 장비의 정기 교정이 수행되지 않는다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "3e46fd92dce6d12cea6b8babf1bf422a"
+ },
+ {
+  "finding_id": "finding-f2659b3e6f24d4d5c0f5eff4",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f2993f76971a480734c59cc0",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 장비 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06b9eafb357b95a7fdfc262f58a3ff33"
+ },
+ {
+  "finding_id": "finding-f2a6394d394a46c6223206ba",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f2bb0a72b2a01d85900299cc",
+  "finding_text": "Equipmenlused in the manufacture, processing, packing or holding ofdrug products is not ofappropriate design to facilitate · operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 용도에 맞는 작업을 용이하게 할 수 있는 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ab3675fbc368a0e25aae9cad08a84029"
+ },
+ {
+  "finding_id": "finding-f2eddcd457e765fc06c121d0",
+  "finding_text": "The quality control unit lacks the responsibility and authority to approve and reject all components, drug product containers, closures, in process materials, packaging material and drug products.",
+  "finding_text_ko": "품질관리부서에는 모든 구성품, 의약품 용기, 마개, 공정 중 물질, 포장 자재 및 의약품을 승인 및 부적합 처리할 책임과 권한이 부족했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b168712afb3876e3ea26bdda72f3f32e"
+ },
+ {
+  "finding_id": "finding-f3325f390233d3e9ff350a47",
+  "finding_text": "The design histo1y file was not established.",
+  "finding_text_ko": "설계 이력 파일(design history file)이 확립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a8de07c0c66730ad0bc68fbe369146d"
+ },
+ {
+  "finding_id": "finding-f35b5a44fb92b53d7513783f",
+  "finding_text": "Failure to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether the batch has already been distributed.",
+  "finding_text_ko": "배치가 이미 유통되었는지와 관계없이, 원인을 설명할 수 없는 불일치 또는 배치나 그 구성 성분이 규격 중 어느 하나라도 충족하지 못한 경우를 철저히 조사하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "eac27fa39a01c9941c4322cf24b09638"
+ },
+ {
+  "finding_id": "finding-f3a9b916a3f186b546f85c47",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 절차에 따라 선정된 대표 샘플 로트 또는 배치의 의약품 보관검체(reserve samples)를 변질 징후 확인을 위해 최소 연 1회 육안 검사하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d3094c868a799b2378eed132e54b9351"
+ },
+ {
+  "finding_id": "finding-f3a9d5d4ff1cb25b4c8d1747",
+  "finding_text": "You did not implement procedures to ensure that all equipment is cleaned and suitable for its intended purposes that could reasonably be expected to adversely affect the identity, strength, quality, or purity of a PET drug, or give erroneous or invalid test results when improperly used or maintained.",
+  "finding_text_ko": "귀사는 PET 의약품의 확인, 함량, 품질 또는 순도에 부정적 영향을 줄 수 있거나, 부적절하게 사용·유지관리될 경우 잘못되었거나 유효하지 않은 시험 결과를 초래할 수 있는 모든 설비가 세척되어 의도한 용도에 적합함을 보증하는 절차를 실행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d6ca1f35b612ee0140553e0a8dac72d1"
+ },
+ {
+  "finding_id": "finding-f3cf17913bee75d247f2e2ee",
+  "finding_text": "Equipment surfaces that contact components, in-process materials and drug products are reactive, additive or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements.",
+  "finding_text_ko": "구성 요소, 공정 중 물질, 의약품과 접촉하는 설비 표면은 반응성, 첨가성 또는 흡수성이어서 공식 요구 사항이나 기타 확립된 요구 사항을 넘어서 의약품의 안전성, 확인, 함량(strength), 품질 또는 순도를 변경한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f3ab68a8469a4ed1d7b5c52cc149f332"
+ },
+ {
+  "finding_id": "finding-f437630b4d4c4d3cf40296c1",
+  "finding_text": "The ISO 5 classified aseptic processing areas bas difficult to clean or particle-generating equipment or surfaces.",
+  "finding_text_ko": "ISO 5 등급 무균 공정(aseptic processing) 구역에는 세척이 어렵거나 입자를 발생시키는 장비 또는 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "537579fbb90e363bc0ad542e9d9be1d7"
+ },
+ {
+  "finding_id": "finding-f455771fd84dd371a7e07013",
+  "finding_text": "ARC began a manual verification ofCMV labeled components following the February-April 2000 FDA inspection undl a computer enhancement was delivered to all regions in December 2000.",
+  "finding_text_ko": "ARC는 2000년 2월~4월 FDA 점검 이후, 2000년 12월 컴퓨터 개선 사항이 모든 지역에 제공될 때까지 CMV 라벨링 구성품에 대한 수동 검증을 시작했다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "7c19abd5349a54358858a9f5ac493f33"
+ },
+ {
+  "finding_id": "finding-f4c8a45e48d60dd34bdbbc39",
+  "finding_text": "The change control forms used to track the BSL 02-084 development indicate that an effectiveness check ould be performed and a report would be mun to ensure all discrepancies/holds greater than 48 hours had been identified.",
+  "finding_text_ko": "BSL 02-084 개발을 추적하는 데 사용된 변경관리 양식은 유효성 확인을 수행하고 48시간을 초과하는 모든 불일치·보류가 확인되었는지 보장하기 위한 보고서를 실행하도록 명시한다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "9bf2e42b7d3ddbd8ad76f60b0df528cd"
+ },
+ {
+  "finding_id": "finding-f4d54d3271e7b9db671be7e0",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug product containers, closures, and in-process materials conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "실험실 관리는 의약품 용기, 마개 및 공정 중 물질이 확인, 함량, 품질 및 순도에 관한 적절한 기준에 부합함을 보장하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립을 포함하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7928208bd4e9ca6e5216a375fa1d900f"
+ },
+ {
+  "finding_id": "finding-f4fa1c541ecbb1463d922d28",
+  "finding_text": "Equipment, materials, and/or supplies are not disinfected prior to entering the aseptic p rocessing areas.",
+  "finding_text_ko": "장비, 자재 및/또는 소모품은 무균 공정(aseptic processing) 구역에 반입되기 전에 소독되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4372fd6ff0bad209f34b7ac7f94af558"
+ },
+ {
+  "finding_id": "finding-f52733b6494e4c3e6b8df9c3",
+  "finding_text": "The firm's equipment maintenance program is not always effective in ensuring that equipment functions as intended.",
+  "finding_text_ko": "해당 업체의 장비 유지관리 프로그램은 장비가 의도대로 작동하도록 보장하는 데 항상 효과적이지는 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ad5622311826abc80d14a8b2db120767"
+ },
+ {
+  "finding_id": "finding-f5e7fec6e42c4301a4036990",
+  "finding_text": "Procedures for the cleaning and maintenance ofequipment are deficient regarding maintenance and cleaning schedules, including, where appropriate, sanitizing schedules.",
+  "finding_text_ko": "장비의 세척 및 유지관리 절차가 유지관리·세척 일정(해당되는 경우 소독 일정 포함)에 관하여 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1a669f2980b48c4292199fd41e06045f"
+ },
+ {
+  "finding_id": "finding-f66128d1c90b9edbe430f69e",
+  "finding_text": "The ISO-classified aseptic processing areas and surrounding areas had difficult to clean and visibly dirty equipment or surfaces.",
+  "finding_text_ko": "ISO 등급 무균공정(aseptic) 구역과 그 주변 구역에 세척하기 어렵고 육안으로 오염이 확인되는 장비 또는 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd920ee9ad9082426b9f5bd9228d1809"
+ },
+ {
+  "finding_id": "finding-f66fa8443b25909d822e6d96",
+  "finding_text": "In-process specifications for sampling and testing of in-process materials and drug products were not derived from previous acceptable process average and process variability estimates and were not determined by the application of suitable statistical procedures.",
+  "finding_text_ko": "공정 중 물질과 의약품의 샘플링 및 시험을 위한 공정 중 규격이 이전의 허용 가능한 공정 평균과 공정 변동성 추정치에서 도출되지 않았고 적절한 통계적 절차를 적용해 결정되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e3eeaaeef959ade52d0aff86241c9fb0"
+ },
+ {
+  "finding_id": "finding-f67fcb747ddf4231b51475e8",
+  "finding_text": "Established sampling plans and test procedures are not followed and documented at the time of perfo1mance.",
+  "finding_text_ko": "확립된 샘플링 계획 및 테스트 절차는 수행 시점에 따르거나 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f8ed6cafbb14f3e1d41d3a7afdde3f1e"
+ },
+ {
+  "finding_id": "finding-f6c421bb6eb71f5b220da1a8",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f6c656b0380c18b346e51f18",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f6fb699801046edb2148b5c1",
+  "finding_text": "Failure to maintain equipment, containers and utensils used to convey food in a manner that protects against contamination.",
+  "finding_text_ko": "식품 운반에 사용되는 장비, 용기 및 기구를 오염으로부터 보호하는 방식으로 유지관리하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2aa15591b21f4c0c175ac7c739b3b256"
+ },
+ {
+  "finding_id": "finding-f7165c473ef8b8410ac8333b",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 작업실 및 장비의 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f7357bb229146b69410c7781",
+  "finding_text": "The ISO 5 classified aseptic processing areas had difficult to clean, particle-generating and visibly dirty equipment or smface.",
+  "finding_text_ko": "ISO 5 등급 무균 처리(aseptic processing) 구역에는 세척이 어렵고 입자를 발생시키며 육안상 오염된 장비 또는 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "590a763f92f1c0719e234b04074a49b6"
+ },
+ {
+  "finding_id": "finding-f7d4d4998f9216033f62a196",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch of any of its components to meet any of its specification whether or not the batch has been thoroughly distributed.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대해 해당 배치가 완전히 유통되었는지 여부와 관계없이 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a9f4e073a3774983f8127ee1c912e9d0"
+ },
+ {
+  "finding_id": "finding-f831dd1589f4a0a6428d3066",
+  "finding_text": "Equipment, materials, and/or supplies are not disinfected prior to entering the aseptic processing areas.",
+  "finding_text_ko": "장비, 자재 및/또는 소모품은 무균 공정(aseptic processing) 구역에 반입되기 전에 소독되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4372fd6ff0bad209f34b7ac7f94af558"
+ },
+ {
+  "finding_id": "finding-f84e69265e28e23121c4235b",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정(aseptic processing) 구역은 무균 상태를 만들기 위한 장비 세척·소독 시스템에 결함이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06b9eafb357b95a7fdfc262f58a3ff33"
+ },
+ {
+  "finding_id": "finding-f85aa7d9d5145ff894d14d98",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f8862da107c4e79f20bc3771",
+  "finding_text": "Written procedures for cleaning and maintenance filii to·include maintenance and cleaning schedules, description in sufficient detail ofmethods, equipment and materials used, instructions for protection ofclean equipment from contamination prior to use, and parameters relevant to the operation.",
+  "finding_text_ko": "세척 및 유지관리 서면 절차에는 유지관리 및 세척 일정, 사용 방법·장비·자재에 대한 충분히 상세한 설명, 사용 전 청결 장비를 오염으로부터 보호하기 위한 지시, 작업 관련 변수가 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e029e74eb1a7b3c5d51dc059e6d4a88b"
+ },
+ {
+  "finding_id": "finding-f8d4dbe6cfd6a1f30ba4daa0",
+  "finding_text": "Routine calibration of electronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "전자 장비의 정기 교정은 적절한 성능을 보장하도록 설계된 서면 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e3fcadbba05d3f286fc05dfda8584028"
+ },
+ {
+  "finding_id": "finding-f954ab7d77feee416dab7b67",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f97fd821f01e3f7102e9e717",
+  "finding_text": "Testing and release of drug product for distribution do not include inappropriate laboratory determinatio n of satisfactory conformance to the identity and st rength of each active ingredient prior to release.",
+  "finding_text_ko": "의약품의 유통 출하 시험 및 출하 절차에는 출하 전 각 활성성분의 확인 및 함량에 대한 만족스러운 적합성을 확인하는 적절한 시험실 판정이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "00f68ec9f2be6235414cc1e7222bc695"
+ },
+ {
+  "finding_id": "finding-f9c401b1c7bc2f897880a5ff",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 관리하는 데 사용하는 장비의 유지관리 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-f9dfc4e451c3202a4c20b567",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균공정 구역은 무균 조건을 조성하기 위한 실내 및 장비의 세척·소독 시스템과 관련하여 미흡하다.",
+  "translation_method": "manual",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-f9eba1154c2237693cdb8dc0",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity.",
+  "finding_text_ko": "의약품이 해당 확인 특성을 갖도록 보장하기 위한 생산 및 공정관리 서면 절차가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6a4d5fd08a00458e72cc40da9bf1a191"
+ },
+ {
+  "finding_id": "finding-f9f1513ddc9543b46b02e590",
+  "finding_text": "Procedures implemented to prevent cross-contamination of drug substances during product change over (PCO) operations were not followed.",
+  "finding_text_ko": "제품 전환(PCO, product change over) 작업 중 원료의약품의 교차오염을 방지하기 위해 시행된 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0ddd6b5ec792d9f2fcbd5fcc9a7ec80c"
+ },
+ {
+  "finding_id": "finding-fa1b35340398d59851efd5fa",
+  "finding_text": "The responsibilities and procedures applicable to the quality conti·ol unit are not in writing and folly followed.",
+  "finding_text_ko": "품질관리부서(quality control unit)에 적용되는 책임과 절차가 문서화되어 있지 않거나 완전히 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "de55fdbdb3f757383c02b55d73c73a2b"
+ },
+ {
+  "finding_id": "finding-faa19cf9ff1e1f6b2ddd3fca",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 관리하는 데 사용하는 장비의 유지관리 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0372a54869310d679a6209fe7ae4971d"
+ },
+ {
+  "finding_id": "finding-fb6e6bd410aa63b2e25a61e8",
+  "finding_text": "Written procedures are not followed for cleaning and maintenance of equipment, including utensils, used in the man ufacture, processing, packing or holding of a drug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용하는 기구를 포함한 장비의 세척 및 유지관리 서면 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "133de012e501d2fc82043d32f74e3bb9"
+ },
+ {
+  "finding_id": "finding-fb74f99fd237fc415a19f996",
+  "finding_text": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactor y performance to the final specification and identify and strenth of each active ingredient prior to release.",
+  "finding_text_ko": "의약품의 유통 출하 시험 및 출하 절차에는 출하 전 최종 규격과 각 활성성분의 확인 및 함량에 대한 만족스러운 적합성을 확인하는 적절한 시험실 판정이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "de977a23a915ecc13b718666aa9f7b8e"
+ },
+ {
+  "finding_id": "finding-fbf762c9ca65ed5242cb9f1c",
+  "finding_text": "Smoke studies were not performed under dynamic conditions.",
+  "finding_text_ko": "연기 시험(smoke study)을 동적 조건(dynamic conditions)에서 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e972684ec2a6336b837b9306b7081bff"
+ },
+ {
+  "finding_id": "finding-fcc7580de9c14ab704a106a1",
+  "finding_text": "Adequate schedules have not been established for the preventative maintenance of equipment.",
+  "finding_text_ko": "장비의 예방정비(preventive maintenance)를 위한 적절한 일정이 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "01ebf301ce7465d5f8b67792530ab659"
+ },
+ {
+  "finding_id": "finding-fd27914100957174f8d2e266",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-fd6cfcd0fedead4109f00d2a",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its cleaning and maintenance.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 세척 및 유지관리 작업을 용이하게 하기에 적절한 설계가 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "00497422007f31b754e99be0489cc209"
+ },
+ {
+  "finding_id": "finding-fe729b65f4341c1ee3300738",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3dd9796e2939ee0a797690f667836689"
+ },
+ {
+  "finding_id": "finding-fec238508755115bb2baa52c",
+  "finding_text": "Routine calibration and checking of equipment is not performed according to a written program designed to assure proper p erformance.",
+  "finding_text_ko": "장비의 정기 교정 및 점검은 적절한 성능을 보장하도록 설계된 서면 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a6032e0510d7838b2ebbb8efc7e3e0dc"
+ },
+ {
+  "finding_id": "finding-fecabbdedc276eac2cb00526",
+  "finding_text": "Equipment for adequate control over air pressure, humidity, temperature is not provided when appropriate for the manufacture, processing, packing or holding ofa diug product.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 필요한 경우 공기압, 습도 및 온도를 적절히 관리하기 위한 장비가 제공되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8b5c77c8238e7704ddf8d75d6ae3bc8f"
+ },
+ {
+  "finding_id": "finding-ff377f728ab235a407f2e27f",
+  "finding_text": "The ISO classified aseptic processing areas have difficult to clean, particle-generating and visibly dirty equipment and surfaces.",
+  "finding_text_ko": "ISO 등급 무균 처리(aseptic processing) 구역에는 세척이 어렵고 입자를 발생시키며 육안상 오염된 장비와 표면이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "52a2978eaabeed17073be8a2c807ae30"
+ },
+ {
+  "finding_id": "finding-ff83c8ecc4fda7584384c47d",
+  "finding_text": "Testing and release of drug product for distri bution do not incl ude appropriate laboratory determination of satisfactory conformance to the final specifications and ident ity and strength ofeach active ingred ient prior to release.",
+  "finding_text_ko": "의약품의 유통 출하 시험 및 출하 절차에는 출하 전 최종 규격과 각 활성성분의 확인 및 함량에 대한 만족스러운 적합성을 확인하는 적절한 시험실 판정이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "de977a23a915ecc13b718666aa9f7b8e"
+ },
+ {
+  "finding_id": "finding-ffcf748bf47e87a1c8d73124",
+  "finding_text": "The current cleaning procedures used in the cleanroom have not been qualified.",
+  "finding_text_ko": "청정실(cleanroom)에서 사용되는 현행 세척 절차가 적격성평가(qualification)되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "88d92d35d1b2bed22553f9a5cf844013"
+ },
+ {
+  "finding_id": "finding-fff8f8892e6932a2ee260bba",
+  "finding_text": "Written procedures are not ¢stablished or followed for the cleaning and maintenance ofequipment, including utensils, used in themanufacture, processing, packing or holding ofa drug product.",
+  "finding_text_ko": "장비(기구 포함)의 세척 및 유지관리에 관한 문서화된 절차가 의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비에 대해 수립되지 않았거나 이행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8726c48271928518eec1a222b55e960b"
+ }
+]

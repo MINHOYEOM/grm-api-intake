@@ -8,9 +8,11 @@ kg_fda_std_clause.py(177)는 표준 관찰문이 본문에 글자 그대로 들�
   1) 177 과 같이 영숫자만 남긴 소문자로 바꾼 뒤, 세 글자 조각이 겹치는 정도로 관찰문과 본문의 한 구간을 견준다
      (pg_trgm word_similarity 와 같은 생각 — 본문에 다른 글이 더 있어도 깎이지 않는다).
   2) LINK_SIM 이상인 관찰문들이 가리키는 조항이 정확히 하나일 때만 잇는다. 항은 한 가지로 일치할 때만 채운다.
+     낱말 하나로 조항이 달라지는 글은 잇지 않는다(other_rule): 원료의약품 글(211 은 완제의약품 조항이다),
+     "not required to be sterile" 에서 not 이 빠진 글(211.113(a) 는 멸균이 필요 없는 제품이다).
   3) 관문: 같은 실사(FEI+종료일)의 FDA 공식 인용과 조항이 맞는 비율이 MIN_RATE 이상일 때만 쓴다.
      0.90 은 2027-01-01 전체 이력으로 골랐다: 공식 인용이 있는 실사 152건 중 152건 일치(0.88 은 179/180, 0.85 는 206/208).
-  4) 이미 'fda_std_citation' 이 붙은 지적은 건드리지 않는다. basis='fda_std_citation_near', confidence 0.85.
+  4) 이미 'fda_std_citation' 이 붙은 지적은 건드리지 않는다. basis='fda_std_citation_near', confidence 0.90(조항 화면이 읽는 문턱 189).
 원복: delete from public.finding_clause where basis = 'fda_std_citation_near';
 
 사용:
@@ -35,9 +37,10 @@ LINK_SIM = 0.90   # 이 이상이면 같은 관찰문으로 보고 잇는다
 LIKE_SIM = 0.75   # 이 이상이면 "표준 관찰문을 쓴 글"로 센다(점검 분모, 잇지는 않는다)
 BASIS_EXACT = "fda_std_citation"
 BASIS_NEAR = "fda_std_citation_near"
-CONFIDENCE = 0.85
+CONFIDENCE = 0.90   # findings_clause_edges(189) 가 0.90 이상만 화면에 낸다. 전체 이력의 낱말 차이를 모두 읽고 정했다(2027-01-01)
 PAGE = 1000
 _NOT_ALNUM = re.compile(r"[^a-z0-9]")
+_API = re.compile(r"\bAP[IT]s?\b")   # APT: 글자 인식이 API 를 잘못 읽은 꼴
 
 Phrase = tuple[frozenset[str], tuple[tuple[str, str, str], ...]]  # (세 글자 조각, ((조항, 항, 공식 번호), ...))
 
@@ -75,6 +78,14 @@ def similarity(phrase: frozenset[str], text: list[str]) -> float:
     return best
 
 
+def other_rule(text: str | None, clause: str, paragraph: str) -> bool:
+    """관찰문과 닮았어도 그 조항이 아닌 글인가. 2027-01-01 전체 이력 1,490건을 낱말까지 견주어 찾은 두 가지."""
+    t = norm(text)
+    if clause.startswith("21 CFR 211.") and ("drugsubstance" in t or "activepharmaceuticalingredient" in t or _API.search(text or "")):
+        return True
+    return (clause, paragraph) == ("21 CFR 211.113", "(a)") and "requiredtobesterile" in t and "notrequiredtobesterile" not in t
+
+
 def classify(text: str | None, phrases: list[Phrase]) -> tuple[float, tuple[str, str, str] | None]:
     """(가장 가까운 관찰문과의 겹침, 이을 조항 또는 None). LIKE_SIM 아래는 0 으로 낸다."""
     tri = trigrams(norm(text))
@@ -95,6 +106,8 @@ def classify(text: str | None, phrases: list[Phrase]) -> tuple[float, tuple[str,
         return best, None
     paras = {a[1] for _, acts in hit for a in acts}
     top = max(hit, key=lambda h: h[0])[1][0]
+    if other_rule(text, top[0], top[1]):
+        return best, None
     return best, (top[0], paras.pop() if len(paras) == 1 else "", top[2])
 
 

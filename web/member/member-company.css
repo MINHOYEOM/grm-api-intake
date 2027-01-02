@@ -26,6 +26,7 @@
 /* 링크와 단추 */
 .mc-p{display:inline-block;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:4px;padding:3px 0;margin:-3px 0;overflow-wrap:anywhere}
 .mc-t{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;padding:2px 0}
+.mc-qn{display:block;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.mc-qn+.mc-qn{margin-top:4px}.mc-qf summary{justify-content:flex-start;padding:8px 0;color:var(--muted)}.mc-ends .mc-qf{border:0}.mc-ends .mc-qf summary{padding:8px 0;color:var(--muted)}   /* 253 의약외품 이름 — 잇는 곳이 없어 밑줄을 긋지 않는다 */
 .mc-p:hover,.mc-t:hover{text-decoration-color:var(--coral-2)}
 .mc-nb{white-space:nowrap}
 .mc-lnk{display:inline-block;background:none;border:0;padding:3px 0;min-height:24px;font-size:14.5px;font-weight:500;color:var(--coral-2);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -170,6 +171,7 @@ section:empty{display:none}
 .mc-inp .ti{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .mc-end{margin-top:64px;padding-top:18px;border-top:1px solid var(--line-2)}
 .mc-move{margin:40px 0 48px}.mc-move p{margin:12px 0 0;font-size:17px}.mc-mvb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.mc-grp{margin:88px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line-2);font-size:20px;font-weight:600}.mc-grp:first-child{margin-top:40px}.mc-grp+.mc-sec{margin-top:40px}
 .mc-ends{margin-top:64px;border-top:1px solid var(--line-2)}.mc-ends .mc-fold{border-bottom:1px solid var(--line)}.mc-ends summary{padding:16px 0;color:var(--ink)}
 /* 해외 허가 제품과 제조사 */
 .mc-cand li>.mc-c{flex:0 0 3.4em;align-self:flex-start;padding-top:2px;font-size:15px;font-weight:600;color:var(--ink)}

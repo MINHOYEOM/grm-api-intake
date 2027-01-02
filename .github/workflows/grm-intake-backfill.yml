@@ -22,6 +22,10 @@ on:
         description: '수집기 창 시작 YYYY-MM-DD (비우면 365일 전 · mfds 는 지정한 글의 가장 이른 날짜 하루 전을 권장)'
         type: string
         default: ''
+      until:
+        description: 'mfds 법령 훑기 끝 날짜 YYYY-MM-DD — ids 를 비우고 since 와 함께. 정본에 없는 것만 보여 준다(쓰기 없음)'
+        type: string
+        default: ''
       apply:
         description: '정본에 쓴다 (미리보기 표를 승인한 뒤에만)'
         type: boolean
@@ -55,11 +59,18 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # 식약처는 해외 러너 IP 를 거부한다 — 수집기와 같은 KR egress 경로(grm_common.proxies_for)
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ENABLE_EMA_ARTICLE_EXCERPT: ${{ vars.ENABLE_EMA_ARTICLE_EXCERPT || 'false' }}
           SOURCE: ${{ inputs.source }}
           IDS: ${{ inputs.ids }}
           IDS_FILE: ${{ inputs.ids_file }}
           SINCE: ${{ inputs.since }}
+          UNTIL: ${{ inputs.until }}
+          # 식약처 행정규칙·법령(admrul-·law-) — 매일 수집과 같은 열쇠
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          LAW_GO_KR_OC: ${{ secrets.LAW_GO_KR_OC }}
           APPLY: ${{ inputs.apply }}
         run: |
           set -o pipefail
@@ -74,6 +85,9 @@ jobs:
           fi
           if [[ -n "$SINCE" ]]; then
             args+=(--since "$SINCE")
+          fi
+          if [[ -n "$UNTIL" ]]; then
+            args+=(--until "$UNTIL")
           fi
           if [[ "$APPLY" == "true" ]]; then
             args+=(--apply)

@@ -52,12 +52,12 @@
    },
    "response": {
     "en": "In your response, you attribute the root cause to inadequate documentation of the (b)(4) specification changes and commit to evaluating the adequacy of supporting data, conducting a retrospective review of past OTC stability failures, updating your procedure, and training staff.",
-    "ko": "귀사는 답변에서 근본원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다.",
+    "ko": "귀사는 회신에서 근본원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다.",
     "ko_view": "귀사는 답변에서 근본 원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다."
    },
    "judgment": {
     "en": "Your response is inadequate because you did not include a risk assessment for previously distributed products with viscosity OOS results, a CAPA plan with clear timelines, documented justification for your established (b)(4) specifications, and an updated procedure supported by staff training records.",
-    "ko": "귀사의 답변은 미흡한데, 점도 OOS 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 CAPA 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다.",
+    "ko": "귀사의 회신은 미흡한데, 점도 OOS 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 CAPA 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다.",
     "ko_view": "귀사의 답변은 미흡한데, 점도 기준일탈(OOS) 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 시정 및 예방조치(CAPA) 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다."
    },
    "requests": [
@@ -259,12 +259,12 @@
    },
    "response": {
     "en": "In your response, you state that the standard operating procedure has been revised to include a “questionnaire” for customers related to microbial contamination, as well as a new indicator to require microbial determination and sterility test for all returned samples. Additionally, you indicate that you will update your procedure for all returned and retained samples related to potential microbial contamination that will be sent to the microbiology laboratory for further examination. Also, the procedure will include genetic identification (i.e., genus and species) of molds to be performed on return samples and compare with mold identified in filling areas.",
-    "ko": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 시료에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 및 보관 시료를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 시료에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다.",
+    "ko": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 검체에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 및 보관 검체를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 검체에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다.",
     "ko_view": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 검체에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 검체와 보관검체를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 검체에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다."
    },
    "judgment": {
     "en": "Your response is inadequate. It fails to provide a comprehensive investigation into the customer complaints related to mold and black speck samples deviations. Additionally, you did not extend your investigations to other batches to determine the full scope and impact of the deviations on the product. In addition, you have not implemented an effective CAPA plan for the complaint investigations to prevent reoccurrence. You have not indicated whether the mold excursions in the aseptic filling lines have been corrected.",
-    "ko": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 시료 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 CAPA 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다.",
+    "ko": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 검체 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 CAPA 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다.",
     "ko_view": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 검체 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 시정 및 예방조치(CAPA) 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다."
    },
    "requests": [
@@ -302,12 +302,12 @@
    },
    "response": {
     "en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
-    "ko": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다.",
+    "ko": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 검체를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다.",
     "ko_view": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 용수 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트, 그리고 용수 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 검체를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
-    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다.",
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 검체가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다.",
     "ko_view": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 용수 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 검체가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
    },
    "requests": [
@@ -669,7 +669,7 @@
    },
    "response": {
     "en": "In your response, you state that for topical drug products, you “default to the established cosmetic regulations because the sample matrices of sunscreens more similarly follow cosmetic formulations.”",
-    "ko": "귀사는 회신에서 외용 의약품의 경우 \"자외선차단제의 시료 매트릭스가 화장품 제형에 더 유사하므로 확립된 화장품 규정을 기본으로 따른다\"고 진술했다."
+    "ko": "귀사는 회신에서 외용 의약품의 경우 \"자외선차단제의 검체 매트릭스가 화장품 제형에 더 유사하므로 확립된 화장품 규정을 기본으로 따른다\"고 진술했다."
    },
    "judgment": {
     "en": "Your response is inadequate. Following requirements for cosmetics does not satisfy the regulations for finished pharmaceuticals.",
@@ -999,12 +999,12 @@
    },
    "response": {
     "en": "In your response, you state that you will immediately withhold all incoming lots of (b)(4) USP and other raw ingredients pending sampling, testing, and approval by the quality control unit.",
-    "ko": "귀사는 회신에서 품질관리부서의 시료 채취, 시험, 승인이 있을 때까지 입고되는 모든 (b)(4) USP 로트와 기타 원료를 즉시 보류하겠다고 밝혔다.",
+    "ko": "귀사는 회신에서 품질관리부서의 검체 채취, 시험, 승인이 있을 때까지 입고되는 모든 (b)(4) USP 로트와 기타 원료를 즉시 보류하겠다고 밝혔다.",
     "ko_view": "귀사는 회신에서 품질관리부서가 검체 채취, 시험, 승인을 마칠 때까지 입고되는 모든 (b)(4) USP 로트와 기타 원료를 즉시 보류하겠다고 밝혔다."
    },
    "judgment": {
     "en": "you do not propose testing retain samples or otherwise conducting an analysis of previously used (b)(4) USP lots as well as other drug product components to ensure that all quality attributes are met.",
-    "ko": "보관 시료를 시험하거나, 이전에 사용한 (b)(4) USP 로트와 기타 의약품 원료를 분석하여 모든 품질 특성이 충족됨을 확인하겠다는 제안도 없다.",
+    "ko": "보관 검체를 시험하거나, 이전에 사용한 (b)(4) USP 로트와 기타 의약품 원료를 분석하여 모든 품질 특성이 충족됨을 확인하겠다는 제안도 없다.",
     "ko_view": "귀사는 모든 품질 특성이 충족되는지 확인하기 위해 보관검체를 시험하거나, 이미 사용한 (b)(4) USP 로트와 그 밖의 의약품 원료를 달리 분석하겠다고 제안하지 않는다."
    },
    "requests": [
@@ -1037,18 +1037,18 @@
    },
    "response": {
     "en": "In your response, you state that you revised your procedures to ensure adequate identity testing of each component lot used in the manufacture of your OTC drug products. You also state that you resampled the (b)(4) currently in your inventory.",
-    "ko": "귀사는 회신에서 OTC 의약품 제조에 사용하는 각 원료 로트에 대해 적절한 확인시험을 보장하도록 절차서를 개정했다고 밝혔다. 또한 현재 재고에 있는 (b)(4) 를 재시료채취했다고 밝혔다.",
+    "ko": "귀사는 회신에서 OTC 의약품 제조에 사용하는 각 원료 로트에 대해 적절한 확인시험을 보장하도록 절차서를 개정했다고 밝혔다. 또한 현재 재고에 있는 (b)(4) 의 검체를 재채취했다고 밝혔다.",
     "ko_view": "귀사는 회신에서 OTC 의약품 제조에 쓰는 각 원료 로트의 확인시험을 적절히 하도록 절차서를 개정했다고 밝혔다. 현재 재고로 있는 (b)(4)의 검체도 다시 채취했다고 밝혔다."
    },
    "judgment": {
     "en": "Your response is inadequate because it does not consider retrospective identity testing of reserve samples, or assessment by other methods, of the components used in your OTC drug products that were manufactured, distributed, and remain within expiry but were not represented by the (b)(4) currently in your inventory.",
-    "ko": "귀사의 회신은 현재 재고의 (b)(4) 로 대표되지 않는, 이미 제조되어 유통되었고 유효기간 내에 있는 OTC 의약품에 사용된 원료에 대해 보관 시료(reserve samples)의 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았다는 점에서 미흡하다.",
+    "ko": "귀사의 회신은 현재 재고의 (b)(4) 로 대표되지 않는, 이미 제조되어 유통되었고 유효기간 내에 있는 OTC 의약품에 사용된 원료에 대해 보관 검체(reserve samples)의 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았다는 점에서 미흡하다.",
     "ko_view": "귀사의 회신은 이미 제조·유통되어 유효기간이 남아 있으나 현재 재고의 (b)(4) 로 대표되지 않는 OTC 의약품에 쓴 원료에 대해, 보관검체의 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았으므로 미흡하다."
    },
    "requests": [
     {
      "en": "A commitment to provide (b)(4) test results, no later than 30 calendar days from the date of this letter, from testing the retains for all lots of high-risk drug components used in the manufacture of drug products.",
-     "ko": "의약품 제조에 사용된 고위험 의약품 원료의 모든 로트의 보관 시료(retains)를 시험하여 얻은 (b)(4) 시험 결과를 본 서한 날짜로부터 늦어도 30일 이내에 제공하겠다는 확약.",
+     "ko": "의약품 제조에 사용된 고위험 의약품 원료의 모든 로트의 보관 검체(retains)를 시험하여 얻은 (b)(4) 시험 결과를 본 서한 날짜로부터 늦어도 30일 이내에 제공하겠다는 확약.",
      "ko_view": "의약품 제조에 쓴 고위험 원료의 모든 로트의 보관검체를 시험하여 얻은 (b)(4) 시험 결과를 본 서한 날짜로부터 30일 이내에 제출하겠다는 약속."
     }
    ]
@@ -1277,7 +1277,7 @@
    "requests": [
     {
      "en": "A comprehensive CAPA plan, overseen by a qualified consultant, for handling microbiological sampling media to ensure robust and reliable data.",
-     "ko": "견고하고 신뢰할 수 있는 데이터를 보장하기 위해 미생물 검체채취 배지를 취급하는 데 대한, 자격을 갖춘 컨설턴트가 감독하는 종합 CAPA 계획.",
+     "ko": "견고하고 신뢰할 수 있는 데이터를 보장하기 위해 미생물 검체 채취 배지를 취급하는 데 대한, 자격을 갖춘 컨설턴트가 감독하는 종합 CAPA 계획.",
      "ko_view": "견고하고 신뢰할 수 있는 자료를 얻기 위한, 미생물 검체 채취용 배지 취급에 관한 포괄적인 CAPA 계획(자격 있는 컨설턴트가 감독할 것)."
     }
    ]
@@ -1424,7 +1424,7 @@
    },
    "judgment": {
     "en": "However, this assertion conflicts with your procedure and operator practices demonstrated in your smoke study videos.",
-    "ko": "그러나 이 주장은 귀사의 절차 및 기류 가시화 시험 영상에서 나타난 작업자 행동과 상충한다.",
+    "ko": "그러나 이 주장은 귀사의 절차 및 연기 시험 영상에서 나타난 작업자 행동과 상충한다.",
     "ko_view": "그러나 이 주장은 귀사의 절차, 그리고 기류 가시화 시험 영상에 나타난 작업자의 행동과 어긋난다."
    },
    "requests": [
@@ -1501,7 +1501,7 @@
    },
    "judgment": {
     "en": "However, the investigation into the aborted air samples was severely limited because of irretrievable data, resulting in an uncertain assessment of the acceptability of the environment for many marketed batches.",
-    "ko": "그러나 중단된 공기 시료에 대한 조사는 복구 불가능한 데이터 때문에 심각하게 제한되었고, 그 결과 많은 시판 배치에 대한 환경의 적합성 평가는 불확실하다.",
+    "ko": "그러나 중단된 공기 검체에 대한 조사는 복구 불가능한 데이터 때문에 심각하게 제한되었고, 그 결과 많은 시판 배치에 대한 환경의 적합성 평가는 불확실하다.",
     "ko_view": "그러나 중단된 공기 시료의 조사는 복구할 수 없는 자료로 인해 크게 제한되었고, 그 결과 시판된 여러 배치에 대해 환경이 적합했는지 확실히 평가할 수 없었다."
    },
    "requests": [
@@ -1770,7 +1770,7 @@
    },
    "judgment": {
     "en": "However, your investigation lacked data to support the conclusion. The investigation report did not include the full-scale chromatographic run, information of the integration parameters or the chromatograms for the sample standard and blanks.",
-    "ko": "그러나 귀사의 조사에는 이 결론을 뒷받침할 데이터가 없었다. 조사 보고서에는 전체 스케일 크로마토그래피 분석 결과, 적분 파라미터 정보, 시료 표준품 및 블랭크의 크로마토그램이 포함되지 않았다.",
+    "ko": "그러나 귀사의 조사에는 이 결론을 뒷받침할 데이터가 없었다. 조사 보고서에는 전체 스케일 크로마토그래피 분석 결과, 적분 파라미터 정보, 검체 표준품 및 블랭크의 크로마토그램이 포함되지 않았다.",
     "ko_view": "그러나 귀사의 조사에는 이 결론을 뒷받침할 자료가 없었다. 조사 보고서에는 전체 스케일 크로마토그램, 적분 조건, 검체·표준품·공시험액의 크로마토그램이 들어 있지 않았다."
    },
    "requests": [

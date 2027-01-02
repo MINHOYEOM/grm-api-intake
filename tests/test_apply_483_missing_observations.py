@@ -176,6 +176,31 @@ class RunTest(unittest.TestCase):
         self.assertEqual(m.run([entry()], []).rows[0]["result"], "skip:not-found")
 
 
+class InsertTest(unittest.TestCase):
+    def call(self, entries, new):
+        seen: dict = {}
+
+        def followup(base, key, changes, **kw):
+            seen.update(kw)
+            seen["live"] = kw["get_rows"]()
+            return {"errors": [], "write_errors": 0, "inserted": 1}, {}
+
+        live = [{"finding_id": "finding-a", "scope_status": "fragment"}, {"finding_id": "finding-b", "scope_status": "ok"}]
+        n = m.insert_added("u", "k", entries, {}, new, followup=followup, get_rows=lambda *a, **k: live)
+        return n, seen
+
+    def test_only_listed_ids_and_fragment_rows_do_not_pair(self):
+        e = entry()
+        n, seen = self.call([e], {"document_id": e["document_id"]})
+        self.assertEqual(n, 1)
+        self.assertEqual(seen["insert_ids"], {a["finding_id"] for a in e["add"]})
+        self.assertEqual([r["finding_id"] for r in seen["live"]], ["finding-b"])
+
+    def test_unknown_document_inserts_nothing(self):
+        with self.assertRaises(RuntimeError):
+            self.call([entry()], {"document_id": "fda483-none"})
+
+
 class InputTest(unittest.TestCase):
     def load(self, data):
         with tempfile.TemporaryDirectory() as d:

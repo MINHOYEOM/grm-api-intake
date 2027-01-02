@@ -1,10 +1,10 @@
 {
   "schema_version": "grm-findings-facets/v2",
   "orig_lang": "en",
-  "measured_on": "2026-12-31",
+  "measured_on": "2027-01-01",
   "min_findings": 20,
   "totals": {
-    "findings": 26868,
+    "findings": 26894,
     "documents": 5470
   },
   "agency_labels": {
@@ -22,12 +22,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4144,
+          "findings": 4148,
           "documents": 1502,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3854
+              "c": 3858
             },
             {
               "v": "HC",
@@ -46,7 +46,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 65
+              "c": 66
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -56,7 +56,7 @@
             {
               "firm_name": "ProRx, LLC",
               "firm_key": "prorx",
-              "c": 30
+              "c": 32
             },
             {
               "firm_name": "US Specialty Formulations, LLC",
@@ -258,12 +258,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 2305,
+          "findings": 2308,
           "documents": 1610,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1742
+              "c": 1745
             },
             {
               "v": "HC",
@@ -370,12 +370,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2132,
+          "findings": 2133,
           "documents": 1743,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1241
+              "c": 1242
             },
             {
               "v": "HC",
@@ -490,12 +490,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1797,
+          "findings": 1798,
           "documents": 1493,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1016
+              "c": 1017
             },
             {
               "v": "HC",
@@ -602,8 +602,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1701,
-          "documents": 1370,
+          "findings": 1703,
+          "documents": 1371,
           "by_agency": [
             {
               "v": "HC",
@@ -611,7 +611,7 @@
             },
             {
               "v": "FDA",
-              "c": 439
+              "c": 441
             },
             {
               "v": "EMA",
@@ -718,12 +718,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1644,
+          "findings": 1645,
           "documents": 1398,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1077
+              "c": 1078
             },
             {
               "v": "HC",
@@ -834,12 +834,12 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 1576,
-          "documents": 983,
+          "findings": 1579,
+          "documents": 984,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1335
+              "c": 1338
             },
             {
               "v": "HC",
@@ -950,7 +950,7 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1486,
+          "findings": 1487,
           "documents": 1298,
           "by_agency": [
             {
@@ -959,7 +959,7 @@
             },
             {
               "v": "FDA",
-              "c": 638
+              "c": 639
             }
           ],
           "top_firms": [
@@ -971,7 +971,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 9
+              "c": 10
             },
             {
               "firm_name": "Isologic Innovative Radiopharmaceuticals of Ontario Limited",
@@ -1062,12 +1062,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 1308,
+          "findings": 1312,
           "documents": 1087,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1087
+              "c": 1091
             },
             {
               "v": "HC",
@@ -1081,6 +1081,16 @@
               "c": 11
             },
             {
+              "firm_name": "GenoGenix LLC",
+              "firm_key": "genogenix",
+              "c": 11
+            },
+            {
+              "firm_name": "ProRx LLC",
+              "firm_key": "prorx",
+              "c": 11
+            },
+            {
               "firm_name": "PharMEDium Services, LLC",
               "firm_key": "pharmedium services",
               "c": 10
@@ -1088,16 +1098,6 @@
             {
               "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
               "firm_key": "dr sankunni’s ayurvedic research foundation",
-              "c": 9
-            },
-            {
-              "firm_name": "GenoGenix LLC",
-              "firm_key": "genogenix",
-              "c": 9
-            },
-            {
-              "firm_name": "ProRx LLC",
-              "firm_key": "prorx",
               "c": 9
             }
           ],
@@ -1750,7 +1750,7 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 628,
+          "findings": 630,
           "documents": 609,
           "by_agency": [
             {
@@ -1759,7 +1759,7 @@
             },
             {
               "v": "FDA",
-              "c": 166
+              "c": 168
             }
           ],
           "top_firms": [
@@ -1779,13 +1779,13 @@
               "c": 5
             },
             {
-              "firm_name": "AnazaoHealth Corporation",
-              "firm_key": "anazaohealth",
-              "c": 4
+              "firm_name": "GenoGenix LLC",
+              "firm_key": "genogenix",
+              "c": 5
             },
             {
-              "firm_name": "Central Admixture Pharmacy Services, Inc.",
-              "firm_key": "central admixture pharmacy services",
+              "firm_name": "AnazaoHealth Corporation",
+              "firm_key": "anazaohealth",
               "c": 4
             }
           ],
@@ -2098,12 +2098,12 @@
           "key": "validation_qualification",
           "slug": "validation-qualification",
           "label_ko": "밸리데이션/적격성평가",
-          "findings": 215,
-          "documents": 198,
+          "findings": 216,
+          "documents": 199,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 145
+              "c": 146
             },
             {
               "v": "HC",
@@ -2214,12 +2214,12 @@
           "key": "environmental_monitoring",
           "slug": "environmental-monitoring",
           "label_ko": "환경모니터링",
-          "findings": 209,
+          "findings": 212,
           "documents": 177,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 162
+              "c": 165
             },
             {
               "v": "HC",
@@ -2237,23 +2237,23 @@
               "c": 6
             },
             {
+              "firm_name": "ProRx LLC",
+              "firm_key": "prorx",
+              "c": 5
+            },
+            {
               "firm_name": "Allergy Laboratories, Inc.",
               "firm_key": "allergy laboratories",
               "c": 4
             },
             {
+              "firm_name": "Apollo Care, LLC",
+              "firm_key": "apollo care",
+              "c": 3
+            },
+            {
               "firm_name": "Carolina Infusion LLC",
               "firm_key": "carolina infusion",
-              "c": 3
-            },
-            {
-              "firm_name": "Contract Pharmaceuticals Limited Canada",
-              "firm_key": "contract pharmaceuticals canada",
-              "c": 3
-            },
-            {
-              "firm_name": "Edmonton Radiopharmaceutical Centre (Alberta Health Services)",
-              "firm_key": "edmonton radiopharmaceutical centre (alberta health services)",
               "c": 3
             }
           ],
@@ -2337,12 +2337,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 13511,
+          "findings": 13536,
           "documents": 2702,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 13120
+              "c": 13145
             },
             {
               "v": "HC",
@@ -2357,7 +2357,7 @@
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 209
+              "c": 212
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -5081,12 +5081,12 @@
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "AW",
-          "findings": 4,
+          "key": "BR",
+          "findings": 5,
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "BR",
+          "key": "AW",
           "findings": 4,
           "reason": "표본 미달(<20)"
         },
@@ -5180,19 +5180,19 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 17193,
+          "findings": 17219,
           "documents": 3646,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 17193
+              "c": 17219
             }
           ],
           "top_firms": [
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
               "firm_key": "central admixture pharmacy services",
-              "c": 209
+              "c": 212
             },
             {
               "firm_name": "PharMEDium Services, LLC",
@@ -5624,13 +5624,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3854,
+        "findings": 3858,
         "documents": 1346,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 65
+            "c": 66
           },
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -5640,7 +5640,7 @@
           {
             "firm_name": "ProRx, LLC",
             "firm_key": "prorx",
-            "c": 30
+            "c": 32
           },
           {
             "firm_name": "US Specialty Formulations, LLC",
@@ -5730,7 +5730,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1742,
+        "findings": 1745,
         "documents": 1171,
         "top_firms": [
           {
@@ -5942,8 +5942,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1335,
-        "documents": 762,
+        "findings": 1338,
+        "documents": 763,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
@@ -6154,7 +6154,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1241,
+        "findings": 1242,
         "documents": 984,
         "top_firms": [
           {
@@ -6366,12 +6366,22 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1087,
+        "findings": 1091,
         "documents": 890,
         "top_firms": [
           {
             "firm_name": "Amazon.com, Inc.",
             "firm_key": "amazoncom",
+            "c": 11
+          },
+          {
+            "firm_name": "GenoGenix LLC",
+            "firm_key": "genogenix",
+            "c": 11
+          },
+          {
+            "firm_name": "ProRx LLC",
+            "firm_key": "prorx",
             "c": 11
           },
           {
@@ -6382,16 +6392,6 @@
           {
             "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
             "firm_key": "dr sankunni’s ayurvedic research foundation",
-            "c": 9
-          },
-          {
-            "firm_name": "GenoGenix LLC",
-            "firm_key": "genogenix",
-            "c": 9
-          },
-          {
-            "firm_name": "ProRx LLC",
-            "firm_key": "prorx",
             "c": 9
           }
         ],
@@ -6472,7 +6472,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1077,
+        "findings": 1078,
         "documents": 938,
         "top_firms": [
           {
@@ -6578,7 +6578,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1016,
+        "findings": 1017,
         "documents": 867,
         "top_firms": [
           {
@@ -7002,13 +7002,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 638,
+        "findings": 639,
         "documents": 594,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 9
+            "c": 10
           },
           {
             "firm_name": "Auro Pharmacies, Inc.",
@@ -7956,13 +7956,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 439,
-        "documents": 380,
+        "findings": 441,
+        "documents": 381,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 9
+            "c": 10
           },
           {
             "firm_name": "Care-Tech Labs Inc.",
@@ -8804,12 +8804,17 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 166,
+        "findings": 168,
         "documents": 147,
         "top_firms": [
           {
             "firm_name": "Empower Clinic Services LLC dba Empower Pharmacy",
             "firm_key": "empower clinic services empower pharmacy",
+            "c": 5
+          },
+          {
+            "firm_name": "GenoGenix LLC",
+            "firm_key": "genogenix",
             "c": 5
           },
           {
@@ -8820,11 +8825,6 @@
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 4
-          },
-          {
-            "firm_name": "GenoGenix, LLC",
-            "firm_key": "genogenix",
             "c": 4
           },
           {
@@ -8910,7 +8910,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 162,
+        "findings": 165,
         "documents": 132,
         "top_firms": [
           {
@@ -8919,23 +8919,23 @@
             "c": 6
           },
           {
+            "firm_name": "ProRx LLC",
+            "firm_key": "prorx",
+            "c": 5
+          },
+          {
             "firm_name": "Allergy Laboratories, Inc.",
             "firm_key": "allergy laboratories",
             "c": 4
           },
           {
+            "firm_name": "Apollo Care, LLC",
+            "firm_key": "apollo care",
+            "c": 3
+          },
+          {
             "firm_name": "Carolina Infusion LLC",
             "firm_key": "carolina infusion",
-            "c": 3
-          },
-          {
-            "firm_name": "ProRx, LLC",
-            "firm_key": "prorx",
-            "c": 3
-          },
-          {
-            "firm_name": "Revive Rx LLC",
-            "firm_key": "revive rx",
             "c": 3
           }
         ],
@@ -9122,8 +9122,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 145,
-        "documents": 129,
+        "findings": 146,
+        "documents": 130,
         "top_firms": [
           {
             "firm_name": "Schering-Plough Products, LLC",

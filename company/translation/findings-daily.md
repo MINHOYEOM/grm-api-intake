@@ -31,6 +31,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
 6. `python3 findings_translate_pick.py /tmp/tr/plan.json --output /tmp/tr/pick.json` 으로 오늘 번역할 행을 고른다(출력 한 줄 요약을 결과에 옮긴다).
    `pick.json` 의 `items[]` **전부**에 `finding_text_ko` 를 채우고 `translation_method` 를 `"llm_assisted"` 로 둔 완성본을
    **별도 파일** `/tmp/tr/filled.json` 에 쓴다(고른 항목만 담는다). 한 행도 빼지 않는다.
+   **캐나다 표준 번역:** `finding_text_ko` 가 이미 채워진 항목(`standard_rows`)은 번역하지 말고 그대로 싣는다. `standard_sentences` 가 있는 항목은
+   그 영문 문장을 거기 적힌 국문 그대로 쓰고 새 문장만 번역한다. 8-1 의 대조에서도 표준 국문은 바꾸지 않는다(틀렸으면 결과에 적는다).
    `backlog_alert` 가 `true` 면(잔여 원문이 일일 예산 5일치 초과) 이슈를 연다 — 제목 `번역 적체 — 잔여 {remaining_rows}건·{remaining_chars}자`,
    라벨 `automation-warning`, 본문 = 출처별 건수·원문 길이 중앙값. 같은 제목의 열린 이슈가 있으면 본문만 갱신한다. 번역팀이 일괄 처리한다. `plan.json` 은 절대 고치지 않는다 — 적용 도구가 원문을 바이트로 대조해,
    한 글자라도 다르면 배치 전체를 거부한다. 번역 지침(반드시 지킨다):
@@ -63,22 +65,34 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
    - 국문에 `…N tokens truncated…` 같은 실행기 출력 잘림 흔적이 있으면 `ready:false`(배치 전체 거부) — 그 항목을 파일에서 다시 번역한다. 화면 출력을 거쳐 복사하지 않는다.
    - `apply_report.json` 의 `held` 에 든 항목(영문 400자 이상인데 국문이 0.3배 미만)은 이번 적용에서 빠진다(`ready` 는 그대로). 결과에 건수·finding_id 를 적고, 번역이 정말 빠졌으면 다시 번역한다. 영문이 OCR 중복·깨진 글이라 짧은 게 맞으면 그 항목에 `"short_ko_ok": true` 를 더한다.
      `reason` 이 `ko_demand_lost` 면 원문의 '~할 것'이 국문에서 단정으로 바뀐 것이다 — 그 항목을 '~할 것'으로 다시 옮긴다.
+   - `reason` 이 `ko_source_check` 면 영문 원문과 국문이 어긋난 것이다(`found` 에 규칙과 걸린 낱말). 그 항목만 빠진다 — 원문을 다시 보고 고친 뒤 7단계를 다시 한다.
+     `num_lost`·`num_added` 숫자가 빠지거나 생김 · `term:…` 확정 용어(`company/translation/fixed_terms.json`) · `paren` 괄호 영어 · `negation_lost`·`negation_half` 부정이 사라지거나 반만 부정됨 · `translator_remark` 원문 상태를 설명한 옮긴이 말 · `inspection_time` 지난 실사의 시점이 뒤바뀜.
+     국문이 맞는데 걸렸으면 고치지 말고 8-1 의 대조하는 실행에 넘긴다.
    - `skipped_ko_same_as_source` 는 한국어 원문을 글자까지 그대로 국문에 둔 항목 수다(번호는 `ko_same_as_source_ids`). 그 항목만 빠지고 나머지는 적용된다 — 결과에 건수를 적는다. 영문 원문이 그대로 든 항목은 전처럼 `ready:false`.
+8-1. **올리기 전 대조(옮긴 실행이 하지 않는다):** 하위 에이전트 하나를 새로 띄워 `translations/outbox/$D-batch.json` 의 **모든 항목**과 `held` 에 남은 항목을 원문과 끝까지 나란히 읽게 한다.
+   옮긴 과정이나 의견은 넘기지 않는다. 기준은 12 의 ①~⑤ 와 `PLAYBOOK.md` 2절이다. 먼저 `python3 ko_source_check.py translations/outbox/$D-batch.json` 을 돌려 `표시` 로 나온 자리(가림 표시 수·읽기 어려운 날짜·양식 글자·부정이 걸리는 범위·낱말)를 반드시 본다 — 코드가 막지 않는 것이다. 항목마다 통과·고침·보류 중 하나와 까닭을 돌려받는다.
+   - 고침: `filled.json` 의 그 국문을 고친다. 보류: `filled.json` 에서 그 항목을 뺀다.
+   - 코드에 걸렸지만 국문이 맞으면 이 실행만 그 항목에 `"ko_check_ok": {"<규칙>": "<까닭 한 줄>"}` 을 더한다. 옮긴 실행은 붙이지 않는다.
+   - 하나라도 바뀌었으면 7·8 을 다시 한다. 대조를 끝내지 못하면 PR 을 만들지 않고 `보류: 대조 못 함` 으로 끝낸다.
+   - 보류 명단: `python3 ko_held_ledger.py --plan /tmp/tr/plan.json --report /tmp/tr/apply_report.json --batch translations/outbox/$D-batch.json` 로 `translations/ko_held.json` 을 갱신한다.
+     대조에서 뺀 항목은 적용 결과에 없으므로 `--review-held <번호>` 로 함께 넘긴다. 미룬 글은 국문이 비어 있어 다음 날 대기열에 다시 잡히고, `findings_translate_pick.py` 가 이 명단의 번호를 먼저 고른다.
+     3일을 넘기면 `grm-findings-backlog-monitor.yml` 이 이슈로 알린다.
 9. **outbox 정리(기아 방지):** `git fetch origin main && python3 findings_outbox_archive.py --ref FETCH_HEAD --keep $D-batch.json --apply`.
    파일마다 main 첫 부모 줄기의 머지 커밋에서 반영 체크(`Apply queued translation outbox → Supabase`) success 를 확인한 것만 `git mv` 로
    `translations/applied/` 에 옮긴다(판정은 코드가 한다 — 체크를 못 읽으면 남긴다). 출력의 `moved` 개수와 `keep:*` 이유를 결과에 한 줄로 남긴다.
    (2026-11-14~26 정리가 멈춘 원인: 옛 규칙의 `git log -1 -- translations/outbox` 가 머지 커밋이 아니라 PR 브랜치 커밋을 돌려줘 체크가 늘 없었다.)
-10. `git add translations/outbox/$D-batch.json`(9 의 이동분은 이미 스테이징됨). 커밋 `chore(findings): 일일 번역 배치 $D - N건`. `git push -u origin $B`.
+9-1. 9 에서 옮긴 파일이 있으면 `python3 hc_standard_ko.py --learn translations/applied/<옮긴 파일> …` 로 캐나다 새 문장을 표준표에 더한다(라이브에 반영된 국문을 읽는다).
+10. `git add translations/standard/hc_inspection_ko.json translations/outbox/$D-batch.json translations/ko_held.json`(9 의 이동분은 이미 스테이징됨). 커밋 `chore(findings): 일일 번역 배치 $D - N건`. `git push -u origin $B`.
 11. PR(`gh api`) — 제목 **`chore(findings): 일일 번역 배치 $D`**, 본문: N건 번역(`findings_translate_pick.py` 선택, 원문 X자, 잔여 M건·Y자는 다음 실행, backlog_alert 값), dry-run 검증 통과(ready=true),
     머지되면 `grm-findings-translate-apply.yml` 이 Supabase 에 반영. **머지하지 않는다** — CI 초록 3시간 뒤 워치독이 머지한다.
-12. **번역 표본 판정:** `translations/applied/` 에서 오늘 것을 뺀 가장 최근 배치 파일(20행 미만이면 그 앞 파일까지, 최대 20행)을 읽어
+12. **번역 표본 판정(사후 확인):** `translations/applied/` 에서 오늘 것을 뺀 가장 최근 배치 파일(20행 미만이면 그 앞 파일까지, 최대 20행)을 읽어
     각 행을 판정한다 — ① 의미 보존(없는 사실·주체·제품·수치·원인 추가 없음, 중요 내용 누락 없음) ② 극성 보존(미실시·부적합·없음·not·failed to 유지)
     ③ 숫자·날짜·단위·조항 인용 그대로 ④ 원문이 한국어면 원문 범위를 벗어나지 않음 ⑤ 고유명사 글자 일치. 하나라도 어긋나면 FAIL, 어색하지만 충실하면 주의.
     **FAIL 이 3행 이상이거나 20% 를 넘으면** 이슈를 연다(제목 `번역 품질 표본 판정 — {배치 날짜} {n}/{m} 실패`, 라벨 `automation-warning`,
     본문 = finding_id·기준·사유 표). 데이터는 고치지 않는다.
 
 ## 결과 (최종 메시지)
-맨 위 3줄(`CHARTER.md`) 다음에 한 줄씩: 번역 N건(원문 X자) · 잔여 미번역 M건·Y자 · backlog_alert(참이면 이슈 번호) · outbox 정리 여부 · PR 번호 · 표본 판정 `m행 중 FAIL n·주의 k`.
+맨 위 3줄(`CHARTER.md`) 다음에 한 줄씩: 번역 N건(원문 X자) · 잔여 미번역 M건·Y자 · backlog_alert(참이면 이슈 번호) · outbox 정리 여부 · PR 번호 · 대조 `m행 중 고침 n·보류 k`(남은 보류 명단 수) · 표본 판정 `m행 중 FAIL n·주의 k`.
 
 ## 금지
 Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`findings_extractors.py`·`findings_translate.py` 등) · 검증 우회 · `main` push·머지.
@@ -119,7 +133,7 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
    ```
 2. **나누기:** 최신 게시일부터, 한 문서는 한 묶음에, 묶음마다 영문 3만 5천 자 안팎.
 3. **번역:** `docs/specs/483_detail_translation_brief.md` 규칙. 판독이 깨진 곳은 지어내지 않고 `(판독 불가)`.
-4. **대조:** 옮긴 사람이 아닌 다른 실행이 원문과 끝까지 나란히 읽는다(빠진 문장·뒤집힌 부정·숫자·추측).
+4. **대조:** 적용기가 용어·부정문·괄호 영어를 코드로 다시 보고, 걸리면 쓰지 않는다(`ko_held`). 내기 전에 `python3 ko_source_check.py <파일>` 로 막힐 글과 `표시` 를 먼저 본다. 옮긴 사람이 아닌 다른 실행이 원문과 끝까지 나란히 읽는다(빠진 문장·뒤집힌 부정·숫자·추측).
 5. **이름 가리기:** 영문·국문 모두 — 수신인 `[recipient]`/`[수신인]`, 실사관 `[FDA contact]`/`[FDA 담당자]`, 그 밖 `[individual]`/`[개인]`.
    서명란·양식 칸 조각은 걷는다. 영문을 걷은 뒤 `grm_findings.fda483_prose_grew(걷은 영문, 원문)` 이 참이면 stale 로 잡히니 덜 걷는다.
 6. **내기:** `{"finding_id","finding_text_md5","published_date","detail_text","detail_text_ko"}` 배열을 50건씩

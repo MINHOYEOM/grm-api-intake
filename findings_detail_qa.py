@@ -294,6 +294,8 @@ def _outside(spans: list[tuple[int, int]], pos: int) -> bool:
     return not any(a <= pos < b for a, b in spans)
 
 
+_MEDWATCH_RE = re.compile(r"www\.fda\.gov/medwatch(?![A-Za-z0-9_/-])", re.I)
+
 def readability(ko: str, kept: Any = None) -> list[str]:
     """국문이 읽히는 글인지 — 영문 찌꺼기 검사(strict 전용). 순수 함수.
 
@@ -302,7 +304,8 @@ def readability(ko: str, kept: Any = None) -> list[str]:
     kept_set = {str(t) for t in kept} if isinstance(kept, list) else set()
     plain = str(ko or "").replace(_REDACTED, " ")
     problems: list[str] = []
-    m = FORM_BLOCK_RE.search(plain)
+    # 라벨에 빠졌다고 지적한 이상사례 보고 주소는 본문이다 — 이 주소만 정확히 지우고 본다.
+    m = FORM_BLOCK_RE.search(_MEDWATCH_RE.sub(" ", plain))
     if m:
         problems.append("form_block:" + m.group(0)[:30])
     m = ESTAB_HEADER_RE.search(plain)
@@ -445,6 +448,24 @@ def check(en: str, ko: str, *, strict: bool = False, ocr_dropped: Any = None, ke
     if lost:
         problems.append("codes_missing:" + ",".join(lost[:5]))
     return problems
+
+
+# [2027-01-02] 영문 상세를 원문에서 이어 붙일 때 다음 관찰사항까지 딸려 온 사고. 머리말이 "45. The", "4. adequate" 처럼
+# 번호뿐인 경우를 놓쳤다. 번호 목록의 하위 항목도 걸리므로 거부 규칙이 아니라 "사람이 읽을 곳" 목록이다.
+_APPENDED_HEAD_RE = re.compile(
+    r"(?:(?<=[.\]\)}:;_|\"\u201d] )|(?<=\n))([0-9]{1,2}) ?\. (?=[A-Za-z\u201c\"])"
+    r"|(?<!(?i:see) )(?<!(?i:refer to) )(?i:\bobservation) ?#? ?([0-9]{1,2})\b(?![)-])")
+
+
+def appended_observation_heads(base_en: str, new_en: str) -> list[int]:
+    """new_en 에 새로 생긴 번호 머리말의 번호들(base_en 에 이미 있던 것은 뺀다). 순수 함수."""
+    def squeeze(text: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+
+    base = squeeze(str(base_en or ""))
+    new = str(new_en or "")
+    return [int(m.group(1) or m.group(2)) for m in _APPENDED_HEAD_RE.finditer(new)
+            if squeeze(new[m.start():m.start() + 45])[:25] not in base]
 
 
 def check_items(items: list[dict[str, Any]], *, strict: bool = False) -> dict[str, list[str]]:

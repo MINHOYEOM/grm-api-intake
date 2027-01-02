@@ -41,6 +41,7 @@ from typing import Any
 
 import requests
 
+import ko_held_ledger
 import wl_finding_start
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
@@ -522,6 +523,7 @@ def run_monitor(
     extraction_snapshot_max_age_hours: int = DEFAULT_EXTRACTION_SNAPSHOT_MAX_AGE_HOURS,
     translation_stale_days: int | None = None,
     wl_start_days: int | None = None,
+    ko_held_path: str | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """findings_stats + extraction_gap_by_source + findings_country_unmapped 판정.
@@ -659,6 +661,24 @@ def run_monitor(
         if stale_breaches:
             report["breaches"] = list(report.get("breaches") or []) + stale_breaches
             report["status"] = "failure"
+
+    # ★공개 전 검사에 걸려 미룬 국문(None 이면 건너뜀). 명단을 못 읽으면 조용히 넘기지 않는다.
+    if ko_held_path is not None:
+        try:
+            overdue = ko_held_ledger.overdue(ko_held_ledger.load(ko_held_path), now=now or datetime.now(timezone.utc))
+        except ValueError as exc:
+            report["status"] = "error"
+            report["errors"].append(f"held translation list unreadable ({exc})")
+            overdue = []
+        report["translation_held"] = {"rows": len(overdue), "max_age_days": ko_held_ledger.MAX_AGE_DAYS}
+        if overdue:
+            report["breaches"] = list(report.get("breaches") or []) + [{
+                "code": "translation-held", "metric": "translation_held_rows", "value": len(overdue),
+                "threshold": ko_held_ledger.MAX_AGE_DAYS,
+                "message": (f"공개 전 검사에 걸려 미룬 국문 {len(overdue)}건이 {ko_held_ledger.MAX_AGE_DAYS}일을 넘겼다"
+                            f"(가장 오래된 날 {overdue[0]['first_held']}). {ko_held_path} 의 까닭을 보고 다시 옮겨라."),
+            }]
+            report["status"] = "error" if report["status"] == "error" else "failure"
 
     # ★문장 중간에서 시작하는 경고서한 지적(None 이면 건너뜀). 조회 실패는 조용히 넘기지 않는다.
     if wl_start_days is not None:
@@ -805,6 +825,7 @@ def main(argv: list[str] | None = None) -> int:
         extraction_snapshot_max_age_hours=args.extraction_snapshot_max_age_hours,
         translation_stale_days=args.translation_stale_days if args.translation_stale_days > 0 else None,
         wl_start_days=args.wl_start_days if args.wl_start_days > 0 else None,
+        ko_held_path=ko_held_ledger.DEFAULT_PATH,
     )
     _write_report(args.output, report)
 

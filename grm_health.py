@@ -301,9 +301,9 @@ def _evaluate_health(
         health.add_warning(
             "kr-egress-proxy-unreachable",
             "KR egress proxy",
-            "KR egress 프록시(MFDS_HTTP_PROXY)에 연결 불가 — MFDS RSS·회수·행정처분·"
+            "KR egress 통로(중계 함수 또는 MFDS_HTTP_PROXY)에 연결 불가 — MFDS RSS·회수·행정처분·"
             "GMP실사·법령 실패는 소스가 아니라 이 프록시 1대의 문제다",
-            ("복구는 사람만 할 수 있다: EC2 프록시 재기동 또는 Secret MFDS_HTTP_PROXY 교체"
+            ("복구는 사람만 할 수 있다: kr-egress 함수 확인, 또는 프록시 재기동·Secret MFDS_HTTP_PROXY 교체"
              "(코드로 대체 불가). 홉 실패 시 직결 1회 폴백은 시도되지만 MFDS 가 러너 IP 를 "
              f"거부하는 날은 그 폴백도 못 받는다. {kr_egress_proxy_detail}")[:240],
         )

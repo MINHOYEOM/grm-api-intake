@@ -1,0 +1,23 @@
+[
+ {
+  "finding_id": "finding-68a34177d05ac520e9876f20",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 공정 구역은 무균 상태를 조성하기 위한 작업실 및 설비의 청소·소독 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-01618d3fe4529710e0027d97",
+  "finding_text": "spray bottles lab d as and water were observed on packaging lines 6 located in buildi -f the South complex.",
+  "finding_text_ko": "포장 라인 6에서 (판독 불가)와 물이 든 분무병이 관찰되었으며, 이는 남쪽 단지 건물에 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4a48f05a6bced5cde5ec2783",
+  "finding_text": "As outlined in Appendix 002 of the written procedure, \"Freeze Dryer Chamber Cleaning/Condenser Defrost for Remediated Freeze Dryers\", document #030- SOP-CC-20, version 6.0~ effective 28 Feb 2011, a squeegee is used to remove WFI ... _. rinse water from the shelves of the freeze dryer chambers in the North Facility and ·\"PtTa5e ~c~·~TV- 1 Po\"'Facility Complex (Chamber #' ••••••••··-····",
+  "finding_text_ko": "문서 번호 030-SOP-CC-20, 버전 6.0, 2011년 2월 28일 시행의 절차서 “개선된 동결건조기의 동결건조기 챔버 세척/응축기 제상” 부록 002에 따르면, 북쪽 시설과 (판독 불가)-1 (판독 불가) 시설 단지의 동결건조기 챔버 선반에서 WFI 헹굼수를 제거하는 데 스퀴지를 사용한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

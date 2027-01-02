@@ -1,0 +1,173 @@
+[
+ {
+  "finding_id": "finding-62b810c4f1c9aba43a57bb49",
+  "finding_text": "Finished product quarantine and release procedures are inadequate in that\" units of lot #060120087; 0.2 mg/mL Hydromorphone HCI in 0.9% Sodium Chloride, 30 mi fillina[redacted] .,,are documented as {‘shipped” when the lot : was Quarantined per form #F-611-20n 1/13/06.",
+  "finding_text_ko": "완제품 격리 및 출하 절차가 부적절하다. 0.9% 염화나트륨 중 Hydromorphone HCI 0.2 mg/mL, 30 mL 충전 [redacted]의 로트 #060120087의 (판독 불가) 유닛이, 해당 로트가 1/13/06에 양식 #F-611-20n에 따라 격리되었을 때 '출하됨'으로 문서화되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4bdc207aff4a744954059727",
+  "finding_text": "Failure to maintain reserve, samples of products:manufactured..",
+  "finding_text_ko": "제조한 제품의 보관검체를 유지하지 않았다. (판독 불가)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fb3beb591b71243ed12b55fa",
+  "finding_text": "Design Change: Y ou d ocumented [redacted] of [redacted] devices failed your \"[redacted] test\" predetermined acceptance criteria of [redacted] [redacted] %\" during your design verification testing.",
+  "finding_text_ko": "설계 변경: 귀사는 설계 검증 시험 중 [redacted] 기기 가운데 [redacted]이 사전에 정한 '[redacted] 시험' 허용 기준 '[redacted] [redacted] %'에 부적합했음을 문서화했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-63e72f85cadde1f9e633a68c",
+  "finding_text": "Training: A. Internal Auditor Training: Your training ofyour internal auditors is inadequate in that your audit team audited the Durata design project in January of 20 12 when after 6 days of inspectional requests of your firm to provide the Durata design history fi le I was unable to determine when your firm approved your Durata design inputs, outputs, verification, validation, design transfer and when you conducted your final approval ofyour Durata design.",
+  "finding_text_ko": "교육: A. 내부 감사자 교육: 귀사의 내부 감사자 교육은 부적절하다. 귀사 감사팀은 2012년 1월에 Durata 설계 프로젝트를 감사했는데, Durata 설계 이력 파일을 제공하라는 실사 요청을 6일간 한 뒤에도 귀사가 Durata 설계 입력, 출력, 검증, 밸리데이션, 설계 이관을 언제 승인했는지, Durata 설계의 최종 승인을 언제 했는지 확인할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문의 띄어진 연도 '20 12'를 2012년으로 붙여 씀, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-3a4f0f4a2c5f706a1c5a7afc",
+  "finding_text": "CAPA system: A. Your CAPA system is inadequate in that in reviewing 11 ofyour recently closed CAPAs I found:",
+  "finding_text_ko": "CAPA 시스템: A. 최근 종결한 CAPA 11건을 검토한 결과 귀사의 CAPA 시스템은 다음과 같이 부적절했다:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dd185aef2ecbc14169a430cc",
+  "finding_text": "During the inspection I observed, indications of poor sanitary practices demonstrating contamination in the firm's cantaloupe packing shed through environmental swabs and product samples which tested positive for Salmonella as follows:",
+  "finding_text_ko": "실사 중 실사관은 아래와 같이 Salmonella 양성으로 확인된 환경 스왑과 제품 검체를 통해 귀사의 캔털루프 포장 창고에서 오염을 보여 주는 부적절한 위생 관행의 징후를 관찰했다:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-94b8a612b31cf24e63242e5a",
+  "finding_text": "The processing water line is not constructed in such a manner as to prevent food contamination:",
+  "finding_text_ko": "공정용수 배관이 식품 오염을 방지하는 방식으로 설치되어 있지 않다:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-506887f8a6a7670baec051f5",
+  "finding_text": "Your p ullet environment is not tested for SE when pullets are 14 to 16 weeks of age.",
+  "finding_text_ko": "산란 전 암탉이 14~16주령일 때 암탉 환경의 SE 검사를 실시하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f078be1a1d0d375dee4c8001",
+  "finding_text": "Oversight of Donor Management Consolidation: ARC has consolidated the donor management activities that ' were previously perform~d in-35 of their 36 regional offices (the Puerto Rico Region will be merged after BioArch is :implemented) into the newly created Donor Client Support Center (DCSC).",
+  "finding_text_ko": "헌혈자 관리 통합에 대한 감독: ARC는 36개 지역 사무소 중 35곳에서 이전에 수행하던 헌혈자 관리 활동(Puerto Rico 지역은 BioArch 도입 후 통합 예정)을 새로 만든 Donor Client Support Center (DCSC)로 통합했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fc78e820167ae5e1f5a56376",
+  "finding_text": "Quality Assurance (QA) at the DCSC: ARC has failed to follow Paragraph IV.A.2.a. of the Decree which requires that the \"director of quality assurance shall be responsible for all ARC Biomedical Services quality assurance functions including, but not limited to; ensuring the establishment, implementation, and continuous maintenance of comprehensive QA/QC programs ... \"",
+  "finding_text_ko": "DCSC의 품질보증(QA): ARC는 동의 판결 Paragraph IV.A.2.a.를 따르지 않았다. 이 조항은 '품질보증 책임자는 포괄적인 QA/QC 프로그램의 수립, 실행 및 지속 유지를 보장하는 것을 포함하되 이에 국한되지 않는 모든 ARC Biomedical Services 품질보증 기능을 책임진다 ...' 고 요구한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0e43828c05faa79305cce665",
+  "finding_text": "BHO Audits of the DCSC:Although multiple Board of Governors Committee meeting notes state that Quality Assurance (through the Quality Compliance Oversight Committee) was closely monitoring all corrective actions related to ~HQ audit observations and ensuring that staffing levels were adequate to continue merging the regions' donor management functions into the DCSC~ a review of numerous problems opened as a result of the audits found that corrective actions were not developed and/or implemented promptly.",
+  "finding_text_ko": "DCSC에 대한 BHQ 감사: 여러 이사회 위원회 회의록에는 품질보증이 (Quality Compliance Oversight Committee를 통해) BHQ 감사 관찰사항과 관련한 모든 시정조치를 면밀히 모니터링하고 지역의 헌혈자 관리 기능을 DCSC로 계속 통합할 만큼 인력 수준이 충분하도록 보장하고 있다고 되어 있으나, 감사 결과로 개시된 다수의 문제를 검토한 결과 시정조치가 신속하게 개발 및/또는 실행되지 않았음이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ef20f7288bc892a34bfbc29e",
+  "finding_text": "ARC has identified trends related to DRIRs beginning in 6/09, but has failed to promptly and thoroughly correct and prevent recurrence of DRIR documentation problems.",
+  "finding_text_ko": "ARC는 6/09부터 시작된 DRIR 관련 경향을 확인했으나 DRIR 문서화 문제를 신속하고 철저하게 시정하고 재발을 방지하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ff6b6b00edf60f75d554d17b",
+  "finding_text": "On 7/9/10, ARC discovered a problem related to receipt of DRIRs at the DCSC from the regions, but an investigation into the root cause has not been completed and development of a CAP has been postponed until 11/12110.",
+  "finding_text_ko": "7/9/10에 ARC는 지역에서 DCSC로 DRIR이 접수되는 것과 관련한 문제를 발견했으나, 근본 원인 조사는 완료되지 않았고 CAP 개발은 (판독 불가)까지 연기되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 날짜 11/12110 이 깨져 판독 불가로 표시, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-a1a4d78a143efa2938b0f354",
+  "finding_text": "On 9/29/10, a review of 13 randomly selected DR[R. case files opened in the DCSC in 1/10, 2/lO, and 3/10, but not yet processed verified, found six with no final quality ·review and six with no Medical Director review, as required by Form: Donor Reaction and Injury Record, l5.4.frm015, v-1.2.",
+  "finding_text_ko": "9/29/10에 1/10, (판독 불가), 3/10에 DCSC에서 개시되었으나 아직 프로세스 검증이 되지 않은 DRIR 사례 파일 13건을 무작위로 선정해 검토한 결과, 양식 Donor Reaction and Injury Record, 15.4.frm015, v-1.2가 요구하는 최종 품질 검토가 없는 것이 6건, 의료 책임자 검토가 없는 것이 6건 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 2/lO 는 깨진 날짜라 판독 불가, l5.4 는 양식 번호 15.4 의 OCR 오류, 원문과 대조",
+   "num_added": "원문 l5.4.frm015 의 l 을 1 로 바로잡은 15.4, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-d3459861d032e09e13375610",
+  "finding_text": "ARC has identified trends related to management of confirmatory test results and DDR entry, but has failed to promptly and thoroughly investigate, correct, and prevent the problems.",
+  "finding_text_ko": "ARC는 확인 검사 결과와 DDR 입력의 관리와 관련한 경향을 확인했으나, 문제를 신속하고 철저하게 조사, 시정, 예방하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-40fcbb8e82ec2fd2ed7ba8d4",
+  "finding_text": "ARC has identified trends related to consignee notification, but has failed to promptly and thoroughly correct and prevent the problems.",
+  "finding_text_ko": "ARC는 수령처 통보와 관련한 경향을 확인했으나 문제를 신속하고 철저하게 시정하고 예방하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-57770da3df4ae121b509e6a2",
+  "finding_text": "Significant Corrective Action Report (SCA) - Health Department Notifications of Confirmed Positive Infectious Disease Markers: 10. An SCA Report was submitted to the FDA on 7/22/l 0 as required in Paragraph XIX of the Amended Consent ' Decree.",
+  "finding_text_ko": "중대 시정조치 보고서(SCA) - 확인된 양성 감염병 표지자의 보건 당국 통보: 10. 수정 동의 판결 Paragraph XIX의 요구에 따라 (판독 불가)에 SCA 보고서가 FDA에 제출되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 날짜 7/22/l 0 이 깨져 판독 불가로 표시, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-4a63fe1dff4108dd82b53fd0",
+  "finding_text": "The NDDR has been managed by the Philadelphia DCSC since the merger of the regions into the DCSCs in rch 22,2010, except for the Puerto Rico Region which was merged on May 31,2010.",
+  "finding_text_ko": "NDDR은 지역들이 DCSC로 통합된 2010년 3월 22일 이후 Philadelphia DCSC가 관리해 왔으며, 2010년 5월 31일에 통합된 Puerto Rico 지역은 예외이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "원문 rch 22,2010(March 가 잘림)과 May 31,2010 을 2010년 3월 22일·5월 31일로 옮김, 원문과 대조",
+   "num_lost": "원문 rch 22,2010(March 가 잘림)과 May 31,2010 을 2010년 3월 22일·5월 31일로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-edcbff87d64cfd6e425a1066",
+  "finding_text": "Failure to establish, maintain and follow written procedures that include all steps to be followed in the collection, processing, compatibility test, storage, and distribution of blood and blood components for transfusion and further manufacture purposes.",
+  "finding_text_ko": "수혈 및 추가 제조 목적의 혈액 및 혈액 성분의 채취, 처리, 적합성 검사, 보관, 유통에서 따라야 할 모든 단계를 포함하는 서면 절차를 수립, 유지, 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-128c1a5db166082ce6cd1293",
+  "finding_text": "The Philadelphia DCSC facility discovered approximately 18 level3 problems coded as QC-90-01-05- failure to manage potentially non-conforming products (product not released). A review of those problem records found problem management deficiencies.",
+  "finding_text_ko": "Philadelphia DCSC 시설은 QC-90-01-05 (잠재적 부적합 제품 관리 실패(제품 출고 없음))로 코드가 부여된 level 3 문제 약 18건을 발견했다. 이 문제 기록들을 검토한 결과 문제 관리의 결함이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b57d166de287472b0ff88448",
+  "finding_text": "The DCSC does not always meet the established timeframes required in the System 10 Problem Management Procedures and in the Decree.",
+  "finding_text_ko": "DCSC는 System 10 Problem Management 절차와 동의 판결에서 요구하는 정해진 기한을 항상 준수하지는 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-20ad40c0bb9fab9b0a7d4555",
+  "finding_text": "You faih!d to lUlly illlplemtnt and follow your written SE preventinn plan,",
+  "finding_text_ko": "귀사는 서면 SE 예방 계획을 완전히 이행하고 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

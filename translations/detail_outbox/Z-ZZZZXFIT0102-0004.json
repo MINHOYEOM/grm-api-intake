@@ -392,9 +392,9 @@
  {
   "finding_id": "finding-ecd1b420ca660a96479b9674",
   "finding_text_md5": "c4151fc3e752d6038e7a686166ff5c42",
-  "detail_text": "Specifically, Your REDACTED b4 IS0-5 Laminar Airflow Hood in the sterile processing room was certified by your outside contractor on REDACTED b4, expiring on 07/31/2015. The LAF hood was not re-certified again until REDACTED b4. Your firm filled REDACTED b4 sterile drug products between 08/06/2015 and 08/19/2015 inside that LAF hood. Products compounded during that lapse were: REDACTED b4. I!MPLOYEJ:(S) SIGMTURE",
-  "detail_text_ko": "구체적으로, 무균 처리실의 귀사 REDACTED b4 IS0-5 층류 후드는 외부 계약업체에 의해 REDACTED b4에 인증되었으며 07/31/2015에 만료되었다. LAF 후드는 REDACTED b4까지 다시 재인증되지 않았다. 귀사는 08/06/2015부터 08/19/2015 사이에 이 LAF 후드 안에서 REDACTED b4 무균 의약품을 충전했다. 해당 공백 기간에 조제한 제품은 다음과 같다: REDACTED b4. I!MPLOYEJ:(S) SIGMTURE",
-  "expected_detail_ko_md5": "b2c6f74587cf42f1b8652b58b23b6dd0"
+  "detail_text": "Specifically, Your REDACTED b4 IS0-5 Laminar Airflow Hood in the sterile processing room was certified by your outside contractor on REDACTED b4, expiring on 07/31/2015. The LAF hood was not re-certified again until REDACTED b4. Your firm filled REDACTED b4 sterile drug products between 08/06/2015 and 08/19/2015 inside that LAF hood. Products compounded during that lapse were: REDACTED b4.",
+  "detail_text_ko": "구체적으로, 무균 처리실의 귀사 REDACTED b4 IS0-5 층류 후드는 외부 계약업체에 의해 REDACTED b4에 인증되었으며 07/31/2015에 만료되었다. LAF 후드는 REDACTED b4까지 다시 재인증되지 않았다. 귀사는 08/06/2015부터 08/19/2015 사이에 이 LAF 후드 안에서 REDACTED b4 무균 의약품을 충전했다. 해당 공백 기간에 조제한 제품은 다음과 같다: REDACTED b4.",
+  "expected_detail_ko_md5": "afd835f6d428e31eb2cbbfeba35f1390"
  },
  {
   "finding_id": "finding-a3c708b083b11a6e4b3bd7bb",

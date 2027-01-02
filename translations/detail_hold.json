@@ -280,5 +280,15 @@
   "finding_id": "finding-e2de932a6ad196ea1fb38a9c",
   "detail_text_md5": "a11657f6f0dc372491c7bfacf6e7c3da",
   "reason": "이름 생략 표시뿐이고 지적 문장 없음"
+ },
+ {
+  "finding_id": "finding-1c55c8e5e021f2fc2a5ff70f",
+  "detail_text_md5": "775b192c748c2068fdd774ed19200bf8",
+  "reason": "상세가 통째로 다음 관찰의 글 — 새 글로 옮기고 비움"
+ },
+ {
+  "finding_id": "finding-90124eb23d23e3012d8c4de6",
+  "detail_text_md5": "494f98365dcbcf26e5950b97e5b36dc4",
+  "reason": "상세가 통째로 다음 관찰의 글 — 새 글로 옮기고 비움"
  }
 ]

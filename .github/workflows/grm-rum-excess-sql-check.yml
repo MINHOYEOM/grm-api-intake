@@ -5,6 +5,9 @@ on:
       - 'web/migrations/216_rum_excess_merge.sql'
       - 'web/migrations/rollback/216_rum_excess_merge_down.sql'
       - 'tests/sql/rum_excess_merge.sql'
+      - 'web/migrations/257_rum_day_rule_after_country.sql'
+      - 'web/migrations/rollback/257_rum_day_rule_after_country_down.sql'
+      - 'tests/sql/rum_day_rule_after_country.sql'
       - '.github/workflows/grm-rum-excess-sql-check.yml'
 permissions:
   contents: read
@@ -19,3 +22,7 @@ jobs:
           sudo systemctl start postgresql
           sudo -u postgres createdb rum_excess_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d rum_excess_test -f tests/sql/rum_excess_merge.sql
+      - name: Run migration 257 in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb rum_day_rule_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d rum_day_rule_test -f tests/sql/rum_day_rule_after_country.sql

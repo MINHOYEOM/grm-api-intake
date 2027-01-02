@@ -957,7 +957,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertEqual(got[2][4], [{"no": "DMF-1", "ingr": "가상성분", "maker": "Plant", "country": "인도", "reg": "2025-03-01"}])
         # 화면: 의약외품이 있을 때만 묶음 제목 둘. 의약외품 묶음은 펼친 채 50개씩. 제품 화면으로 잇지 않는다
         for s in ('if (quasi.length && found.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 "', 'T("의약외품 " + N(list.length) + "개"',
-                  "Math.min(50, qlive.length - filter.qa)", 'ko("b", "mc-qn", p.name)', 'if (!l.length) return null;',
+                  "Math.min(50, qlive.length - filter.qa)", '[qnames(p), sub ?', 'if (!l.length) return null;',
                   'qa: 50, land: "" }', "if (!words.length) add(box, dmfSec());", "if (!words.length && on(\"KR\")) add(box, dmfSec());",
                   "if (tabless()) { if ((state.quasi || []).length) out.push(quasiPart(state.quasi)); out.push(dmfSec()); }   // 253"):
             self.assertIn(s, UI)
@@ -971,6 +971,23 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         mig = (WEB_DIR / "migrations/253_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
         self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
         self.assertNotIn("bizrno", mig.lower())
+
+    def test_253_one_licence_with_many_names_is_split_on_screen_only(self):
+        """의약외품은 한 허가에 이름이 여럿이다. 이어지는 번호에서만 나누고, 모르는 꼴과 저장된 이름은 그대로 둔다."""
+        cases = ["1.가상치약, 2.가상골드99치약(사과, 딸기),3.가상46치약", "1.가상액 2. 나상액 3.다상액", "1.가상폼엔2.나상폼", "1)가상거즈2)나상거즈",
+                 "1.가상겔(과산화수소수3.5%), 2.나상겔", "1.삭제, 2.가상치약, 3.삭제", "1.삭제, 2.삭제", "1.가상치약(수출용)", "1.가상치약, 3.나상치약", "333가상치약", ""]
+        got = _pure("console.log(JSON.stringify(" + json.dumps(cases, ensure_ascii=False) + ".map(c => P.names(c))));")
+        self.assertEqual(got, [["가상치약", "가상골드99치약(사과, 딸기)", "가상46치약"], ["가상액", "나상액", "다상액"], ["가상폼엔", "나상폼"], ["가상거즈", "나상거즈"],
+                               ["가상겔(과산화수소수3.5%)", "나상겔"], ["가상치약"]] + [[c] for c in cases[6:]])
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 0, rows: []}), getNotes: async () => ({}), listSignals: async () => ({sources: [], items: []}),
+  listQuasi: async () => ({total: 1, active: 1, synced: 'x', rows: [{item_seq: '900000001', item_name: '1.가상치약, 2.나상치약', cancel_name: '정상', class_name: '[41400]치약제'}]})};
+GRM_MEMBER_DATA.load({id: 'n'}).then(s => console.log(JSON.stringify(s.quasi.map(p => [p.name, p.names, p.class_name]))));""",
+            capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), [["1.가상치약, 2.나상치약", ["가상치약", "나상치약"], "치약제"]], r.stderr[-800:])   # 찾기는 name 으로 한다
+        # 셋까지 보이고 나머지는 접는다. 줄 세우기는 첫 이름. 의약외품만 찾아져도 '검색 결과 없음'을 적지 않는다
+        for t in ("rest = p.names.slice(3)", "open: hit || !!open[k]", "byName({ name: a.names[0] }, { name: b.names[0] })", "if (!ours.length && !far.length && !qf.length)"):
+            self.assertIn(t, UI)
 
     def test_253_copy_changes_only_after_quasi_data_arrives(self):
         """의약외품 자료가 끝까지 들어오기 전에는 지금 문구 그대로, 들어온 뒤에는 '의약품 N개'(· 의약외품 M개)와 새 기준 줄."""

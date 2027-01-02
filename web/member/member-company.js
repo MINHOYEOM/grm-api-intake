@@ -1096,7 +1096,7 @@
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), found = state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return picked(p).length; }), rest = live2.filter(function (p) { return !picked(p).length; });
       // 253 의약외품 — 있을 때만 묶음 제목 둘(의약품·의약외품). 찾은 수는 묶음마다 따로, 더한 수를 적지 않는다
-      var quasi = state.quasi || [], qfound = quasi.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
+      var quasi = state.quasi || [], qfound = quasi.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); });
       hot.sort(function (a, b) { return rankOf(picked(a)[0]) - rankOf(picked(b)[0]) || byName(a, b); });
       box.textContent = "";
       if (words.length || !found.length && !qfound.length) live.textContent = qfound.length ? counts(found.length, qfound.length, true) : found.length ? T("허가 품목 " + N(found.length) + "개", cnt(found.length, "product")) : state.total || quasi.length ? T("검색 결과 없음", "No results") : missing().length ? T("조회한 자료에 해당 사항 없음", "None found in the sources checked") : NOLIC;
@@ -1266,11 +1266,12 @@
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), on = function (k) { return !filter.land || filter.land === k; };
       var ours = !on("KR") ? [] : state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       var far = farAll().filter(function (p) { return on(p.country) && words.every(function (w) { return farHay(p).indexOf(w) >= 0; }); }).sort(byName);
+      var qf = !on("KR") ? [] : (state.quasi || []).filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); });   // 253
       var live2 = ours.filter(function (p) { return !D.ended(p); }), sell = far.filter(function (p) { return p.status === "active" && !p.unmarked; }), hot = live2.concat(sell).filter(function (p) { return picked(p).length; }), mixed = hot.some(function (p) { return p.country !== hot[0].country; });
       hot.sort(function (a, b) { return rankOf(picked(a)[0]) - rankOf(picked(b)[0]) || byName(a, b); });
       box.textContent = "";
-      if (words.length) live.textContent = ours.length + far.length ? T("검색 결과 있음", "Products found") : T("검색 결과 없음", "No results");
-      if (!ours.length && !far.length) add(box, el("p", { "class": "mc-empty" }, T("검색 결과 없음", "No results")));
+      if (words.length) live.textContent = ours.length + far.length + qf.length ? T("검색 결과 있음", "Products found") : T("검색 결과 없음", "No results");
+      if (!ours.length && !far.length && !qf.length) add(box, el("p", { "class": "mc-empty" }, T("검색 결과 없음", "No results")));
       function part(k, title, list, draw1) {
         if (!list.length) return;
         var n = Math.min(50, list.length - filter[k]), s = sec(title, [draw1(list.slice(0, filter[k])), n > 0 ? button("mc-more", T(N(n) + "개 더 보기", "Show " + N(n) + " more"), function () { var from = filter[k]; filter[k] += n; draw([k, from]); }, "more|" + k) : null]);
@@ -1292,7 +1293,6 @@
           return l.length ? fold(e[0], e[1] + N(l.length) + T("개", ""), e[3], function () { return e[4] === "US" ? ftable("US", l) : ptable(l, l.some(function (p) { return recent(p).length; })); }) : null;
         }).filter(Boolean);
       if (ends.length) add(box, el("div", { "class": "mc-ends" }, ends));
-      var qf = !on("KR") ? [] : (state.quasi || []).filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);   // 253
       if (qf.length) add(box, quasiPart(qf, draw, words.length > 0));
       if (!words.length && on("KR")) add(box, dmfSec());
       if (!words.length && (!filter.land || filter.land === "US")) add(box, madeSec(12));
@@ -1302,14 +1302,24 @@
     tabs(); draw();
   }
   // 253 의약외품 — 품목 화면으로 잇지 않는다(상세 칸이 의약품과 다르다). 주성분 대신 허가 자료의 분류를 보인다.
+  // 이름이 여럿이면 셋까지 한 줄씩 보이고 나머지는 접는다. 접힌 이름이 찾기에 걸리면 펼쳐 둔다.
+  function qnames(p) {
+    var row = function (n) { return ko("b", "mc-qn", n); }, rest = p.names.slice(3), k = "qn|" + p.seq, d;
+    if (!rest.length) return p.names.map(row);
+    var words = filter.q.split(/\s+/).map(norm).filter(Boolean), hit = words.some(function (w) { return rest.some(function (n) { return norm(n).indexOf(w) >= 0; }) && !p.names.slice(0, 3).some(function (n) { return norm(n).indexOf(w) >= 0; }); });
+    d = el("details", { "class": "mc-fold mc-qf", open: hit || !!open[k], on: { toggle: function () { if (!words.length) open[k] = d.open; } } },
+      el("summary", { "data-k": k }, el("span", null, T("외 " + N(rest.length) + "개", N(rest.length) + " more")), ic("chevron-down")), rest.map(row));
+    return p.names.slice(0, 3).map(row).concat(d);
+  }
   function qtable(list) {
     return table([T("품목", "Product"), T("분류", "Category")], list.map(function (p) {
       var sub = p.status === "active" ? "" : pstatus(p) + (p.ended ? " " + p.ended : "");
-      return [[ko("b", "mc-qn", p.name), sub ? ko("small", "", sub) : null], p.class_name ? ko("span", "", p.class_name) : null];
+      return [[qnames(p), sub ? ko("small", "", sub) : null], p.class_name ? ko("span", "", p.class_name) : null];
     }), "mc-pt");
   }
   // 의약외품 묶음 — 50개까지 보이고 뒤는 '더 보기'. 취하·만료는 접는다. redraw 는 더 보기 뒤 다시 그리기, found 는 찾기 결과(받은 것 안에서 센 수)
   function quasiPart(list, redraw, found) {
+    list = list.slice().sort(function (a, b) { return byName({ name: a.names[0] }, { name: b.names[0] }); });   // 이름 앞 번호로 줄 세우지 않는다
     var qlive = list.filter(function (p) { return !D.ended(p); }), qend = list.filter(function (p) { return D.ended(p); }), box = el("div");
     // 다 받지 못했으면 받은 수를 전체처럼 적지 않는다(덜 받은 것은 머리 아래 줄이 알린다)
     var part1 = !found && state.quasi_got < state.quasi_total;

@@ -752,10 +752,25 @@
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
   // 253 의약외품·DMF — 의약품 목록과 같은 줄 모양으로. 전체 수·정상 수는 서버가 센 것(다 받지 못해도 머리 개수가 틀리지 않는다)
+  // 의약외품은 한 허가에 이름이 여럿일 수 있다('1.가, 2.나 3.다', '1)가2)나'). 차례대로 이어지는 번호에서만 나누고, 모르는 꼴은 통째로 둔다.
+  // 저장된 이름(name)은 그대로다. '삭제'라고만 적힌 자리는 이름이 아니다.
+  function names(s) {
+    var mark = (/^\s*1\s*([.)])/.exec(s) || [])[1], out = [], at = 0, n, m;
+    if (!mark) return [s];
+    for (n = 1; (m = new RegExp("(^|[^\\d.])" + n + "\\s*\\" + mark + "(?!\\d+\\s*%)").exec(s.slice(at))); n++) {
+      if (n > 1) out.push(s.slice(at, at + m.index + m[1].length));
+      at += m.index + m[0].length;
+    }
+    out.push(s.slice(at));
+    out = out.map(function (x) { return x.replace(/^\s+|[\s,\/·;]+$/g, ""); });
+    if (out.length < 2 || out.some(function (x) { return !x || /[,\s]\d{1,2}\s*\.\s*[가-힣]/.test(x); })) return [s];
+    out = out.filter(function (x) { return x !== "삭제"; });
+    return out.length ? out : [s];
+  }
   function quasiDmf(state, m, seen) {
     var q = (m && m[0]) || {}, d = (m && m[1]) || {}, qs = {};
     state.quasi_on = !!q.synced;   // 자료가 실제로 들어온 뒤에만 문구를 바꾼다
-    state.quasi = (q.rows || []).map(function (r) { var x = product(r); x.kind = "quasi"; x.class_name = clean(r.class_name); return x; })
+    state.quasi = (q.rows || []).map(function (r) { var x = product(r); x.kind = "quasi"; x.names = names(x.name); x.class_name = clean(r.class_name).replace(/^\[\d+\]\s*/, ""); return x; })
       .filter(function (x) { if (!x.seq || qs[x.seq] || seen[x.seq]) return false; qs[x.seq] = 1; return true; });
     state.quasi_total = q.total || 0;
     state.quasi_active = typeof q.active === "number" ? q.active : null;
@@ -803,5 +818,5 @@
   api.countParts = countParts;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, sameFirst: sameFirst, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status, countParts: countParts, productsTab: productsTab };
+    names: names, byRule: byRule, headline: headline, series: series, sameFirst: sameFirst, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status, countParts: countParts, productsTab: productsTab };
 })(typeof window === "undefined" ? globalThis : window);

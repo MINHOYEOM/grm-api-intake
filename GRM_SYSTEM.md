@@ -1017,6 +1017,7 @@ grm-api-intake/
 │  ├─ specs/483_missing_observations_3.json      # 빠진 483 관찰 2차 입력(24문서·62건·표제가 쪽 맨 아래에 걸렸거나 번호 목록 꼴이라 버려진 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음
+│  ├─ specs/483_missing_observations_6.json      # 빠진 483 관찰 5차 입력(30문서·33건·깨진 글자를 사람이 읽어 되살린 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
@@ -1050,7 +1051,7 @@ grm-api-intake/
    ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
-   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] 매월 2일 16:13 UTC + dispatch — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-clause-outcome-refresh.yml # [조항별 결과 통계] dispatch 전용 — clause_outcome_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
    ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지

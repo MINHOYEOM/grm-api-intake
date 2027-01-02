@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import sys
 import tempfile
@@ -96,6 +97,12 @@ class PlanTest(unittest.TestCase):
             m.plan(raw()["fda_483_observations"], e)
         e["dropped"] = ["with a discolored rag that had been near the sink"]
         self.assertEqual(len(m.plan(raw()["fda_483_observations"], e)), 3)
+        del e["dropped"]
+        e["dropped_md5"] = [hashlib.md5(b"with a discolored rag that had been near the sink").hexdigest()]
+        self.assertEqual(len(m.plan(raw()["fda_483_observations"], e)), 3)
+        e["dropped_md5"] = ["0" * 32]
+        with self.assertRaisesRegex(m.PlanError, "text-lost"):
+            m.plan(raw()["fda_483_observations"], e)
 
     def test_half_added_document_is_refused(self):
         e = entry()

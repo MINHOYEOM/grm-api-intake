@@ -217,6 +217,27 @@ class FindingOrderTest(unittest.TestCase):
         self.assertTrue(all(n is None for d in docs if d["source"] == "MFDS"
                             for _, n in orders.get(d["document_id"], {}).values()))
 
+    def test_pinned_rows_survive_a_recompute(self):
+        doc = _doc("FDA 483", [1, 2, 3])
+        by_text = {f["text_orig"]: f["finding_id"] for f in doc["findings"]}
+        hand = {by_text["Observation text 3-2"]: [1, 1], by_text["Observation text 1-0"]: [2, 2],
+                by_text["Observation text 2-1"]: [3, None]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path, pins = pathlib.Path(tmp) / "order.json", pathlib.Path(tmp) / "pins.json"
+            pins.write_text(json.dumps({"schema_version": "grm-finding-order-pins/v1", "documents": {"D": hand}}),
+                            encoding="utf-8")
+            fo.write(path, _built(doc), "2027-01-02")               # 갱신이 순번으로 다시 계산한 값
+            self.assertNotEqual(fo.load(path)["D"], hand, "계산값이 이미 같다 — 검사가 헛돈다")
+            self.assertEqual(fo.load(path, pins)["D"], hand)
+
+    def test_committed_pins(self):
+        orders, pins = fo.load(), fo._read(fo.PINS_FILE, "grm-finding-order-pins/v1")
+        for did, rows in pins.items():
+            self.assertEqual([p for p, _ in rows.values()], list(range(1, len(rows) + 1)), did)
+            nos = [n for _, n in rows.values() if n]
+            self.assertEqual(nos, sorted(set(nos)), did)            # 번호가 겹치거나 뒤집히지 않는다
+            self.assertEqual({k: orders[did][k] for k in rows}, rows, did)
+
     def test_daily_refresh_commits_the_file(self):
         for name in ("grm-findings-docs.yml", "grm-findings-refresh-bundle.yml"):
             wf = (REPO_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")

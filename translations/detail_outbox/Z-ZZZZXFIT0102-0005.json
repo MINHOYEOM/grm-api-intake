@@ -2,50 +2,26 @@
  {
   "finding_id": "finding-2a4d0b5113cc37f29f560185",
   "finding_text_md5": "2d44caff5fb2c7e413a81b0d677cfb13",
-  "detail_text": "Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ASO8 classified areas. The general gowning for entry into the ISO 5/1SO7 classified areas consists ofthe following that are not sterile and not lint free: asingle pair of shoe covers, a single lab coat, a sirigle hair net and a single ear-loop face mask. The operator aiso used a single pair of sieriie gioves which are donned inside the iSO 5 iaminar flow hood. On 3/4/15, empioyeeonwas observed preparing (GBM steritizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25me/mL injectable on 3/4/13 {lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves ofher gown rolied up to her elbows, exposiag bare skinfrom the wrist tothe elbow while underthe ISO 4 laminar flaw haad Thegeneral oowning requirements leave exposed skin around the eyes, forehead andneck ofthe person preparing the sterile drug product.",
-  "detail_text_ko": "구체적으로, 귀사에는 ISO 5/ISO 7/ASO8 등급 구역에 들어가기 위한 서면 갱의 절차가 없다. ISO 5/1SO7 등급 구역에 들어갈 때의 일반 갱의는 멸균되지 않았고 보풀이 없는 재질도 아닌 다음 품목으로 구성된다. 신발 덮개 한 켤레, 실험복 한 벌, 머리망 한 개, 귀걸이형 마스크 한 개. 작업자는 또한 멸균 장갑 한 켤레를 사용했으며, 이 장갑은 ISO 5 층류 후드 안에서 착용한다. 3/4/15에 직원(판독 불가)이 3/4/13에 Pyrilamine Maleate USP 25me/mL 주사제(로트 #CABDADAE:37)를 조제하는 것((판독 불가) 개방 바이알에 멸균하여 넣은 뒤 바이알에 마개를 끼움)이 관찰되었는데, 이 직원은 신발 덮개를 착용하지 않았고 ISO 4 층류 후드 아래에 있는 동안 가운 소매를 팔꿈치까지 걷어 올려 손목부터 팔꿈치까지 맨살이 드러나 있었다. 일반 갱의 요건대로 하면 무균 의약품을 조제하는 사람의 눈 주위, 이마, 목의 피부가 노출된다.",
-  "ocr_dropped": [
-   "GBM"
-  ]
+  "detail_text": "Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ISO 8 classified areas. The general gowning for entry into the ISO 5/ISO 7 classified areas consists of the following that are not sterile and not lint free: a single pair of shoe covers, a single lab coat, a single hair net and a single ear-loop face mask. The operator also used a single pair of sterile gloves which are donned inside the ISO 5 laminar flow hood. On 3/4/15, employee [redacted] was observed preparing ([redacted] sterilizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25mg/mL injectable on 3/4/13 (lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves of her gown rolled up to her elbows, exposing bare skin from the wrist to the elbow while under the ISO 4 laminar flow hood. The general gowning requirements leave exposed skin around the eyes, forehead and neck of the person preparing the sterile drug product.",
+  "detail_text_ko": "구체적으로, 귀사에는 ISO 5/ISO 7/ISO 8 등급 구역에 들어가기 위한 서면 갱의 절차가 없다. ISO 5/ISO 7 등급 구역에 들어갈 때의 일반 갱의는 멸균되지 않았고 보풀이 없는 재질도 아닌 다음 품목으로 구성된다. 신발 덮개 한 켤레, 실험복 한 벌, 머리망 한 개, 귀걸이형 마스크 한 개. 작업자는 또한 멸균 장갑 한 켤레를 사용했으며, 이 장갑은 ISO 5 층류 후드 안에서 착용한다. 3/4/15에 직원 [redacted]이 3/4/13에 Pyrilamine Maleate USP 25mg/mL 주사제(로트 #CABDADAE:37)를 조제하는 것([redacted] 개방 바이알에 멸균하여 넣은 뒤 바이알에 마개를 끼움)이 관찰되었는데, 이 직원은 신발 덮개를 착용하지 않았고 ISO 4 층류 후드 아래에 있는 동안 가운 소매를 팔꿈치까지 걷어 올려 손목부터 팔꿈치까지 맨살이 드러나 있었다. 일반 갱의 요건대로 하면 무균 의약품을 조제하는 사람의 눈 주위, 이마, 목의 피부가 노출된다."
  },
  {
-  "finding_id": "finding-ca7d67aa767b315dc261bf83",
-  "finding_text_md5": "d162ff4ddd8f301bdcf88b2be4dca07a",
-  "detail_text": "No investigation or experiment has been done to determine why the 4,4 from these apparatuses look different.",
-  "detail_text_ko": "이 장치들에서 나온 (판독 불가)가 서로 다르게 보이는 이유를 밝히기 위한 조사나 실험을 하지 않았다.",
-  "ocr_dropped": [
-   "4,4"
-  ]
+  "finding_id": "finding-90ffdde8ae0fc37e838b0374",
+  "finding_text_md5": "5630e132ec3586498e41afcdb52fec61",
+  "detail_text": "However, while questioning this BPR entry it was reported that the operator measures the amount of [redacted] The measurement is done [redacted] The actual steps as to how the operator came up with the [redacted] value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
+  "detail_text_ko": "그러나 이 BPR 기재 사항을 질문하는 과정에서, 작업자가 [redacted]의 양을 측정한다는 보고가 있었다. 측정은 [redacted] 수행된다. BPR에 기록된 [redacted] 값을 작업자가 실제로 어떤 단계를 거쳐 산출했는지는 BPR에 기록되어 있지 않고, 작업 지침 절차에도 설명되어 있지 않다."
  },
  {
-  "finding_id": "finding-59fc8a059fd3b807fe575882",
-  "finding_text_md5": "6190f50fa5d720b4ca49942b2e1c1d68",
-  "detail_text": "However. while auestioning this BPR entry itwasreported that the operator measures the amount of The measurement is done oe The actual steps as to how the operator came up with the 4 value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
-  "detail_text_ko": "그러나 이 BPR 기재 사항을 질문하는 과정에서, 작업자가 (판독 불가)의 양을 측정한다는 보고가 있었다. 측정은 (판독 불가) 수행된다. BPR에 기록된 (판독 불가) 값을 작업자가 실제로 어떤 단계를 거쳐 산출했는지는 BPR에 기록되어 있지 않고, 작업 지침 절차에도 설명되어 있지 않다.",
-  "ocr_dropped": [
-   "4"
-  ]
+  "finding_id": "finding-957d881fb07ee0efdd299e90",
+  "finding_text_md5": "b5977b3ecdb45cb7339f0048c89c4aa8",
+  "detail_text": "These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+  "detail_text_ko": "이들 [redacted] 밸브는 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 용수 사용 지점에서 관찰한 모든 밸브는 (판독 불가) 유형이었다. [redacted] 뒤의 압력계와 배관 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다."
  },
  {
-  "finding_id": "finding-53230598e6e85d02f6ff7b57",
-  "finding_text_md5": "e5176251baf742b1b0226c2e95740b30",
-  "detail_text": "Oo Oe type valves Were MOUNLEC) in the water distribution line installed. after the Watley a storage tank. These 4oy valves were installed in such a way that may not allow for complete drainage. 7 All valves observed at the use water use points are they, valve type. The was a water leak al the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
-  "detail_text_ko": "(판독 불가) 유형의 밸브가 (판독 불가) 저장 탱크 뒤에 설치된 용수 분배 배관에 장착되어 있었다. 이들 (판독 불가) 밸브는 완전한 배수가 되지 않을 수 있는 방식으로 설치되어 있었다. 7 용수 사용 지점에서 관찰한 모든 밸브는 (판독 불가) 유형이었다. [redacted] 뒤의 압력계와 배관 연결부에서 누수가 있었다. TOC 시험을 수행하지 않는다.",
-  "ocr_dropped": [
-   "MOUNLEC"
-  ]
- },
- {
-  "finding_id": "finding-afef0112317d84586561264c",
-  "finding_text_md5": "07ba05b8fac80aca22da8b47b7241d25",
+  "finding_id": "finding-60539373fe28a1f7ecfa1150",
+  "finding_text_md5": "1036255876a5b5abda4b4cde1ec9fdf9",
   "detail_text": "It had been stated in the firm’s response of 3/1/2013 that a draft protocol would be submitted to the FDA in 1-2 months. During the current inspection, although your firm presented some draft data (not in English), but your firm did not produce a conclusive impurity summary results in English. Further, your firm stated that as of date, no response has been submitted to the FDA as the impurity studies are still in- progress.",
   "detail_text_ko": "귀사는 2013년 3월 1일(3/1/2013)자 회신에서 계획서 초안을 1-2개월 안에 FDA에 제출하겠다고 밝혔다. 이번 실사에서 귀사는 일부 초안 자료(영어가 아님)를 제시했으나, 영어로 된 확정적인 불순물 요약 결과는 내놓지 못했다. 또한 귀사는 불순물 연구가 아직 진행 중이어서 현재까지 FDA에 회신을 제출하지 않았다고 밝혔다."
- },
- {
-  "finding_id": "finding-97eba849c6edd39214d33754",
-  "finding_text_md5": "ac55deceaccf5c3a209794326fc625ac",
-  "detail_text": "According to our conversation, you have added anothe but none of these 4) have been qualified to assure that its wea is accurate, precise, linear, and robust.",
-  "detail_text_ko": "귀사와의 대화에 따르면 (판독 불가)를 하나 더 추가했으나, 이들 (판독 불가) 중 어느 것도 (판독 불가)가 정확하고 정밀하며 직선성과 완건성이 있음을 보장하도록 적격성평가를 하지 않았다."
  },
  {
   "finding_id": "finding-00a33fd540d0a5ebdcdcf506",
@@ -95,15 +71,5 @@
   "detail_text": "However, there is no data to show that QA checked the amount of batch 4) returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory.",
   "detail_text_ko": "그러나 2011년 2월 28일(2/28/11)과 2011년 3월 16일(3/16/11)에 각각 귀사로 반품된 배치 [redacted]의 수량을 QA가 확인했음을 보여주는 데이터가 없다. 이 제품은 제품 가격이 너무 높아 미국(USA)에서 반품되었다고 보고되었다. 이 제품은 창고 직원이 인수하여 출하 대상 재고로 되돌렸다.",
   "expected_detail_ko_md5": "c660ad250eeee56635525040ab080588"
- },
- {
-  "finding_id": "finding-e39bdee857a473c6002e87d6",
-  "finding_text_md5": "2016b04ece5f111a9b2cf75f9686d5d1",
-  "detail_text": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12.",
-  "detail_text_ko": "보고에 따르면 이 공급업체들은 조(crude) 제품을 시험할 능력이 없으며, 제품은 시험되지 않은 상태로 입고된다. QKP가 조 제품을 시험한다. 그러나 수행된 역가 시험의 시험 기록을 검토한 결과, 시험 수행 시 사용한 시약과 용액(즉, 표준액, 물, [redacted])의 로트 번호와 사용기한을 추적할 수 있는 데이터가 없었다. 예를 들어 조 제품 공급업체의 로트 #(판독 불가)는 2012년 3월 20일(3/20/12)에 시험되었다.",
-  "expected_detail_ko_md5": "793270612e21df7e6f4585e87a28696e",
-  "ocr_dropped": [
-   "5,4"
-  ]
  }
 ]

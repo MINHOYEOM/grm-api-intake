@@ -40,12 +40,5 @@
   "detail_text": "However, there is no data to show that QA checked the amount of batch 4) returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory. 13, A physical inspection of thegs water system revealed the following: Oo Oe type valves Were MOUNLEC) in the water distribution line installed. after the Watley a storage tank. These 4oy valves were installed in such a way that may not allow for complete drainage. 7 All valves observed at the use water use points are they, valve type. The was a water leak al the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
   "detail_text_ko": "그러나 2011년 2월 28일(2/28/11)과 2011년 3월 16일(3/16/11)에 각각 귀사로 반품된 배치 [redacted]의 수량을 QA가 확인했음을 보여주는 데이터가 없다. 이 제품은 제품 가격이 너무 높아 미국(USA)에서 반품되었다고 보고되었다. 이 제품은 창고 직원이 인수하여 출하 대상 재고로 되돌렸다.",
   "expected_detail_ko_md5": "c660ad250eeee56635525040ab080588"
- },
- {
-  "finding_id": "finding-e39bdee857a473c6002e87d6",
-  "finding_text_md5": "2016b04ece5f111a9b2cf75f9686d5d1",
-  "detail_text": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12. 8. ree type apparatuses used te) a the product in the ‘a [redacted] step,’ generate noticeably different 4. despile,)4. apparatuses being essentially the same. No investigation or experiment has been done to determine why the 4,4 from these apparatuses look different. j i",
-  "detail_text_ko": "보고에 따르면 이 공급업체들은 조(crude) 제품을 시험할 능력이 없으며, 제품은 시험되지 않은 상태로 입고된다. QKP가 조 제품을 시험한다. 그러나 수행된 역가 시험의 시험 기록을 검토한 결과, 시험 수행 시 사용한 시약과 용액(즉, 표준액, 물, [redacted])의 로트 번호와 사용기한을 추적할 수 있는 데이터가 없었다. 예를 들어 조 제품 공급업체의 로트 #(판독 불가)는 2012년 3월 20일(3/20/12)에 시험되었다.",
-  "expected_detail_ko_md5": "793270612e21df7e6f4585e87a28696e"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T06:41:27Z",
+ "generated_at": "2027-01-02T08:21:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53270667409,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T08:12:33Z",
+    "updatedAt": "2027-01-02T08:20:29Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 다듬기 101글 (2/3) (#3129)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53270667409"
+   },
+   {
+    "databaseId": 53266623126,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T07:31:59Z",
+    "updatedAt": "2027-01-02T07:38:50Z",
+    "headBranch": "data/wl-polish-w1b-0102",
+    "displayTitle": "data(findings): 경고서한 국문 다듬기 101글 (2/3) (초안, 합치면 운영 적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53266623126"
+   },
+   {
     "databaseId": 53260730360,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "fix/rum-day-rule-after-country",
     "displayTitle": "fix(db): 방문 통계에서 하루를 빼기 전에 급증 나라부터 깎기 (257, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53249253743"
-   },
-   {
-    "databaseId": 53246914516,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T04:15:31Z",
-    "updatedAt": "2027-01-02T04:26:05Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#3110)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53246914516"
-   },
-   {
-    "databaseId": 53245155263,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T03:58:25Z",
-    "updatedAt": "2027-01-02T04:03:57Z",
-    "headBranch": "fix/rum-day-rule-after-country",
-    "displayTitle": "fix(db): 방문 통계에서 하루를 빼기 전에 급증 나라부터 깎기 (257, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53245155263"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53271486459,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T08:20:30Z",
+    "updatedAt": "2027-01-02T08:20:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53271486459"
+   },
+   {
     "databaseId": 53261496794,
     "status": "completed",
     "conclusion": "success",
@@ -442,74 +453,63 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53242567524"
-   },
-   {
-    "databaseId": 53235563816,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-02T02:25:13Z",
-    "updatedAt": "2027-01-02T02:29:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53235563816"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
-    "databaseId": 53260845851,
-    "status": "completed",
-    "conclusion": "failure",
+    "databaseId": 53270668140,
+    "status": "pending",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2027-01-02T06:34:31Z",
-    "updatedAt": "2027-01-02T06:41:27Z",
+    "createdAt": "2027-01-02T08:12:34Z",
+    "updatedAt": "2027-01-02T08:12:35Z",
     "headBranch": "main",
-    "displayTitle": "data(483): 관찰 2건(106519·85451 관찰 1) 국문 (#3116)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53260845851"
+    "displayTitle": "data(findings): 경고서한 국문 다듬기 101글 (2/3) (#3129)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53270668140"
    },
    {
-    "databaseId": 53260742922,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T06:33:29Z",
-    "updatedAt": "2027-01-02T06:37:17Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 새로 센 끊긴 영문 표제 58건 잇기 (초안) (#3062)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53260742922"
-   },
-   {
-    "databaseId": 53259023116,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T06:16:41Z",
-    "updatedAt": "2027-01-02T06:28:49Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 캐나다 실사 국문을 표준 번역으로 맞춤 5차 (5/5, 1,139글) (#3115)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53259023116"
-   },
-   {
-    "databaseId": 53258509387,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2027-01-02T06:11:38Z",
-    "updatedAt": "2027-01-02T06:13:28Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 끊긴 영문 표제 25건 잇기, 되풀이 4건 숨김 명단 (초안) (#3049)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53258509387"
-   },
-   {
-    "databaseId": 53256921447,
+    "databaseId": 53270639312,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2027-01-02T05:55:51Z",
-    "updatedAt": "2027-01-02T05:59:49Z",
+    "createdAt": "2027-01-02T08:12:17Z",
+    "updatedAt": "2027-01-02T08:14:44Z",
     "headBranch": "main",
-    "displayTitle": "data(483): 빠진 관찰 33건 국문, 앞 글 10건 꼬리 걷기 (입력 적용 뒤에 합침) (#3048)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53256921447"
+    "displayTitle": "fix(findings): 사람이 정한 역할 표기를 저장된 국문 그대로 (경고서한 1글) (#3128)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53270639312"
+   },
+   {
+    "databaseId": 53269444003,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "createdAt": "2027-01-02T08:00:42Z",
+    "updatedAt": "2027-01-02T08:09:38Z",
+    "headBranch": "main",
+    "displayTitle": "data(483): 입력 7 의 새 관찰 8건 국문·앞 글 꼬리 (#3122)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53269444003"
+   },
+   {
+    "databaseId": 53266033763,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "createdAt": "2027-01-02T07:25:59Z",
+    "updatedAt": "2027-01-02T07:28:01Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 다듬기 97글 (1/3) (#3125)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53266033763"
+   },
+   {
+    "databaseId": 53263924374,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T07:05:12Z",
+    "updatedAt": "2027-01-02T07:13:30Z",
+    "headBranch": "main",
+    "displayTitle": "fix(483): 224fcf 표제 다시 적용 + 786e63 항목의 표제 지문 갱신 + 시험 (#3120)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53263924374"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 53264198628,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2027-01-02T07:07:54Z",
+    "updatedAt": "2027-01-02T07:09:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53264198628"
+   },
+   {
     "databaseId": 53195246937,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922689242"
-   },
-   {
-    "databaseId": 52827936059,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-30T19:54:01Z",
-    "updatedAt": "2026-12-30T19:54:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52827936059"
    }
   ],
   "grm-cloud-request.yml": [

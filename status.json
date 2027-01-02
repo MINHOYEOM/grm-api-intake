@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T14:14:22Z",
+ "generated_at": "2027-01-02T15:44:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53318688764,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T15:37:40Z",
+    "updatedAt": "2027-01-02T15:44:11Z",
+    "headBranch": "main",
+    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정 (#3170)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53318688764"
+   },
+   {
+    "databaseId": 53316484932,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T15:18:59Z",
+    "updatedAt": "2027-01-02T15:25:16Z",
+    "headBranch": "data/483-finding-order-0102",
+    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53316484932"
+   },
+   {
+    "databaseId": 53315174505,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T15:07:54Z",
+    "updatedAt": "2027-01-02T15:14:43Z",
+    "headBranch": "data/483-finding-order-0102",
+    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53315174505"
+   },
+   {
+    "databaseId": 53314164903,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T14:59:31Z",
+    "updatedAt": "2027-01-02T15:06:20Z",
+    "headBranch": "data/483-finding-order-0102",
+    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53314164903"
+   },
+   {
     "databaseId": 53308081649,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings documents, facets and monthly topics (#3165)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53308081649"
-   },
-   {
-    "databaseId": 53305714232,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T13:45:00Z",
-    "updatedAt": "2027-01-02T13:51:42Z",
-    "headBranch": "automation/findings-refresh-bundle-53302665146",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53305714232"
-   },
-   {
-    "databaseId": 53304261409,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T13:31:40Z",
-    "updatedAt": "2027-01-02T13:39:01Z",
-    "headBranch": "automation/findings-refresh-bundle-53302665146",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53304261409"
-   },
-   {
-    "databaseId": 53302004257,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T13:11:00Z",
-    "updatedAt": "2027-01-02T13:19:32Z",
-    "headBranch": "data/483-obs20-korean",
-    "displayTitle": "data(483): 표지 못 찾음 2·3묶음 국문·앞 글 정리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53302004257"
-   },
-   {
-    "databaseId": 53301992600,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T13:10:53Z",
-    "updatedAt": "2027-01-02T13:19:46Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 표지 못 찾음 1묶음 국문·196544, 92044·195551 표제와 77278 양식 글자 고침 (#3…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53301992600"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53319445053,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T15:44:12Z",
+    "updatedAt": "2027-01-02T15:44:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53319445053"
+   },
+   {
     "databaseId": 53308924483,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53271486459"
-   },
-   {
-    "databaseId": 53261496794,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-02T06:40:56Z",
-    "updatedAt": "2027-01-02T06:41:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53261496794"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 53318688857,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T15:37:40Z",
+    "updatedAt": "2027-01-02T15:41:30Z",
+    "headBranch": "main",
+    "displayTitle": "fix(483): 지적 번호 6개 문서를 원문대로 바로잡고 고정 (#3170)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53318688857"
+   },
    {
     "databaseId": 53308584531,
     "status": "completed",
@@ -499,27 +510,16 @@
     "headBranch": "main",
     "displayTitle": "data(483): 추가 명단 16~18 국문·앞 글 꼬리 걷기, 70841 5번 국문 고침 (#3157)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53297957282"
-   },
-   {
-    "databaseId": 53294249555,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2027-01-02T11:59:50Z",
-    "updatedAt": "2027-01-02T12:09:29Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 용어 19글 (배치 처분·잔류물 종류) (#3153)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53294249555"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 53306062930,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2027-01-02T13:48:10Z",
-    "updatedAt": "2027-01-02T13:48:31Z",
+    "updatedAt": "2027-01-02T14:24:23Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53306062930"

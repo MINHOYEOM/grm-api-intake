@@ -1,0 +1,29 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-193642",
+   "cut": [],
+   "add": [
+    {
+     "number": "4",
+     "deficiency": "Adequate contamination control during the manufacture of drug product is not used when appropriate.",
+     "detail": "Specifically, there was no point of use sterile [redacted] for the product contact [redacted] in room [redacted] (filling room) during the drug product fill on January 18, 2023.",
+     "finding_id": "finding-92c8be5e327318c88bb93cee"
+    },
+    {
+     "number": "5",
+     "deficiency": "The shipping validation of the final excipient gel product from BSM to the contract labeling facility under the [redacted] temperature at -20 C has not been validated.",
+     "detail": "",
+     "finding_id": "finding-20bee138b5925efab99663d9"
+    },
+    {
+     "number": "6",
+     "deficiency": "Written procedures are not established for a manufacturing process step.",
+     "detail": "Specifically, there is no written instruction on how long filled excipient gel vials can [redacted] before being transferred into storage at – 20 C.",
+     "finding_id": "finding-6c2699c86cb145e472a73911"
+    }
+   ]
+  }
+ ]
+}

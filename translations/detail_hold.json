@@ -223,5 +223,8 @@
   "finding_id": "finding-447130f15d2dbd0f4dc66bb8",
   "detail_text_md5": "2acc13ad1da2ce808c72fb9b06b7a06a",
   "reason": "양식 칸 글자뿐이고 본문이 없음"
- }
+ },
+{"finding_id": "finding-4e30db055ac2d77bcb440e24", "detail_text_md5": "6490b42597a0f15eec210fb1cd230a7a", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+{"finding_id": "finding-d79953f6c8a82f5a1be5022f", "detail_text_md5": "32bec0ec86fb45784abe7de3b5934dd7", "reason": "상세가 서명란·양식 글자뿐이라 비움"},
+{"finding_id": "finding-95bafeb10510f2e8a55e6955", "detail_text_md5": "d40b855789432de592cd4b6cf9aed3b8", "reason": "상세가 서명란·양식 글자뿐이라 비움"}
 ]

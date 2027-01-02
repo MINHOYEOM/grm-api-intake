@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T00:43:09Z",
+ "generated_at": "2027-01-02T01:31:18Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 53227617453,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T01:10:30Z",
+    "updatedAt": "2027-01-02T01:22:54Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (252, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53227617453"
+   },
+   {
+    "databaseId": 53227416975,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2027-01-02T01:08:42Z",
+    "updatedAt": "2027-01-02T01:21:31Z",
+    "headBranch": "main",
+    "displayTitle": "252 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다 (#3071)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53227416975"
+   },
+   {
+    "databaseId": 53224896143,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2027-01-02T00:45:32Z",
+    "updatedAt": "2027-01-02T00:53:21Z",
+    "headBranch": "automation/fda-citation-firms-snapshot-53223486330",
+    "displayTitle": "chore: refresh FDA citation firms snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53224896143"
+   },
+   {
     "databaseId": 53223211303,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh monthly topic roundups (#3084)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223033423"
-   },
-   {
-    "databaseId": 53223027679,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T00:28:50Z",
-    "updatedAt": "2027-01-02T00:30:54Z",
-    "headBranch": "claude/permit-seen-narrow",
-    "displayTitle": "253 허가 자료: 바뀌지 않은 품목은 좁은 표만 고친다 (초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223027679"
-   },
-   {
-    "databaseId": 53223019749,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T00:28:46Z",
-    "updatedAt": "2027-01-02T00:30:47Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (252, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53223019749"
-   },
-   {
-    "databaseId": 53221461002,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2027-01-02T00:14:32Z",
-    "updatedAt": "2027-01-02T00:18:57Z",
-    "headBranch": "claude/validity-255-no-rewrite",
-    "displayTitle": "252 품목 유효기간: 바뀌지 않은 줄은 매일 다시 쓰지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221461002"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 53228834160,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2027-01-02T01:21:33Z",
+    "updatedAt": "2027-01-02T01:24:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53228834160"
+   },
+   {
     "databaseId": 53223902492,
     "status": "completed",
     "conclusion": "success",
@@ -442,38 +453,27 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53161060893"
-   },
-   {
-    "databaseId": 53156586794,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2027-01-01T15:09:35Z",
-    "updatedAt": "2027-01-01T15:10:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53156586794"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 53224616448,
-    "status": "pending",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "failure",
     "event": "push",
     "createdAt": "2027-01-02T00:43:04Z",
-    "updatedAt": "2027-01-02T00:43:05Z",
+    "updatedAt": "2027-01-02T00:53:13Z",
     "headBranch": "main",
     "displayTitle": "fix(translation): '출발물질' 허용·가림 표시 숫자 오탐 수리, 막힌 483 번역 3건 재투입 (#3085)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53224616448"
    },
    {
     "databaseId": 53221577214,
-    "status": "pending",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "failure",
     "event": "push",
     "createdAt": "2027-01-02T00:15:33Z",
-    "updatedAt": "2027-01-02T00:15:34Z",
+    "updatedAt": "2027-01-02T00:48:51Z",
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2027-01-02 - 100건 (#3082)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/53221577214"

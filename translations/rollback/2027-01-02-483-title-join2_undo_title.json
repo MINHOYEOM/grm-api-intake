@@ -21,7 +21,7 @@
   "finding_id": "finding-17cb4313d9d036d8813d2b0e",
   "kind": "restore",
   "finding_text_old_md5": "74beeb21a3e20e403530073f87f1db5f",
-  "expected_ko_md5": "83e9f108228390338f6aa1cb605f281b",
+  "expected_ko_md5": "b3329c5a8b8401ad682434864d5a0f04",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications, sampling plans and.",
   "finding_text_ko": "시험실 관리에 과학적으로 타당하고 적절한 규격 및 샘플링 계획의 수립이 포함되지 않았다.",
   "translation_method": "llm_assisted"
@@ -48,7 +48,7 @@
   "finding_id": "finding-58357ffcd49f038e6fdb9944",
   "kind": "restore",
   "finding_text_old_md5": "2e9db0762ddab6fb781072dc6a926e02",
-  "expected_ko_md5": "086708c55cc95809477dc982db09961e",
+  "expected_ko_md5": "11f325d812feca87a6b81aeed96bdeb9",
   "finding_text": "Your firm has not repaired and maintained manufacturing spaces & equipment in which bioburden- controlled manufacturing processes are conducted for API On 05 JUN 2024, the following conditions were observed: a)Two holes (apparently about the diameter of a U.S.",
   "finding_text_ko": "귀사는 API의 바이오버든 관리(bioburden-controlled) 제조공정이 수행되는 제조 공간 및 설비를 수리·유지관리하지 않았다. 2024년 6월 5일(05 JUN 2024) 다음 상태가 관찰되었다: a) 구멍 2개(직경이 대략 U.S.",
   "translation_method": "llm_assisted"
@@ -57,7 +57,7 @@
   "finding_id": "finding-dba88d6e699bff7695baf2ac",
   "kind": "restore",
   "finding_text_old_md5": "7244ecb78b9ff07247870e526edd6541",
-  "expected_ko_md5": "37d686926bec97df6e4f3e917af7489a",
+  "expected_ko_md5": "bee05ae06dd22283812b41e8e128f747",
   "finding_text": "There is a failure of the quality control unit to secure their responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling.",
   "finding_text_ko": "품질관리부서(quality control unit)가 모든 원료, 의약품 용기, 마개, 공정중간품, 포장재, 표시기재를 승인 또는 불합격 처리할 책임과 권한을 확보하지 못했다.",
   "translation_method": "llm_assisted"
@@ -75,7 +75,7 @@
   "finding_id": "finding-ce453400d69c9f86305abbb2",
   "kind": "restore",
   "finding_text_old_md5": "f4675d06d7c9b88442cc21d9aaf1c221",
-  "expected_ko_md5": "cfd124f9d75df1d8e21fc44306335876",
+  "expected_ko_md5": "7097ec836466a2bd32aaadb80330df96",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength.",
   "finding_text_ko": "시험실 관리에는 의약품이 적절한 동일성, 함량, 품질 및 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
@@ -102,7 +102,7 @@
   "finding_id": "finding-b39ce7d2a66cfe0c8bf911c4",
   "kind": "restore",
   "finding_text_old_md5": "5544e5274c4a918d2ba2707df278049f",
-  "expected_ko_md5": "ea7873410ec1f955d1964749321b08d9",
+  "expected_ko_md5": "2cd0c94ddd2a9f241304c4bf384cd69b",
   "finding_text": "Equipment and utensils are not cleaned, maintained.",
   "finding_text_ko": "설비와 기구가 세척 및 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
@@ -111,7 +111,7 @@
   "finding_id": "finding-a0a51a83dd283090c6588e32",
   "kind": "restore",
   "finding_text_old_md5": "5544e5274c4a918d2ba2707df278049f",
-  "expected_ko_md5": "ea7873410ec1f955d1964749321b08d9",
+  "expected_ko_md5": "2cd0c94ddd2a9f241304c4bf384cd69b",
   "finding_text": "Equipment and utensils are not cleaned, maintained.",
   "finding_text_ko": "설비와 기구가 세척 및 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
@@ -156,7 +156,7 @@
   "finding_id": "finding-40873210ac3bc3bcfd7220d6",
   "kind": "restore",
   "finding_text_old_md5": "495f8d25635be0dfd5e050235e666a47",
-  "expected_ko_md5": "8e204dfa71186eb7a1e7b76c7bf5129b",
+  "expected_ko_md5": "da6bd6d718b079bd4c72638a049088f4",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate",
   "finding_text_ko": "실험실 관리에 과학적으로 타당하고 적절한 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
@@ -201,7 +201,7 @@
   "finding_id": "finding-61764d8ced7d19cdac0f07ee",
   "kind": "restore",
   "finding_text_old_md5": "c97f9405ed945c0ab34c55edf00b5cf7",
-  "expected_ko_md5": "ee587c9dcfe63dd1062d1bb7fd4d5049",
+  "expected_ko_md5": "8d1639d048768e965125a35cb974f0d8",
   "finding_text": "Routine calibration of automatic, mechanical.",
   "finding_text_ko": "자동, 기계의 일상적인 교정.",
   "translation_method": "llm_assisted"
@@ -228,7 +228,7 @@
   "finding_id": "finding-ab9e48824892cdcc2cd40fcd",
   "kind": "restore",
   "finding_text_old_md5": "29d50a13747de7101f2d90f82cd59cae",
-  "expected_ko_md5": "96a9adea37b31a6658d42b2f124e3bf2",
+  "expected_ko_md5": "336d710811c22c4f1364e9a637453f82",
   "finding_text": "Critical reagents are not always qualified prior to release for use in the manufacturing ofU.S.",
   "finding_text_ko": "중요 시약이 U.S. 제조에 사용하도록 승인되기 전에 항상 적격성평가(qualification)되지는 않는다.",
   "translation_method": "llm_assisted"
@@ -255,7 +255,7 @@
   "finding_id": "finding-62f1af0fc3ec2e79dfbd505d",
   "kind": "restore",
   "finding_text_old_md5": "92cefb6f14aa414d91121d9d37434e4a",
-  "expected_ko_md5": "5e46a5f4cdaecb92e6f7459a7ee27dbc",
+  "expected_ko_md5": "866b6e9fe75dac4a39a84f1168712474",
   "finding_text": "Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its.",
   "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
@@ -264,7 +264,7 @@
   "finding_id": "finding-4b24dd232c412dd999e76b0b",
   "kind": "restore",
   "finding_text_old_md5": "0b534ba334832defe21fa95b90d8ddb1",
-  "expected_ko_md5": "6b93e4f090c44e6108a7cdd1cff0fbf2",
+  "expected_ko_md5": "58dd1e27ae3a53d0cc09dac2d9bc96e4",
   "finding_text": "Equipment and utensils are not maintained at appropriate intervals to prevent malfunctions and contamination that would .",
   "finding_text_ko": "설비와 기구가 오작동 및 오염을 방지하기 위한 적절한 주기로 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
@@ -336,7 +336,7 @@
   "finding_id": "finding-51104e3f0b460a72053ba8d9",
   "kind": "restore",
   "finding_text_old_md5": "0298ece12ab28dd239f150587fdc1339",
-  "expected_ko_md5": "23c0f3384e91d56d7c084b2cfdee0f1a",
+  "expected_ko_md5": "cb96072eecdc029347a94699e788a2eb",
   "finding_text": "Written procedUres are not drafted.",
   "finding_text_ko": "문서화된 절차서가 작성되지 않았다.",
   "translation_method": "llm_assisted"
@@ -345,7 +345,7 @@
   "finding_id": "finding-08cbb8f5c3b965a11f12f820",
   "kind": "restore",
   "finding_text_old_md5": "ecc2168b3e8aa7b333ee1ba79fc9d7ce",
-  "expected_ko_md5": "b0f1651e9ef64122606b6f5dc971791f",
+  "expected_ko_md5": "fadbc7fd65323c7afba787cd95090df9",
   "finding_text": "Written.records are not always made ofinvestigations into unexplained discrepancies and the failure of a batch or any.",
   "finding_text_ko": "서면 기록은 설명할 수 없는 불일치와 배치 실패에 대한 조사로 항상 작성되는 것은 아니었다.",
   "translation_method": "llm_assisted"
@@ -372,7 +372,7 @@
   "finding_id": "finding-5addfab9f1822a3a4c5f9c33",
   "kind": "restore",
   "finding_text_old_md5": "7c9b4761aa377259257e0ddc5725b4e3",
-  "expected_ko_md5": "67298d750645226c5e6e12370c203c4c",
+  "expected_ko_md5": "00cd35975d403cc568119d295e7dcdef",
   "finding_text": "Failure to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the intermediates and AP!",
   "finding_text_ko": "중간체와 API의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하도록 설비와 기구를 세척하지 않았다.",
   "translation_method": "llm_assisted"
@@ -381,7 +381,7 @@
   "finding_id": "finding-1cd2d51fd485c26ae80528e9",
   "kind": "restore",
   "finding_text_old_md5": "03589253894099a0edf703e50077143e",
-  "expected_ko_md5": "10ae66c31ae5c22457cb60a8f8f8017c",
+  "expected_ko_md5": "89be0553d035c9de4cae48963126602f",
   "finding_text": "Written procedures are not established and followed for the cleaning and maintenance of equipment, including, utensils, used in the manufacture.",
   "finding_text_ko": "제조에 사용되는 기구(utensils)를 포함한 설비의 세척 및 유지관리에 대한 문서화된 절차(written procedures)가 수립·준수되지 않았다.",
   "translation_method": "llm_assisted"
@@ -399,7 +399,7 @@
   "finding_id": "finding-bb9ab6fb6f64b37151ca096f",
   "kind": "restore",
   "finding_text_old_md5": "785d00ae23659db926bf13ba918a78d5",
-  "expected_ko_md5": "3c2ab6e23906c15abfe67d1123e8b02b",
+  "expected_ko_md5": "e94232b6bd5d8baee16e977697128cdb",
   "finding_text": "SOP “001-00243 ° “Operation of Capping Machine” provide instructions for the .",
   "finding_text_ko": "SOP \"001-00243\" \"Operation of Capping Machine\"는 다음에 대한 지시사항을 제공한다.",
   "translation_method": "llm_assisted"
@@ -408,7 +408,7 @@
   "finding_id": "finding-eb2b91cad6dff53e90e8228f",
   "kind": "restore",
   "finding_text_old_md5": "986a10ec1aa5d55de1df3f4fe76148ac",
-  "expected_ko_md5": "b3087a7a26f4602b7ea7cb456077eaa8",
+  "expected_ko_md5": "b0d0f5a9b0041619b644aed218be64ac",
   "finding_text": "Drug product containers and closures were not sterilized.",
   "finding_text_ko": "의약품 용기와 마개가 멸균되지 않았다.",
   "translation_method": "llm_assisted"
@@ -426,7 +426,7 @@
   "finding_id": "finding-f79aa13b8f9f42afd32dc472",
   "kind": "restore",
   "finding_text_old_md5": "badae1f75661f841edd8b5e9245994a6",
-  "expected_ko_md5": "cfd124f9d75df1d8e21fc44306335876",
+  "expected_ko_md5": "7097ec836466a2bd32aaadb80330df96",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed 10 assure that drug products conform to appropriate standards of identity.",
   "finding_text_ko": "시험실 관리(laboratory controls)에 의약품이 적절한 동일성 기준에 부합함을 보증하기 위한 과학적으로 타당하고 적절한 시험 절차의 확립이 포함되어 있지 않았다.",
   "translation_method": "llm_assisted"
@@ -444,7 +444,7 @@
   "finding_id": "finding-082217984446c1e7daaba384",
   "kind": "restore",
   "finding_text_old_md5": "0311f5427f27e80a452c4ca6d4ae1207",
-  "expected_ko_md5": "79104f752a46b7c72069a1c0d7337ae6",
+  "expected_ko_md5": "ab4c0bd806e1bdc1c97d01ddaa484fdb",
   "finding_text": "The following discrepancies were noted during the microbial testing ofthewater used in the testing and cleaning of APIs manufactured for the U.S.",
   "finding_text_ko": "미국용으로 제조된 API의 시험 및 세척에 사용된 물의 미생물 시험 중에 다음과 같은 불일치가 발견되었다.",
   "translation_method": "llm_assisted"
@@ -453,7 +453,7 @@
   "finding_id": "finding-7595911039ba6c4e11f3aa05",
   "kind": "restore",
   "finding_text_old_md5": "b4c35b8d3265e74a98ee7c88a45cf7b7",
-  "expected_ko_md5": "5ab5e60f50e6030512870929437ad836",
+  "expected_ko_md5": "3931498a65a7a79a70f055a239865ff3",
   "finding_text": "Time limits are not established when.",
   "finding_text_ko": "시간 제한이 설정되지 않았다.",
   "translation_method": "llm_assisted"
@@ -471,7 +471,7 @@
   "finding_id": "finding-ecd1b420ca660a96479b9674",
   "kind": "restore",
   "finding_text_old_md5": "c4151fc3e752d6038e7a686166ff5c42",
-  "expected_ko_md5": "601c3447760e83eb0c480052cd2c1e61",
+  "expected_ko_md5": "5c417d0eb365584791698d49287eac97",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used.",
   "finding_text_ko": "무균공정 구역에서 사용하는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted"

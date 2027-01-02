@@ -23,7 +23,7 @@
   "finding_text_old_md5": "b989cd5d648db6404d4ca865866a2a55",
   "expected_ko_md5": "037061ee076b8b4428648c38fc6a5036",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications, sampling plans and test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-  "finding_text_ko": "시험실 관리에 의약품이 확인, 함량, 품질 및 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 규격, 검체채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 검체채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -50,7 +50,7 @@
   "finding_text_old_md5": "d3eb49ec386e611d1f1aa75b02c6ddce",
   "expected_ko_md5": "b1390ff5a1dc3e9ed53dbd72cc0edd25",
   "finding_text": "Your firm has not repaired and maintained manufacturing spaces & equipment in which bioburden- controlled manufacturing processes are conducted for API On 05 JUN 2024, the following conditions were observed: a)Two holes (apparently about the diameter of a U.S. quarter) were observed in an exhaust vent which is (Equip reported as meeting an standard), and which continues as part of the air system.",
-  "finding_text_ko": "귀사는 API의 바이오버든 관리(bioburden-controlled) 제조공정이 수행되는 제조 공간 및 설비를 수리·유지관리하지 않았다. 2024년 6월 5일(05 JUN 2024) 다음 상태가 관찰되었다: a) (판독 불가) 기준을 충족한다고 보고된 배기 벤트에서 구멍 2개(직경이 대략 미국 25센트 동전 크기)가 관찰되었으며, 이 벤트는 공기 시스템의 일부로 이어진다.",
+  "finding_text_ko": "귀사는 원료의약품(API)의 바이오버든 관리(bioburden-controlled) 제조공정이 수행되는 제조 공간 및 설비를 수리·유지관리하지 않았다. 05 JUN 2024에 다음 상태가 관찰되었다: a) (판독 불가) 기준을 충족한다고 보고된 배기 벤트에서 구멍 2개(직경이 대략 미국 쿼터 동전 크기)가 관찰되었으며, 이 벤트는 공기 시스템의 일부로 이어진다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -59,7 +59,7 @@
   "finding_text_old_md5": "45f090c5032960ee4cdd6dff316b08d1",
   "expected_ko_md5": "51e03008bdffff41d0e7706d2873e76b",
   "finding_text": "There is a failure of the quality control unit to secure their responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling and drug products, and the authority to review production records to assure that no errors have occurred or, if errors have occurred, that they have been fully investigated.",
-  "finding_text_ko": "품질관리부서가 모든 구성품, 의약품 용기, 마개, 공정중간품, 포장재, 표시자재 및 의약품을 승인하거나 불합격 처리할 책임과 권한, 그리고 생산 기록서를 검토하여 오류가 발생하지 않았음을, 또는 오류가 발생했다면 완전히 조사되었음을 보증할 권한을 확보하지 못했다.",
+  "finding_text_ko": "품질관리부서가 모든 원료, 의약품 용기, 마개, 공정중간품, 포장재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한, 그리고 생산 기록서를 검토하여 오류가 발생하지 않았음을, 또는 오류가 발생했다면 완전히 조사되었음을 보장할 권한을 확보하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -77,7 +77,7 @@
   "finding_text_old_md5": "d6d45d7b9851bba518ac5f0344d876c9",
   "expected_ko_md5": "c5b036505f41b372054760b9b74663f1",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-  "finding_text_ko": "시험실 관리에 의약품이 확인, 함량, 품질 및 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -104,7 +104,7 @@
   "finding_text_old_md5": "916dda1f66c48198ce4c887add3619f1",
   "expected_ko_md5": "125a6ffbd858288d6884bbd37e44dfbb",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prev~t contamination that would alter the safety, identity, strength. quality or purity ofthe drug product.",
-  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 위생처리하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -113,7 +113,7 @@
   "finding_text_old_md5": "916dda1f66c48198ce4c887add3619f1",
   "expected_ko_md5": "125a6ffbd858288d6884bbd37e44dfbb",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prev~t contamination that would alter the safety, identity, strength. quality or purity ofthe drug product.",
-  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 위생처리하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -158,7 +158,7 @@
   "finding_text_old_md5": "6c64aba3bd791aff95fcf5be00899e19",
   "expected_ko_md5": "b44936ed1e98f1fc5e7c0eb0bf795055",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate standards designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-  "finding_text_ko": "시험실 관리에 의약품이 확인, 함량, 품질 및 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 기준의 수립이 포함되어 있지 않다.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 기준의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -203,7 +203,7 @@
   "finding_text_old_md5": "cd835eb4f9a95466c1c9cd331a630a6d",
   "expected_ko_md5": "cbddb7567c5265e39ee212790df304ab",
   "finding_text": "Routine calibration of automatic, mechanical and electronic equipment is not perfonned according to a written program designed to assure proper performance.",
-  "finding_text_ko": "자동, 기계 및 전자 장비의 일상적인 교정이 적절한 성능을 보증하도록 설계된 서면 프로그램에 따라 수행되지 않는다.",
+  "finding_text_ko": "자동, 기계 및 전자 설비의 일상적인 교정이 적절한 성능을 보장하도록 설계된 서면 프로그램에 따라 수행되지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -230,7 +230,7 @@
   "finding_text_old_md5": "8c9495053c28d3a5662fa1487ad63161",
   "expected_ko_md5": "603ec57d0bd74146f88a1a04f44c7055",
   "finding_text": "Critical reagents are not always qualified prior to release for use in the manufacturing ofU.S. licensed product.",
-  "finding_text_ko": "미국 허가 제품의 제조에 사용하도록 출하 승인하기 전에 중요 시약의 적격성평가(qualification)를 항상 수행하지는 않는다.",
+  "finding_text_ko": "미국 허가 제품의 제조에 사용하도록 출하 승인하기 전에 중요 시약의 적격성평가를 항상 수행하지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -257,7 +257,7 @@
   "finding_text_old_md5": "197b6a68fcb1fc53f3cce45aed6ccf5e",
   "expected_ko_md5": "174761d6c17982d0ee8848aff3eb1a02",
   "finding_text": "Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치의 기출하 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치의 기출하 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -266,7 +266,7 @@
   "finding_text_old_md5": "5ae5a027c95ad32cdc2fc5e197ea0026",
   "expected_ko_md5": "e61981bc994b3742219e6bdb3e72a275",
   "finding_text": "Equipment and utensils are not maintained at appropriate intervals to prevent malfunctions and contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오작동 및 오염을 방지하기 위한 적절한 주기로 설비와 기구를 유지관리하지 않는다.",
+  "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오작동 및 오염을 방지하기 위한 적절한 주기로 설비와 기구를 유지관리하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -338,7 +338,7 @@
   "finding_text_old_md5": "992ce8b954b6550019484e38c85863f0",
   "expected_ko_md5": "f262312ba87b508dce271437e632c987",
   "finding_text": "Written procedUres are not drafted, review~ and approved by the appropriate organizational units.",
-  "finding_text_ko": "문서화된 절차를 해당 조직 단위가 작성, 검토 및 승인하지 않는다.",
+  "finding_text_ko": "서면 절차를 해당 조직 단위가 작성, 검토 및 승인하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -347,7 +347,7 @@
   "finding_text_old_md5": "b53583f1c380b5b41a495b917c1a0d50",
   "expected_ko_md5": "2efe7db4357f45be3e60803ca487a14d",
   "finding_text": "Written.records are not always made ofinvestigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료이 규격을 충족하지 못한 것에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -374,7 +374,7 @@
   "finding_text_old_md5": "342ca28b6d816869abba4adaab30ef5e",
   "expected_ko_md5": "c819a441ac70c400cabe615996ce83d3",
   "finding_text": "Failure to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the intermediates and API beyond the official or other established specifications.",
-  "finding_text_ko": "공식 규격 또는 그 밖에 설정된 규격을 벗어나 중간체와 API의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하도록 설비와 기구를 세척하지 않았다.",
+  "finding_text_ko": "공식 규격 또는 그 밖에 설정된 규격을 벗어나 중간체와 원료의약품(API)의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하도록 설비와 기구를 세척하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -383,7 +383,7 @@
   "finding_text_old_md5": "7bb7fcaeb7a98c37eb206d22f04005dc",
   "expected_ko_md5": "79e98e4c08b9488d62334cfd2adfea93",
   "finding_text": "Written procedures are not established and followed for the cleaning and maintenance of equipment, including, utensils, used in the manufacture, processing, packing or holding of a drug product.",
-  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구(utensils)를 포함한 설비의 세척 및 유지관리에 대한 문서화된 절차(written procedures)가 수립·준수되지 않는다.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 설비의 세척 및 유지관리에 대한 서면 절차가 수립·준수되지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -401,7 +401,7 @@
   "finding_text_old_md5": "8488d640339a6ef032e6556e5c6872f6",
   "expected_ko_md5": "949f5172b9dff5c9076a4ac5dcea3b9e",
   "finding_text": "SOP “001-00243 ° “Operation of Capping Machine” provide instructions for the operation of the capping equipment that is used to place the aluminum seal onto stoppered vials.",
-  "finding_text_ko": "SOP \"001-00243\" \"Operation of Capping Machine\"는 마개를 씌운 바이알에 알루미늄 씰을 씌우는 데 쓰는 캡핑 장비의 작동에 대한 지시사항을 제공한다.",
+  "finding_text_ko": "SOP \"001-00243\" \"Operation of Capping Machine\"는 마개를 씌운 바이알에 알루미늄 씰을 씌우는 데 쓰는 캡핑 설비의 작동에 대한 지시사항을 제공한다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -410,7 +410,7 @@
   "finding_text_old_md5": "0865b3a1fff4ada1a33673b5a0cdc871",
   "expected_ko_md5": "6552977e56be820fa734883323e75b04",
   "finding_text": "Drug product containers and closures were not sterilized and processed to remove pyrogenic properties to assure that they are suitable for their intended use.",
-  "finding_text_ko": "의약품 용기와 마개를 의도한 용도에 적합함을 보증하도록 멸균하지 않고 발열성 물질을 제거하는 처리도 하지 않았다.",
+  "finding_text_ko": "의약품 용기와 마개를 의도한 용도에 적합함을 보장하도록 멸균하지 않고 발열성 물질을 제거하는 처리도 하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -428,7 +428,7 @@
   "finding_text_old_md5": "bca084941b927c3799e5f5ac50cce7b5",
   "expected_ko_md5": "5d3f13f8403196e54738e0814fab56d1",
   "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed 10 assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-  "finding_text_ko": "시험실 관리에 의약품이 확인, 함량, 품질 및 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -446,7 +446,7 @@
   "finding_text_old_md5": "86d7301fb85ebf9b36d1789d8728ec9f",
   "expected_ko_md5": "6eafe1f988f5091c256875feff591ab8",
   "finding_text": "The following discrepancies were noted during the microbial testing ofthewater used in the testing and cleaning of APIs manufactured for the U.S. market.",
-  "finding_text_ko": "미국 시장용으로 제조된 API의 시험 및 세척에 사용된 물의 미생물 시험에서 다음과 같은 미흡 사항이 확인되었다.",
+  "finding_text_ko": "미국 시장용으로 제조된 원료의약품(API)의 시험 및 세척에 사용된 물의 미생물 시험에서 다음과 같은 미흡 사항이 확인되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -455,7 +455,7 @@
   "finding_text_old_md5": "d0c3e98cd5911263ca2b680f2236750b",
   "expected_ko_md5": "3b5a1b06e3f4df0a1ece0299b821acbf",
   "finding_text": "Time limits are not established when appropriate for the completion ofeach production phase to assure the quality ofthe drug product.",
-  "finding_text_ko": "의약품의 품질을 보증하기 위해 필요한 경우에도 각 생산 단계의 완료에 대한 시간 제한을 설정하지 않았다.",
+  "finding_text_ko": "의약품의 품질을 보장하기 위해 필요한 경우에도 각 생산 단계의 완료에 대한 시간 제한을 설정하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -473,7 +473,7 @@
   "finding_text_old_md5": "01ac4fad828f6afa12a45fa34987e074",
   "expected_ko_md5": "3125e0f1dccc7fa2490e0955ed47aba2",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균 공정 구역은 무균 조건을 관리하는 데 사용되는 장비를 유지관리하는 시스템이 미흡하다.",
+  "finding_text_ko": "무균 공정 구역은 무균 조건을 관리하는 데 사용되는 설비를 유지관리하는 시스템이 미흡하다.",
   "translation_method": "llm_assisted"
  },
  {

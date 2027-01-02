@@ -89,7 +89,9 @@
        "date": "2026-01-15",
        "text": "The separate or defined areas and control systems necessru.y to prevent contamination or mix-ups are deficient.",
        "url": "https://www.fda.gov/media/190616/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-56aa9e16e0e6c9b4aabdece5",
@@ -113,7 +115,9 @@
        "date": "2026-01-15",
        "text": "Procedures designed to prevent microbiological contamination of diug products purpo1iing to be sterile did not include adequate validation ofthe aseptic and sterilization process.",
        "url": "https://www.fda.gov/media/190616/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-16bf7fcaca8711f25c62ddf2",
@@ -209,7 +213,9 @@
        "date": "2026-01-21",
        "text": "Procedures designed to prevent microbiological contamination ofdrug products pmpo,ting to be sterile are not established, written and followed.",
        "url": "https://www.fda.gov/media/190665/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-3246dbe7048c37f4a1575c5f",
@@ -249,7 +255,9 @@
        "date": "2026-01-21",
        "text": "Procedures designed to prevent microbiological contamination ofdrug products pmpo,ting to be sterile did not include adequate validation ofthe aseptic and sterilization process.",
        "url": "https://www.fda.gov/media/190665/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-f0e4f80807eba17c11b112c6",
@@ -594,7 +602,9 @@
        "date": "2026-02-10",
        "text": "Aseptic processing areas are deficient in that wall are not smooth and/or hard surfaces that are easily cleanable.",
        "url": "https://www.fda.gov/media/191003/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-3ab0153c489b32da0e49bd6a",
@@ -663,7 +673,9 @@
        "date": "2026-02-10",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
        "url": "https://www.fda.gov/media/191003/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-f85972895807c599800997c9",
@@ -1147,7 +1159,9 @@
        "date": "2026-03-12",
        "text": "You produced beta-lactam mugs without providing adequate containment, segregation, cleaning of work surfaces, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
        "url": "https://www.fda.gov/media/191516/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-c3714abb82996e292a93d336",
@@ -1199,7 +1213,9 @@
        "date": "2026-03-13",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
        "url": "https://www.fda.gov/media/191557/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-2a27ab477f39d9431123c6bc",
@@ -1601,7 +1617,9 @@
        "date": "2026-03-23",
        "text": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile do not include validation ofthe sterilization process.",
        "url": "https://www.fda.gov/media/85318/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-b19bf9475c3505dbb41652e4",
@@ -1700,7 +1718,9 @@
        "date": "2026-04-09",
        "text": "Procedures designed to prevent microbiological contamination of drug product purporting to be sterile are not fully established or followed.",
        "url": "https://www.fda.gov/media/191892/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-c792b417cfd63054b71c66d4",
@@ -2772,7 +2792,9 @@
        "date": "2026-05-15",
        "text": "Aseptic processing ai·eas are deficient regarding the system for monitoring environmental conditions.",
        "url": "https://www.fda.gov/media/192522/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-4300a66c1f0ee3c9d8d47408",
@@ -2993,7 +3015,7 @@
      ]
     },
     "2026-06": {
-     "non_english": 4,
+     "non_english": 3,
      "rows": [
       {
        "id": "finding-33d42f794757d8f54779a2a2",
@@ -3507,7 +3529,9 @@
        "date": "2026-07-06",
        "text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
        "url": "https://www.fda.gov/media/193454/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-8512432d9e12b808d4d878de",
@@ -4250,7 +4274,9 @@
        "date": "2026-07-28",
        "text": "Appropriate written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, shall be established and followed.",
        "url": "https://www.fda.gov/media/193892/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-548be2c57799f74a10d6f1f1",
@@ -4288,7 +4314,9 @@
        "date": "2026-07-28",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
        "url": "https://www.fda.gov/media/193888/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       }
      ]
     },
@@ -4735,7 +4763,9 @@
        "date": "2026-09-03",
        "text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
        "url": "https://www.fda.gov/media/194570/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-f0f74415d1ca1b5145527374",
@@ -4773,7 +4803,9 @@
        "date": "2026-09-10",
        "text": "Failure to conduct media fills that closely simulate aseptic production operations under the worst-case, most-challenging, and stressfol conditions.",
        "url": "https://www.fda.gov/media/194602/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-27519be1c3aadd74be108587",
@@ -4809,7 +4841,9 @@
        "date": "2026-09-10",
        "text": "Personnel were observed touching equipment or other surfaces located outside of the ISO S area with gloved hands and then proceeding with aseptic processing without changing or sanitizing gloves.",
        "url": "https://www.fda.gov/media/194602/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-34839d536d53485c71e67a02",
@@ -4849,7 +4883,9 @@
        "date": "2026-09-10",
        "text": "Smoke studies were inadequately perfomed under dynamic conditions.",
        "url": "https://www.fda.gov/media/194602/download",
-       "cl": []
+       "cl": [
+        "21 USC 351"
+       ]
       },
       {
        "id": "finding-791b3be888fe50b5b4e825ce",
@@ -5203,7 +5239,9 @@
        "date": "2026-09-22",
        "text": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to aseptic processing of diu g products.",
        "url": "https://www.fda.gov/media/194848/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-e63e6d256804b1c4b845dc60",
@@ -6467,7 +6505,9 @@
        "date": "2026-10-22",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate aseptic techniques during aseptic filling setup fora@ ©) (4) DP.",
        "url": "https://www.fda.gov/media/195317/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-93228ab43d5b6400daac0dab",
@@ -6575,7 +6615,9 @@
        "date": "2026-10-22",
        "text": "Aseptic processing areas -ate deficient regarding the system for monitoring environmental conditions.",
        "url": "https://www.fda.gov/media/195304/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-f13bb11fc7b2f4b2f21b69b6",
@@ -6613,7 +6655,9 @@
        "date": "2026-10-23",
        "text": "Written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, are deficient.",
        "url": "https://www.fda.gov/media/195357/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-518788fe58975229db3b2a93",
@@ -6665,7 +6709,9 @@
        "date": "2026-10-26",
        "text": "Container closure systems do not provide adequate protection against foreseeable external factors in storage and use that can cause deterioration or contamination ofthe (©) @product.",
        "url": "https://www.fda.gov/media/195433/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.94"
+       ]
       },
       {
        "id": "finding-06bbbd3c9997245773656652",
@@ -6873,7 +6919,9 @@
        "date": "2026-10-26",
        "text": "Procedures designed to prevent microbiological contamination of pi products purporting to be sterile are not established, written, or followed.",
        "url": "https://www.fda.gov/media/195433/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-c4f706b427d147365f5c098a",
@@ -7224,7 +7272,9 @@
        "date": "2026-11-12",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
        "url": "https://www.fda.gov/media/196262/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-282f52f1daeef96fd8700477",
@@ -7276,7 +7326,9 @@
        "date": "2026-11-13",
        "text": "Drug product containers and closures were not sterilized and processed to remove pyrogenic properties to assure that they are suitable for their intended use.",
        "url": "https://www.fda.gov/media/196842/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.94"
+       ]
       },
       {
        "id": "finding-076518c04a078ce285a0505e",
@@ -7300,7 +7352,9 @@
        "date": "2026-11-13",
        "text": "Procedures designed to prevent microbiological contamination of drug product (DP) purporting to be sterile are not established and followed.",
        "url": "https://www.fda.gov/media/196711/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-28a99be16a61ab443ba2e333",
@@ -7574,7 +7628,9 @@
        "date": "2026-11-13",
        "text": "Aseptic processing areas are deficient in that floors are not smooth and/or hard smfaces that are easily cleanable.",
        "url": "https://www.fda.gov/media/196842/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-fed337e26cc85a7e44dc411a",
@@ -7586,7 +7642,9 @@
        "date": "2026-11-13",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate aseptic practices.",
        "url": "https://www.fda.gov/media/196272/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-2234b4968631bb0d5c5f2009",
@@ -7706,7 +7764,9 @@
        "date": "2026-11-17",
        "text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecti the to prod aseptic conditions.",
        "url": "https://www.fda.gov/media/196351/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-05d9988c6ac11f14e61a0c71",
@@ -7922,7 +7982,9 @@
        "date": "2026-11-17",
        "text": "Procedures designed to prevent microbiological contamination ofdrug product purporting to be sterile are not followed.",
        "url": "https://www.fda.gov/media/196409/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-539ca807f0f7211f171bb5e0",
@@ -7934,7 +7996,9 @@
        "date": "2026-11-17",
        "text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditio ifi a) Operators performing critically |) @@interventions on aseptic filling lines in Workshops iia are not monitored after completing the intervention on the Grade A filling line.",
        "url": "https://www.fda.gov/media/196393/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-54b31cdc3d87b7bd0c497061",
@@ -8084,7 +8148,9 @@
        "date": "2026-11-17",
        "text": "Procedures designed to prevent microbiological contamination of drug product purporting to be sterile are not followed.",
        "url": "https://www.fda.gov/media/196372/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-849cc66bca7a35dd26649bce",
@@ -8396,7 +8462,9 @@
        "date": "2026-11-17",
        "text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room, equipment to produce aseptic conditions.",
        "url": "https://www.fda.gov/media/196408/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-e3a1a85b27d224ba32534880",
@@ -8434,7 +8502,9 @@
        "date": "2026-11-17",
        "text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditio ifi a) Operators performing critically |) @@interventions on aseptic filling lines in Workshops iia are not monitored after completing the intervention on the Grade A filling line.",
        "url": "https://www.fda.gov/media/196502/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.42"
+       ]
       },
       {
        "id": "finding-edb4ba052d8e2973fb7c6a9f",
@@ -9033,7 +9103,9 @@
        "date": "2026-12-01",
        "text": "Procedures designed to prevent microbiological contamination ofdrug product purporting to be sterile are not established and followed.",
        "url": "https://www.fda.gov/media/196709/download",
-       "cl": []
+       "cl": [
+        "21 CFR 211.113"
+       ]
       },
       {
        "id": "finding-eccd2733f1d7bb9077267864",

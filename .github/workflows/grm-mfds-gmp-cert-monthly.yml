@@ -44,6 +44,9 @@ jobs:
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          GRM_KR_RELAY: ${{ vars.GRM_KR_RELAY }}
+          GRM_KR_RELAY_URL: ${{ vars.SUPABASE_URL }}
+          GRM_KR_RELAY_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # schedule 이벤트엔 inputs 가 빈 문자열 → apply.

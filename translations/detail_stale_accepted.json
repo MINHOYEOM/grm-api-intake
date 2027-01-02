@@ -928,5 +928,10 @@
   "finding_id": "finding-fe9bfb029674cb5e4a14c7cd",
   "detail_text_md5": "692b447d93f91ee90541599322087eb4",
   "stored_detail_md5": "a68eedbd3e81496e2b27eb7ddb58cc03"
+ },
+ {
+  "finding_id": "finding-badc86c8a17c1c419923e792",
+  "detail_text_md5": "4ced253c332eb7db79d348adabd638c4",
+  "stored_detail_md5": "6ffe967fec1d22ee7f37220f8c7bae9c"
  }
 ]

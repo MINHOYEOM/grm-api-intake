@@ -4,7 +4,8 @@ name: GRM Findings Detail Apply (483 구체 내용)
 # findings_detail_apply.py 가 findings.detail_text·detail_text_ko(migration 140)를 한 PATCH 로 쓴다.
 # 번역은 세션(구독 경로)에서 이미 끝나 JSON 으로 고정돼 온다 — 이 워크플로에 LLM 은 없다.
 # git 쓰기 없음. 이번 push 로 추가·변경된 배치 파일만 적용한다(쌓인 배치를 매번 다시 쓰지 않게).
-# 수동 실행(workflow_dispatch)은 폴더 전체를 다시 적용한다(멱등).
+# 수동 실행(workflow_dispatch)은 폴더 전체를 다시 맞춘다: 글마다 가장 새 값 하나만, 라이브가 비었거나 이전 값일 때만
+# 쓴다(findings_detail_apply.plan_newest). 전체 기록이 필요하므로 fetch-depth: 0 을 유지한다.
 # [2026-12-27] translations/detail_edit/ = 이름만 가리기·상세 칸 비우기(findings_detail_edit.py). 옛 번역 배치를 다시
 # 적용하면 가린 이름이 되살아나므로, 배치 적용 뒤에 그 폴더 전체를 늘 다시 맞춘다(이미 맞으면 읽기만 한다).
 on:

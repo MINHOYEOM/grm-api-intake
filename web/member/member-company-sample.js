@@ -1,7 +1,7 @@
 /* 표본 자료 — 화면을 만들고 시험할 때만 쓴다. 공개 사이트 주소에서는 켜지지 않는다.
    회사와 제품은 모두 가상이다. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보와 같다.
    · 예시제약: 제품 500개 넘는 회사. 예시바이오: 시그널이 없는 회사. 예시원료: 허가 제품이 없는 회사.
-   · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 불러옴").
+   · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 조회됨").
    주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five·off 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건·허가 목록에서 찾지 못한 제품을 본다.
    ?mc=world·many·fail·behind·miss·label·us·api·cmo 는 해외 허가 제품이 있는 회사, 제품 수백 개, 해외 자료 실패, 해외 자료 늦음, 해외 자료만 못 받음, 원 포장 표시 없는 라벨뿐, 미국 회사만 등록, 원료 제조사, 위탁제조사(246·247·250 의 모양). */
 (function (root) {
@@ -221,6 +221,26 @@
     }));
   }
 
+  // ?mc=renew — 245 품목허가 갱신 신청 기한(날짜마다 한 줄). [오늘로부터 날수, 품목 수] — 가장 큰 회사의 모양(날짜·품목 수만, 가상 품목에 붙인다)
+  var RENEW = RENEW_SHAPE();
+  function RENEW_SHAPE() {
+    var l = [], add = function (from, to, dates, items) {
+      for (var i = 0; i < dates; i++) l.push([from + Math.round((to - from) * (i + 0.5) / dates), Math.floor(items / dates) + (i < items % dates ? 1 : 0)]);
+    };
+    add(-360, -3, 18, 50); add(4, 88, 12, 55); add(95, 398, 27, 59);
+    return l;
+  }
+  function renew() {
+    var n = 0;
+    return RENEW.map(function (x) {
+      var due = day(x[0]), seqs = rows.slice(n, n + x[1]).map(function (r) { return r.item_seq; }); n += x[1];
+      return { id: "mfds-renew:" + due, kind_code: "renewal", kind: "품목허가 갱신", kind_en: "Licence renewal", src: "식약처", src_en: "MFDS",
+        title: "품목허가 갱신 신청 기한", title_en: "Licence renewal application deadline", summary: "", summary_en: null, published: null,
+        url: "https://www.data.go.kr/data/15111775/openapi.do", ref: false, match: { seqs: seqs }, firm_keys: ["예시제약"],
+        stages: [{ key: "renewal", due: due, label: "갱신 신청 기한", label_en: "Renewal application deadline" }] };
+    });
+  }
+
   // 해외 허가 제품(246·249)과 제조소(247) — 모두 가상이다. 주소는 공식 사이트의 첫 화면이다.
   var WORLD = { world: 1, many: 1, fail: 1, us: 1, api: 1, cmo: 1 }[mode], DM = "https://dailymed.nlm.nih.gov/dailymed/", AF = "https://www.accessdata.fda.gov/scripts/cder/daf/", EM = "https://www.ema.europa.eu/en/medicines";
   function ndc(key, name, form, ingr, amount, packs) { return { source: "us_ndc", product_key: key, name: name, form: form, route: [/INJ/.test(form) ? "INTRAVENOUS" : "ORAL"], ingredients: [].concat(ingr), strengths: [].concat(amount), ingredient_ids: [].concat(ingr).map(function () { return "SAMPLE0001"; }), rx_otc: "rx", status: "listed", original_packager: true, packages: packs || ["100 " + form + " in 1 BOTTLE (" + key + "-01)"], url: DM }; }
@@ -321,7 +341,7 @@
       var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.reach ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
       if (c.id === "s4" || mode === "zero" || mode === "visit") return reply(real(c.name, at(3)));
-      return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : mode === "off" ? off() : SIGNALS).filter(mineOf) });
+      return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : mode === "off" ? off() : mode === "renew" ? SIGNALS.concat(renew()) : SIGNALS).filter(mineOf) });
     },
     docPages: function () { return Promise.resolve({ schema: "grm-doc-pages/v1", document_ids: ["예시-GMP-2"], slug_by_document_id: { "예시/GMP-1": "sample-gmp-1" } }); },
     getAlerts: function () {

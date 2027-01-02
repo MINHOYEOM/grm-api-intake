@@ -63,6 +63,7 @@ import requests
 
 import findings_views as views
 import grm_findings as gf
+import ko_source_check
 import ko_wording_guard
 from findings_supabase import pg_quote_text
 from grm_cli import header_ci as _header_ci
@@ -553,6 +554,16 @@ def _is_ko_same_as_source(item: dict[str, Any]) -> bool:
     return ko_wording_guard.is_korean_source(source) and str(item.get("finding_text_ko") or "") == source
 
 
+# [2027-01-01] 영문 원문과 국문의 숫자·확정 용어·부정문·괄호 영어 대조(ko_source_check). 걸린 항목만 보류한다.
+def _held_source_check(item: dict[str, Any], live_ko: str) -> dict[str, Any] | None:
+    found = ko_source_check.held(
+        str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""),
+        live_ko=str(item.get(KEEP_KO_KEY) or live_ko or ""), ok=item.get(ko_source_check.OK_KEY))
+    if not found:
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": ko_source_check.HELD_REASON, "found": found}
+
+
 def _held_item(item: dict[str, Any]) -> dict[str, Any] | None:
     return _held_short_ko(item) or _held_broken_ending(item) or _held_demand_lost(item) or _held_remark(item)
 
@@ -746,7 +757,11 @@ def _build_outbox_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         keys = _OUTBOX_ITEM_KEYS
         if str(item.get("kind") or "") == RESTORE_KIND:
             keys = _OUTBOX_ITEM_KEYS + _OUTBOX_RESTORE_EXTRA_KEYS
-        out.append({key: str(item.get(key) or "") for key in keys})
+        row: dict[str, Any] = {key: str(item.get(key) or "") for key in keys}
+        # 대조한 실행이 적은 예외는 적용 서비스도 봐야 하므로 함께 싣는다.
+        if isinstance(item.get(ko_source_check.OK_KEY), dict) and item[ko_source_check.OK_KEY]:
+            row[ko_source_check.OK_KEY] = {str(k): str(v) for k, v in item[ko_source_check.OK_KEY].items()}
+        out.append(row)
     return out
 
 
@@ -889,6 +904,10 @@ def apply_translations(
         already_translated = bool(str(db_row.get("finding_text_ko") or "").strip())
         if already_translated and not overwrite:
             skipped += 1
+            continue
+        hold = _held_source_check(item, str(db_row.get("finding_text_ko") or ""))
+        if hold is not None:
+            held.append(hold)
             continue
         to_update.append(item)
 
@@ -1102,6 +1121,10 @@ def apply_translations_supabase(
         is_restore = str(item.get("kind") or "") == RESTORE_KIND
         if already_translated and not overwrite and not is_restore:
             skipped += 1
+            continue
+        hold = _held_source_check(item, str(db_row.get("finding_text_ko") or ""))
+        if hold is not None:
+            held.append(hold)
             continue
         to_update.append(item)
 

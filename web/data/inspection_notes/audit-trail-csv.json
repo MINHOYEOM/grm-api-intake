@@ -75,7 +75,7 @@
           "quote_en": "Specifically, Excel worksheets used to perform chromatogram calculations were not retained, and access accounts to the GC and HPLC workstations were shared by job title and were not attributable to the individual analyst." },
         { "finding_id": "finding-f9b48ac0c14b28538db3a9e4", "raw_signal_id": "rawsig-fbc374a4d99e611551fbf52a", "document_id": "fda483-195243", "source": "FDA 483",
           "firm": "Zen Chemicals Pvt. Ltd", "date": "2026-10-19",
-          "quote_ko": "Chrome 2004 crt 소프트웨어를 사용하는 GC(장비 # QC/INST/08)는 직원 네(4) 명이 공유하는 공통 사용자 이름 및 비밀번호가 있다.",
+          "quote_ko": "Chrome 2004 crt 소프트웨어를 사용하는 GC(기기 # QC/INST/08)는 직원 네(4) 명이 공유하는 공통 사용자 이름 및 비밀번호가 있다.",
           "quote_en": "GC which uses Chrome 2004 crt software (equipment # QC/INST/08) has a common user name and password shared by four (4) employees." }
       ]
     }

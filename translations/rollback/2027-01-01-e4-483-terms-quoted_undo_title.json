@@ -1,0 +1,44 @@
+[
+ {
+  "finding_id": "finding-3906f538ce88e3836af85daa",
+  "finding_text": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room.",
+  "finding_text_ko": "원료 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b0234d1b94d02e2ca3dacebddede19e2"
+ },
+ {
+  "finding_id": "finding-3a85583c6bdd75226a67de12",
+  "finding_text": "You established for Clean Hold Time (CHT) and Dirty Hold Time Study (DHT) for the following shared equipment (non-dedicated) that is used to manufacture : which was not based on the worst-case molecules.",
+  "finding_text_ko": "귀사는 다음의 공용 설비(전용이 아닌 설비)에 대해 청정 보관시간(Clean Hold Time, CHT) 및 오염 보관시간(Dirty Hold Time, DHT) 시험을 설정했으나, 이는 최악조건(worst-case) 분자를 근거로 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "75b8337a0dbf37b549f8ec7a404ca098"
+ },
+ {
+  "finding_id": "finding-7acd66ec23893eb7d955e6b0",
+  "finding_text": "Labeling equipment is not qualified in preparation for commercialization ofdrug product.",
+  "finding_text_ko": "의약품 상업화 준비를 위한 표시 장비의 적격성평가(qualification)가 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "62e1ed334e6ee8f69b25533a93d39b4a"
+ },
+ {
+  "finding_id": "finding-8dccd6db1fb17fdd179f46fb",
+  "finding_text": "Smoke studies were inadequately performed under dynamic conditions.",
+  "finding_text_ko": "연기 시험(smoke study)이 동적 조건(dynamic conditions)에서 충분히 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b7123f53e3ff5c05ebfc2544277fed0e"
+ },
+ {
+  "finding_id": "finding-971aa5b98f8c7d454054b459",
+  "finding_text": "Equipment is not qualified or monitored for its intended use.",
+  "finding_text_ko": "장비가 의도된 용도에 대해 적격성평가(qualification)되거나 모니터링되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5dcf248943de943ec50fa8ac80b29973"
+ },
+ {
+  "finding_id": "finding-e2c6cf1c8610bf85d69299b1",
+  "finding_text": "Inadequate quality oversight to assure that the Yimmugo drug product has the identity, strength, quality, and purity it purports or is represented to possess.",
+  "finding_text_ko": "Yimmugo 의약품이 표방하거나 표시된 확인(identity), 함량(strength), 품질 및 순도를 갖추도록 보증하기 위한 품질 감독이 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "49542ce48a24ad5b2d58251710859216"
+ }
+]

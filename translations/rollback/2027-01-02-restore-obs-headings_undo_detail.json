@@ -25,7 +25,7 @@
   "finding_text_md5": "7434a6a09626aeba945b769b1e9b39b2",
   "detail_text": "Thermometers used in redacted b4 incubators have not been calibrated, as reported. Additionally, there is no record of the date when media is visually examined so as to assure that the required incubation time period has been met; only the redacted b4 [redacted] in the corresponding logs. For example: Aseptic processing areas are deficient regarding the system for monitoring environmental conditions. Specifically,",
   "detail_text_ko": "보고된 바와 같이 redacted b4 배양기에서 사용하는 온도계가 교정되지 않았다. 또한 필요한 배양 시간이 충족되었음을 보장하기 위해 배지를 육안으로 검사한 날짜 기록이 없고, 해당 로그에는 redacted b4 [redacted]만 있다. 예를 들어, 무균 공정 구역의 환경 조건 모니터링 시스템이 미흡하다. 구체적으로,",
-  "expected_detail_ko_md5": "cbab9624a74e7c52e2a6ee8aceac9460"
+  "expected_detail_ko_md5": "e7af118085d72a52066db95386cf5f1a"
  },
  {
   "finding_id": "finding-b0ed683c160fb25005ee181d",

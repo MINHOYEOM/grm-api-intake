@@ -99,7 +99,9 @@ def _finding_payload(record: dict[str, Any]) -> dict[str, Any]:
 def _changed_rows(
     base_url: str, service_key: str, table: str, rows: list[dict[str, Any]], on_conflict: str,
 ) -> list[dict[str, Any]]:
-    """Resume large FDA fiscal-year loads from the values already in the target."""
+    """Resume large FDA fiscal-year loads from the values already in the target.
+
+    대상에 없는 줄이 먼저, 값이 바뀐 줄이 뒤다 — 한 실행의 쓰기 한도에 걸려도 새 줄부터 들어간다."""
     from findings_supabase_backfill import _fetch_all_pages
 
     keys = on_conflict.split(",")
@@ -114,7 +116,8 @@ def _changed_rows(
         return tuple(row[key] for key in keys)
 
     stored = {row_key(row): row for row in existing}
-    return [row for row in rows if stored.get(row_key(row)) != row]
+    return sorted((row for row in rows if stored.get(row_key(row)) != row),
+                  key=lambda row: row_key(row) in stored)
 
 
 def _post_rows(

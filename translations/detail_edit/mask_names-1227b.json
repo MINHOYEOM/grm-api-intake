@@ -160,22 +160,6 @@
  },
  {
   "op": "mask_names",
-  "finding_id": "finding-e39bd22fdd5717d814eef766",
-  "finding_text_md5": "b1ce0ad6ad2f2419c7c516a99919d0b3",
-  "old_detail_md5": "db80dd1d03b2eda4a5a7ffc9f6bdba48",
-  "old_detail_ko_md5": "61977c310bf09204629704b3894db45b",
-  "new_detail_md5": "d13c01c329066d48d5bd0ddb657f62b0",
-  "new_detail_ko_md5": "61977c310bf09204629704b3894db45b",
-  "spans": [
-   [
-    2160,
-    2181
-   ]
-  ],
-  "spans_ko": []
- },
- {
-  "op": "mask_names",
   "finding_id": "finding-eb1252c62249eed3bff161de",
   "finding_text_md5": "d47bd56426b335537b2f7d38562853ce",
   "old_detail_md5": "8be4526d3171056b29fac3b8758b69d4",

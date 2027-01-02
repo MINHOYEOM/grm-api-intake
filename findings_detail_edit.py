@@ -15,6 +15,10 @@
     두 칸을 함께 null 로. 승인 명단(translations/detail_hold.json)에 있는 글만 된다. 명단에 없으면 거부한다 — 명단에
     없는 채로 비우면 번역 대기열이 그 글을 다시 집어 원문(이름 포함)을 되살리기 때문이기도 하다.
 
+비움 예외(translations/detail_clear_exceptions.json): 짧아서 낱말 비율로는 본문처럼 보이지만 사람이 읽고 날짜·서명란·이름 표시뿐임을
+확인한 글만 적는다 — {finding_id, detail_text_md5, detail_text_ko_md5, reason}. **라이브 두 칸의 지문이 모두 같을 때만** 본문 판정
+거부를 넘긴다. 승인 명단·옛 지문 검사는 그대로다. reason 에는 이름·원문을 적지 않는다.
+
 거부: 옛 지문이 하나라도 다름 · 위치가 겹치거나 범위 밖 · 한 자리/한 칸의 길이나 자리 수 상한 초과 · 바뀔 자리에 조항·날짜·
 두 자리 이상 숫자·가림 표시·본문 문장이 들어 있음 · 비울 글에 지적 본문으로 보이는 문장이 있음.
 
@@ -47,6 +51,8 @@ from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
 DEFAULT_DIR = "translations/detail_edit"
 APPROVED_PATH = "translations/detail_hold.json"
+EXCEPTIONS_PATH = "translations/detail_clear_exceptions.json"
+EXCEPTION_KEYS = {"finding_id", "detail_text_md5", "detail_text_ko_md5", "reason"}
 OUTBOX_DIR = "translations/detail_outbox"
 MASK, CLEAR = "mask_names", "clear_detail"
 MARKERS = {"detail_text": "[name omitted]", "detail_text_ko": "[이름 생략]"}
@@ -159,13 +165,29 @@ def diff_spans(old: str, new: str, marker: str) -> list[list[int]] | None:
     return spans if mask(old, spans, marker) == new else None
 
 
-def plan(item: dict[str, Any], live: Row) -> tuple[Row, str]:
+def load_exceptions(path: str = EXCEPTIONS_PATH) -> dict[str, tuple[str, str]]:
+    """비움 예외 → {finding_id: (영문 지문, 국문 지문)}. 파일이 없으면 예외 없음, 모양이 틀리면 ValueError."""
+    p = Path(path)
+    if not p.is_file():
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    for x in json.loads(p.read_text(encoding="utf-8")):
+        if set(x) != EXCEPTION_KEYS or x["finding_id"] in out:
+            raise ValueError(f"{p.name}: 모양이 틀리거나 겹친 항목")
+        out[x["finding_id"]] = (x["detail_text_md5"], x["detail_text_ko_md5"])
+    return out
+
+
+def plan(item: dict[str, Any], live: Row,
+         exceptions: dict[str, tuple[str, str]] | None = None) -> tuple[Row, str]:
     """(PATCH 본문, 거부 사유). 라이브 옛 지문이 맞은 뒤에 부른다. 순수 함수."""
     old = {c: str(live.get(c) or "") for c in MARKERS}
     if item["op"] == CLEAR:
         en = old["detail_text"]
         words = gf.fda483_prose_words(en)
-        if len(en) > CLEAR_MAX_CHARS or words > CLEAR_MAX_PROSE or words * 100 > CLEAR_MAX_PROSE_PER_100 * len(en):
+        confirmed = (exceptions or {}).get(item["finding_id"]) == (md5_text(en), md5_text(old["detail_text_ko"]))
+        if not confirmed and (len(en) > CLEAR_MAX_CHARS or words > CLEAR_MAX_PROSE
+                              or words * 100 > CLEAR_MAX_PROSE_PER_100 * len(en)):
             return {}, "has_finding_body"
         return {"detail_text": None, "detail_text_ko": None}, ""
     body: Row = {}
@@ -243,6 +265,7 @@ def ensure_backup(base: str, key: str, item: dict[str, Any], live: Row, body: Ro
 
 
 def apply_item(base: str, key: str, item: dict[str, Any], *, dry_run: bool = False,
+               exceptions: dict[str, tuple[str, str]] | None = None,
                send: Sender = _send_findings_request, send_backup: Sender = _send_backup_request) -> tuple[str, str]:
     """(결과, 사유) — 결과 ∈ succeeded·unchanged·planned·matched_zero·changed·refused·errored."""
     fid = item["finding_id"]
@@ -262,7 +285,7 @@ def apply_item(base: str, key: str, item: dict[str, Any], *, dry_run: bool = Fal
     for col, k in _OLD.items():
         if md5_text(str(live.get(col) or "")) != item[k]:
             return "changed", f"{fid}: live {col} changed since the item was prepared — not written"
-    body, why = plan(item, live)
+    body, why = plan(item, live, exceptions)
     if why:
         return "refused", f"{fid}: {why}"
     if dry_run:
@@ -303,7 +326,7 @@ def superseded(items: list[dict[str, Any]], outbox: list[dict[str, Any]]) -> lis
 
 
 def run(paths: list[Path], base: str, key: str, approved: set[str], *, dry_run: bool = False,
-        **senders: Sender) -> dict[str, Any]:
+        exceptions: dict[str, tuple[str, str]] | None = None, **senders: Sender) -> dict[str, Any]:
     items, errors = load_items(paths)
     report: dict[str, Any] = {"mode": "dry_run" if dry_run else "apply", "files": [p.name for p in paths],
                               "items_total": len(items), "invalid": 0, "succeeded": 0, "unchanged": 0, "planned": 0,
@@ -318,7 +341,7 @@ def run(paths: list[Path], base: str, key: str, approved: set[str], *, dry_run: 
             report["errors"].append(f"{str(item.get('finding_id', '?'))[:40]}: {why}")
             continue
         seen.add(item["finding_id"])
-        outcome, detail = apply_item(base, key, item, dry_run=dry_run, **senders)
+        outcome, detail = apply_item(base, key, item, dry_run=dry_run, exceptions=exceptions, **senders)
         report[outcome] += 1
         if detail:
             report["errors"].append(detail)
@@ -335,6 +358,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="findings 상세 칸 좁은 고침 — 이름만 가리기 · 상세 칸 비우기.")
     p.add_argument("--dir", default=DEFAULT_DIR)
     p.add_argument("--approved", default=APPROVED_PATH, help="비워도 되는 글의 승인 명단")
+    p.add_argument("--exceptions", default=EXCEPTIONS_PATH, help="지문을 고정한 비움 예외 목록")
     p.add_argument("--dry-run", action="store_true", help="읽고 판정만 한다(백업·PATCH 없음)")
     p.add_argument("--output", help="보고서 JSON 경로")
     p.add_argument("--supabase-url")
@@ -349,7 +373,8 @@ def main(argv: list[str] | None = None) -> int:
     if creds is None or base is None:
         print("findings_detail_edit: Supabase 자격 증명(https URL) 필요", file=sys.stderr)
         return 1
-    report = run(paths, base, creds[1], load_approved(args.approved), dry_run=args.dry_run)
+    report = run(paths, base, creds[1], load_approved(args.approved), dry_run=args.dry_run,
+                 exceptions=load_exceptions(args.exceptions))
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     print(payload)
     if args.output:

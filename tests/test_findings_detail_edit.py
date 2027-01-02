@@ -257,6 +257,48 @@ class ClearTest(_Case):
                 self.assert_not_written(rep, db, "refused", "has_finding_body")
 
 
+class ClearExceptionTest(_Case):
+    """짧아서 낱말 비율로 본문처럼 보이는 글은 두 칸 지문이 모두 맞을 때만 비운다."""
+
+    EN = "[name omitted]"
+    KO = "[이름 생략]"
+
+    def _go(self, pinned_en, pinned_ko):
+        db = _Db(self.EN, self.KO)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "a.json")
+            p.write_text(json.dumps([_clear_item(en=self.EN, ko=self.KO)], ensure_ascii=False), encoding="utf-8")
+            pins = {"finding-1": (ed.md5_text(pinned_en), ed.md5_text(pinned_ko))}
+            return ed.run([p], "https://x", "k", {"finding-1"}, exceptions=pins, send=db.send,
+                          send_backup=db.send_backup), db
+
+    def test_refused_without_an_exception(self):
+        rep, db = self.go(_clear_item(en=self.EN, ko=self.KO), _Db(self.EN, self.KO))
+        self.assert_not_written(rep, db, "refused", "has_finding_body")
+
+    def test_cleared_when_both_fingerprints_match(self):
+        rep, db = self._go(self.EN, self.KO)
+        self.assertEqual(rep["succeeded"], 1, rep)
+        self.assertEqual((db.row["detail_text"], db.row["detail_text_ko"]), (None, None))
+
+    def test_refused_when_either_fingerprint_differs(self):
+        for pinned in ((self.EN + "x", self.KO), (self.EN, self.KO + "x")):
+            with self.subTest(pinned=pinned):
+                rep, db = self._go(*pinned)
+                self.assert_not_written(rep, db, "refused", "has_finding_body")
+
+    def test_committed_exceptions_carry_no_text_or_names(self):
+        pins = ed.load_exceptions(str(ROOT / ed.EXCEPTIONS_PATH))
+        rows = json.loads((ROOT / ed.EXCEPTIONS_PATH).read_text(encoding="utf-8"))
+        self.assertEqual(len(pins), len(rows))
+        for x in rows:
+            self.assertNotRegex(x["reason"], "[A-Za-z]")
+        items, _ = ed.load_items(sorted((ROOT / ed.DEFAULT_DIR).glob("*.json")))
+        cleared = {i["finding_id"]: (i.get("old_detail_md5"), i.get("old_detail_ko_md5")) for i in items
+                   if i["op"] == "clear_detail"}
+        self.assertEqual({k: cleared.get(k) for k in pins}, pins)
+
+
 class RepoTest(unittest.TestCase):
     def test_superseded_items_are_named(self):
         old = {"finding_id": "finding-1", "detail_text": EN, "detail_text_ko": KO}
@@ -273,6 +315,19 @@ class RepoTest(unittest.TestCase):
         if items:
             outbox, _ = ed.load_items(sorted((ROOT / ed.OUTBOX_DIR).glob("*.json")))
             self.assertEqual(ed.superseded(items, outbox), [], "새 번역이 들어온 글의 항목은 detail_edit 에서 지운다")
+
+    def test_title_changes_are_followed_by_the_edit_items(self):
+        # 표제를 바꾸는 배치가 들어오면 그 글의 항목은 옛 표제 지문에 남아 heading_changed_or_missing 으로 실패한다.
+        items, _ = ed.load_items(sorted((ROOT / ed.DEFAULT_DIR).glob("*.json")))
+        titles, _ = ed.load_items(sorted((ROOT / "translations" / "outbox").glob("*.json")))
+        changes: dict[str, list[dict]] = {}
+        for x in titles:
+            if x.get("finding_text_old_md5"):
+                changes.setdefault(x["finding_id"], []).append(x)
+        stale = [i["finding_id"] for i in items if (seen := changes.get(i["finding_id"]))
+                 and i["finding_text_md5"] in {x["finding_text_old_md5"] for x in seen}
+                 and i["finding_text_md5"] != ed.md5_text(str(seen[-1]["finding_text"]))]
+        self.assertEqual(stale, [], "표제를 바꾼 글은 detail_edit 의 finding_text_md5 를 새 표제로 고친다")
 
     def test_workflow_runs_edits_after_the_batches(self):
         wf = (ROOT / ".github" / "workflows" / "grm-findings-detail-apply.yml").read_text(encoding="utf-8")

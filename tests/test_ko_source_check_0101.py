@@ -313,5 +313,18 @@ class ProcedureTest(unittest.TestCase):
         self.assertIn("translations/ko_held.json", text.split("\n10. ", 1)[1].split("\n11. ", 1)[0])
 
 
+class RedactionNumberTest(unittest.TestCase):
+    def test_numbers_inside_redaction_marks_are_not_counted(self):
+        for mark in ("<Redacted B4>", "REDACTED B4", "(b)(4)", "[redacted]", "REDAC TED B4"):
+            self.assertEqual(c.number_gaps(f"Purity and {mark} limits.", "순도 및 [redacted] 한도."), ([], []), mark)
+            self.assertEqual(c.number_gaps("순도", f"{mark}"), ([], []), mark)
+
+    def test_a_real_number_next_to_a_mark_is_still_required(self):
+        lost, _ = c.number_gaps("Redacted 4 lots at <Redacted B4> failed in 2019.", "[redacted] 로트가 2019년에 부적합하였다.")
+        self.assertEqual(lost, ["4"])
+        lost, _ = c.number_gaps("REDACTED B4 samples, 12 of 40 failed.", "[redacted] 검체 중 40개.")
+        self.assertEqual(lost, ["12"])
+
+
 if __name__ == "__main__":
     unittest.main()

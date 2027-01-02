@@ -33,7 +33,13 @@ _KO_WORDS = {"한": 1, "하나": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네
              "여덟": 8, "아홉": 9, "열": 10, "열한": 11, "열두": 12, "스무": 20, "절반": 0.5, "일주일": 7}
 _BIG_EN = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 _BIG_KO = {"십": 10, "백": 100, "천": 1e3, "만": 1e4, "억": 1e8}
-_REDACTED = re.compile(r"\(6\)\s*\(4\)|\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
+# 가림 표시는 숫자를 세기 전에 영문·국문 모두에서 지운다 — "<Redacted B4>" 의 4 는 수치가 아니다.
+# 글자가 벌어진 "REDAC TED B4" 까지 잡는다. 표시 뒤의 사유 부호는 b 가 붙은 것만 지워 "redacted 4 lots" 의 4 는 남긴다.
+_REDACTED_WORD = r"r ?e ?d ?a ?c ?t ?e ?d"
+_REDACTED = re.compile(
+    rf"<\s*{_REDACTED_WORD}[^<>]{{0,30}}>|\[\s*{_REDACTED_WORD}[^\[\]]{{0,30}}\]"
+    rf"|\b{_REDACTED_WORD}\b(?:\s*\(?\s*b\s*\)?\s?\(?\s*[4-7]\s*\)?(?!\d))?"
+    r"|\(6\)\s*\(4\)|\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
 _NUM = re.compile(r"\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\.?,? (?:of )?\d)|(?<=\d )\b("
                        + "|".join(m.title() for m in _MONTHS) + r")\b")

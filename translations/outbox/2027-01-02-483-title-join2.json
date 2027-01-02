@@ -93,27 +93,27 @@
   "finding_id": "finding-0ecd190c24532ee92c6ff64c",
   "kind": "restore",
   "finding_text_old_md5": "ddd0d91ae527fade734385e69b868613",
-  "expected_ko_md5": "a1e467b04593ad719c7e7f75f0c32e28",
+  "expected_ko_md5": "47f922950615664eef76edec9ae551f4",
   "finding_text": "Failure to reject any lot of components that did not meet the appropriate written specifications for identity, strength, quality and purity.",
-  "finding_text_ko": "확인, 함량, 품질 및 순도에 대한 적절한 서면 규격을 충족하지 못한 구성품 로트를 불합격 처리하지 않았다.",
+  "finding_text_ko": "동일성, 함량, 품질 및 순도에 대한 적절한 서면 규격을 충족하지 못한 원료 로트를 부적합 처리하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-b39ce7d2a66cfe0c8bf911c4",
   "kind": "restore",
   "finding_text_old_md5": "916dda1f66c48198ce4c887add3619f1",
-  "expected_ko_md5": "f7f1a051b9c709da464f8039f25b61be",
+  "expected_ko_md5": "125a6ffbd858288d6884bbd37e44dfbb",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prev~t contamination that would alter the safety, identity, strength. quality or purity ofthe drug product.",
-  "finding_text_ko": "설비와 기구를 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-a0a51a83dd283090c6588e32",
   "kind": "restore",
   "finding_text_old_md5": "916dda1f66c48198ce4c887add3619f1",
-  "expected_ko_md5": "f7f1a051b9c709da464f8039f25b61be",
+  "expected_ko_md5": "125a6ffbd858288d6884bbd37e44dfbb",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prev~t contamination that would alter the safety, identity, strength. quality or purity ofthe drug product.",
-  "finding_text_ko": "설비와 기구를 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
+  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지하도록 적절한 주기로 세척, 유지관리 및 소독하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -147,7 +147,7 @@
   "finding_id": "finding-ee017b1f001fde2bdf4fd7b2",
   "kind": "restore",
   "finding_text_old_md5": "ecef97df22265efb0c1eef5e28775100",
-  "expected_ko_md5": "7fab3a704b49fded057bcc05ea3d999d",
+  "expected_ko_md5": "6217cc4c514d6caaf246fb48d27660ef",
   "finding_text": "Equipment for adequate control over air pressure, micro-organisms, dust, humidity and temperature is not provided when appropriate for the manufacture, processing, packing or holding of a drug product.",
   "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 필요한 경우에도 기압, 미생물, 먼지, 습도 및 온도를 적절히 관리하기 위한 설비를 갖추지 않았다.",
   "translation_method": "llm_assisted"
@@ -372,7 +372,7 @@
   "finding_id": "finding-5addfab9f1822a3a4c5f9c33",
   "kind": "restore",
   "finding_text_old_md5": "342ca28b6d816869abba4adaab30ef5e",
-  "expected_ko_md5": "70d7573ae62e537275b4387c1ae75a8f",
+  "expected_ko_md5": "c819a441ac70c400cabe615996ce83d3",
   "finding_text": "Failure to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the intermediates and API beyond the official or other established specifications.",
   "finding_text_ko": "공식 규격 또는 그 밖에 설정된 규격을 벗어나 중간체와 API의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하도록 설비와 기구를 세척하지 않았다.",
   "translation_method": "llm_assisted"
@@ -471,7 +471,7 @@
   "finding_id": "finding-ecd1b420ca660a96479b9674",
   "kind": "restore",
   "finding_text_old_md5": "01ac4fad828f6afa12a45fa34987e074",
-  "expected_ko_md5": "efda2b4934b6244e1b583f339d1fefe8",
+  "expected_ko_md5": "3125e0f1dccc7fa2490e0955ed47aba2",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
   "finding_text_ko": "무균 공정 구역은 무균 조건을 관리하는 데 사용되는 장비를 유지관리하는 시스템이 미흡하다.",
   "translation_method": "llm_assisted"
@@ -498,9 +498,9 @@
   "finding_id": "finding-f9eba1154c2237693cdb8dc0",
   "kind": "restore",
   "finding_text_old_md5": "b782118efc6ea44494d60df2198455af",
-  "expected_ko_md5": "12b45a9d27d12b764f1815b5e94422f0",
+  "expected_ko_md5": "6a4d5fd08a00458e72cc40da9bf1a191",
   "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
-  "finding_text_ko": "의약품이 표방하거나 표시된 확인, 함량, 품질 및 순도를 갖추도록 보증하기 위한 생산 및 공정관리의 서면 절차가 없다.",
+  "finding_text_ko": "의약품이 표방하거나 표시된 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 생산 및 공정 관리의 서면 절차가 없다.",
   "translation_method": "llm_assisted"
  },
  {

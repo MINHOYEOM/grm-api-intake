@@ -93,27 +93,27 @@
   "finding_id": "finding-0ecd190c24532ee92c6ff64c",
   "kind": "restore",
   "finding_text_old_md5": "4a73cd4a778b375e0219418a7f628c3c",
-  "expected_ko_md5": "35db76f3917ddfcfad5d2dfcdb80c45c",
+  "expected_ko_md5": "8f45260cd097feb4f110011de5eeb32d",
   "finding_text": "Failure to reject any lot of components that did not meet the appropriate written specifications for identity, strength, quality.",
-  "finding_text_ko": "확인, 함량 및 품질에 대한 적절한 서면 규격을 충족하지 못한 구성품 로트를 반려하지 않았다.",
+  "finding_text_ko": "동일성, 함량 및 품질에 관한 적절한 서면 규격을 충족하지 않은 원료의 로트를 부적합 처리하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-b39ce7d2a66cfe0c8bf911c4",
   "kind": "restore",
   "finding_text_old_md5": "5544e5274c4a918d2ba2707df278049f",
-  "expected_ko_md5": "d914d9559461292621683a7da79ccf8d",
+  "expected_ko_md5": "ea7873410ec1f955d1964749321b08d9",
   "finding_text": "Equipment and utensils are not cleaned, maintained.",
-  "finding_text_ko": "장비와 기구가 세척 및 유지관리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 세척 및 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-a0a51a83dd283090c6588e32",
   "kind": "restore",
   "finding_text_old_md5": "5544e5274c4a918d2ba2707df278049f",
-  "expected_ko_md5": "d914d9559461292621683a7da79ccf8d",
+  "expected_ko_md5": "ea7873410ec1f955d1964749321b08d9",
   "finding_text": "Equipment and utensils are not cleaned, maintained.",
-  "finding_text_ko": "장비와 기구가 세척 및 유지관리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 세척 및 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -149,7 +149,7 @@
   "finding_text_old_md5": "7dd5ebe6109511391562c17b3a9bb8c0",
   "expected_ko_md5": "33deb354e46148afa19db79578ab2ba1",
   "finding_text": "Equipment for adequate contro!",
-  "finding_text_ko": "적절한 관리를 위한 장비",
+  "finding_text_ko": "적절한 관리를 위한 설비",
   "translation_method": "llm_assisted"
  },
  {
@@ -374,7 +374,7 @@
   "finding_text_old_md5": "7c9b4761aa377259257e0ddc5725b4e3",
   "expected_ko_md5": "67298d750645226c5e6e12370c203c4c",
   "finding_text": "Failure to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the intermediates and AP!",
-  "finding_text_ko": "중간체와 AP의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하기 위해 장비와 도구를 청소하지 않은 경우!.",
+  "finding_text_ko": "중간체와 API의 품질을 변화시킬 수 있는 물질의 오염이나 이월을 방지하도록 설비와 기구를 세척하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -473,7 +473,7 @@
   "finding_text_old_md5": "c4151fc3e752d6038e7a686166ff5c42",
   "expected_ko_md5": "601c3447760e83eb0c480052cd2c1e61",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used.",
-  "finding_text_ko": "무균 공정(aseptic processing) 구역은 사용된 장비의 유지관리 시스템에 결함이 있었다.",
+  "finding_text_ko": "무균공정 구역에서 사용하는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -498,9 +498,9 @@
   "finding_id": "finding-f9eba1154c2237693cdb8dc0",
   "kind": "restore",
   "finding_text_old_md5": "4c0d5edeae923e3ceb55861c5c719d64",
-  "expected_ko_md5": "0318b251150c5d6852ebf1b561fc9d35",
+  "expected_ko_md5": "3d59d08c1ddf6457f5e14b8539e63a6e",
   "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity.",
-  "finding_text_ko": "의약품이 해당 확인 특성을 갖도록 보장하기 위한 생산 및 공정관리 서면 절차가 없었다.",
+  "finding_text_ko": "의약품이 동일성을 갖추도록 보장하기 위한 생산 및 공정 관리 서면 절차가 없었다.",
   "translation_method": "llm_assisted"
  },
  {

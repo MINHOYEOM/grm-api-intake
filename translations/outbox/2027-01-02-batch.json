@@ -1,0 +1,602 @@
+[
+  {
+    "finding_id": "finding-e6eff4062a4bcf7d8ac67c32",
+    "finding_text": "시설장비 기타 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것",
+    "finding_text_ko": "[별표 1] 제9.2 작업복의 최대 세탁 횟수 및 멸균 주기를 포함하여 적격성 평가를 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-53db9190add08b90f2f6569c",
+    "finding_text": "제조설비 세척 기타 [별표 1] 제9.3호 - 캠페인 생산에 대해 검증된 최대 생산 배치 수를 고려하여 적절한 청소 방법을 운영할 수 있도록 관리 방안을 마련할 것.",
+    "finding_text_ko": "[별표 1] 제9.3호 캠페인 생산에 대해 검증된 최대 생산 배치 수를 고려하여 적절한 청소 방법을 운영할 수 있도록 관리 방안을 마련할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a6f1da24382f72b359420f24",
+    "finding_text": "제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항",
+    "finding_text_ko": "[별표 1] 제6.3 질소 가스 분배시스템의 적격성 평가가 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-fff49d39cd2cfed916a51231",
+    "finding_text": "문서관리 기타 [별표 1] 제5호 - 자사에서 사용하는 GMP 기록 양식(배지사용대장 등)의 발행, 배포 등의 이력을 확인할 수 있도록 관리 방안을 마련할 것.",
+    "finding_text_ko": "[별표 1] 제5호 자사에서 사용하는 GMP 기록 양식(배지사용대장 등)의 발행, 배포 등의 이력을 확인할 수 있도록 관리 방안을 마련할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-97779a5b72acf44c1bcf422e",
+    "finding_text": "시험실 기타 [별표1] 제7.1 시험 기록 관련 데이터 완전성 미흡사항",
+    "finding_text_ko": "[별표 1] 제7.1 시험 기록과 관련한 데이터 완전성이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c22a104e1d51da468b9e1615",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 [별표 1의2] 제8.1호 제조(포장) 기록서 작성, 공정검사 등 제조관리 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제8.1호 및 [별표 1의2] 제8.1호 제조(포장) 기록서 작성, 공정검사 등 제조관리와 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-829d992112c81155ae973ccc",
+    "finding_text": "원자재 기타 [별표1] 제10.2 반품 보관용 케이지에 대한 온·습도 점검을 할 것",
+    "finding_text_ko": "[별표 1] 제10.2 반품 보관용 케이지에 대해 온·습도를 점검할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c30fe29944a13c37214dfdc3",
+    "finding_text": "시설 장비 기타 [별표 1] 제9호 [별표 1의2] 제4호 작업복, 제조설비, 제조환경 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제9호 및 [별표 1의2] 제4호 작업복, 제조설비, 제조환경과 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7db861e32f68bec37bb445c7",
+    "finding_text": "품질경영 기타 [별표1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항",
+    "finding_text_ko": "[별표 1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증과 관련한 일탈, 기준일탈을 조사할 것. 공급업체 평가가 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-cf99026ceea3b3fd3caf9136",
+    "finding_text": "시험실 기타 [별표 1] 제7.3호 제품품질평가 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제7.3호 제품품질평가와 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-16efcbf986376aa86130cf6c",
+    "finding_text": "포장표시 기타 [별표1] 제8.2 포장 공정 관련 미흡사항",
+    "finding_text_ko": "[별표 1] 제8.2 포장 공정과 관련하여 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d092a3521815ad9964dd81b0",
+    "finding_text": "시험실 기타 [별표 1의2] 제12.3호 원료의약품의 시험방법밸리데이션 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1의2] 제12.3호 원료의약품의 시험방법 밸리데이션과 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1450e3214781dc4d78f88dcc",
+    "finding_text": "시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항",
+    "finding_text_ko": "[별표 1] 제2.2 자동화장치 등의 데이터 완전성(백업, 표준시계, 권한)이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d36b7526f9faf8aea0488c6e",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 출하 절차 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제7.1호 출하 절차와 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-46b744b69e7fb4fbb033832a",
+    "finding_text": "○ 문서점검기록서를 작성하지 아니하여 자사 기준서를 미준수한 사실이 있음 ○ 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 미준수한 사실이 있음",
+    "finding_text_ko": "문서점검기록서를 작성하지 않아 자사 기준서를 준수하지 않은 사실이 있음. 출하승인서를 발행하여 승인하지 않고 출하하는 등 자사 기준서를 준수하지 않은 사실이 있음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d5aacbbb406dab252a217eed",
+    "finding_text": "품질경영 기타 [별표 1] 제3.3호 위탁서비스 제공업체 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제3.3호 위탁서비스 제공업체와 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d9bd8455ed3156f192eed4f5",
+    "finding_text": "제조 기타 [별표 1] 8.1 세척실에 보관 중인 용기 등에 대해 교차오염을 예방할 수 있는 대책을 마련할 것",
+    "finding_text_ko": "[별표 1] 8.1 세척실에 보관 중인 용기 등에 대해 교차오염을 예방할 수 있는 대책을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-de0a034eb9e634046f89e083",
+    "finding_text": "제조 기타 [별표 1의2] 제12.2호 무균공정시뮬레이션(배지충전시험) 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1의2] 제12.2호 무균공정시뮬레이션(배지충전시험)과 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d1ce5be91b244a1e878138f2",
+    "finding_text": "시험실 기타 [별표 1] 7.1 원료의 용기별 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+    "finding_text_ko": "[별표 1] 7.1 원료의 용기별 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ee3304940d0c6b2126c7a9d7",
+    "finding_text": "제조 기타 [별표 1] 제6.2호 기기별 제조방법 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제6.2호 기기별 제조방법과 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ad81e830903b1aa65b2c402d",
+    "finding_text": "품질경영 기타 [별표 1] 14 작업원의 업무 변경 및 재개 시에 대한 교육 절차를 마련할 것",
+    "finding_text_ko": "[별표 1] 14 작업원의 업무 변경 및 재개 시의 교육 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-f8a38ad3a8e5ae2b131034ad",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 시험 검체 관련 추가 자료를 제출할 것.",
+    "finding_text_ko": "[별표 1] 제8.1호 시험 검체와 관련한 추가 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2f46f7a41d8cc0acf3ce2153",
+    "finding_text": "품질경영 기타 [별표 1] 7.3 제품품질평가에서 평가 항목이 누락되지 않도록 관리할 것",
+    "finding_text_ko": "[별표 1] 7.3 제품품질평가에서 평가 항목이 누락되지 않도록 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2653ed98cea9ef96f468093d",
+    "finding_text": "원자재 기타 [별표 1의 2] 제 4호 외포장실 온습도 24시간 측정 방안 마련",
+    "finding_text_ko": "[별표 1의 2] 제4호 외포장실의 온습도를 24시간 측정하는 방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-26ee0528a59cef0f085c4358",
+    "finding_text": "제조 기타 [별표 1] 6.6 컴퓨터시스템이 유효한 상태를 유지하고 있는지 확인하기 위하여 주기적으로 평가할 것",
+    "finding_text_ko": "[별표 1] 6.6 컴퓨터시스템이 유효한 상태를 유지하고 있는지 확인하기 위하여 주기적으로 평가할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7763bba60b0a7c0c12b8fe56",
+    "finding_text": "제조 기타 [별표 1의 2] 제 8.1호 제조지시 및 기록서 양식을 개정하여 제출",
+    "finding_text_ko": "[별표 1의 2] 제8.1호 제조지시 및 기록서 양식을 개정하여 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-09e24283e861a596d7e1bc87",
+    "finding_text": "품질경영 기타 [별표 1] 14 모든 작업원에 대한 데이터 완전성에 대한 교육 및 평가를 실시할 것",
+    "finding_text_ko": "[별표 1] 14 모든 작업원에 대한 데이터 완전성 교육 및 평가를 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7de5c035c66c8df18df1ad15",
+    "finding_text": "품질경영 기타 [별표 1의 2] 제 2.1호 데이터 완전성(DI) 정책문서 제출",
+    "finding_text_ko": "[별표 1의 2] 제2.1호 데이터 완전성(DI) 정책문서를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-03a6d91c6f5bb76d162707ac",
+    "finding_text": "품질경영 기타 [별표 1] 제3.2호 나목 주요 일탈 처리 이력의 제조기록서 기록 누락 및 특이사항 승인 절차 미흡",
+    "finding_text_ko": "[별표 1] 제3.2호 나목 주요 일탈 처리 이력이 제조기록서에 기록되지 않았고, 특이사항 승인 절차가 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-011dffa3df5704681ecc66f1",
+    "finding_text": "시설장비 기타 [별표 1의2] 4 의약품과 직접 접촉하는 질소가스에 대한 품질관리 절차를 적절히 마련할 것",
+    "finding_text_ko": "[별표 1의2] 4 의약품과 직접 접촉하는 질소가스에 대한 품질관리 절차를 적절히 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-ee51074f4474d8a4ed29e7e4",
+    "finding_text": "제조 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제 6.1호 제조기록서를 작업과 동시에 작성하지 않았음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제6.1호 제조기록서를 작업과 동시에 작성하지 않았음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-09c012abee810142b0ee7995",
+    "finding_text": "시험실 기타 [별표1의2] 11.1 시판 후 장기 안정성 시험은 주기별로 시 험항목을 타당하게 설정하여 시험을 수행할 것",
+    "finding_text_ko": "[별표 1의2] 11.1 시판 후 장기 안정성 시험은 주기별로 시험항목을 타당하게 설정하여 수행할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-bdb8402d85b3983cd4078063",
+    "finding_text": "시설장비 기타 [별표1] 2.2 권한이 있는 작업원에게만 컴퓨터화 시스템의 접근을 허용할 것",
+    "finding_text_ko": "[별표 1] 2.2 권한이 있는 작업원에게만 컴퓨터화 시스템의 접근을 허용할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0b3a0261899986cff9133176",
+    "finding_text": "시험실 기타 [별표 1] 7.1 품질관리기록에서 데이터 관련 Audit Trail에 대한 점검 절차를 마련할 것",
+    "finding_text_ko": "[별표 1] 7.1 품질관리기록에서 데이터와 관련한 Audit Trail에 대한 점검 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a7394ed6195f5dbbed2fe027",
+    "finding_text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 11.1호 품질관리기록서에 시험 근거자료를 첨부하고 있지 않았음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제11.1호 품질관리기록서에 시험 근거자료를 첨부하지 않았음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0b78a60e8aadf707838d4f8e",
+    "finding_text": "품질경영 기타 [별표 1] 7.3 제품품질평가에 품질과 관련된 불만 조사 내용을 포함할 것",
+    "finding_text_ko": "[별표 1] 7.3 제품품질평가에 품질과 관련한 불만 조사 내용을 포함할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a6b6121819eacf9b7d11e5d0",
+    "finding_text": "제조 기타 [별표1] 3.2 일탈 발생 시 근본 원인조사 후 재발방지대책 등 후속조치와 관련된 절차를 보완할 것",
+    "finding_text_ko": "[별표 1] 3.2 일탈 발생 시 근본 원인조사 후 재발방지대책 등 후속조치와 관련한 절차를 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1407475234547731b0ad6a6e",
+    "finding_text": "시설장비 기타 [별표 1] 9.3 제조설비에 대하여 청결을 유지할 수 있도록 세척 절차 및 세척 후 점검 방법을 검토하여 적절히 관리할 것",
+    "finding_text_ko": "[별표 1] 9.3 제조설비의 청결을 유지할 수 있도록 세척 절차 및 세척 후 점검 방법을 검토하여 적절히 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-987322b0f0486b5880cf7a7b",
+    "finding_text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 6.2호 시약의 보관조건 관련 규정이 확인되지 않음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제6.2호 시약의 보관조건과 관련한 규정이 확인되지 않음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1414a4e0ef535875b2528600",
+    "finding_text": "시설관리 기타 [별표 1의2] 4 고압증기멸균기 적격성 평가 시 적재 유형을 고려하여 적절히 검증할 것",
+    "finding_text_ko": "[별표 1의2] 4 고압증기멸균기 적격성 평가 시 적재 유형을 고려하여 적절히 검증할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-864f157f9e06cd03c3c7fe26",
+    "finding_text": "제조 기타 [별표1] 6.1 이미 밸리데이션이 완료된 제조공정, 세척 절차 등에 대하여 정기적으로 재 밸리데이션을 실시할 것",
+    "finding_text_ko": "[별표 1] 6.1 이미 밸리데이션이 완료된 제조공정, 세척 절차 등에 대해 정기적으로 재밸리데이션을 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-168b207fa3303b7029becbfe",
+    "finding_text": "제조 기타 [별표 1] 6.4 제품과 접촉하는 모든 기구에 대하여 세척 밸리데이션을 실시할 것",
+    "finding_text_ko": "[별표 1] 6.4 제품과 접촉하는 모든 기구에 대해 세척 밸리데이션을 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-81f2bb47570edddfbbad0573",
+    "finding_text": "포장표시 기타 [별표1] 8.2 포장공정의 작업내용에 대하여 절차를 상세히 기록할 것",
+    "finding_text_ko": "[별표 1] 8.2 포장공정의 작업 내용에 대해 절차를 상세히 기록할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-18500f9742dbe78229b60a31",
+    "finding_text": "포장표시 기타 [별표 1의2] 9 표시재료는 작업 전 품질(보증)부서의 승인 여부를 확인 후 사용할 것",
+    "finding_text_ko": "[별표 1의2] 9 표시재료는 작업 전 품질(보증)부서의 승인 여부를 확인한 후 사용할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-73c0061e20dc84b9c872be27",
+    "finding_text": "기타 [별표1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "finding_text_ko": "[별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-18b90da3e2370ff49c4b6639",
+    "finding_text": "제조 기타 [별표1] 6.4 제조에 사용하는 기계·설비·도구 등의 잔류물이 적절하게 세척되었는지 검증할 것",
+    "finding_text_ko": "[별표 1] 6.4 제조에 사용하는 기계·설비·도구 등의 잔류물이 적절하게 세척되었는지 검증할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7165cb33d10cccd7fadf7398",
+    "finding_text": "포장표시 기타 [별표1] 8.2 ‘○○○’ 와 ‘○○○’ 의 기밀도 시험 관련하여 다음 사항을 보완할 것",
+    "finding_text_ko": "[별표 1] 8.2 ‘○○○’와 ‘○○○’의 기밀도 시험과 관련하여 다음 사항을 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1db622008ae840915ac84bcb",
+    "finding_text": "시험실 기타 [별표1] 7.1 시험 결과에 대한 메타데이터를 관리하고, 데이터가 훼손 또는 소실되지 않도록 방안을 마련할 것",
+    "finding_text_ko": "[별표 1] 7.1 시험 결과에 대한 메타데이터를 관리하고, 데이터가 훼손 또는 소실되지 않도록 방안을 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e72b13f0b863bfbc2051a0e6",
+    "finding_text": "제조 기타 [별표 1의2] 제12.2호 원료 공정밸리데이션의 추가 설명자료를 제출할 것",
+    "finding_text_ko": "[별표 1의2] 제12.2호 원료 공정 밸리데이션의 추가 설명자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1e2e8367059a4327fe0df596",
+    "finding_text": "품질경영 기타 [별표 1] 13 자율점검 시 데이터 완전성을 포함하여 실시할 것",
+    "finding_text_ko": "[별표 1] 13 자율점검 시 데이터 완전성을 포함하여 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c076c5b9b0fd9846b20f05c7",
+    "finding_text": "제조 기타 [별표 1] 제8.1호 자목 일반주사제 멸균과 관련하여 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "[별표 1] 제8.1호 자목 일반주사제 멸균과 관련하여 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1f28dc64faa5bfdc4389c641",
+    "finding_text": "시설장비 기타 [별표 1] 9.3 설비는 충분히 건조한 상태에서 보관할 것",
+    "finding_text_ko": "[별표 1] 9.3 설비는 충분히 건조한 상태에서 보관할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-b4892733f7ebc2858d56a1ab",
+    "finding_text": "원자재 기타 [별표 1] 제10.2호 바목 보관관리(온도 등)의 추가 설명자료를 제출할 것",
+    "finding_text_ko": "[별표 1] 제10.2호 바목 보관관리(온도 등)의 추가 설명자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-22b2e362fc5653e72599c2ff",
+    "finding_text": "품질경영 기타 [별표 1] 11 회수방법의 효과를 정기적으로 평가하는 절차를 마련할 것",
+    "finding_text_ko": "[별표 1] 11 회수 방법의 효과를 정기적으로 평가하는 절차를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-948830c5a6cc251948bf440e",
+    "finding_text": "시설 장비 기타 [별표 1] 제2.1호 아목 제조장비(성능적격성평가 등)의 추가 설명 자료를 제출할 것",
+    "finding_text_ko": "[별표 1] 제2.1호 아목 제조장비(성능적격성평가 등)의 추가 설명 자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-24063061ac3ef264bdb09241",
+    "finding_text": "시설장비 기타 [별표 1] 9.1 규정된 갱의 절차에 따라 갱의할 것",
+    "finding_text_ko": "[별표 1] 9.1 규정된 갱의 절차에 따라 갱의할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-81968f22c3e602e2c12facaa",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 [별표 1의2] 제11.1호 시험관리(라벨관리, 시약 및 시액 관리 등)의 추가 설명자료를 제출할 것",
+    "finding_text_ko": "[별표 1] 제7.1호 및 [별표 1의2] 제11.1호 시험관리(라벨관리, 시약 및 시액 관리 등)의 추가 설명자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2455971a2a502ebdf3f581ea",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "finding_text_ko": "[별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-33745e4fef7e2128b3b094f7",
+    "finding_text": "시설 장비 기타 [별표 1의2] 제4호 작업실 위생관리 등의 추가 설명자료를 제출할 것",
+    "finding_text_ko": "[별표 1의2] 제4호 작업실 위생관리 등의 추가 설명자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-28be52a86edcb57701b7b4ac",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "finding_text_ko": "[별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0ba022062b82ad6c87a8d426",
+    "finding_text": "제조 기타 [별표 1] 제6.4호 [별표 1의2] 제12.4호 세척밸리데이션(수동 세척, 연속 생산, 세척 방법 등)의 추가 설명자료를 제출할 것",
+    "finding_text_ko": "[별표 1] 제6.4호 및 [별표 1의2] 제12.4호 세척 밸리데이션(수동 세척, 연속 생산, 세척 방법 등)의 추가 설명자료를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2c747556d6a586179fc263e4",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조소의 시설 및 기구에 대한 작업 상황을 관리할 것",
+    "finding_text_ko": "[별표 1] 8.1 제조소의 시설 및 기구에 대한 작업 상황을 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e74b2058e41fc2db3cfb1f9b",
+    "finding_text": "제조 기타 [별표 3의3] 제6.2호 사목 용기에 부착된 표시 라벨 관리에 대해 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "[별표 3의3] 제6.2호 사목 용기에 부착된 표시 라벨 관리에 대해 추가 설명 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2dd9485877d4477fbcf6ee92",
+    "finding_text": "제조 기타 [별표 1] 8.1 반제품 품질관리를 적절히 실시할 것",
+    "finding_text_ko": "[별표 1] 8.1 반제품 품질관리를 적절히 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-df1d6ba5415c002c9f150581",
+    "finding_text": "제조 기타 [별표 3의3] 제6.2호 마목 기체 가스의 충전과 관련한 추가 설명 자료를 제출할 것.",
+    "finding_text_ko": "[별표 3의3] 제6.2호 마목 기체 가스의 충전과 관련하여 추가 설명 자료를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2e2f8a16dbc78673d2f3b2cd",
+    "finding_text": "시설장비 기타 [별표 1의2] 4. 미생물한도시험실전실 (CNC) 갱의로 인한 오염을 방지하기 위한 대책(청정도 상향 또는 작업복 갱의 절차 개선, 위험평가 등)을 마련하고, 결과를 제출할 것",
+    "finding_text_ko": "[별표 1의2] 4 미생물한도시험실 전실(CNC) 갱의로 인한 오염을 방지하기 위한 대책(청정도 상향 또는 작업복 갱의 절차 개선, 위험평가 등)을 마련하고, 결과를 제출할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-bdd512b59a055cb52fb9a20f",
+    "finding_text": "시험실 기타 [별표 3의3] 제7호 품질관리에 대한 추가 설명 자료(예시, 시험 기록 관리 및 절차 등)를 제출할 것.",
+    "finding_text_ko": "[별표 3의3] 제7호 품질관리에 대한 추가 설명 자료(예시: 시험 기록 관리 및 절차 등)를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-33007adb6b5acdbac55b47e1",
+    "finding_text": "제조 기타 [별표 1] 6.4 세척밸리데이션 시 검증항목을 타당하게 설정할 것",
+    "finding_text_ko": "[별표 1] 6.4 세척 밸리데이션 시 검증항목을 타당하게 설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-aa6555c3551774a360a24569",
+    "finding_text": "시험실 기타 [별표 3의3] 제7.4호 해당 품목의 안정성 시험에 관한 추가 설명 자료(예시, 안정성 시험에 관한 문헌자료 등)를 제출할 것.",
+    "finding_text_ko": "[별표 3의3] 제7.4호 해당 품목의 안정성 시험에 관한 추가 설명 자료(예시: 안정성 시험에 관한 문헌자료 등)를 제출할 것.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-331f84690585b58028ec1908",
+    "finding_text": "시설장비 기타 [별표 1] 2.1 제조용수 배관 세척 및 소독방법에 대한 사항을 기준서에 현행화하고, 소독제 유효기간을 관리할 것",
+    "finding_text_ko": "[별표 1] 2.1 제조용수 배관 세척 및 소독 방법에 대한 사항을 기준서에 현행화하고, 소독제 유효기간을 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e45fc328dec6abb67ff87541",
+    "finding_text": "제조 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 5호 2차 포장실의 온습도 관리를 하지 않았음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 5호 2차 포장실의 온습도 관리를 하지 않았음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-33dec8da10942bd4b1d803c4",
+    "finding_text": "제조 기타 [별표1의2] 8.1 반제품 보관 시에는 품질에 나쁜 영향을 미치지 않도록 보관기간을 설정하고 관리할 것",
+    "finding_text_ko": "[별표 1의2] 8.1 반제품 보관 시에는 품질에 나쁜 영향을 미치지 않도록 보관기간을 설정하고 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-aad5fbc27a25b69642c35759",
+    "finding_text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 6.2호 허가사항의 기준 및 시험방법이 품질관리기준서에 반영되어 있지 않았음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 6.2호 허가사항의 기준 및 시험방법이 품질관리기준서에 반영되어 있지 않았음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-389524169818e8cdb6f5fb4a",
+    "finding_text": "제조 기타 [별표 1] 8.1 제조지시 및 기록서에 작업시간을 상세히 기록할 것",
+    "finding_text_ko": "[별표 1] 8.1 제조지시 및 기록서에 작업시간을 상세히 기록할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-534782ead611639d29f5216b",
+    "finding_text": "제조 기타 ‘의약품의 제조 및 품질관리에 관한 규정’ [별표 15] 8.1호 제조 시 사용하는 용기, 칭량 도구에 관리번호를 부여하지 않았음",
+    "finding_text_ko": "‘의약품의 제조 및 품질관리에 관한 규정’ [별표 15] 8.1호 제조 시 사용하는 용기, 칭량 도구에 관리번호를 부여하지 않았음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3b82f083df44439f13561c83",
+    "finding_text": "시설장비 기타 [별표 1] 2.1 시험에 사용되는 중요 기계·설비에 대하여 주기적으로 적격성평가를 실시할 것",
+    "finding_text_ko": "[별표 1] 2.1 시험에 사용되는 중요 기계·설비에 대해 주기적으로 적격성평가를 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-274143c2daf36c2521614ddf",
+    "finding_text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 11.1호 시험기기, 계측기 등의 시간이 실제시간과 상이하였음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 11.1호 시험기기, 계측기 등의 시간이 실제 시간과 달랐음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3c0ffc2849a2fb14d3b65939",
+    "finding_text": "시험실 기타 [별표 1] 7.1 시험에서 얻은 기록은 보존할 것",
+    "finding_text_ko": "[별표 1] 7.1 시험에서 얻은 기록을 보존할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-104d7ce246c24441124e6bb5",
+    "finding_text": "제조 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 4호 제조소 환경모니터링 시 측정한 데이터 자료를 확인할 수 없었음",
+    "finding_text_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 4호 제조소 환경모니터링 시 측정한 데이터 자료를 확인할 수 없었음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3cf076be5d85e4e7cec17808",
+    "finding_text": "품질경영 기타 [별표 1] 12 변경 시 변경에 영향을 받는 모든 문서 또는 제조단위를 확인하는 절차를 보완할 것",
+    "finding_text_ko": "[별표 1] 12 변경 시 변경에 영향을 받는 모든 문서 또는 제조단위를 확인하는 절차를 보완할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e2bbbcca9be13b678a2e95c6",
+    "finding_text": "시설장비 기타 [별표1] 제2.3호 환경모니터링 관리기준 미흡",
+    "finding_text_ko": "[별표 1] 제2.3호 환경모니터링 관리기준이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-425481f9f54746bb7ec5e92a",
+    "finding_text": "시험실 기타 [별표 1] 7.1 원료의 전용기 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+    "finding_text_ko": "[별표 1] 7.1 원료의 전용기 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d335808b487cff5d12b83998",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 바목 완제품 시험에서 얻은 모든 기록을 보존할 수 있도록 관련 양식 개정 필요",
+    "finding_text_ko": "[별표 1] 제7.1호 바목 완제품 시험에서 얻은 모든 기록을 보존할 수 있도록 관련 양식의 개정이 필요함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4395a5c3299d5c624080174b",
+    "finding_text": "시험실 기타 [별표 1] 7.1 시약이 적절한 보관 조건에서 보관될 수 있도록 관리할 것",
+    "finding_text_ko": "[별표 1] 7.1 시약이 적절한 보관 조건에서 보관될 수 있도록 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-a338857175c0b974397aeb14",
+    "finding_text": "제조 기타 [별표1] 제6.4호 이송튜빙의 세척밸리데이션 미흡",
+    "finding_text_ko": "[별표 1] 제6.4호 이송튜빙의 세척 밸리데이션이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-490a262474f591117ac978e1",
+    "finding_text": "시험실 기타 [별표 1] 7.1 시험에서 얻은 모든 기록(전자 기록 포함)을 보존할 것",
+    "finding_text_ko": "[별표 1] 7.1 시험에서 얻은 모든 기록(전자 기록 포함)을 보존할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9fb7d97863998db5f58f47ea",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 다목 원자재 품질시험 생략 관련 절차, 문서관리 방안 자사 기준서 반영 미흡",
+    "finding_text_ko": "[별표 1] 제7.1호 다목 원자재 품질시험 생략과 관련한 절차 및 문서관리 방안의 자사 기준서 반영이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4a9148cb855744942f524eca",
+    "finding_text": "시설장비 기타 [별표 1] 2.2 컴퓨터시스템의 시계는 표준시계와 동기화되도록 그 절차와 방법을 기준서에 반영하고 관리할 것",
+    "finding_text_ko": "[별표 1] 2.2 컴퓨터시스템의 시계가 표준시계와 동기화되도록 그 절차와 방법을 기준서에 반영하고 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9a4cc7e1b33d6e80b3070633",
+    "finding_text": "원자재 기타 [별표 1] 제10.1호 나목 원료 입고 시 제조사 및 납품처 확인·기록에 대한 절차 마련 미흡",
+    "finding_text_ko": "[별표 1] 제10.1호 나목 원료 입고 시 제조사 및 납품처를 확인·기록하는 절차의 마련이 미흡함.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4d1e1fd73dd45fcf172ed471",
+    "finding_text": "시설장비 기타 [별표 1] 2.1 제조 및 시험에 사용되는 저울의 점검항목의 선정 근거를 마련할 것",
+    "finding_text_ko": "[별표 1] 2.1 제조 및 시험에 사용되는 저울의 점검항목 선정 근거를 마련할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8f4b724be3789c5bf8eae6f7",
+    "finding_text": "원자재 기타 [별표 1] 제10.2호 바목 냉장보관 원료 목록 재검토, 관련 절차 개선 필요",
+    "finding_text_ko": "[별표 1] 제10.2호 바목 냉장보관 원료 목록을 재검토하고 관련 절차를 개선할 필요가 있음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5298c64db4d1e2436699336e",
+    "finding_text": "시설장비 기타 [별표 1의2] 5. 시험에 사용되는 기계· 설비에 대하여 교정 및 적격성평가를 실시하고, 각 점검 항목에 대한 적절한 주기를 설정할 것",
+    "finding_text_ko": "[별표 1의2] 5 시험에 사용되는 기계·설비에 대해 교정 및 적격성평가를 실시하고, 각 점검 항목에 대한 적절한 주기를 설정할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8cde0e6653f441e326d8402f",
+    "finding_text": "시험실 중요 [별표1] 제7.1호 ① 배지성능시험 관련 기준서 미준수 ② 배지 품질관리시 공정서 일부 시험항목 미 실시 및 배지의 적합성 판정",
+    "finding_text_ko": "[별표 1] 제7.1호 ① 배지성능시험 관련 기준서를 준수하지 않았음. ② 배지 품질관리 시 공정서의 일부 시험항목을 실시하지 않았고 배지의 적합성을 판정하였음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-54b78ff200985c4b9c891ff9",
+    "finding_text": "품질경영 기타 [별표 1] 14 내부품질관리 감사원 및 문서의 제·개정 교육을 관리할 것",
+    "finding_text_ko": "[별표 1] 14 내부품질관리 감사원 및 문서의 제·개정 교육을 관리할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-820fba6c2cdc74aaff45aad3",
+    "finding_text": "시험실 기타 [별표1] 제7.1호 배지성능시험 관련 문서별 시험조건 상이",
+    "finding_text_ko": "[별표 1] 제7.1호 배지성능시험과 관련한 문서별 시험조건이 서로 다름.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-55a58106071c8c70682d11ba",
+    "finding_text": "품질경영 기타 [별표 1의2] 13 변경 진행 시 수행되어야 할 밸리데이션의 수 준을 적절히 결정하여 실시할 것",
+    "finding_text_ko": "[별표 1의2] 13 변경 진행 시 수행되어야 할 밸리데이션의 수준을 적절히 결정하여 실시할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5db6ee58a7c1ae6d78295b2d",
+    "finding_text": "시험실 기타 [별표 1] 제7.3호 가목 제품품질평가 항목에 의약품 품목허가 변경 관련 신청 등 포함 필요",
+    "finding_text_ko": "[별표 1] 제7.3호 가목 제품품질평가 항목에 의약품 품목허가 변경 관련 신청 등을 포함할 필요가 있음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-578c01a767b3212646fd2cd6",
+    "finding_text": "품질경영 기타 [별표 1] 3.1 경영진 책임 하에 데이터 완전성을 관리하는 전담 조직을 구성할 것",
+    "finding_text_ko": "[별표 1] 3.1 경영진 책임 하에 데이터 완전성을 관리하는 전담 조직을 구성할 것",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-10d75ef2d3d03e1185e9365c",
+    "finding_text": "시험실 기타 [별표 1] 제7.1호 아목 냉장고, 배양기 온도기록지 검토 주기 등 기준서 반영 필요 및 불용성 이물검사의 조도 밝기 조건 주기적 확인 방안 마련 필요",
+    "finding_text_ko": "[별표 1] 제7.1호 아목 냉장고, 배양기 온도기록지의 검토 주기 등을 기준서에 반영할 필요가 있고, 불용성 이물검사의 조도 밝기 조건을 주기적으로 확인하는 방안을 마련할 필요가 있음.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-59e9ddc9d58ee46a986704a5",
+    "finding_text": "시설장비 기타 [별표 1] 2.3 부유입자 모니터링 결과에서 경고수준 초과 시 조사 실시 및 필요한 경우 시정조치를 고려하여 관리할 것",
+    "finding_text_ko": "[별표 1] 2.3 부유입자 모니터링 결과에서 경고수준을 초과하는 경우 조사를 실시하고 필요한 경우 시정조치를 고려하여 관리할 것",
+    "translation_method": "llm_assisted"
+  }
+]

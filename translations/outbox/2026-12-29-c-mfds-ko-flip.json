@@ -1,0 +1,16 @@
+[
+ {
+  "finding_id": "finding-db1d599879cb04bb0f6f46f5",
+  "finding_text": "시험실 기타 [별표 1] 7.1 제품 시험 시 안정화되는 시간을 고려하여 판정할 것",
+  "finding_text_ko": "[시험실 · 기타] [별표 1] 7.1 — 제품 시험 시 안정화되는 시간을 고려하여 판정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "73145f88f8aad170ba383bc454d4abbf"
+ },
+ {
+  "finding_id": "finding-e7a539e7d45902e541b06629",
+  "finding_text": "제조 기타 [별표1의2] 8 설정한 세척 후 유지시간(Clean Holding Time)을 초과하였을 경우 장비를 재 세척하 여 작업에 사용할 것",
+  "finding_text_ko": "[제조 · 기타] [별표1의2] 8 — 설정한 세척 후 유지시간(Clean Holding Time)을 초과하였을 경우 장비를 재 세척하여 작업에 사용할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f91a8f31b265924be76075cc6e7957b7"
+ }
+]

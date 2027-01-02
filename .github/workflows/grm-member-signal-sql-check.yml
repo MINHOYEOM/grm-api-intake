@@ -61,6 +61,9 @@ on:
       - 'web/migrations/247_member_firm_makers.sql'
       - 'web/migrations/rollback/247_member_firm_makers_down.sql'
       - 'tests/sql/member_firm_makers.sql'
+      - 'web/migrations/254_mfds_permit_seen.sql'
+      - 'web/migrations/rollback/254_mfds_permit_seen_down.sql'
+      - 'tests/sql/mfds_permit_seen.sql'
       - 'web/migrations/248_member_signal_own_unplaced.sql'
       - 'web/migrations/rollback/248_member_signal_own_unplaced_down.sql'
       - 'tests/sql/member_signal_own_unplaced.sql'
@@ -80,7 +83,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 15   # 사슬 시험이 8분대 — 시험은 줄이지 않는다
+    timeout-minutes: 20   # 사슬 시험이 8분대 + 254 운영 크기 전체 대조 — 시험은 줄이지 않는다
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -153,6 +156,10 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_makers_test -f tests/sql/member_firm_makers.sql
           sudo -u postgres psql -X -At -d member_makers_test -c 'select j from t.mail' > /tmp/mail_makers.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_makers.json --no-gmp-notice
+          # 254 바뀌지 않은 품목은 좁은 표만 — 247 위에 운영 크기(42,664품목)를 넣고 전체 대조 한 판을 254 전·뒤로 잰다
+          sudo -u postgres createdb mfds_permit_seen_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_permit_seen_test -f tests/sql/mfds_permit_seen.sql > /tmp/permit_seen.txt || { cat /tmp/permit_seen.txt; exit 1; }; cat /tmp/permit_seen.txt
+          { echo '### 254 전체 대조 한 판(바뀌지 않은 42,664줄)'; echo '```'; sed -n '/바뀌지 않은 42,664줄 전체 대조 한 판/,/rows)/p' /tmp/permit_seen.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           # 248 제품에 잇지 못한 회사 자신의 회수·처분 — 245·247 이 없는 자리에 먼저 얹고, 나중에 올린 뒤도 본다. 알림 메일에 새 소식으로 나간다
           sudo -u postgres createdb member_unplaced_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/member_signal_own_unplaced.sql

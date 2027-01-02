@@ -518,6 +518,56 @@ class Migration(unittest.TestCase):
             self.assertIn(f"drop function if exists public.{m.group(1)}(", d)
 
 
+class Seen254(unittest.TestCase):
+    """254: 바뀌지 않은 품목은 좁은 표(mfds_permit_seen)만 고친다. 크기·시간·뜻은 tests/sql/mfds_permit_seen.sql(CI)."""
+
+    UP = _norm((MIG / "254_mfds_permit_seen.sql").read_text(encoding="utf-8"))
+    DOWN = _norm((MIG / "rollback" / "254_mfds_permit_seen_down.sql").read_text(encoding="utf-8"))
+    PREV = _norm((MIG / "230_member_signal_pub_cache.sql").read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _fn(n: str, name: str) -> str:
+        body = n[n.index(f"create or replace function public.{name}("):]
+        return body[:body.index("$$;")]
+
+    def test_same_row_touches_only_the_narrow_table(self):
+        body = self._fn(self.UP, "mfds_permit_upsert")
+        same = body[body.index("if old_sha is not null and old_sha = r->>'content_sha' then"):body.index("continue;")]
+        self.assertIn("insert into public.mfds_permit_seen", same)
+        self.assertNotIn("update public.mfds_permit_item", same)
+        self.assertIn("where s.last_seen < excluded.last_seen", same)        # 같은 날·옛 날짜는 쓰지 않는다
+        self.assertEqual(body.count("insert into public.mfds_permit_seen"), 2)  # 같은 품목·새/바뀐 품목 두 길
+
+    def test_rest_of_upsert_is_230(self):
+        """같은 품목의 길 말고는 230 본문 그대로(결과 모양·바뀐 칸 기록·회사 요약)."""
+        new, old = self._fn(self.UP, "mfds_permit_upsert"), self._fn(self.PREV, "mfds_permit_upsert")
+        self.assertEqual(new[new.index("insert into public.mfds_permit_item as t ("):new.index("insert into public.mfds_permit_seen as s (item_seq, last_seen) values (r->>'item_seq', d) on conflict (item_seq) do update set last_seen = excluded.last_seen where s.last_seen < excluded.last_seen; select to_jsonb(t) into new_row")],
+                         old[old.index("insert into public.mfds_permit_item as t ("):old.index("select to_jsonb(t) into new_row")])
+        self.assertEqual(new[new.index("select to_jsonb(t) into new_row"):], old[old.index("select to_jsonb(t) into new_row"):])
+        self.assertNotIn("security definer", new)
+
+    def test_seen_since_counts_the_narrow_table_and_no_delete(self):
+        self.assertIn("select count(*)::integer from public.mfds_permit_seen where last_seen >= p_since", self._fn(self.UP, "mfds_permit_seen_since"))
+        self.assertNotRegex(self.UP, r"\bdelete from\b")                      # 사라진 품목을 지우지 않는다
+        self.assertIn("drop index if exists public.mfds_permit_item_last_seen_idx", self.UP)
+        self.assertNotRegex(self.UP, r"create index[^;]*mfds_permit_seen")     # 날짜 색인은 HOT 을 막는다
+
+    def test_grants(self):
+        self.assertIn("alter table public.mfds_permit_seen enable row level security", self.UP)
+        self.assertIn("revoke all on public.mfds_permit_seen from public, anon, authenticated", self.UP)
+        self.assertIn("grant all on public.mfds_permit_seen to service_role", self.UP)
+        for n in (self.UP, self.DOWN):
+            for sig in ("mfds_permit_upsert(jsonb, boolean, date)", "mfds_permit_seen_since(date)"):
+                self.assertIn(f"revoke all on function public.{sig} from public, anon, authenticated;", n)
+                self.assertIn(f"grant execute on function public.{sig} to service_role;", n)
+
+    def test_down_restores_230_body_and_dates_first(self):
+        self.assertEqual(self._fn(self.DOWN, "mfds_permit_upsert"), self._fn(self.PREV, "mfds_permit_upsert"))
+        self.assertLess(self.DOWN.index("update public.mfds_permit_item i set last_seen = s.last_seen"),
+                        self.DOWN.index("drop table if exists public.mfds_permit_seen"))
+        self.assertIn("create index if not exists mfds_permit_item_last_seen_idx", self.DOWN)
+
+
 class Workflow(unittest.TestCase):
     def test_schedule_is_off_by_default_and_serialized(self):
         self.assertIn("vars.ENABLE_MFDS_PERMIT_SYNC == 'true'", WF)

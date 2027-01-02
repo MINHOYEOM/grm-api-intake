@@ -22,27 +22,6 @@
  },
  {
   "op": "mask_names",
-  "finding_id": "finding-2a4cbc5d81aec07960812f7c",
-  "finding_text_md5": "cee162ae39e99a6b38d97fd475f2e1e8",
-  "old_detail_md5": "ab5cec4ecfd53617adb3563e2e2814e5",
-  "old_detail_ko_md5": "a2c2061f108403b6565cb0bf5de21463",
-  "spans": [
-   [
-    2101,
-    2117
-   ]
-  ],
-  "new_detail_md5": "bb3a45cc23efc83816409cbf5c42f5da",
-  "spans_ko": [
-   [
-    1263,
-    1279
-   ]
-  ],
-  "new_detail_ko_md5": "c5517b35d1ec6b47e38a8dc124268219"
- },
- {
-  "op": "mask_names",
   "finding_id": "finding-38400b2742cb06c1c430a7ea",
   "finding_text_md5": "0ddaa73abf46190ed0308df06d701ecc",
   "old_detail_md5": "e7bcb36b8a826613e8669d7a6b250a6f",
@@ -93,27 +72,6 @@
  },
  {
   "op": "mask_names",
-  "finding_id": "finding-483c284f0b21e3dbe12a8952",
-  "finding_text_md5": "5845d0a83a1a8e7de5e663f4fe1e091a",
-  "old_detail_md5": "50467bee452661d0de3d35ea852aafbc",
-  "old_detail_ko_md5": "2469bb7efe5b83a5dd962a5d8974eba6",
-  "spans": [
-   [
-    1472,
-    1488
-   ]
-  ],
-  "new_detail_md5": "c2a1378844839b8eac38be83aa48a56e",
-  "spans_ko": [
-   [
-    938,
-    954
-   ]
-  ],
-  "new_detail_ko_md5": "35ab26316710b34abbca279064039ba3"
- },
- {
-  "op": "mask_names",
   "finding_id": "finding-5d53e1a678ed30e1f3edb635",
   "finding_text_md5": "5d3541146862891382341796eae3f7ab",
   "old_detail_md5": "afde39797cc96e113e02151646d2718b",
@@ -144,7 +102,7 @@
  {
   "op": "mask_names",
   "finding_id": "finding-786e6323e4f7e47ea75defd7",
-  "finding_text_md5": "371162f484e8173e9bca82c543ee47a6",
+  "finding_text_md5": "9016aeec5de615ac47faaa7164fead7e",
   "old_detail_md5": "effefa8d09570d5b71b543422575baeb",
   "old_detail_ko_md5": "eb7c46e0fbb1cfa56631194e61cbc38b",
   "spans": [
@@ -346,27 +304,6 @@
    ]
   ],
   "new_detail_ko_md5": "5fadb32480cdc5aaaf334a563454cebe"
- },
- {
-  "op": "mask_names",
-  "finding_id": "finding-9804676874f0c3d914146b80",
-  "finding_text_md5": "7de05805175ca4ca0835559ea61b484a",
-  "old_detail_md5": "5fe5e23d2d0c1abda357545840583d87",
-  "old_detail_ko_md5": "49a788b1d046857c5a083da4fd60b1a5",
-  "spans": [
-   [
-    2866,
-    2885
-   ]
-  ],
-  "new_detail_md5": "0cc977f2064c98a24457580fc53a0239",
-  "spans_ko": [
-   [
-    1918,
-    1937
-   ]
-  ],
-  "new_detail_ko_md5": "e4fa4e94d0b1216f7160c53131b65b7d"
  },
  {
   "op": "mask_names",

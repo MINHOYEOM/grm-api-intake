@@ -655,7 +655,7 @@ grm-api-intake/
 ├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정
 ├─ gsc_quality_weekly.py           # GSC 색인 표본 주간 운영 보고서·단계별 기준일·빈 자료 경보
 ├─ ema_relevance_apply.py          # EMA 관련도 판정표·근거 일괄 반영 CLI(기본 dry-run)
-├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(식약처 행정규칙·법령 포함, --until 은 빠진 것 훑기. 수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
+├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
 ├─ raw_row_repair.py              # 승인된 정정표로 raw_signals.row_json 칸 정정(미리보기 기본·전수 대조 후 쓰기·`raw_signal_apply_version` 경유·label 로 되돌리기, `grm-data-fix-apply.yml`)
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부
 ├─ conftest.py                      # pytest/unittest 공통 진입에서 네트워크 가드 적용
@@ -1011,9 +1011,11 @@ grm-api-intake/
 │  ├─ specs/GRM_규제인텔리전스_업그레이드_설계_2026-07-15.md  # 승인 대기 중인 다음 구현 설계
 │  ├─ specs/GRM_퀴즈_운영설계_2026-07-18.md               # 주간 퀴즈 v1 운영 설계(/quiz/ 라이브)
 │  ├─ specs/GRM_인기카드_구르미위젯_설계조사_2026-07-18.md   # 인기 카드 랭킹·구르미 위젯 설계 조사(위젯=라이브, 인기카드=RPC 적용 완료·웹 통합 대기)
+│  ├─ specs/483_missing_observations_7.json      # 빠진 483 관찰 6차 입력(3문서·8건·번호 뒤가 쉼표·점으로 깨지거나 번호를 잘못 읽어 앞 글 꼬리에 붙은 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_missing_observations_4.json      # 빠진 483 관찰 3차 입력(3문서·4건·쪽 안 글자층 순서가 뒤섞였거나 가림 상자 조각이 낀 것) — apply_483_missing_observations 이 input_path 로 읽음
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
 │  ├─ specs/483_missing_observations.json        # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 135건(93문서·공개 승인 12-25·앞 관찰 옛 글의 개인 이름은 가려 적음) — apply_483_missing_observations 이 읽음
+│  ├─ specs/483_missing_observations_8.json      # 빠진 483 관찰(193642 의 4·5·6번, 앞 글 꼬리에 소문자로 붙어 있던 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_missing_observations_3.json      # 빠진 483 관찰 2차 입력(24문서·62건·표제가 쪽 맨 아래에 걸렸거나 번호 목록 꼴이라 버려진 것) — 같은 도구가 input_path 로 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음

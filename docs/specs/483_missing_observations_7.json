@@ -1,0 +1,117 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-85800",
+   "cut": [
+    {
+     "number": "4",
+     "deficiency_md5": "7f74368678471a64508e8fbc33dbb81c",
+     "detail_before": "Specifically, your firm does not have documentation to show that al] employees involved in the preparation of sterile drug products have been trained. Employee[fJJ has no documented training for the preparation ofsterile drug products. i Employed atcaded ar \"Ascpic Compounding Training” course ii July 2005 but hats uv vilier documented maining related to aseptic processing of drug products. During this inspection on 3/4/13 & 3/5/13, we observed Employee preparing sterile drug products (lot #CABDADAE:37 of Pyrilamine Maleate USP 25mg/mL injectable. lot #CABDADAF:25 of Amikacin (745) Buffered SOmg/mL injectable, and lot #*CABDADAF:13 of Ketamine 200me/mL injectable} without properly gowning, including preparing sterile drug products in an ISO 5 laminar flow hood with the sleeves of her gown rolied up to the elbow exposing bare arms. OBSERVATIONS Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform. i Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ASO8 classified areas. The general gowning for entry into the ISO 5/1SO7 classified areas consists ofthe following that are not sterile and not lint free: asingle pair of shoe covers, a single lab coat, a sirigle hair net and a single ear-loop face mask. The operator aiso used a single pair of sieriie gioves which are donned inside the iSO 5 iaminar flow hood. On 3/4/15, empioyeeonwas observed preparing (GBM steritizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25me/mL injectable on 3/4/13 {lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves ofher gown rolied up to her elbows, exposiag bare skinfrom the wrist tothe elbow while underthe ISO 4 laminar flaw haad Thegeneral oowning requirements leave exposed skin around the eyes, forehead andneck ofthe person preparing the sterile drug product.",
+     "detail_after": "Specifically, your firm does not have documentation to show that al] employees involved in the preparation of sterile drug products have been trained. Employee[fJJ has no documented training for the preparation ofsterile drug products. i Employed atcaded ar \"Ascpic Compounding Training” course ii July 2005 but hats uv vilier documented maining related to aseptic processing of drug products. During this inspection on 3/4/13 & 3/5/13, we observed Employee preparing sterile drug products (lot #CABDADAE:37 of Pyrilamine Maleate USP 25mg/mL injectable. lot #CABDADAF:25 of Amikacin (745) Buffered SOmg/mL injectable, and lot #*CABDADAF:13 of Ketamine 200me/mL injectable} without properly gowning, including preparing sterile drug products in an ISO 5 laminar flow hood with the sleeves of her gown rolied up to the elbow exposing bare arms."
+    }
+   ],
+   "add": [
+    {
+     "number": "5",
+     "deficiency": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform.",
+     "detail": "Specifically, your firm has no written procedures for gowning to enter the ISO 5/ISO 7/ISO 8 classified areas. The general gowning for entry into the ISO 5/ISO 7 classified areas consists of the following that are not sterile and not lint free: a single pair of shoe covers, a single lab coat, a single hair net and a single ear-loop face mask. The operator also used a single pair of sterile gloves which are donned inside the ISO 5 laminar flow hood. On 3/4/15, employee [redacted] was observed preparing ([redacted] sterilizing into an open vial and then stoppering the vial) Pyrilamine Maleate USP 25mg/mL injectable on 3/4/13 (lot #CABDADAE:37), was observed not wearing shoe covers and had the sleeves of her gown rolled up to her elbows, exposing bare skin from the wrist to the elbow while under the ISO 4 laminar flow hood. The general gowning requirements leave exposed skin around the eyes, forehead and neck of the person preparing the sterile drug product.",
+     "finding_id": "finding-2a4d0b5113cc37f29f560185"
+    }
+   ],
+   "dropped": [
+    "OBSERVATIONS",
+    "1SO7 classified areas consists ofthe",
+    "empioyeeonwas observed preparing GBM steritizing",
+    "exposiag bare skinfrom the wrist tothe elbow while underthe ISO 4 laminar flaw haad Thegeneral oowning"
+   ]
+  },
+  {
+   "document_id": "fda483-196273",
+   "cut": [
+    {
+     "number": "10",
+     "deficiency_md5": "0540e0027b6cfe28197f258977b438d7",
+     "detail_before": "OO) j thei stage’ the iS i 1]. Anentry in pagew of the BPR for the 4 processing step documents that 9 ofthe aes were collected and measured. However. while auestioning this BPR entry itwasreported that the operator measures the amount of The measurement is done oe The actual steps as to how the operator came up with the 4 value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure. i",
+     "detail_after": "OO) j thei stage’ the iS i"
+    },
+    {
+     "number": "12",
+     "deficiency_md5": "ed1cde9a397cbfcc83830f225adfc1c2",
+     "detail_before": "However, there is no data to show that QA checked the amount of batch 4) returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory. ini —— Food and Drug Administration, CDER/OC/DMPQ/ICT, HFD-325 j January 21-25, 2013 10903 New Hampshire Avenue, Building 51, Room 4218 \\ 1117-77ac sons Silver Spring, MD 20993 PH: +1 301 276-8261 ATTN: [recipient] NUMER,: 3006512854 industry Information: www.fda.gov/oc/industry NAME AND TITLE OFINDIVIDUALTO WHOM REPORTISISSUED=———C——OSS—~—~<“‘<=<; OC! PS LNA ENS PIE Ae To: [recipient], President and General Manager Uy a a ‘ail Mee en ee esaner ee Qingdao Kangyuan Pharmaceutical Co., LUD 43 Yinghai Industrial Area, Jiaozhou City CITY.STATEAND ZIPCODE — TYPE OFESTABLISHMENT INSPECTED a Qindao, Shandong, China 266300 APt Producer 13, A physical inspection of thegs water system revealed the following: Oo Oe type valves Were MOUNLEC) in the water distribution line installed. after the Watley a storage tank. These 4oy valves were installed in such a way that may not allow for complete drainage. 7 All valves observed at the use water use points are they, valve type. The was a water leak al the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+     "detail_after": "However, there is no data to show that QA checked the amount of batch 4) returned to the firm on 2/28/11 and 3/16/11, respectively. It was reported that this product was returned from the USA due to the product cost being too high. The product was accepted by warehouse personnel and returned to product release inventory.",
+     "detail_before_md5": "141157fb26025c4a44e0df07ef98a0a9"
+    },
+    {
+     "number": "15",
+     "deficiency_md5": "def5a559a251f0419aa094bad02d7e31",
+     "detail_before": "Reportedly, this scale is used to weigh gm used in the product formulation and recorded in the BPR. 16, There were several undated loose pages ofpartially completed batch production records for processing stages Oa steps) in a drawer of a desk in the office used by production operators and management.; a, ae \"|",
+     "detail_after": "Reportedly, this scale is used to weigh gm used in the product formulation and recorded in the BPR."
+    }
+   ],
+   "add": [
+    {
+     "number": "6",
+     "deficiency": "The incoming [redacted] solvent used in the process is not tested for purity/potency.",
+     "detail": "",
+     "finding_id": "finding-b00eb224d00b5634f399ee4b"
+    },
+    {
+     "number": "11",
+     "deficiency": "An entry in page [redacted] of the BPR for the [redacted] processing step documents that 9 of the aes were collected and measured.",
+     "detail": "However, while questioning this BPR entry it was reported that the operator measures the amount of [redacted] The measurement is done [redacted] The actual steps as to how the operator came up with the [redacted] value, documented in the BPR, are not documented in the BPR or explained in an operating instruction procedure.",
+     "finding_id": "finding-90ffdde8ae0fc37e838b0374"
+    },
+    {
+     "number": "13",
+     "deficiency": "A physical inspection of the [redacted] water system revealed the following:",
+     "detail": "[redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank. These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+     "finding_id": "finding-bbfbff131a552cf07c861b4b"
+    },
+    {
+     "number": "16",
+     "deficiency": "There were several undated loose pages of partially completed batch production records for processing stages ([redacted] steps) in a drawer of a desk in the office used by production operators and management.",
+     "detail": "",
+     "finding_id": "finding-5eb027b83898b4943e3ea40b"
+    }
+   ],
+   "dropped": [
+    "auestioning this BPR entry itwasreported"
+   ]
+  },
+  {
+   "document_id": "fda483-196274",
+   "cut": [
+    {
+     "number": "10",
+     "deficiency_md5": "d80cf517c9e4bb7064ca77e37f53cad0",
+     "detail_before": "This procedure only states to place the instrument in a clean and dry environment. The procedure also does not have instructions regarding re-calibration ofa balance after it is moved. Observation 1. On 4/20/16, during the walkthrough ofthe buildin [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
+     "detail_after": "This procedure only states to place the instrument in a clean and dry environment. The procedure also does not have instructions regarding re-calibration ofa balance after it is moved."
+    }
+   ],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "During the previous inspection on 1/25/2013, it was found that no study protocol had been generated for impurity profile characterization of [redacted]",
+     "detail": "It had been stated in the firm’s response of 3/1/2013 that a draft protocol would be submitted to the FDA in 1-2 months. During the current inspection, although your firm presented some draft data (not in English), but your firm did not produce a conclusive impurity summary results in English. Further, your firm stated that as of date, no response has been submitted to the FDA as the impurity studies are still in- progress.",
+     "finding_id": "finding-60539373fe28a1f7ecfa1150"
+    },
+    {
+     "number": "4",
+     "deficiency": "The firm explained that the [redacted] used during [redacted] step is replaced according to the manufacturer since the qualification of the none of the [redacted] replacement frequencies are specified in the maintenance schedule and it is unclear how the replacement will occur in the batch record instructions.",
+     "detail": "",
+     "finding_id": "finding-f349366da82c837828d23bfc"
+    },
+    {
+     "number": "11",
+     "deficiency": "On 4/20/16, during the walkthrough of the building [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
+     "detail": "",
+     "finding_id": "finding-0f030fe4d1321fac34b46e75"
+    }
+   ],
+   "dropped": [
+    "Observation 1."
+   ]
+  }
+ ]
+}

@@ -1786,6 +1786,46 @@ class WorkflowGuardHygieneTest(unittest.TestCase):
         self.assertTrue(_BASH, "리눅스인데 bash 를 못 찾았다")
 
 
+class WorkflowParserKnownAnswerTest(unittest.TestCase):
+    """답을 아는 보기로 자체 파서를 본다 — 아래 PyYAML 대조는 CI 에서 건너뛰므로 이것이 CI 의 지킴이다."""
+
+    SAMPLE = '''name: x
+on:
+  schedule:
+    - cron: '23 18 * * 0'   # 일
+    # - cron: '9 9 * * *'
+    - cron: "5 4 3 * *"
+jobs:
+  decide:
+    steps:
+      - id: other
+        run: |
+          echo other
+      - name: n
+        id: check
+        env:
+          A: b
+        run: |
+          set -e
+          if true; then
+            echo "a # b"
+
+          fi
+      - name: next
+        run: echo no
+'''
+
+    def test_known_answer(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "w.yml"
+            path.write_text(self.SAMPLE, encoding="utf-8")
+            self.assertEqual(_workflow_run_block("check", path).strip(), 'set -e\nif true; then\n  echo "a # b"\n\nfi')
+            self.assertEqual(_crons(path), ["23 18 * * 0", "5 4 3 * *"])
+            path.write_text(self.SAMPLE.replace("id: check", "id: gone"), encoding="utf-8")
+            with self.assertRaises(AssertionError):   # 덩어리를 못 찾으면 실패한다
+                _workflow_run_block("check", path)
+
+
 class Workflow059PyYamlParityTest(unittest.TestCase):
     """자체 파서가 PyYAML 과 같은 결과를 내는지 -- PyYAML 이 있는 환경에서만 돈다.
 

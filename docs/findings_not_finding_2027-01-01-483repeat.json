@@ -1,0 +1,39 @@
+{
+ "schema_version": "grm-findings-not-finding/v1",
+ "created": "2027-01-01",
+ "basis": "저장된 전문과 공개 글 대조. 같은 문서의 같은 관찰이 되풀이 공개된 것.",
+ "items": [
+  {
+   "finding_id": "finding-8fd95b0e41a9f6d072ade5e7",
+   "expected_raw_signal_id": "rawsig-72fa6693765358bd7c208d46",
+   "document_id": "fda483-88793",
+   "firm_name": "Jacobus Pharmaceutical Company, Inc.",
+   "reason": "duplicate_observation",
+   "evidence": "판독본에 같은 관찰이 두 번 이상 담김. 남는 글: finding-ecaecf3f8f94cf00c8cb7903"
+  },
+  {
+   "finding_id": "finding-0ad464c820c672ef4fb5159a",
+   "expected_raw_signal_id": "rawsig-9c364aa8ec297524729985dc",
+   "document_id": "fda483-92522",
+   "firm_name": "Specialty Compounding LLC.",
+   "reason": "duplicate_observation",
+   "evidence": "판독본에 같은 관찰이 두 번 이상 담김. 남는 글: finding-6a31358afb5df96361044583"
+  },
+  {
+   "finding_id": "finding-ae111fb8eeab1dc9ddcdb451",
+   "expected_raw_signal_id": "rawsig-9c364aa8ec297524729985dc",
+   "document_id": "fda483-92522",
+   "firm_name": "Specialty Compounding LLC.",
+   "reason": "duplicate_observation",
+   "evidence": "판독본에 같은 관찰이 두 번 이상 담김. 남는 글: finding-6a31358afb5df96361044583"
+  },
+  {
+   "finding_id": "finding-e560de7d43a1f1fc2fda710b",
+   "expected_raw_signal_id": "rawsig-9c364aa8ec297524729985dc",
+   "document_id": "fda483-92522",
+   "firm_name": "Specialty Compounding LLC.",
+   "reason": "duplicate_observation",
+   "evidence": "판독본에 같은 관찰이 두 번 이상 담김. 남는 글: finding-3ec277d8ea18d7f65e353b38"
+  }
+ ]
+}

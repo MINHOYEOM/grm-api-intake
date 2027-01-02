@@ -294,7 +294,7 @@ def run_one(name: str, args: argparse.Namespace, key: str, *, get_json: Callable
                 # 한 키에 저장할 글이 다른 줄이 둘 이상 — 어느 줄이 맞는지 정하지 않았으니 아무것도 넣지 않는다
                 out["error"] = f"한 키에 다른 줄이 있다 {d['different_stored']}개 — 넣기 전에 멈춤"
                 return 2, out
-            saved = {"new": 0, "changed": 0, "same": 0, "n_failed": 0}
+            saved = {"new": 0, "changed": 0, "same": 0, "back": 0, "n_failed": 0}
             try:
                 for i in range(0, len(vals), RPC_BATCH):
                     r = store.rpc(cfg["rpc"], {"p_rows": vals[i:i + RPC_BATCH], "p_today": today.isoformat()}) or {}
@@ -304,8 +304,10 @@ def run_one(name: str, args: argparse.Namespace, key: str, *, get_json: Callable
                 if saved["n_failed"]:
                     out["error"] = f"저장 실패 {saved['n_failed']}줄"
                     return 2, out
+                # 받은 키를 함께 보낸다 — 그 밖의 줄만 빠진 것으로 적는다(같은 줄은 다시 쓰지 않는다)
                 out["finish"] = store.rpc("mfds_quasi_dmf_finish", {"p_job": name, "p_today": today.isoformat(),
-                                                                    "p_total": got["received"], "p_distinct": len(vals)})
+                                                                    "p_total": got["received"], "p_distinct": len(vals),
+                                                                    "p_keys": sorted(r[cfg["key"]] for r in vals)})
             except Exception as e:  # noqa: BLE001
                 out["error"] = f"저장 실패: {mask_service_key(str(e))[:200]}"
                 return 2, out

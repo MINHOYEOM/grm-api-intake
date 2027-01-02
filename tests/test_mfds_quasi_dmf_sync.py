@@ -101,9 +101,19 @@ class QuasiDmfSync(unittest.TestCase):
         row = up[0]["p_rows"][0]
         self.assertEqual(set(row) - {"content_sha"}, {"dmf_no", "applicant_raw", "ingr_name", "maker_name", "maker_country", "reg_date", "reg_date_raw"})
         self.assertEqual(row["reg_date"], "2005-01-02")
-        self.assertEqual(st.calls[-1], ("mfds_quasi_dmf_finish", {"p_job": "dmf", "p_today": "2027-01-01", "p_total": 3, "p_distinct": 2}))
+        self.assertEqual(st.calls[-1], ("mfds_quasi_dmf_finish", {"p_job": "dmf", "p_today": "2027-01-01", "p_total": 3, "p_distinct": 2,
+                                                         "p_keys": ["20050101-1-A-1", "20050101-2-B-2"]}))
         f = out["datasets"]["dmf"]["survey"]["firms"]
         self.assertEqual((f["applicant"]["same_key_as_drug_firm"], f["maker"]["same_key_as_drug_firm"]), (1, 0))
+
+    def test_253_same_rows_are_not_rewritten_and_finish_takes_keys(self):
+        mig = (Path(__file__).resolve().parent.parent / "web/migrations/253_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
+        for fn in ("mfds_quasi_item_upsert", "mfds_dmf_upsert"):
+            body = mig.split(f"function public.{fn}(", 1)[1].split("$$;", 1)[0]
+            self.assertNotIn("do update set", body)          # 거짓 조건이어도 줄마다 잠금을 남긴다(252)
+            self.assertIn("gone_on is not null)", body)      # 지문이 같고 판에 있는 줄은 고치지 않는다
+        self.assertIn("mfds_quasi_dmf_finish(p_job text, p_today date, p_total integer, p_distinct integer, p_keys text[])", mig)
+        self.assertNotIn("last_seen_on = st.full_on", mig)
 
     def test_quasi_rows_match_the_253_upsert_columns(self):
         r = q.to_row("quasi", quasi("300000009"))

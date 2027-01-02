@@ -16,6 +16,7 @@ drop function if exists public.mfds_dmf_for_firm(text, integer, integer);
 drop function if exists public.mfds_dmf_for_firm(text, integer);
 drop function if exists public.mfds_quasi_item_detail(text);
 drop function if exists public.mfds_quasi_items_for_firm(text, text, integer, integer);
+drop function if exists public.mfds_quasi_dmf_finish(text, date, integer, integer, text[]);
 drop function if exists public.mfds_quasi_dmf_finish(text, date, integer, integer);
 drop function if exists public.mfds_dmf_upsert(jsonb, date);
 drop function if exists public.mfds_quasi_item_upsert(jsonb, date);

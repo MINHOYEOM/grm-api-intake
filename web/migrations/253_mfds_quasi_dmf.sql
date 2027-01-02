@@ -10,7 +10,8 @@
 --   칸 이름은 의약품 표와 같게 둔다(화면 코드가 그대로 읽는다). 의약품 전제 칸(주성분 코드·제형·약전)은 두지 않는다.
 -- ② 표 mfds_dmf — 원료의약품 등록. 제품에는 잇지 않는다(허가 자료에 원료 제조소가 없다). 신청인의 업체 키로 회사에만 잇는다.
 -- ③ 읽기: mfds_quasi_items_for_firm(의약품 목록과 같은 모양 + kind 'quasi')·mfds_quasi_item_detail·mfds_dmf_for_firm(신청인이 같은 회사인 것만).
--- ④ 넣기·판 닫기는 245 와 같은 짜임(service_role 만, 지문이 같으면 본 날만 옮김, 앞 판 90% 아래면 닫지 않음). 판 상태는 mfds_permit_sync_state 의 'quasi'·'dmf'.
+-- ④ 넣기·판 닫기는 252 와 같은 짜임(service_role 만). 지문이 같고 판에 있는 줄은 다시 쓰지 않는다.
+--   판 닫기가 받은 키 목록을 받아 그 밖의 줄에만 gone_on 을 적는다. 앞 판 90% 아래거나 판에 있는 줄 수가 받은 수와 다르면 닫지 않는다. 판 상태는 mfds_permit_sync_state 의 'quasi'·'dmf'.
 --   한 번에 같은 품목코드·등록번호가 내용이 다르게 두 줄 이상 오면 하나를 고르지 않고 모두 빼서 failed·duplicates 로 알린다(내용까지 같으면 하나로).
 --   한 번호에 제조소가 여럿인 자료인지는 아직 모른다 — survey 가 번호 중복 수와 중복 줄에서 달라지는 칸을 잰 뒤에 기본키(번호 하나)를 확정한다.
 -- ⑤ 원료의약품 등록번호 정리 mfds_api_reg_nos(글) — 처분문과 DMF 가 같은 규칙으로 번호를 읽는다(SQL 하나, 받기 도구가 따라 쓰지 않는다).
@@ -39,12 +40,12 @@ create table if not exists public.mfds_quasi_item (
   class_name        text,
   content_sha       text not null check (content_sha ~ '^[0-9a-f]{64}$'),
   first_seen_on     date not null,
-  last_seen_on      date not null,
+  last_seen_on      date not null,   -- 마지막으로 쓴 날(새로 들어오거나 바뀌거나 돌아온 날). 같은 줄은 매일 다시 쓰지 않는다
+  gone_on           date,            -- 끝까지 받은 판에 없었던 날. 판에 있으면 빈다
   updated_at        timestamptz not null default now()
 );
 create index if not exists mfds_quasi_item_entp_key_idx on public.mfds_quasi_item (entp_key, entp_no);
 create index if not exists mfds_quasi_item_entp_no_idx on public.mfds_quasi_item (entp_no);
-create index if not exists mfds_quasi_item_seen_idx on public.mfds_quasi_item (last_seen_on);
 alter table public.mfds_quasi_item enable row level security;
 revoke all on public.mfds_quasi_item from public, anon, authenticated;
 grant all on public.mfds_quasi_item to service_role;
@@ -61,11 +62,11 @@ create table if not exists public.mfds_dmf (
   reg_date_raw   text,
   content_sha    text not null check (content_sha ~ '^[0-9a-f]{64}$'),
   first_seen_on  date not null,
-  last_seen_on   date not null,
+  last_seen_on   date not null,   -- 마지막으로 쓴 날
+  gone_on        date,            -- 끝까지 받은 판에 없었던 날
   updated_at     timestamptz not null default now()
 );
 create index if not exists mfds_dmf_entp_key_idx on public.mfds_dmf (entp_key);
-create index if not exists mfds_dmf_seen_idx on public.mfds_dmf (last_seen_on);
 alter table public.mfds_dmf enable row level security;
 revoke all on public.mfds_dmf from public, anon, authenticated;
 grant all on public.mfds_dmf to service_role;
@@ -79,7 +80,7 @@ set search_path = public
 set statement_timeout = '30s'
 as $$
 declare
-  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer;
+  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer; n_back integer;
 begin
   if p_rows is null or jsonb_typeof(p_rows) <> 'array' or p_today is null then
     raise exception 'mfds_quasi_item_upsert: 줄 배열과 날짜가 필요하다';
@@ -105,20 +106,25 @@ begin
   delete from _q where item_seq in (select jsonb_array_elements_text(dup));
   delete from _q a using _q b where a.item_seq = b.item_seq and a.ctid > b.ctid;
   select count(*) filter (where q.item_seq is null), count(*) filter (where q.item_seq is not null and q.content_sha <> x.content_sha),
-         count(*) filter (where q.content_sha = x.content_sha)
-    into n_new, n_changed, n_same
+         count(*) filter (where q.content_sha = x.content_sha), count(*) filter (where q.content_sha = x.content_sha and q.gone_on is not null)
+    into n_new, n_changed, n_same, n_back
     from _q x left join public.mfds_quasi_item q using (item_seq);
-  insert into public.mfds_quasi_item as q (item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, cancel_name, cancel_date,
-                                          item_permit_date, class_no, class_name, content_sha, first_seen_on, last_seen_on)
+  -- 같은 줄(지문이 같고 판에 있음)은 건드리지 않는다. on conflict … do update where 는 거짓이어도 줄마다 잠금을 WAL 에 남겨(252) 고치기와 넣기를 나눈다
+  update public.mfds_quasi_item q set
+    item_name = x.item_name, item_eng_name = x.item_eng_name, entp_name = x.entp_name, entp_key = x.entp_key,
+    entp_no = x.entp_no, cancel_name = x.cancel_name, cancel_date = x.cancel_date,
+    item_permit_date = x.item_permit_date, class_no = x.class_no, class_name = x.class_name,
+    last_seen_on = greatest(q.last_seen_on, p_today), content_sha = x.content_sha, gone_on = null,
+    updated_at = case when q.content_sha = x.content_sha then q.updated_at else now() end
+    from _q x
+   where q.item_seq = x.item_seq and (q.content_sha <> x.content_sha or q.gone_on is not null);
+  insert into public.mfds_quasi_item (item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, cancel_name, cancel_date,
+                                      item_permit_date, class_no, class_name, content_sha, first_seen_on, last_seen_on)
   select item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, cancel_name, cancel_date,
-         item_permit_date, class_no, class_name, content_sha, first_seen_on, last_seen_on from _q
-  on conflict (item_seq) do update set
-    item_name = excluded.item_name, item_eng_name = excluded.item_eng_name, entp_name = excluded.entp_name, entp_key = excluded.entp_key,
-    entp_no = excluded.entp_no, cancel_name = excluded.cancel_name, cancel_date = excluded.cancel_date,
-    item_permit_date = excluded.item_permit_date, class_no = excluded.class_no, class_name = excluded.class_name,
-    last_seen_on = greatest(q.last_seen_on, excluded.last_seen_on), content_sha = excluded.content_sha,
-    updated_at = case when q.content_sha = excluded.content_sha then q.updated_at else now() end;
-  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
+         item_permit_date, class_no, class_name, content_sha, first_seen_on, last_seen_on
+    from _q x where not exists (select 1 from public.mfds_quasi_item q where q.item_seq = x.item_seq)
+  on conflict (item_seq) do nothing;
+  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'back', n_back, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
 end;
 $$;
 
@@ -130,7 +136,7 @@ set search_path = public
 set statement_timeout = '30s'
 as $$
 declare
-  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer;
+  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer; n_back integer;
 begin
   if p_rows is null or jsonb_typeof(p_rows) <> 'array' or p_today is null then
     raise exception 'mfds_dmf_upsert: 줄 배열과 날짜가 필요하다';
@@ -154,24 +160,30 @@ begin
   delete from _d where dmf_no in (select jsonb_array_elements_text(dup));
   delete from _d a using _d b where a.dmf_no = b.dmf_no and a.ctid > b.ctid;
   select count(*) filter (where d.dmf_no is null), count(*) filter (where d.dmf_no is not null and d.content_sha <> x.content_sha),
-         count(*) filter (where d.content_sha = x.content_sha)
-    into n_new, n_changed, n_same
+         count(*) filter (where d.content_sha = x.content_sha), count(*) filter (where d.content_sha = x.content_sha and d.gone_on is not null)
+    into n_new, n_changed, n_same, n_back
     from _d x left join public.mfds_dmf d using (dmf_no);
-  insert into public.mfds_dmf as d (dmf_no, applicant_raw, entp_key, ingr_name, maker_name, maker_country, reg_date, reg_date_raw,
-                                   content_sha, first_seen_on, last_seen_on)
+  update public.mfds_dmf d set
+    applicant_raw = x.applicant_raw, entp_key = x.entp_key, ingr_name = x.ingr_name,
+    maker_name = x.maker_name, maker_country = x.maker_country, reg_date = x.reg_date, reg_date_raw = x.reg_date_raw,
+    last_seen_on = greatest(d.last_seen_on, p_today), content_sha = x.content_sha, gone_on = null,
+    updated_at = case when d.content_sha = x.content_sha then d.updated_at else now() end
+    from _d x
+   where d.dmf_no = x.dmf_no and (d.content_sha <> x.content_sha or d.gone_on is not null);
+  insert into public.mfds_dmf (dmf_no, applicant_raw, entp_key, ingr_name, maker_name, maker_country, reg_date, reg_date_raw,
+                               content_sha, first_seen_on, last_seen_on)
   select dmf_no, applicant_raw, entp_key, ingr_name, maker_name, maker_country, reg_date, reg_date_raw,
-         content_sha, first_seen_on, last_seen_on from _d
-  on conflict (dmf_no) do update set
-    applicant_raw = excluded.applicant_raw, entp_key = excluded.entp_key, ingr_name = excluded.ingr_name,
-    maker_name = excluded.maker_name, maker_country = excluded.maker_country, reg_date = excluded.reg_date, reg_date_raw = excluded.reg_date_raw,
-    last_seen_on = greatest(d.last_seen_on, excluded.last_seen_on), content_sha = excluded.content_sha,
-    updated_at = case when d.content_sha = excluded.content_sha then d.updated_at else now() end;
-  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
+         content_sha, first_seen_on, last_seen_on
+    from _d x where not exists (select 1 from public.mfds_dmf d where d.dmf_no = x.dmf_no)
+  on conflict (dmf_no) do nothing;
+  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'back', n_back, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
 end;
 $$;
 
--- 판 닫기 — 두 표가 같이 쓴다. 이번 판에서 본 수가 받은 수와 맞지 않거나 앞 판의 90% 아래면 멈추고 확인 시각을 옮기지 않는다.
-create or replace function public.mfds_quasi_dmf_finish(p_job text, p_today date, p_total integer, p_distinct integer)
+-- 판 닫기 — 두 표가 같이 쓴다. 받은 키(p_keys) 밖의 줄에만 gone_on 을 적는다(252 와 같음).
+-- 키 수가 받은 수와 다르거나, 앞 판의 90% 아래거나, 판에 있는 줄 수가 받은 수와 다르면 멈추고 아무것도 바꾸지 않는다.
+drop function if exists public.mfds_quasi_dmf_finish(text, date, integer, integer);   -- 초안의 앞 모양(키 목록 없이)
+create or replace function public.mfds_quasi_dmf_finish(p_job text, p_today date, p_total integer, p_distinct integer, p_keys text[])
 returns jsonb
 language plpgsql
 security definer
@@ -179,7 +191,7 @@ set search_path = public
 set statement_timeout = '30s'
 as $$
 declare
-  prev integer; seen integer; gone integer; st jsonb;
+  prev integer; alive integer; n_gone integer; gone integer; st jsonb;
 begin
   if p_job not in ('quasi', 'dmf') then
     raise exception 'mfds_quasi_dmf_finish: 알 수 없는 판 %', p_job;
@@ -187,19 +199,29 @@ begin
   if p_today is null or coalesce(p_total, 0) <= 0 or coalesce(p_distinct, 0) <= 0 or p_distinct > p_total then
     raise exception 'mfds_quasi_dmf_finish: 받은 수가 이상하다 (%/%)', p_distinct, p_total;
   end if;
+  if (select count(distinct k) from unnest(p_keys) k where k is not null) <> p_distinct then
+    raise exception 'mfds_quasi_dmf_finish: 키 %개, 받은 줄 %', coalesce(cardinality(p_keys), 0), p_distinct;
+  end if;
   select (s.state ->> 'distinct')::integer into prev from public.mfds_permit_sync_state s where s.job = p_job;
   if prev is not null and p_distinct < prev * 0.9 then
     raise exception 'mfds_quasi_dmf_finish: 앞 판(%)보다 너무 적다 %', prev, p_distinct;
   end if;
+  create temp table if not exists _seen (k text primary key) on commit drop;
+  truncate _seen;
+  insert into _seen select distinct k from unnest(p_keys) k where k is not null;
   if p_job = 'quasi' then
-    select count(*) filter (where q.last_seen_on = p_today), count(*) filter (where q.last_seen_on < p_today) into seen, gone from public.mfds_quasi_item q;
+    update public.mfds_quasi_item q set gone_on = p_today where q.gone_on is null and not exists (select 1 from _seen s where s.k = q.item_seq);
+    get diagnostics n_gone = row_count;
+    select count(*) filter (where q.gone_on is null), count(*) filter (where q.gone_on is not null) into alive, gone from public.mfds_quasi_item q;
   else
-    select count(*) filter (where d.last_seen_on = p_today), count(*) filter (where d.last_seen_on < p_today) into seen, gone from public.mfds_dmf d;
+    update public.mfds_dmf d set gone_on = p_today where d.gone_on is null and not exists (select 1 from _seen s where s.k = d.dmf_no);
+    get diagnostics n_gone = row_count;
+    select count(*) filter (where d.gone_on is null), count(*) filter (where d.gone_on is not null) into alive, gone from public.mfds_dmf d;
   end if;
-  if seen <> p_distinct then
-    raise exception 'mfds_quasi_dmf_finish: 저장된 줄 %, 받은 줄 %', seen, p_distinct;
+  if alive <> p_distinct then
+    raise exception 'mfds_quasi_dmf_finish: 저장된 줄 %, 받은 줄 %', alive, p_distinct;   -- 위의 gone_on 도 함께 되돌린다
   end if;
-  st := jsonb_build_object('last_ok', now(), 'full_on', p_today, 'total', p_total, 'distinct', p_distinct, 'gone', gone);
+  st := jsonb_build_object('last_ok', now(), 'full_on', p_today, 'total', p_total, 'distinct', p_distinct, 'gone_now', n_gone, 'gone', gone);
   insert into public.mfds_permit_sync_state as s (job, state, updated_at) values (p_job, st, now())
   on conflict (job) do update set state = excluded.state, updated_at = excluded.updated_at;
   return st;
@@ -222,11 +244,11 @@ as $$
     select (s.state ->> 'full_on')::date as full_on, s.state -> 'last_ok' as last_ok from public.mfds_permit_sync_state s where s.job = 'quasi'
   ), f as (
     select q.* from public.mfds_quasi_item q, st
-     where nullif(p_entp_key, '') is not null and q.entp_key = p_entp_key and q.last_seen_on = st.full_on
+     where nullif(p_entp_key, '') is not null and q.entp_key = p_entp_key and q.gone_on is null and st.full_on is not null
        and (p_entp_no is null or (p_entp_no = '' and q.entp_no is null) or q.entp_no = p_entp_no)
     union all
     select q.* from public.mfds_quasi_item q, st
-     where nullif(p_entp_key, '') is null and nullif(p_entp_no, '') is not null and q.entp_no = p_entp_no and q.last_seen_on = st.full_on
+     where nullif(p_entp_key, '') is null and nullif(p_entp_no, '') is not null and q.entp_no = p_entp_no and q.gone_on is null and st.full_on is not null
   ), lim as (
     select least(greatest(coalesce(p_limit, 200), 1), 500) as l, greatest(coalesce(p_offset, 0), 0) as o
   )
@@ -256,7 +278,8 @@ set statement_timeout = '5s'
 as $$
   select jsonb_build_object('kind', 'quasi', 'item_seq', q.item_seq, 'item_name', q.item_name, 'item_eng_name', q.item_eng_name,
            'entp_name', q.entp_name, 'entp_key', q.entp_key, 'entp_no', q.entp_no, 'cancel_name', q.cancel_name, 'cancel_date', q.cancel_date,
-           'item_permit_date', q.item_permit_date, 'class_no', q.class_no, 'class_name', q.class_name, 'seen_on', q.last_seen_on)
+           'item_permit_date', q.item_permit_date, 'class_no', q.class_no, 'class_name', q.class_name,
+           'seen_on', case when q.gone_on is null then (select (s.state ->> 'full_on')::date from public.mfds_permit_sync_state s where s.job = 'quasi') end)
     from public.mfds_quasi_item q where q.item_seq = p_item_seq
 $$;
 
@@ -273,7 +296,7 @@ as $$
   with st as (
     select (s.state ->> 'full_on')::date as full_on, s.state -> 'last_ok' as last_ok from public.mfds_permit_sync_state s where s.job = 'dmf'
   ), f as (
-    select d.* from public.mfds_dmf d, st where nullif(p_entp_key, '') is not null and d.entp_key = p_entp_key and d.last_seen_on = st.full_on
+    select d.* from public.mfds_dmf d, st where nullif(p_entp_key, '') is not null and d.entp_key = p_entp_key and d.gone_on is null and st.full_on is not null
   )
   select jsonb_build_object(
     'total', (select count(*) from f),
@@ -287,10 +310,10 @@ $$;
 
 revoke all on function public.mfds_quasi_item_upsert(jsonb, date) from public, anon, authenticated;
 revoke all on function public.mfds_dmf_upsert(jsonb, date) from public, anon, authenticated;
-revoke all on function public.mfds_quasi_dmf_finish(text, date, integer, integer) from public, anon, authenticated;
+revoke all on function public.mfds_quasi_dmf_finish(text, date, integer, integer, text[]) from public, anon, authenticated;
 grant execute on function public.mfds_quasi_item_upsert(jsonb, date) to service_role;
 grant execute on function public.mfds_dmf_upsert(jsonb, date) to service_role;
-grant execute on function public.mfds_quasi_dmf_finish(text, date, integer, integer) to service_role;
+grant execute on function public.mfds_quasi_dmf_finish(text, date, integer, integer, text[]) to service_role;
 -- 화면 읽기는 의약품 목록(230)과 같이 로그인한 회원과 service_role 만
 revoke all on function public.mfds_quasi_items_for_firm(text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.mfds_quasi_item_detail(text) from public, anon, authenticated;

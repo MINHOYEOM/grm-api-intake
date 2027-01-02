@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-0132cc7c5f406b708e0ad4fc",
+  "kind": "restore",
+  "finding_text_old_md5": "e1354cc842cc323c307b3424ed3dfa81",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "finding_text": "The process of [redacted] material from the [redacted], commonly performed during routine manufacturing, including [redacted] used in [redacted] containing drug products for the US market, has not been adequately assessed to ensure that material obtained from this process is of suitable quality prior to further processing.",
+  "finding_text_ko": "미국(US) 시장용 [redacted] 함유 의약품에 사용하는 [redacted]을 포함하여 일상 제조 중 흔히 수행하는, [redacted]에서 원료를 (판독 불가)하는 공정에 대해, 추가 가공 전 해당 공정으로 얻은 원료가 적절한 품질인지 보장하기 위한 평가가 충분하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-58ef7416b8cf8dfd9297d8ef",
+  "kind": "restore",
+  "finding_text_old_md5": "5058f1af8388633f609cadb75a75dc9d",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "finding_text": "The cell bank transport system for internal transfer of [redacted] cell banks are not qualified.",
+  "finding_text_ko": "[redacted] 세포은행을 내부 이송하는 세포은행 운송 시스템은 적격성평가되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-31bddc609f7260fef07e50d4",
+  "kind": "restore",
+  "finding_text_old_md5": "0b16e46cbcd7a6cb6953cfdfd0e7cc35",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균 가공 구역의 환경 조건 모니터링 체계가 미흡하다.",
+  "translation_method": "llm_assisted"
+ }
+]

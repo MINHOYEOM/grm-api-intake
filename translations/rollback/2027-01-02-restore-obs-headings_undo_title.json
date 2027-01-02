@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-0132cc7c5f406b708e0ad4fc",
+  "kind": "restore",
+  "finding_text_old_md5": "96f7bead7f1f45c3cf7da2463ecb2cb2",
+  "expected_ko_md5": "5828fd690af5b4eaec7c2f1037c4287e",
+  "finding_text": "A.",
+  "finding_text_ko": "",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-58ef7416b8cf8dfd9297d8ef",
+  "kind": "restore",
+  "finding_text_old_md5": "e19fa998c938b74f0255ddeec89b7d85",
+  "expected_ko_md5": "57f7428e9a9c88bb124fcf4292f8e36b",
+  "finding_text": ".",
+  "finding_text_ko": "",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-31bddc609f7260fef07e50d4",
+  "kind": "restore",
+  "finding_text_old_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "expected_ko_md5": "63e36d7c35d6d321052bcaa0303573ef",
+  "finding_text": "v.",
+  "finding_text_ko": "",
+  "translation_method": "llm_assisted"
+ }
+]

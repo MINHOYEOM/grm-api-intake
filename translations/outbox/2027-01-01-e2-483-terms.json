@@ -10,6 +10,7 @@
   "finding_id": "finding-62b1cff8d3864736a129ced5",
   "finding_text": "Buildings used in the manufacture, processing, packing or holding ofdrug products are not free ofinfestation by rodents, birds insects, and other vennin.",
   "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 건물에 설치류, 조류, 곤충 및 기타 해충의 침입이 있었다.",
+  "ko_check_ok": {"negation_lost": "are not free of infestation = 침입이 있었다(이중 부정을 풀어 옮김)"},
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c9825c7e95be38d61a2cac4f40c84867"
  },
@@ -381,6 +382,7 @@
   "finding_id": "finding-6f7252cc5b4909a81ff8f71b",
   "finding_text": "Cleaning validation has not been conducted for indirect product contact parts used in the fi lling( or (4) For example, the manual cleaning processes for the( D) (4} Itweezers and gaskets that are used in the filling(D) (4) which come into indirect contact with sterile components before filling have not been validated.",
   "finding_text_ko": "[redacted] 충전에 사용되는 간접 제품 접촉 부품에 대해 세척 밸리데이션이 수행되지 않았다. 예를 들어, [redacted] 충전에 사용되며 충전 전 멸균 구성품과 간접 접촉하는 [redacted] 핀셋 및 개스킷의 수동 세척 공정이 밸리데이션되지 않았다.",
+  "ko_check_ok": {"num_lost": "(4) 는 깨진 가림 표시 (b)(4) 의 조각이며 숫자가 아님"},
   "translation_method": "manual",
   "expected_ko_md5": "f9db223852cbc1f05b02f9753f9fa711"
  },

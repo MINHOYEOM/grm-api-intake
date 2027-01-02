@@ -11,8 +11,11 @@
           키 중복(줄이 모두 같은지, 저장할 글이 다른지, 쪽을 건너갔는지), 저장 꼴로 옮겨지지 않는 줄,
           포털 분류 이름(취하 구분·품목 분류·제조국)의 줄 수, 허가 자료(읽기만)의 회사와 업체 키가 같은 회사 수.
           칸 이름·숫자·포털 분류 이름만 찍는다 — 업체·제품·번호 값은 찍지 않는다.
-  full    전체를 받아 --apply 일 때만 저장한다. 끝까지 받은 뒤 한 키에 저장할 글이 다른 줄이 있으면 아무것도 넣지 않고 멈춘다.
+  full    전체를 받아 --apply 일 때만 저장한다. 번호가 없는 줄과 한 번호에 저장할 글이 다른 줄은 모두 빼고(하나를 고르지 않는다)
+          나머지를 넣는다. 뺀 줄이 20줄 또는 받은 수의 0.5% 를 넘으면 아무것도 넣지 않고 멈춘다.
+          뺀 줄은 결과의 held 에 번호·성분·등록일·제조국(의약외품은 품목코드)과 다른 칸의 이름만 적는다(회사 이름은 적지 않는다).
           저장 뒤 mfds_quasi_dmf_finish 로 판을 닫는다(받은 수와 저장된 수가 맞고 앞 판의 90% 이상일 때만).
+          뺀 번호 가운데 이미 저장돼 판에 있는 것은 판 닫기의 키에 함께 넣어 저장된 값 그대로 둔다.
 
 조용히 빠지지 않게: 응답 이상·빈 쪽·받은 줄 수 부족·권한 거절이면 exit 2 이고 판을 닫지 않는다.
 
@@ -45,6 +48,9 @@ RPC_BATCH = 500
 NEVER_READ = {"BIZRNO"}
 DOC_KEYS = {"EE_DOC_DATA", "UD_DOC_DATA", "NB_DOC_DATA"}      # 효능·용법·주의 문서(XML 글) — 세기만
 TOP = 12                                                     # 분류 이름은 줄이 많은 것부터 이만큼
+# 번호가 없는 줄·한 번호에 저장할 글이 다른 줄은 고르지 않고 뺀다. 뺀 줄이 이보다 많으면(둘 중 하나라도 넘으면) 전체를 멈춘다
+HOLD_MAX_ROWS = 20
+HOLD_MAX_SHARE = 0.005
 
 # 저장 칸 → 응답 칸. 2027-01-01 probe(실행 53122735372)의 칸 이름. survey 로 채움률·중복을 확인한 뒤 저장한다.
 DATASETS: dict[str, dict[str, Any]] = {
@@ -59,6 +65,8 @@ DATASETS: dict[str, dict[str, Any]] = {
         "labels": ("CANCEL_CODE_NAME", "CLASS_NO_NAME", "PERMIT_KIND_CODE_NM"),
         "firms": {"entp": "ENTP_NAME"},
         "rpc": "mfds_quasi_item_upsert",
+        "table": "mfds_quasi_item",
+        "show": ("item_seq",),                                   # 뺀 줄 보고에 적는 칸(회사 이름은 적지 않는다)
     },
     "dmf": {
         "dataset": "15057075",
@@ -71,6 +79,8 @@ DATASETS: dict[str, dict[str, Any]] = {
         # 신청인(ENTP_NAME)이 국내 회사인지: 허가 자료 회사와 업체 키가 같은 수를 제조소(MNFCTR_NAME)와 견준다
         "firms": {"applicant": "ENTP_NAME", "maker": "MNFCTR_NAME"},
         "rpc": "mfds_dmf_upsert",
+        "table": "mfds_dmf",
+        "show": ("dmf_no", "ingr_name", "reg_date", "maker_country"),   # 신청인·제조소 이름은 적지 않는다
     },
 }
 
@@ -100,6 +110,16 @@ def to_row(name: str, item: dict[str, Any]) -> dict[str, Any] | None:
         row["reg_date"] = read_date(row["reg_date_raw"])
     row["content_sha"] = _sha({k: v for k, v in row.items() if k != cfg["key"]})
     return row
+
+
+def shown(name: str, item: dict[str, Any]) -> dict[str, Any]:
+    """뺀 줄 보고용 — 정해 둔 칸만(회사 이름 없이)."""
+    cfg = DATASETS[name]
+    src = dict(cfg["fields"], reg_date=cfg["fields"].get("reg_date_raw", ""))
+    out = {k: _text(item.get(src[k])) if k in src else None for k in cfg["show"]}
+    if "reg_date" in out:
+        out["reg_date"] = read_date(out["reg_date"]) or out["reg_date"]
+    return out
 
 
 def fetch_all(name: str, key: str, on_page: Callable[[list[dict[str, Any]]], None], *, get_json: Callable[..., Any] = http_get_json,
@@ -240,6 +260,18 @@ class Store:
             raise RuntimeError(f"{fn} HTTP {resp.status_code}: {resp.text[:200]}")
         return resp.json() if resp.text else None
 
+    def alive(self, table: str, col: str, keys: list[str]) -> set[str]:
+        """저장된 줄 가운데 판에 있는(gone_on 이 빈) 키 — 읽기만."""
+        out: set[str] = set()
+        for i in range(0, len(keys), 100):
+            part = ",".join('"' + k.replace('"', "") + '"' for k in keys[i:i + 100])
+            resp = self._s.get(f"{self._base}/rest/v1/{table}", headers=self._h,
+                               params={"select": col, col: f"in.({part})", "gone_on": "is.null"}, timeout=60)
+            if resp.status_code >= 300:
+                raise RuntimeError(f"{table} 읽기 HTTP {resp.status_code}")
+            out |= {str(r.get(col)) for r in resp.json()}
+        return out
+
     def permits(self) -> dict[str, tuple[bool, str]]:
         """{품목코드: (정상 여부, 업체 키)} — 읽기만."""
         out: dict[str, tuple[bool, str]] = {}
@@ -264,14 +296,22 @@ def run_one(name: str, args: argparse.Namespace, key: str, *, get_json: Callable
     out: dict[str, Any] = {"dataset": cfg["dataset"], "ok": False}
     survey = Survey(name)
     rows: dict[str, dict[str, Any]] = {}
+    alt: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)   # 한 키에 저장할 글이 다른 줄들(지문 → 줄)
+    blank: list[dict[str, Any]] = []                                # 번호가 없는 줄(보고할 칸만)
 
     def on_page(items: list[dict[str, Any]]) -> None:
         survey.add(items)
         if args.mode == "full":
             for it in items:
                 r = to_row(name, it)
-                if r is not None:
-                    rows.setdefault(r[cfg["key"]], r)      # 같은 글이면 어느 줄이든 같다. 다른 글은 아래에서 멈춘다
+                if r is None:
+                    blank.append(shown(name, it))
+                    continue
+                k = r[cfg["key"]]
+                first = rows.setdefault(k, r)      # 같은 글이면 어느 줄이든 같다
+                if first["content_sha"] != r["content_sha"]:
+                    alt[k].setdefault(first["content_sha"], first)
+                    alt[k].setdefault(r["content_sha"], r)
 
     try:
         got = fetch_all(name, key, on_page, get_json=get_json, sleep=sleep, delay=args.delay, max_pages=args.max_pages)
@@ -281,19 +321,42 @@ def run_one(name: str, args: argparse.Namespace, key: str, *, get_json: Callable
     out.update(got)
     out["survey"] = survey.report(permits)
     if args.mode == "full":
-        vals = list(rows.values())
-        d = survey.dup()
-        out["rows"] = {"distinct": len(vals), "no_key": survey.no_key, "conflicting_keys": d["different_stored"]}
+        # 번호가 없는 줄과, 한 키에 저장할 글이 다른 줄은 모두 뺀다(하나를 고르지 않는다). 나머지만 넣는다.
+        held = sorted(alt)
+        key_rows = Counter()
+        for k in held:
+            key_rows[k] = survey.key_rows[k]
+        vals = [r for k, r in rows.items() if k not in alt]
+        n_held = len(blank) + sum(key_rows.values())
+        out["rows"] = {"distinct": len(vals), "no_key": survey.no_key, "conflicting_keys": len(held)}
         if name == "dmf":
             out["rows"]["reg_date_text_only"] = sum(1 for r in vals if r["reg_date_raw"] and not r["reg_date"])
+        # 뺀 줄: 키마다 줄 수와 다른 칸의 이름(값은 적지 않는다), 보고 칸은 줄마다
+        skip = {"content_sha"}
+        out["held"] = {
+            "rows": n_held, "no_key_rows": len(blank), "keys": len(held),
+            "limit": {"rows": HOLD_MAX_ROWS, "share": HOLD_MAX_SHARE},
+            "by_key": [{"key": k, "rows": key_rows[k],
+                        "differs": sorted({c for r in alt[k].values() for c in r
+                                           if c not in skip and len({str(x.get(c)) for x in alt[k].values()}) > 1}),
+                        "shown": [{c: r.get(c) for c in cfg["show"]} for _sha, r in sorted(alt[k].items())]}
+                       for k in held],
+            "no_key": blank,
+        }
         if args.apply:
             if args.max_pages:
                 out["error"] = "--max-pages 로 끊은 판은 저장하지 않는다"
                 return 2, out
-            if d["different_stored"]:
-                # 한 키에 저장할 글이 다른 줄이 둘 이상 — 어느 줄이 맞는지 정하지 않았으니 아무것도 넣지 않는다
-                out["error"] = f"한 키에 다른 줄이 있다 {d['different_stored']}개 — 넣기 전에 멈춤"
+            if n_held > HOLD_MAX_ROWS or n_held > got["received"] * HOLD_MAX_SHARE:
+                out["error"] = f"뺄 줄 {n_held}줄 — {HOLD_MAX_ROWS}줄 또는 받은 수의 {HOLD_MAX_SHARE:.1%} 를 넘어 넣기 전에 멈춤"
                 return 2, out
+            try:
+                # 뺀 키 가운데 이미 저장돼 판에 있는 것은 그대로 둔다 — 빠진 것으로 적지 않게 판 닫기의 키에 함께 넣는다
+                keep = sorted(store.alive(cfg["table"], cfg["key"], held)) if held else []
+            except Exception as e:  # noqa: BLE001
+                out["error"] = f"저장된 키 읽기 실패: {mask_service_key(str(e))[:200]}"
+                return 2, out
+            out["held"]["kept_stored"] = len(keep)
             saved = {"new": 0, "changed": 0, "same": 0, "back": 0, "n_failed": 0}
             try:
                 for i in range(0, len(vals), RPC_BATCH):
@@ -305,9 +368,10 @@ def run_one(name: str, args: argparse.Namespace, key: str, *, get_json: Callable
                     out["error"] = f"저장 실패 {saved['n_failed']}줄"
                     return 2, out
                 # 받은 키를 함께 보낸다 — 그 밖의 줄만 빠진 것으로 적는다(같은 줄은 다시 쓰지 않는다)
+                keys = sorted({r[cfg["key"]] for r in vals} | set(keep))
                 out["finish"] = store.rpc("mfds_quasi_dmf_finish", {"p_job": name, "p_today": today.isoformat(),
-                                                                    "p_total": got["received"], "p_distinct": len(vals),
-                                                                    "p_keys": sorted(r[cfg["key"]] for r in vals)})
+                                                                    "p_total": got["received"], "p_distinct": len(keys),
+                                                                    "p_keys": keys})
             except Exception as e:  # noqa: BLE001
                 out["error"] = f"저장 실패: {mask_service_key(str(e))[:200]}"
                 return 2, out

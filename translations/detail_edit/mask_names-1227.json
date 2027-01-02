@@ -102,7 +102,7 @@
  {
   "op": "mask_names",
   "finding_id": "finding-786e6323e4f7e47ea75defd7",
-  "finding_text_md5": "371162f484e8173e9bca82c543ee47a6",
+  "finding_text_md5": "9016aeec5de615ac47faaa7164fead7e",
   "old_detail_md5": "effefa8d09570d5b71b543422575baeb",
   "old_detail_ko_md5": "eb7c46e0fbb1cfa56631194e61cbc38b",
   "spans": [

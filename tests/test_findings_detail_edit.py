@@ -274,6 +274,19 @@ class RepoTest(unittest.TestCase):
             outbox, _ = ed.load_items(sorted((ROOT / ed.OUTBOX_DIR).glob("*.json")))
             self.assertEqual(ed.superseded(items, outbox), [], "새 번역이 들어온 글의 항목은 detail_edit 에서 지운다")
 
+    def test_title_changes_are_followed_by_the_edit_items(self):
+        # 표제를 바꾸는 배치가 들어오면 그 글의 항목은 옛 표제 지문에 남아 heading_changed_or_missing 으로 실패한다.
+        items, _ = ed.load_items(sorted((ROOT / ed.DEFAULT_DIR).glob("*.json")))
+        titles, _ = ed.load_items(sorted((ROOT / "translations" / "outbox").glob("*.json")))
+        changes: dict[str, list[dict]] = {}
+        for x in titles:
+            if x.get("finding_text_old_md5"):
+                changes.setdefault(x["finding_id"], []).append(x)
+        stale = [i["finding_id"] for i in items if (seen := changes.get(i["finding_id"]))
+                 and i["finding_text_md5"] in {x["finding_text_old_md5"] for x in seen}
+                 and i["finding_text_md5"] != ed.md5_text(str(seen[-1]["finding_text"]))]
+        self.assertEqual(stale, [], "표제를 바꾼 글은 detail_edit 의 finding_text_md5 를 새 표제로 고친다")
+
     def test_workflow_runs_edits_after_the_batches(self):
         wf = (ROOT / ".github" / "workflows" / "grm-findings-detail-apply.yml").read_text(encoding="utf-8")
         self.assertIn("- 'translations/detail_edit/**'", wf)

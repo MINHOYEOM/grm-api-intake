@@ -1,0 +1,47 @@
+[
+ {
+  "op": "mask_names",
+  "finding_id": "finding-5ee1270e618dc0e913e422b0",
+  "finding_text_md5": "7fe6a026fb2f45afdf05408ba1b1bbbc",
+  "old_detail_md5": "feb5c8bf9fe4dfeefbfe963c80111ed8",
+  "old_detail_ko_md5": "e42b6628e3b716d3faf54714832a092c",
+  "new_detail_md5": "5435414a7e1022945ec0d74ced4450c5",
+  "new_detail_ko_md5": "93432db01a7f7c8802141d1ade24954a",
+  "spans": [
+   [
+    248,
+    267
+   ],
+   [
+    283,
+    296
+   ],
+   [
+    2962,
+    2977
+   ],
+   [
+    2992,
+    3012
+   ]
+  ],
+  "spans_ko": [
+   [
+    160,
+    179
+   ],
+   [
+    195,
+    208
+   ],
+   [
+    1985,
+    2000
+   ],
+   [
+    2015,
+    2035
+   ]
+  ]
+ }
+]

@@ -23,6 +23,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "grm-library-staging.yml"
 _BASH = shutil.which("bash")
@@ -237,6 +238,47 @@ class DecideGateContractTest(unittest.TestCase):
             self.skipTest("POSIX 아님 — CI(ubuntu)에서 강제된다")
         self.assertTrue(_BASH, "리눅스인데 bash 를 못 찾았다")
         self.assertTrue(_REAL_DATE, "리눅스인데 GNU date 로 날짜 계산을 못 했다")
+
+
+class ParserKnownAnswerTest(unittest.TestCase):
+    """답을 아는 보기로 자체 파서를 본다 — 아래 PyYAML 대조는 CI 에서 건너뛰므로 이것이 CI 의 지킴이다."""
+
+    SAMPLE = '''name: x
+on:
+  schedule:
+    - cron: '23 18 * * 0'   # 일
+    # - cron: '9 9 * * *'
+    - cron: "5 4 3 * *"
+jobs:
+  decide:
+    steps:
+      - id: other
+        run: |
+          echo other
+      - name: n
+        id: check
+        env:
+          A: b
+        run: |
+          set -e
+          if true; then
+            echo "a # b"
+
+          fi
+      - name: next
+        run: echo no
+'''
+
+    def test_known_answer(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "w.yml"
+            path.write_text(self.SAMPLE, encoding="utf-8")
+            with mock.patch(f"{__name__}.WORKFLOW", path):
+                self.assertEqual(_decide_script().strip(), 'set -e\nif true; then\n  echo "a # b"\n\nfi')
+                self.assertEqual(_crons(), {"23 18 * * 0", "5 4 3 * *"})
+            path.write_text(self.SAMPLE.replace("id: check", "id: gone"), encoding="utf-8")
+            with mock.patch(f"{__name__}.WORKFLOW", path), self.assertRaises(AssertionError):   # 덩어리를 못 찾으면 실패한다
+                _decide_script()
 
 
 class PyYamlParityTest(unittest.TestCase):

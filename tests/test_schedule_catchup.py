@@ -363,6 +363,7 @@ class RunAll(unittest.TestCase):
             "grm-rum-analytics.yml": ("2026-11-23T04:30Z", {"probe": "true"}, "점검"),
             "grm-stranded-batch-pr.yml": ("2026-11-23T08:41Z", None, "경보"),
             "grm-fda-citations-snapshot.yml": ("2026-11-02T16:47Z", None, "경보"),
+            "grm-fda-citation-firms-refresh.yml": ("2026-11-02T16:13Z", None, "경보"),
             "grm-publish-watchdog.yml": ("2026-11-23T04:43Z", {"monitor_only": "true"}, "점검"),
             "grm-completeness-daily.yml": ("2026-11-23T14:07Z", None, "경보"),
             "grm-db-backup.yml": ("2026-11-22T20:37Z", {}, "apply"),

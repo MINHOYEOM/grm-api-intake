@@ -594,6 +594,30 @@ def _write_report(path: str | None, report: dict[str, Any]) -> None:
         print(text)
 
 
+# 실행 로그(gh run view --log)용. 걸림 이유의 괄호 안에는 걸린 낱말이 섞이므로 규칙 이름만 골라 싣는다.
+_SOURCE_RULE_RE = re.compile(r"\b(num_lost|num_added|negation_lost|negation_half|translator_remark|inspection_time|paren|term:[\w-]+)")
+_HELD_RE = re.compile(r"finding_id=(\S+) ko wording held \((.*)\) — skipped")
+
+
+def log_lines(report: dict[str, Any]) -> list[str]:
+    """합계 한 줄 + 걸린 글마다 finding_id 와 규칙 이름. 글 본문·국문은 싣지 않는다."""
+    lines = [f"합계: 적용 {report['items_succeeded']} · 그대로 {report['items_unchanged']} · "
+             f"held {report['items_ko_wording_held'] + report['items_ko_changed']} · "
+             f"errors {len(report['errors'])} · incomplete {report['incomplete']}"]
+    for error in report["errors"]:
+        held = _HELD_RE.search(error)
+        if held:
+            fid, inner = held.groups()
+            if inner.startswith(ko_source_check.HELD_REASON):
+                inner = " ".join(dict.fromkeys(_SOURCE_RULE_RE.findall(inner))) or ko_source_check.HELD_REASON
+            lines.append(f"{fid} {inner}")
+        elif "live finding_text_ko changed" in error:
+            lines.append(f"{error.split('finding_id=', 1)[1].split()[0]} ko_changed")
+        else:
+            lines.append(error)   # 파일 이름·finding_id·HTTP 코드·건수만 든 고정 문구
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -647,6 +671,8 @@ def main(argv: list[str] | None = None) -> int:
     # even a red (exit 1) run leaves the report behind for the workflow's
     # step summary to surface.
     _write_report(args.output, report)
+    if args.output:
+        print("\n".join(log_lines(report)))
 
     # FIND-1 M13b: PATCH is still idempotent and outbox files are still never
     # removed, so a future scheduled run naturally retries anything that

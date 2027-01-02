@@ -1045,7 +1045,7 @@ grm-api-intake/
    ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
-   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] 매월 2일 16:13 UTC + dispatch — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-clause-outcome-refresh.yml # [조항별 결과 통계] dispatch 전용 — clause_outcome_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
    ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지

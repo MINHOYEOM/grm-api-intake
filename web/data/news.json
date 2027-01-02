@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2027-01-01",
+ "measured_on": "2027-01-02",
  "window_days": 60,
  "totals": {
-  "items": 503
+  "items": 499
  },
  "by_source": [
   {
@@ -12,15 +12,15 @@
   },
   {
    "v": "MFDS",
-   "c": 101
+   "c": 103
   },
   {
    "v": "Federal Register",
-   "c": 69
+   "c": 68
   },
   {
    "v": "ECA Academy",
-   "c": 62
+   "c": 56
   },
   {
    "v": "EMA",
@@ -28,7 +28,7 @@
   },
   {
    "v": "Health Canada",
-   "c": 25
+   "c": 26
   },
   {
    "v": "ISPE",
@@ -54,6 +54,20 @@
    "published_date": "2026-12-31",
    "title": "Patient-Level Data for Drugs and Biological Products Submissions Containing Real-World Data and Real-World Evidence; Request for Information; Extension of Comment Period",
    "official_url": "https://www.federalregister.gov/documents/2026/12/31/2026-26620/patient-level-data-for-drugs-and-biological-products-submissions-containing-real-world-data-and"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-31",
+   "title": "[HC] Clef des Champs - Basilic Sacré tincture: Daily recommended intake may cause the active ingredient to exceed the allowable limits",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/clef-champs-basilic-sacre-tincture-daily-recommended-intake-may-cause-active"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-31",
+   "title": "[HC] NRA-Metformin 500 mg : Out of Specification (thin tablets)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/nra-metformin-500-mg-out-specification-thin-tablets"
   },
   {
    "source": "MFDS",
@@ -3045,6 +3059,27 @@
    "official_url": "https://www.federalregister.gov/documents/2026/11/10/2026-22866/color-additive-petition-from-the-international-association-of-color-manufacturers-request-to-amend"
   },
   {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-11-10",
+   "title": "마약류 관리에 관한 법률 시행규칙",
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291867&efYd=20261112"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-11-10",
+   "title": "마약류 관리에 관한 법률 시행령",
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291673&efYd=20261112"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-11-10",
+   "title": "약사법 시행령",
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291819&efYd=20261112"
+  },
+  {
    "source": "ECA Academy",
    "source_kind": "GMP News",
    "published_date": "2026-11-09",
@@ -3505,69 +3540,6 @@
    "published_date": "2026-11-03",
    "title": "Cipla’s Nirmatrelvir + Ritonavir and Getz’s Moxifloxacin tablet products prequalified",
    "official_url": "https://extranet.who.int/prequal/news/ciplas-nirmatrelvir-ritonavir-and-getzs-moxifloxacin-tablet-products-prequalified"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "FDA Warning Letter: When Test Procedures Allow Retesting Until an Acceptable Result is Obtained",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-when-test-procedures-allow-retesting-until-an-acceptable-result-is-obtained"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "Failed GMP Training in 2026: Further GMP Training Deficiencies in FDA Warning Letters",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/failed-gmp-training-in-2026-further-gmp-training-deficiencies-in-fda-warning-letters"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "New Version of VDI Guideline 2083 Sheet 15",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/new-version-of-vdi-guideline-2083-sheet-15"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "PIC/S publishes a Q&A document to assist with Annex 1",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/pic-s-publishes-a-q-a-document-to-assist-with-annex-1"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "Reprotoxic and Persistent: ECHA Committee Recommends New Classification for TFA",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/reprotoxic-and-persistent-echa-committee-recommends-new-classification-for-tfa"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-11-02",
-   "title": "Singapore Added to the List of Recognised third Countries for Importation of APIs",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/singapore-added-to-the-list-of-recognised-third-countries-for-importation-of-apis"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Proposed Rule",
-   "published_date": "2026-11-02",
-   "title": "Infant Formula Nutrient Requirements",
-   "official_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22273/infant-formula-nutrient-requirements"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-11-02",
-   "title": "[HC] Cyclophosphamide for Injection USP: Presence of particulate matter",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/cyclophosphamide-injection-usp-presence-particulate-matter"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-11-02",
-   "title": "제네릭의약품 품질심사 주요 보완사례집",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15992"
   }
  ]
 }

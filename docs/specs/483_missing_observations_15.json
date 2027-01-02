@@ -1,0 +1,50 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-99772",
+   "cut": [
+    {
+     "number": "6",
+     "deficiency_md5": "33a3f19f2548c8dd1e315fb1c1a31f97",
+     "detail_before": ";:;: 7.Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and DEPARTM ENT OF HEALTH AND HUMAN SERVICES DISTRICT equipment to produce aseptic conditions. Specifically: There is no established contact time for the sporicidal agent used to disinfect the aseptic processing areas.",
+     "detail_after": ""
+    }
+   ],
+   "add": [
+    {
+     "number": "7",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+     "detail": "Specifically: There is no established contact time for the sporicidal agent used to disinfect the aseptic processing areas.",
+     "finding_id": "finding-68a34177d05ac520e9876f20"
+    }
+   ]
+  },
+  {
+   "document_id": "fda483-82039",
+   "cut": [
+    {
+     "number": "37",
+     "deficiency_md5": "c849474b1362cf2576aeed4d53efa560",
+     "detail_before": "38., spray bottles lab d as and water were observed on packaging lines 6 located in buildi -f the South complex. There is no SOP for preparing the solution and there are no records regarding the preparation of the solution. Your monthly packaging line cleaning record identifies that and water is used for cleaning packaging line equipment including the interior of the I vial washer and conveyors. ere is no documentation to justify the day expiration date assigned to the and water. As outlined in Appendix 002 of the written procedure, \"Freeze Dryer Chamber Cleaning/Condenser Defrost fori Remediated Freeze Dryers\", document #030- SOP-CC-20, version 6.0~ effecti~28 Feb 2011, a squeegee is used to remove WFI... _. rinse water from the shelves of the freeze dryer chambers in the North Facility and ·\"PtTa5e ~c~·~TV- 1 Po\"'Facility Complex (Chamber #' ••••••••··-···· The manufacturers specifications state that the blue colored squeegee is constructed of \"reinforced PP and rubber! suitable for \"sweeping wet and smooth floors to remove large amounts of dirt\". However; DISTRICT f-2--~~--------~---~-·~··---~---------------~--------------··~~---~ [redacted], President & CEO t\"'''\"'\"---·----------·~·-~--~~~-~~,.----·~~.-.,~~·w~.w.•••owmw--\"<••--~~---~\"'-''·'\"\"'-----•--•-• r----·-·\"·-·---~·····-\"'·'\"'''-\"-\"'\"\"~........................................_,... _,_....,..._,_~..·------·--- --+-------~-····-··~---~·\"'\"''--'\"-----------·..-.... CITY, STATE ANOZIP CODE: Bedford, Ohio 44146 Pharmaceutical Manufacturer DURING AN INSPECTrON OF YOUR FIRM (I) (WE) OBSERVED: This document lists observations made by the FDA representative(s) during the inspection ofyour facility. They are",
+     "detail_after": "",
+     "detail_before_md5": "547e74917b7e39f5d8e5a9eb0f610976"
+    }
+   ],
+   "add": [
+    {
+     "number": "38",
+     "deficiency": "spray bottles lab d as and water were observed on packaging lines 6 located in buildi -f the South complex.",
+     "detail": "There is no SOP for preparing the solution and there are no records regarding the preparation of the solution. Your monthly packaging line cleaning record identifies that and water is used for cleaning packaging line equipment including the interior of the I vial washer and conveyors. ere is no documentation to justify the day expiration date assigned to the and water.",
+     "finding_id": "finding-01618d3fe4529710e0027d97"
+    },
+    {
+     "number": "39",
+     "deficiency": "As outlined in Appendix 002 of the written procedure, \"Freeze Dryer Chamber Cleaning/Condenser Defrost for Remediated Freeze Dryers\", document #030- SOP-CC-20, version 6.0~ effective 28 Feb 2011, a squeegee is used to remove WFI ... _. rinse water from the shelves of the freeze dryer chambers in the North Facility and ·\"PtTa5e ~c~·~TV- 1 Po\"'Facility Complex (Chamber #' ••••••••··-····",
+     "detail": "The manufacturers specifications state that the blue colored squeegee is constructed of \"reinforced PP and rubber! suitable for \"sweeping wet and smooth floors to remove large amounts of dirt\". However; a. ·The Ml-'K fo 101 #21 ~u88b was· found to contain 4 copies of the Start~Up Check Sheet, document number 03 SOP-CC-20 GFRM 001, for the sterilizat checks performed on Freeze Dryer located in the class 100 area of fill su dated 4/26/2011, 5/3/2011 (0340 hr), 5/3/2011 (1826 hr) 5/11/2011. The Production Manager of th orth Complex confirmed that operators performed several cleanings of Freeze Dr ue to blue specs found in the chamber after the initial cleaning performed on 4/26/2011; b. Although a deviation was not initiated, the Production Manager North Facility attributed the blue specs found in the lyopholizer cham to the use of the blue colored squeegee during the cleaning of Freeze Drye and, c. A study has not been performed to qualify the use of the blue colored squeegee during the cleaning p he6 Remediated Freeze Dryers in the aseptic core of both building",
+     "finding_id": "finding-4a48f05a6bced5cde5ec2783"
+    }
+   ]
+  }
+ ]
+}

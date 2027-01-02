@@ -1,0 +1,24 @@
+[
+ {
+  "finding_id": "finding-28f78df9ee53d3a7ed44f730",
+  "finding_text_md5": "028fa9a085142a5c163284bd7507bba8",
+  "detail_text": "An addition, your Stability Program SOPNo. KPR 02-009 is inadequ ste in that it indicates that once the OOS is confirméd they must notify theFDA, There is no requiremeng to notify the FDA if the OOS is not confirmed within 3 working days,",
+  "detail_text_ko": "또한 귀사의 안정성 프로그램 SOP No. KPR 02-009는 기준일탈(OOS)이 확인되고 나면 FDA에 통보해야 한다고 되어 있어 부적절하다. 3 영업일 이내에 기준일탈이 확인되지 않은 경우 FDA에 통보하라는 요구사항이 없다."
+ },
+ {
+  "finding_id": "finding-042af8c44d6a1901f39842d6",
+  "finding_text_md5": "1cb987a0754854b3326ad58f003f9d89",
+  "detail_text": "for ex. Ribavirin 200 mg loteS oni Mae. 3: unnumbered and not included in the firm)’s tracking system.",
+  "detail_text_ko": "예를 들어, Ribavirin 200 mg 로트 (판독 불가)의 조사는 번호가 없고 귀사의 추적 시스템에 포함되어 있지 않다.",
+  "ocr_dropped": [
+   "3"
+  ]
+ },
+ {
+  "finding_id": "finding-224fcf61cb8824450f753728",
+  "finding_text_md5": "f10394f3522aac3ad535b79ec48380a1",
+  "detail_text": "However, the training document if llected indicates that the training took place on 11/10/00, Several months after the memo was written d not as of 9/22/00.",
+  "detail_text_ko": "그러나 수집한 교육 문서에는 교육이 11/10/00에 이루어졌다고 되어 있어, 9/22/00 현재가 아니라 메모가 작성된 지 수개월 뒤였다.",
+  "expected_detail_ko_md5": "2c61ef156511d6e0ac97928b61a2f9f3"
+ }
+]

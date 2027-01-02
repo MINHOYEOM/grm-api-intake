@@ -1,4 +1,4 @@
--- 256 되돌리기 — 245(>= 판 날짜) 모양으로. 화면이 판 날짜로 다시 거르므로, 지금 판에 든 줄(gone_on 이 빈 줄)의 본 날을 판 날짜로 한 번 올린다.
+-- 252 되돌리기 — 245(>= 판 날짜) 모양으로. 화면이 판 날짜로 다시 거르므로, 지금 판에 든 줄(gone_on 이 빈 줄)의 본 날을 판 날짜로 한 번 올린다.
 begin;
 
 update public.mfds_permit_validity v set last_seen_on = (s.state ->> 'full_on')::date
@@ -17,12 +17,12 @@ begin
   for x in select * from (values ('public.member_signal_renewals(text[])', false), ('public.mfds_permit_item_detail(text)', true)) v(fn, detail) loop
     d := pg_get_functiondef(x.fn::regprocedure);
     if (length(d) - length(replace(d, cond_old, ''))) <> length(cond_old) then
-      raise exception '256 되돌리기: % 에서 gone_on 자리를 하나로 찾지 못했다', x.fn;
+      raise exception '252 되돌리기: % 에서 gone_on 자리를 하나로 찾지 못했다', x.fn;
     end if;
     d := replace(d, cond_old, cond_new);
     if x.detail then
       if (length(d) - length(replace(d, seen_old, ''))) <> length(seen_old) then
-        raise exception '256 되돌리기: % 에서 seen_on 을 하나로 찾지 못했다', x.fn;
+        raise exception '252 되돌리기: % 에서 seen_on 을 하나로 찾지 못했다', x.fn;
       end if;
       d := replace(d, seen_old, seen_new);
     end if;

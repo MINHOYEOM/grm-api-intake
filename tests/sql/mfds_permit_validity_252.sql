@@ -1,4 +1,4 @@
--- 별도 빈 테스트 DB 에서만 실행한다. 245 시험(운영 크기 60,000줄까지) 위에 256(바뀌지 않은 줄은 다시 쓰지 않음)를 얹는다. 품목과 날짜는 지어낸 것이다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 245 시험(운영 크기 60,000줄까지) 위에 252(바뀌지 않은 줄은 다시 쓰지 않음)를 얹는다. 품목과 날짜는 지어낸 것이다.
 \set ON_ERROR_STOP on
 \ir mfds_permit_validity.sql
 
@@ -18,24 +18,24 @@ insert into w select '245', t.wal($q$select public.mfds_permit_validity_upsert(t
 select t.ok((public.mfds_permit_validity_finish(t.day(2)::date, 59999, 59999) ->> 'gone')::int = 1, '245 판 닫기');
 create temp table r_before as select j from t.ren() j;
 
-\ir ../../web/migrations/256_mfds_permit_validity_no_rewrite.sql
+\ir ../../web/migrations/252_mfds_permit_validity_no_rewrite.sql
 select t.ok((select count(*) from public.mfds_permit_validity where gone_on is not null) = 1
             and (select gone_on from public.mfds_permit_validity where item_seq = '950000600') = t.day(2)::date, '지금 판보다 앞서 본 줄만 gone_on');
 select t.ok(not exists (select j from t.ren() j except select j from r_before) and not exists (select j from r_before except select j from t.ren() j), '올려도 기한 줄이 그대로');
 select t.ok(public.mfds_permit_item_detail('950000300') -> 'validity' ->> 'seen_on' = t.day(2), '상세의 seen_on 은 판 날짜');
-\ir ../../web/migrations/256_mfds_permit_validity_no_rewrite.sql
+\ir ../../web/migrations/252_mfds_permit_validity_no_rewrite.sql
 select t.ok(not exists (select j from t.ren() j except select j from r_before) and not exists (select j from r_before except select j from t.ren() j)
             and (select count(*) from public.mfds_permit_validity where gone_on is not null) = 1, '한 번 더 실행해도 같다');
 do $$ begin
   if t.plan(t.src('public.member_signal_renewals(text[])', 'p_seqs', 'array(select s from big_seqs)')) ~ 'Function Scan' then raise exception '실패: 기한 줄이 표 전체를 훑는다'; end if;
 end $$;
 
--- 256 의 하루: 바뀐 것 없는 판 — 쓰는 줄이 없다
-insert into w select '256', t.wal($q$select t.ok(public.mfds_permit_validity_upsert(t.rows_of(array['950000600']), t.day(3)::date) = '{"new": 0, "back": 0, "same": 59999, "failed": [], "changed": 0, "n_failed": 0}', '같은 줄')$q$);
+-- 252 의 하루: 바뀐 것 없는 판 — 쓰는 줄이 없다
+insert into w select '252', t.wal($q$select t.ok(public.mfds_permit_validity_upsert(t.rows_of(array['950000600']), t.day(3)::date) = '{"new": 0, "back": 0, "same": 59999, "failed": [], "changed": 0, "n_failed": 0}', '같은 줄')$q$);
 select t.ok(not exists (select 1 from public.mfds_permit_validity where last_seen_on = t.day(3)::date), '같은 줄은 쓰지 않는다');
-do $$ declare a numeric := (select bytes from w where what = '245'); b numeric := (select bytes from w where what = '256'); begin
-  raise notice '바뀐 것 없는 하루(60,000줄)의 WAL: 245 % kB, 256 % kB', round(a / 1024), round(b / 1024);
-  if b * 20 > a then raise exception '실패: 256 가 쓰는 양이 줄지 않았다 (% / %)', b, a; end if;
+do $$ declare a numeric := (select bytes from w where what = '245'); b numeric := (select bytes from w where what = '252'); begin
+  raise notice '바뀐 것 없는 하루(60,000줄)의 WAL: 245 % kB, 252 % kB', round(a / 1024), round(b / 1024);
+  if b * 20 > a then raise exception '실패: 252 가 쓰는 양이 줄지 않았다 (% / %)', b, a; end if;
 end $$;
 
 -- 다음 판: 950000010 은 기한이 바뀌고 950000020 은 빠진다
@@ -61,10 +61,10 @@ select t.ok(not has_function_privilege('anon', 'public.mfds_permit_validity_fini
 
 -- 되돌리고 다시 올리기 — 화면은 그대로
 create temp table r_up as select j from t.ren() j;
-\ir ../../web/migrations/rollback/256_mfds_permit_validity_no_rewrite_down.sql
+\ir ../../web/migrations/rollback/252_mfds_permit_validity_no_rewrite_down.sql
 select t.ok(not exists (select j from t.ren() j except select j from r_up) and not exists (select j from r_up except select j from t.ren() j)
             and to_regprocedure('public.mfds_permit_validity_finish(date, integer, integer)') is not null
             and not exists (select 1 from information_schema.columns where table_name = 'mfds_permit_validity' and column_name = 'gone_on'), '되돌려도 기한 줄이 그대로');
-\ir ../../web/migrations/256_mfds_permit_validity_no_rewrite.sql
+\ir ../../web/migrations/252_mfds_permit_validity_no_rewrite.sql
 select t.ok(not exists (select j from t.ren() j except select j from r_up) and not exists (select j from r_up except select j from t.ren() j), '다시 올려도 그대로');
-\echo '256 확인 끝'
+\echo '252 확인 끝'

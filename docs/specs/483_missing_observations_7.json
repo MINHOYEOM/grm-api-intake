@@ -64,9 +64,9 @@
     },
     {
      "number": "13",
-     "deficiency": "A physical inspection of the [redacted] water system revealed the following: [redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank.",
-     "detail": "These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
-     "finding_id": "finding-957d881fb07ee0efdd299e90"
+     "deficiency": "A physical inspection of the [redacted] water system revealed the following:",
+     "detail": "[redacted] type valves were mounted in the water distribution line installed after the Watley a storage tank. These [redacted] valves were installed in such a way that may not allow for complete drainage. All valves observed at the use water use points are they, valve type. There was a water leak at the connection of the tubing to a pressure gauge after the [redacted] No TOC test is performed.",
+     "finding_id": "finding-bbfbff131a552cf07c861b4b"
     },
     {
      "number": "16",

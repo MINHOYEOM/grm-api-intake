@@ -82,6 +82,11 @@ class RuleTest(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn("term:" + rule, rules(en, ko))
 
+    def test_starting_raw_material_may_be_starting_material(self):
+        en = "retain samples of key starting raw material"
+        self.assertEqual(rules(en, "핵심 출발물질의 보관검체"), [])
+        self.assertIn("term:raw_material", rules(en + " and other raw materials", "핵심 출발물질과 그 밖의 물질의 보관검체"))
+
     def test_api_is_written_in_korean(self):
         en = "The API batches were not tested."
         self.assertEqual(rules(en, "API 배치를 시험하지 않았다."), ["term:api"])
@@ -306,6 +311,19 @@ class ProcedureTest(unittest.TestCase):
         text = (ROOT / "company/translation/findings-daily.md").read_text(encoding="utf-8")
         self.assertLess(text.index("8-1. **올리기 전 대조"), text.index("\n11. PR("))
         self.assertIn("translations/ko_held.json", text.split("\n10. ", 1)[1].split("\n11. ", 1)[0])
+
+
+class RedactionNumberTest(unittest.TestCase):
+    def test_numbers_inside_redaction_marks_are_not_counted(self):
+        for mark in ("<Redacted B4>", "REDACTED B4", "(b)(4)", "[redacted]", "REDAC TED B4"):
+            self.assertEqual(c.number_gaps(f"Purity and {mark} limits.", "순도 및 [redacted] 한도."), ([], []), mark)
+            self.assertEqual(c.number_gaps("순도", f"{mark}"), ([], []), mark)
+
+    def test_a_real_number_next_to_a_mark_is_still_required(self):
+        lost, _ = c.number_gaps("Redacted 4 lots at <Redacted B4> failed in 2019.", "[redacted] 로트가 2019년에 부적합하였다.")
+        self.assertEqual(lost, ["4"])
+        lost, _ = c.number_gaps("REDACTED B4 samples, 12 of 40 failed.", "[redacted] 검체 중 40개.")
+        self.assertEqual(lost, ["12"])
 
 
 if __name__ == "__main__":

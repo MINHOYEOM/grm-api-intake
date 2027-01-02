@@ -33,7 +33,13 @@ _KO_WORDS = {"한": 1, "하나": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네
              "여덟": 8, "아홉": 9, "열": 10, "열한": 11, "열두": 12, "스무": 20, "절반": 0.5, "일주일": 7}
 _BIG_EN = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 _BIG_KO = {"십": 10, "백": 100, "천": 1e3, "만": 1e4, "억": 1e8}
-_REDACTED = re.compile(r"\(6\)\s*\(4\)|\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
+# 가림 표시는 숫자를 세기 전에 영문·국문 모두에서 지운다 — "<Redacted B4>" 의 4 는 수치가 아니다.
+# 글자가 벌어진 "REDAC TED B4" 까지 잡는다. 표시 뒤의 사유 부호는 b 가 붙은 것만 지워 "redacted 4 lots" 의 4 는 남긴다.
+_REDACTED_WORD = r"r ?e ?d ?a ?c ?t ?e ?d"
+_REDACTED = re.compile(
+    rf"<\s*{_REDACTED_WORD}[^<>]{{0,30}}>|\[\s*{_REDACTED_WORD}[^\[\]]{{0,30}}\]"
+    rf"|\b{_REDACTED_WORD}\b(?:\s*\(?\s*b\s*\)?\s?\(?\s*[4-7]\s*\)?(?!\d))?"
+    r"|\(6\)\s*\(4\)|\(?\s*\(?b\)?\s*\(\s*[467]\s*\)?\s*\)?", re.I)
 _NUM = re.compile(r"\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\.?,? (?:of )?\d)|(?<=\d )\b("
                        + "|".join(m.title() for m in _MONTHS) + r")\b")
@@ -43,9 +49,9 @@ _MONTH_RE = re.compile(r"\b(" + "|".join(m.title() for m in _MONTHS) + r")\b(?=\
 def _table() -> dict[str, Any]:
     table = json.loads(TERMS_PATH.read_text(encoding="utf-8"))
     for t in table["terms"] + table["words"]:
-        for key in ("en", "ko_bad", "ko_need", "en_ok"):
+        for key in ("en", "ko_bad", "ko_need", "en_ok", "alt_en", "alt_ko"):
             if t.get(key):
-                t["_" + key] = re.compile(t[key], re.I if key.startswith("en") else 0)
+                t["_" + key] = re.compile(t[key], re.I if key.startswith(("en", "alt_en")) else 0)
     return table
 
 
@@ -153,7 +159,10 @@ def number_gaps(en: str, ko: str) -> tuple[list[str], list[str]]:
 def term_gaps(en: str, ko: str) -> list[dict[str, Any]]:
     out = []
     for t in _table()["terms"]:
-        if not t["_en"].search(en) or (t.get("_en_ok") and t["_en_ok"].search(en)):
+        scope = en      # 'starting raw material' 처럼 그 자리만 다른 말이 맞는 문맥
+        if t.get("_alt_ko") and t["_alt_ko"].search(ko):
+            scope = t["_alt_en"].sub(" ", en)
+        if not t["_en"].search(scope) or (t.get("_en_ok") and t["_en_ok"].search(en)):
             continue
         bad = t["_ko_bad"].search(ko) if t.get("_ko_bad") else None
         if bad or (t.get("_ko_need") and not t["_ko_need"].search(ko)):

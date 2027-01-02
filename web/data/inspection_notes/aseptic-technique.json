@@ -43,7 +43,7 @@
       "quotes": [
         { "finding_id": "finding-d7b7c94b5ed8308da374c114", "raw_signal_id": "rawsig-118c98659862e3866bfbf061", "document_id": "9dd054b471ea", "source": "FDA Warning Letter",
           "firm": "SCA Pharmaceuticals, LLC", "date": "2026-10-13",
-          "quote_ko": "중요 구역에 바로 인접한 구역에서 일방향 기류가 교란될 가능성이 클 정도로 빠르게 움직였다.",
+          "quote_ko": "중요 구역 안이나 바로 인접한 구역에서 일방향 기류가 교란될 가능성이 클 정도로 빠르게 움직였다.",
           "quote_en": "Moved quickly in a critical area or in an area immediately adjacent to a critical area such that unidirectional airflow is likely to be disrupted." },
         { "finding_id": "finding-23ff5327c546e09dcc9ce5ba", "raw_signal_id": "rawsig-a159b6cc9777a0ee888e9b2d", "document_id": "fda483-193769", "source": "FDA 483",
           "firm": "Lt Col Luke Weather Jr Veterans Affairs Medical Center", "date": "2026-07-23",

@@ -566,7 +566,8 @@
        "clause": "211.166(a)",
        "letter_date": "2026-08-12",
        "en": "Your remediated program should include, but not be limited to: o Stability indicating methods.",
-       "ko": "개선된 프로그램에는 다음 사항을 포함하되 이에 국한하지 마라.\n  o 안정성 지시 시험법을 포함하라."
+       "ko": "개선된 프로그램에는 다음 사항을 포함하되 이에 국한하지 마라.\n  o 안정성 지시 시험법을 포함하라.",
+       "ko_view": "개선된 프로그램에는 안정성 지시 시험법을 포함하되 이에 국한하지 마라."
       }
      ]
     },

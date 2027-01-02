@@ -415,13 +415,6 @@
   "detail_text_ko": "구체적으로: A. 전자우편으로 불만을 접수할 때 해당 전자우편이 항상 불만 파일에 포함되는 것은 아니다(예: CMP201310019, CMP20 13 10016, CMP201304055). B. 불만 파일에는 특정 불만 로트 및/또는 이 기증자에 대해 접수한 다른 불만 및/또는 해당 불만 제기자로부터 접수한 다른 불만에 대한 경향 정보만 포함되어 있다. 불만이 단발성 사건인지 경향을 나타내는지 판단할 정보가 불충분하다(예: CMP201401031, CMP201310049, CMP201309014). C. CMP201307058은 7/29/13에 전자우편으로 접수되었다. 불만 상세 내용이 부족하여 8/19/13에 무효 처리되었다. 불만 파일에는 불만 전자우편 또는 불만 제기자로부터 추가 정보를 확보하려 한 증거가 없다.. OAPLOVEE(S) SIGIMTUAE Iagator OATEISSVEO HCT/P 처리업체 및 의료기기 제조업체"
  },
  {
-  "finding_id": "finding-b02cfcc58d3bcea9276e1324",
-  "finding_text_md5": "29739ad4c360feb3f8d86813773ef746",
-  "expected_detail_ko_md5": "2afab942abc042d88a88107e168d11e7",
-  "detail_text": "E.G., the Pharmacist in Charge described instances when patients would call and complain about melted Ice-Pak:s in the shipping container upon receipt. The communication from the patients regarding this issue were not documented or investigated.",
-  "detail_text_ko": "예를 들어 책임 약사는 환자들이 전화를 걸어 수령 시 배송 용기 안의 아이스팩이 녹아 있다고 불만을 제기한 경우들을 설명했다. 이 문제에 대해 환자들로부터 받은 연락은 문서화되거나 조사되지 않았다."
- },
- {
   "finding_id": "finding-b059da507cfc66b00e933624",
   "finding_text_md5": "ceb6ccf2a5131f624456736257285585",
   "expected_detail_ko_md5": "3a507e9af7a0ca59b6dc999a51dd8ba3",
@@ -546,13 +539,6 @@
    "DISTRICT",
    "FDA"
   ]
- },
- {
-  "finding_id": "finding-df713cb70a2a926cf5e6a1c5",
-  "finding_text_md5": "6f211e1b55f8df94f607061536629fec",
-  "expected_detail_ko_md5": "854b6cd1f34c726408ace32b73b10b3a",
-  "detail_text": "Specifically, no lyophilized sterile drug product reconstitution specification has been established to be used as pair of the released criteria prior finished sterile drug product distribution. For example, your firm failed to establish a reconstitution specification for the release of the following drug products: HCG Sermorelin Sermorelin GHRP",
-  "detail_text_ko": "구체적으로, 최종 무균 완제의약품 유통 전 출하 기준의 일부로 사용할 동결건조 무균 의약품 재용해 규격이 설정되어 있지 않다. 예를 들어 귀사는 다음 의약품의 출하를 위한 재용해 규격을 설정하지 않았다. HCG Sermorelin Sermorelin GHRP"
  },
  {
   "finding_id": "finding-e0806825b1f3a294279e2681",

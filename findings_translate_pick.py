@@ -22,6 +22,7 @@ import json
 import sys
 from typing import Any
 
+import hc_standard_ko
 import ko_held_ledger
 
 DEFAULT_MAX_CHARS = 40_000
@@ -108,9 +109,13 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.plan, encoding="utf-8") as fh:
         plan = json.load(fh)
     plan_items = plan.get("items") or []
+    # 캐나다 글 중 문장이 모두 표준표에 있는 것은 국문을 채워 싣는다 — 번역하지 않으니 예산에서 뺀다.
+    done, plan_items = hc_standard_ko.prefill(plan_items, hc_standard_ko.load())
     budget = effective_budget(sum(_len(x) for x in plan_items), args.max_chars, args.catchup_cap)
     result = pick(plan_items, budget, args.max_rows, {r["finding_id"] for r in ko_held_ledger.load(args.held_list)})
     result["budget_chars"] = budget
+    result["items"] += done
+    result["standard_rows"] = len(done)
     # 채운 파일을 그대로 --apply 에 넣을 수 있게 — 이 칸이 없으면 적용 도구가 배치 전체를 거부한다.
     result["schema_version"] = plan.get("schema_version")
     result["backlog_alert"] = result["remaining_chars"] > args.max_chars * ALERT_DAYS
@@ -118,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(result, fh, ensure_ascii=False, indent=2)
     summary = {k: result[k] for k in ("budget_chars", "picked_chars", "remaining_rows", "remaining_chars", "backlog_alert")}
     summary["picked_rows"] = len(result["items"])
+    summary["standard_rows"] = len(done)
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

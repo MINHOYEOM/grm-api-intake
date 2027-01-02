@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-eeab26d531b46d5e9fb48159",
+  "finding_text_md5": "3bce8fec9c06f607be8d4439152ec7cf",
+  "detail_text": "The following discrepancies were noted during the review of visual inspector qualification for aseptic filling: A. Although included in the emulsion visual inspection kit, visual inspectors for emulsion products are not qualified to detect Major A defects. This category contains fibers or intrinsic particulate matter. B. The emulsion visual inspection kits do not represent extrinsic particulate matter. C. A visual inspection kit does not exist for [redacted] vials. Instead, the inspectors train on the aqueous glass kit. The aqueous kit does not contain the following defects specific to [redacted] vials: [redacted] D. Per A-SOP-22-01-009, titled [redacted] Inspection Test Set Composition and Handling, version 13, dated 25 Jan 2021, \"all defects will be [redacted] during the [redacted] qualification [illegible] so that over the course of the [illegible] required passes the inspector has had an example of all defects listed in JI-WI-01-04-0015 001, Parenteral Inspection Defect Criteria List.\" This procedure was not followed during the initial qualification of operator [redacted] performed on 20 and 21 Jul 2021 and the emulsion qualification of [redacted] on March 8, 2021. E. You cannot confirm through documentation the inspection times during the execution of visual inspection qualification tests is representative of routine visual inspections.",
+  "detail_text_ko": "무균 충전용 육안검사자 적격성평가를 검토하던 중 다음의 불일치가 확인되었다.\nA. 유탁액 육안검사 키트에 포함되어 있음에도, 유탁액 제품의 육안검사자는 Major A 결함을 검출하도록 적격성평가를 받지 않았다. 이 범주에는 섬유나 내재성 미립자 물질이 포함된다.\nB. 유탁액 육안검사 키트는 외인성 미립자 물질을 대표하지 않는다.\nC. [redacted] 바이알용 육안검사 키트가 없다. 대신 검사자는 수성 유리 키트로 훈련한다. 수성 키트에는 [redacted] 바이알에 특유한 다음 결함이 포함되어 있지 않다: [redacted]\nD. [redacted] Inspection Test Set Composition and Handling이라는 제목의 A-SOP-22-01-009 버전 13(2021년 1월 25일(25 Jan 2021))에 따르면 \"[redacted] 적격성평가 (판독 불가) 중 모든 결함은 [redacted] 하여, (판독 불가) 요구 횟수를 거치는 동안 검사자가 JI-WI-01-04-0015 001 Parenteral Inspection Defect Criteria List에 기재된 모든 결함의 예를 접하도록 한다.\" 이 절차는 2021년 7월 20일과 21일(20 and 21 Jul 2021)에 수행한 작업자 [redacted]의 최초 적격성평가와 2021년 3월 8일 [redacted]의 유탁액 적격성평가에서 준수되지 않았다.\nE. 육안검사 적격성평가 시험 수행 중의 검사 시간이 일상 육안검사를 대표하는지 문서로 확인할 수 없다.",
+  "expected_detail_ko_md5": "7ed440e1ca0260a2d965678b13988d7b",
+  "ocr_dropped": [],
+  "ko_check_ok": []
+ },
+ {
+  "finding_id": "finding-3b70c20c8aedf00f36954387",
+  "finding_text_md5": "9bbe32b30536640131139fa33fc749da",
+  "detail_text": "Specifically, Your training program is deficient. After my discussions with [redacted] and [redacted] regarding several quality-related procedures including training, complaints, Quality Unit responsibilities, equipment qualifications, OOS, [illegible] Controls, so forth, they appeared to be not as informed or properly trained as to the procedural content. No responses could readily be provided without constant review of the procedures. I also noted that [redacted] has been trained on approximately 21 SOPs on [illegible].",
+  "detail_text_ko": "구체적으로, 귀사의 교육 프로그램은 미흡하다. 교육, 불만, 품질부서 책임, 설비 적격성평가, OOS, (판독 불가) 관리 등 여러 품질 관련 절차에 관해 [redacted] 및 [redacted]와 논의한 결과, 이들은 절차 내용을 충분히 알지 못하거나 제대로 교육받지 못한 것으로 보였다. 절차서를 계속 다시 보지 않고서는 바로 답하지 못했다. 또한 [redacted]가 (판독 불가)에 약 21건의 SOP 교육을 받은 것으로 확인되었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ocr_dropped": [],
+  "ko_check_ok": []
+ },
+ {
+  "finding_id": "finding-524ed886d11d3c691422a9d8",
+  "finding_text_md5": "ee68ef55ab9ebf293aeb20b104a7589d",
+  "detail_text": "Specifically, Your procedure for retesting of Out-Of-Specification (OOS) results is deficient. The assay test result for [redacted] tested on 8/12/22 failed the specification. Your firm continued the retesting of the sample up until fourth time before it would pass the specification. Your OOS procedure is also deficient in that it states that the number of retests should be up to [redacted] retests without any further determination [illegible]. In addition, the quality agreement has not outlined the steps in the event of any OOS results and only mentions abnormality.",
+  "detail_text_ko": "구체적으로, 귀사의 기준일탈(OOS) 결과 재시험 절차는 미흡하다. 8/12/22에 시험한 [redacted]의 함량 시험 결과가 규격에 부적합했다. 귀사는 규격에 적합할 때까지 검체를 네 번째까지 재시험했다. 또한 귀사의 OOS 절차는 추가 판단 (판독 불가) 없이 재시험을 [redacted]회까지 하도록 정하고 있어 미흡하다. 아울러 품질협약서에는 OOS 결과가 발생한 경우의 조치 단계가 정해져 있지 않고 이상(abnormality)만 언급되어 있다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ocr_dropped": [],
+  "ko_check_ok": []
+ }
+]

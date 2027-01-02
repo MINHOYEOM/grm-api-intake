@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-eeab26d531b46d5e9fb48159",
+  "kind": "restore",
+  "finding_text_old_md5": "3bce8fec9c06f607be8d4439152ec7cf",
+  "expected_ko_md5": "08e9bbbe89a9efcb89a0ec6f9007f6ac",
+  "finding_text": "Y,our fim1 failed to eistabli:;·h eind follow adt,::tJtt..1atc control p.rocr..-dltl'e.,.",
+  "finding_text_ko": "귀사는 적절한 관리 절차를 확립하고 준수하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3b70c20c8aedf00f36954387",
+  "kind": "restore",
+  "finding_text_old_md5": "9bbe32b30536640131139fa33fc749da",
+  "expected_ko_md5": "1f8274e7e992af946d419a3b75d30327",
+  "finding_text": "!Rmployen are mot given training in the paltic:ul.ar operations they i!(rform ~ part oftheir fimction.",
+  "finding_text_ko": "!Rmployen은 그들이 하는 작업의 일부인 paltic:ul.ar 작업에 대한 교육을 받지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-524ed886d11d3c691422a9d8",
+  "kind": "restore",
+  "finding_text_old_md5": "ee68ef55ab9ebf293aeb20b104a7589d",
+  "expected_ko_md5": "dcd135194ae426da484e213c5aab1e62",
+  "finding_text": "Detenninauom of<:ooiormanee to appropriate ~-rittcn spcr:iftc.irtio.as fo.r s.ccq,tanoe an, deficient ia that 1hey ar,e l'IOt made for sn.ch lot withi11 eacl, shipm.cot ofoornporumb used in the me.nu&ctmc., p:roccs!ling, packing QI!",
+  "finding_text_ko": "<:ooiormanee가 ~-rittcn spcr:iftc.irtio.as를 s.ccq,tanoe에 적합하게 결정하고, me.nu&ctmc., p:roccs!ling에 사용되는 sn.ch lot을 위해 만든 결함이 있는 11eacl, shipm.cot ofoornporumb, p:roccs!ling, 패킹 QI!.",
+  "translation_method": "llm_assisted"
+ }
+]

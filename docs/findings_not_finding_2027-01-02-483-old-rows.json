@@ -1,0 +1,23 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2027-01-02",
+  "basis": "옛 글의 모든 문장이 새 글 상세에 있음을 저장된 글끼리 대조.",
+  "items": [
+    {
+      "finding_id": "finding-e389ca2f10c9c3cabeb7c888",
+      "document_id": "fda483-196544",
+      "firm_name": "Linde Inc.",
+      "expected_raw_signal_id": "rawsig-69076db3f3fcbb292dba6e7c",
+      "reason": "duplicate_observation",
+      "evidence": "앞 관찰 안의 문장부터 시작한 조각. 남는 글: finding-d1199b0648cccf61538dd0bf"
+    },
+    {
+      "finding_id": "finding-58429b85542ee713733e015f",
+      "document_id": "fda483-190488",
+      "firm_name": "A2A integrated Logistics Inc",
+      "expected_raw_signal_id": "rawsig-361f864d1a656107d7bde964",
+      "reason": "duplicate_observation",
+      "evidence": "같은 관찰의 B·C 항목이 새 글 상세에 있음. 남는 글: finding-f32a5c514f58ab7ab6a01ffb"
+    }
+  ]
+}

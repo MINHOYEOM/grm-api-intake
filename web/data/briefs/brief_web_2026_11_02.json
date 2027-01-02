@@ -13337,7 +13337,7 @@
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
     "실사일: 09/27/2022",
-    "관찰 1(발췌): 제조 수행·감독 자격 인력 부족",
+    "관찰 1: 제조 수행·감독 자격 인력 부족",
     "관찰 3: SOP version 16(effective September 7, 2022) step 5.1이 계획된 일탈로 승인 공정 이탈 허용",
     "관찰 6: 표시·포장 PQ 밸리데이션 및 문서화 미완료"
    ],
@@ -13448,7 +13448,7 @@
     "implication": "Citing a procedure that lets departures from the approved process be documented as planned deviations raises concern that matters needing change control may be handled as deviations. With insufficient qualified staff and weak equipment maintenance also cited, check how staffing and equipment conditions relate to deviation occurrence.",
     "key_facts": [
      "Inspection date: 09/27/2022",
-     "Observation 1 (excerpt): Insufficient qualified personnel to perform and supervise manufacturing",
+     "Observation 1: Insufficient qualified personnel to perform and supervise manufacturing",
      "Observation 3: SOP version 16 (effective September 7, 2022) step 5.1 allows departure from the approved process as a planned deviation",
      "Observation 6: Labeling and packaging PQ validation and documentation incomplete"
     ],
@@ -13631,7 +13631,7 @@
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
     "실사일: 08/25/2023",
-    "관찰 1 발췌: 시설 및 GMP 운영 관련 SOP 미준수",
+    "관찰 1: 시설 및 GMP 운영 관련 SOP 미준수",
     "관찰 5: Inadequate SOP"
    ],
    "implication": "SOP 미준수와 SOP 자체의 부적절성이 동시에 지적된 것은 절차 내용과 현장 이행을 함께 검증받는다는 신호다. 시설 운영 SOP가 실제 작업을 반영하도록 정기 개정되는지 점검해 둘 필요가 있다.",
@@ -13712,7 +13712,7 @@
     "implication": "Citing both non-compliance with SOPs and inadequacy of the SOP itself signals that procedure content and on-the-floor execution are verified together. It is worth checking that facility operations SOPs are revised regularly to reflect actual work.",
     "key_facts": [
      "Inspection date: 08/25/2023",
-     "Observation 1 (excerpt): SOPs on facility and GMP operations not followed",
+     "Observation 1: SOPs on facility and GMP operations not followed",
      "Observation 5: Inadequate SOP"
     ],
     "checks": [

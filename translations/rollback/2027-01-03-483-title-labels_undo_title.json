@@ -1,0 +1,47 @@
+[
+ {
+  "finding_id": "finding-2cde4da9975c503499fe6140",
+  "kind": "restore",
+  "finding_text_old_md5": "102ac90b9b647e2b08c7e8e72d9d6606",
+  "expected_ko_md5": "881108877a51614717aeb9abc7946231",
+  "finding_text": "OBSERVATION l The responsibilities and procedures applicable to the quality control unit are not fully followed.",
+  "finding_text_ko": "관찰 사항 1 품질부서(quality control unit)의 책임과 절차가 충분히 준수되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-417bdfe172a13687b60cdb28",
+  "kind": "restore",
+  "finding_text_old_md5": "2da9ab8616f5fe8d04d9ef25a3cb87a1",
+  "expected_ko_md5": "2396f597365064f01545ae6072994e19",
+  "finding_text": "OBSERVATION | (Production System) Written production and process control procedures are not followed in the execution of production and process control functions and documented at the time of performance.",
+  "finding_text_ko": "(생산 시스템) 생산 및 공정 관리 업무를 수행할 때 생산 및 공정 관리 서면 절차의 준수와 수행 시점의 문서화가 이루어지지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-4a869d240ef947fd197a9b5c",
+  "kind": "restore",
+  "finding_text_old_md5": "2a987b7af222dfd38ebd711d071b7152",
+  "expected_ko_md5": "b98019bab1314d6674e8a3a661255328",
+  "finding_text": "I < I I i The labels of your outsourcing facility’s drug products do not include the information required by s ection 503B (a)(10)(A)&(B).",
+  "finding_text_ko": "I < I I i 아웃소싱 시설의 의약품 라벨에는 섹션 503B (a)(10)(A)&(B)에서 요구하는 정보가 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-54b31cdc3d87b7bd0c497061",
+  "kind": "restore",
+  "finding_text_old_md5": "1cdb3358777b604186982903ac44eb99",
+  "expected_ko_md5": "1f7cb094a06d7d7fb9a7316f6ff7b29f",
+  "finding_text": "JOBSERVATION 1 The watery,i distribution system is not designed and monitored so as to prevent contamination of drug substances.",
+  "finding_text_ko": "관찰사항 1. 물(water) 분배 시스템이 원료의약품의 오염을 방지하도록 설계되고 모니터링되고 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-c3c33c0da7841df995590189",
+  "kind": "restore",
+  "finding_text_old_md5": "3ab6f578a1ed4d918e3bacdcf5212d36",
+  "expected_ko_md5": "c7037f0022a45545b68652b47591cf20",
+  "finding_text": "OB 014 Ste c OUt Wrltte.n p rocedures art not established for the cleaning maintenance of eq11ipm ent, includi11,g utensils, used l1l me manufactute, processing, packing or holding of a drug nTd!.dtu~t A .",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비(기구 포함)의 세척 및 유지관리에 관한 서면 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ }
+]

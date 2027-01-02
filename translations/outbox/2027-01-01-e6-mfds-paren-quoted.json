@@ -1,0 +1,86 @@
+[
+ {
+  "finding_id": "finding-040d476452fb6adf4a65db4b",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 연고충전기 적격성 평가를 재실시할 것",
+  "finding_text_ko": "시설장비 분야 기타 지적: [별표 1] 2.1에 따라 연고충전기 적격성평가를 재실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "07cc834820e6add0b50f8e80fca9a3cd"
+ },
+ {
+  "finding_id": "finding-155d704946ba41b929cde945",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 제조설비 재적격성평가 실시 주기의 근거자료 마련할 것",
+  "finding_text_ko": "시설·장비 관련 기타 항목이다. [별표 1] 2.1과 관련하여, 제조설비 재적격성평가 실시 주기의 근거자료를 마련할 것이 지적되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2dbbbabb06949d01d9798caefabd6a7f"
+ },
+ {
+  "finding_id": "finding-4a0eb5e188f716192264eba9",
+  "finding_text": "시설장비 기타 [별표 1] 9.1 무균구역 작업업자는 갱의 적격성평가를 할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 9.1 무균구역 작업자에 대하여 갱의 적격성평가를 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8028449d80e4d5507062faa82fd93db5"
+ },
+ {
+  "finding_id": "finding-5006fd6c37117d80a1db2a4c",
+  "finding_text": "시설장비 기타 [별표 1] 제2.1호, 제9.1호, 제9.2호, 제9.3호 - 제조설비 적격성평가 절차 및 주기를 타당하게 설정할 것 - 무균복의 세척 및 포장 관리방안을 재설정할 것",
+  "finding_text_ko": "시설장비 분야 기타 지적([별표 1] 제2.1호, 제9.1호, 제9.2호, 제9.3호). 제조설비 적격성평가 절차 및 주기를 타당하게 설정할 것. 무균복의 세척 및 포장 관리방안을 재설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a180826387eba9d5d61dbc51af3862c"
+ },
+ {
+  "finding_id": "finding-62dbf7debdeacaa86544071e",
+  "finding_text": "품질경영 [별표 1] 11 불만처리 시 조사의 정도 및 범위를 명확하게 설정할 것",
+  "finding_text_ko": "[품질경영] [별표 1] 11 불만처리 시 조사의 정도 및 범위를 명확하게 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c4aedabc89ffe4f98bc19dd3fcb6de88"
+ },
+ {
+  "finding_id": "finding-69c2dc2282675e9558f16ddf",
+  "finding_text": "제조 기타 [별표 1] 6.4 세척 밸리데이션에서 최악품목 또는 대표장비 선정 시 과학적 근거를 제시할 것",
+  "finding_text_ko": "[제조·기타] [별표 1] 6.4 세척 밸리데이션에서 최악품목 또는 대표장비 선정 시 과학적 근거를 제시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d1a88f8a580276b5df1fea0fb027bb55"
+ },
+ {
+  "finding_id": "finding-7bf1f2fe455471de5c786426",
+  "finding_text": "제조 기타 [별표 1] 6.2 공정 밸리데이션에서 기존 밸리 데이션 결과를 준용하는 경우 타당한 근거를 마련할 것",
+  "finding_text_ko": "[제조·기타] [별표 1] 6.2 공정 밸리데이션에서 기존 밸리데이션 결과를 준용하는 경우 타당한 근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "241102421449d74c91ba9b50d53683c0"
+ },
+ {
+  "finding_id": "finding-b25ff2731294a2d9e84247b0",
+  "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 세척제 잔류량 검증을 포함하여 세척 밸리데이션을 적절하게 수행할 것",
+  "finding_text_ko": "[밸리데이션 / 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 — 세척제 잔류량 검증을 포함하여 세척 밸리데이션을 적절하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "48bd40ebd54090fd588bf54daecc4b87"
+ },
+ {
+  "finding_id": "finding-bba54123f7bc887079625dac",
+  "finding_text": "제조 기타 [별표 1의2] 제5호, 제8.1호 - 저울 점검 시 점검 기록을 관리할 것 - 고압멸균기의 적격성 평가를 타당하게 재수행할 것 - 중요공정을 수행한 작업시간을 기록할 것",
+  "finding_text_ko": "제조 기타 - [별표 1의2] 제5호, 제8.1호 관련 지적이다. ① 저울 점검 시 점검 기록을 관리할 것 ② 고압멸균기의 적격성평가를 타당하게 재수행할 것 ③ 중요공정을 수행한 작업시간을 기록할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "68d72f02ce549da0ef0ecbd153d9c586"
+ },
+ {
+  "finding_id": "finding-bc56ec1266be16b4084600a2",
+  "finding_text": "시설장비 기타 [별표 1] 제2.1호, 제2.3호, 제9.1호, 제9.2호, 제9.3호 - 제조용수의 미흡한 관리 절차를 보완할 것 - 내용고형제 포장장비의 중요 공정변수를 반영하여 적격성 평가를 실시할 것 - 주사제 청정도 A등급 지역의 “작업 시“ 기류패턴 평가를 보완할 것 - 주사제 충전부스 글러브 누출시험을 현행화할 것 - 페니실린제제 주사제 제조소에서 사용하는 알코올 거즈에 대한 관리방안을 현행화할 것 - 무균작업이 실시되는 곳에서 작업자 표면균 측정 방법을 보완할 것 - 주사제 혼합실 클린부스(청정도 A등급) 내 소분 작업에 대하여 작업환경 유지 여부를 평가할 것 - 무균 작업을 수행하는 청정구역의 훈증 절차 및 평가 방법을 보완할 것",
+  "finding_text_ko": "[시설장비] 구분: 기타 · 근거: [별표 1] 제2.1호, 제2.3호, 제9.1호, 제9.2호, 제9.3호 — ① 제조용수의 미흡한 관리 절차를 보완할 것, ② 내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가를 실시할 것, ③ 주사제 청정도 A등급 지역의 “작업 시” 기류패턴 평가를 보완할 것, ④ 주사제 충전부스 글러브 누출시험을 현행화할 것, ⑤ 페니실린제제 주사제 제조소에서 사용하는 알코올 거즈에 대한 관리방안을 현행화할 것, ⑥ 무균작업이 실시되는 곳에서 작업자 표면균 측정 방법을 보완할 것, ⑦ 주사제 혼합실 클린부스(청정도 A등급) 내 소분 작업에 대하여 작업환경 유지 여부를 평가할 것, ⑧ 무균 작업을 수행하는 청정구역의 훈증 절차 및 평가 방법을 보완할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ef3fe3db75922e9d7697bcbe76594938"
+ },
+ {
+  "finding_id": "finding-da6164ba8eeb64b7d35ef2bb",
+  "finding_text": "시설장비 기타 [별표 1] 제2.1호, 제8.1호 - 제균필터에 대한 적격성평가를 실시할 것 - 의약품 용기의 발열성물질 제거 평가 결과를 재 확인할 것 - 세척밸리데이션 검체 채취 방법을 재설정할 것",
+  "finding_text_ko": "시설장비 기타 [별표 1] 제2.1호, 제8.1호 - 제균필터에 대한 적격성평가를 실시할 것 - 의약품 용기의 발열성물질 제거 평가 결과를 재확인할 것 - 세척밸리데이션 검체 채취 방법을 재설정할 것을 지적받았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d8e1dd76c04f6c2313b6f7252cb2e546"
+ },
+ {
+  "finding_id": "finding-fda03b4cc221577271e88f07",
+  "finding_text": "시설 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제2호 정제수 시스템에 데드렉이 없도록 적절하게 관리할 것",
+  "finding_text_ko": "[시설관리 / 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제2호 — 정제수 시스템에 데드렉이 없도록 적절하게 관리할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0833b7432f2b08a4f8ac9fcec2c15bbb"
+ }
+]

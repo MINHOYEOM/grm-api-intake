@@ -61,7 +61,7 @@
           "quote_en": "Your scale calibration logs consisted of loose pages printed without unique identifiers." },
         { "finding_id": "finding-3906f538ce88e3836af85daa", "raw_signal_id": "rawsig-0db5d7a199fa47e23ccb2c52", "document_id": "fda483-196273", "source": "FDA 483",
           "firm": "Qingdao Kangyuan Pharmaceutical Co., LTD", "date": "2026-11-13",
-          "quote_ko": "원료 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
+          "quote_ko": "원자재 칭량 및 불출실(raw material weighing and dispensing room)에서 발견된 저울에 대한 식별 표시, 교정 기록 또는 사용 일지가 없었다.",
           "quote_en": "There was no identification, calibration record, or usage log on a scale found in the raw material weighing and dispensing room." }
       ]
     },

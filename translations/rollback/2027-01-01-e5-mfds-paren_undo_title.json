@@ -1,0 +1,2284 @@
+[
+ {
+  "finding_id": "finding-01b7c023176ed167b6e8af0c",
+  "finding_text": "오메플정40mg(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "오메플정40mg(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b5bb5c032e0d3aa4f54fd1571765f651"
+ },
+ {
+  "finding_id": "finding-0280d6d662c818287ebc5912",
+  "finding_text": "클로스타정(클로피도그렐황산염): 자진회수",
+  "finding_text_ko": "클로스타정(클로피도그렐황산염): 자진회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b26059699ae432a5d7a707009b162ec0"
+ },
+ {
+  "finding_id": "finding-0282098e38088986052f7003",
+  "finding_text": "넥소메라정40밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "넥소메라정40밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9fed96f8d89cd371e066cb8ff798888b"
+ },
+ {
+  "finding_id": "finding-053575e31b7852f1dffba4a1",
+  "finding_text": "클로렐정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "클로렐정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dae3a1785b74b1f9c800ac308ef7b780"
+ },
+ {
+  "finding_id": "finding-054be2094dcc9d572d3a0dd8",
+  "finding_text": "품질 경영 기타 [별표 1] 제6.2호 필터 밸리데이션, 배지충전시험, 장비 체인에 대한 추가 설명자료를 제출할 것.",
+  "finding_text_ko": "[별표 1] 제6.2호 관련하여 필터 밸리데이션, 배지충전시험(media fill), 장비 체인에 대한 추가 설명자료를 제출하도록 요구받았다(분류: 품질 경영, 기타).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "81de1a23b7cbbb80b440f1d00f645ce4"
+ },
+ {
+  "finding_id": "finding-058230e5a1d9ffd3791ce820",
+  "finding_text": "환인아토목세틴캡슐18밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐18밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 기준을 초과하여 검출된 데 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "64b352c7b5b0fecd3c197009358d3179"
+ },
+ {
+  "finding_id": "finding-068b1766cdaa19dccb0dc2c8",
+  "finding_text": "자누스틴듀오정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "자누스틴듀오정10/100밀리그램에서 불순물(NTTP)이 초과 검출될 우려가 있어, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2303456fc60f53b75ac0bb5f28fdcd96"
+ },
+ {
+  "finding_id": "finding-06d1b97b0d7e9cfa736b199b",
+  "finding_text": "푸로핀캡슐(플루옥세틴염산염): 시판 후 안정성 시험 결과 불순물(N-nitroso-fluoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "푸로핀캡슐(플루옥세틴염산염): 시판 후 안정성 시험 결과 불순물(N-nitroso-fluoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "953d1bc57a1b3ad53a38554aae1adecb"
+ },
+ {
+  "finding_id": "finding-083d84e7f07ce20d8c424b61",
+  "finding_text": "○ 의약외품 제조업자는「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 하며, 이를 제조일로부터 3년이상 보존해야 하고 품질검사에 합격한 제품만을 출고하여야 하나 - 의약외품인 클린방수밴드(1회용)(제조번호: HCA40001, 사용기한: 2028. 2. 2.)를 제조·판매함에 있어 제조단위별 제조관리기록서와 품질관리기록서 일체를 작성하지 아니한 사실이 있음",
+  "finding_text_ko": "의약외품 제조업자는 「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고, 제조단위별 제조관리기록서(batch record)와 품질관리기록서를 작성하여 갖추어야 하며, 이를 제조일로부터 3년 이상 보존하고 품질검사에 합격한 제품만을 출고해야 한다. 그러나 의약외품인 클린방수밴드(1회용)(제조번호: HCA40001, 사용기한: 2028. 2. 2.)를 제조·판매하면서 제조단위별 제조관리기록서와 품질관리기록서 일체를 작성하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f42f90392b51f63189bb75f6d530210f"
+ },
+ {
+  "finding_id": "finding-09adde27887eda053a6a08da",
+  "finding_text": "품질경영 기타 [별표 1] 7.3 제품품질평가 시 일탈 및 변경관리 요약 대상을 명확히 할 것",
+  "finding_text_ko": "품질경영 분야 기타: [별표 1] 7.3 제품품질평가 시 일탈(deviation) 및 변경관리 요약 대상을 명확히 할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a7bb927965a9ec10ce8856d0df2350b3"
+ },
+ {
+  "finding_id": "finding-0a4cc24ab6a824c6767c2fad",
+  "finding_text": "타나민정120밀리그람(은행엽건조엑스): 표시기재 일부 누락(바코드)에 따른 영업자 회수",
+  "finding_text_ko": "타나민정120밀리그람(은행엽건조엑스): 표시기재 일부 누락(바코드)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ec958917dd1aba70dd218cd01e06657f"
+ },
+ {
+  "finding_id": "finding-0b7fda7840f0a1e4cb8435a8",
+  "finding_text": "테바핀정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafina) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "테바핀정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafina)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "26e7ebea815916ffa3210ecaba5b1a6a"
+ },
+ {
+  "finding_id": "finding-0bbfd27ce96fd20c3f653481",
+  "finding_text": "엔시트라정(트라마돌염산염,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "엔시트라정(트라마돌염산염,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "01176a71a803a552df0a750d5b2a41c6"
+ },
+ {
+  "finding_id": "finding-0d02901c058072ea641ac15a",
+  "finding_text": "제조 기타 [별표 1의2] 5 적격성 평가 시 운전조건에서 동등하게 작동됨을 검증할 것",
+  "finding_text_ko": "[제조 / 기타] [별표 1의2] 5 — 적격성 평가(qualification) 시 운전조건에서 동등하게 작동됨을 검증할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2010747274280df5cd582be6f1779f3e"
+ },
+ {
+  "finding_id": "finding-0d0890f4f81b30401f080d04",
+  "finding_text": "마데카솔케어연고: 포장재 불량(코팅 벗겨짐)에 따른 영업자 회수",
+  "finding_text_ko": "마데카솔케어연고: 포장재 불량(코팅 벗겨짐)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f0e5d0544fa79ee9f30cdd5963ec8c07"
+ },
+ {
+  "finding_id": "finding-0f144fb3a4d55b1ddd3fcc1e",
+  "finding_text": "리피뎀주: 시판 후 안정성시험 결과 불용성미립자 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "리피뎀주: 시판 후 안정성시험 결과 불용성미립자 기준을 초과하여 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "344c2db76d0fe03f82e835dc814e8f90"
+ },
+ {
+  "finding_id": "finding-0fa512c72ae690ac3f91037a",
+  "finding_text": "케이아스피린장용정(아스피린): 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "케이아스피린장용정(아스피린)에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d6dd0dad703e7e887feb94ddb85a303d"
+ },
+ {
+  "finding_id": "finding-112625e4c74679508f05f115",
+  "finding_text": "삼성로수바스타틴정20밀리그램(로수바스타틴칼슘): 바코드 오류에 따른 영업자 회수",
+  "finding_text_ko": "삼성로수바스타틴정20밀리그램(로수바스타틴칼슘): 바코드 오류에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "721ba10ecb77090f5b65e3026fecc797"
+ },
+ {
+  "finding_id": "finding-1184ba2eb48e1ac2c8186852",
+  "finding_text": "제조 기타 [별표 1] 제6.4호 캠페인 생산에 대한 세척밸리데이션 관련 추가 설명 자료를 제출할 것",
+  "finding_text_ko": "제조(기타) [별표 1] 제6.4호 — 캠페인 생산에 대한 세척밸리데이션(cleaning validation) 관련 추가 설명 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "551c8e7bea8f4798c9efa06a7f14b513"
+ },
+ {
+  "finding_id": "finding-12856adce8a3df52b972ffdb",
+  "finding_text": "넥스핀장용정100mg(아스피린): 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "넥스핀장용정100mg(아스피린)에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8ff642f3dd39ee9f48f333179e518422"
+ },
+ {
+  "finding_id": "finding-13b2301ea06d8c030f941178",
+  "finding_text": "레플로신정100밀리그램(레보플록사신수화물): 혼합 공정 시 과건조로 인한 정제 파손 발생 우려에 따른 영업자 회수",
+  "finding_text_ko": "레플로신정100밀리그램(레보플록사신수화물): 혼합 공정 시 과건조로 인한 정제 파손 발생 우려에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "34d13c42d0f3669908b541ddd31ca136"
+ },
+ {
+  "finding_id": "finding-13de0d8fc171789facfd4cde",
+  "finding_text": "제조 기타 [별표 1] 제8.1호 제조 지시 및 기록서를 적절히 작성할 것",
+  "finding_text_ko": "제조 기타: [별표 1] 제8.1호 제조지시 및 기록서(batch record)를 적절히 작성할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c4a38665c3a68d78f391a7ca03b04315"
+ },
+ {
+  "finding_id": "finding-142e1cf5297275662e3558b3",
+  "finding_text": "딜라돌정25밀리그램(카르베딜롤): 허가사항과 다르게 제조한 원료 사용 완제의약품 영업자 회수",
+  "finding_text_ko": "딜라돌정25밀리그램(카르베딜롤)이 허가사항과 다르게 제조한 원료를 사용한 완제의약품으로 확인되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "696a520d69623608e5f0254242918efa"
+ },
+ {
+  "finding_id": "finding-153bf76a9f5800b2e92949c2",
+  "finding_text": "넥시엔정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "넥시엔정20밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ca195db1912255c3115cca420b27d58"
+ },
+ {
+  "finding_id": "finding-16cd7bba348dca1b293839fa",
+  "finding_text": "슈가맥스정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "슈가맥스정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품을 영업자가 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "714f065262fce333a086c75686d92901"
+ },
+ {
+  "finding_id": "finding-17b103958064fbf72c20cf40",
+  "finding_text": "플로시타정10/100밀리그램(다파글리플로진, 시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "플로시타정10/100밀리그램(다파글리플로진, 시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품을 영업자가 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d5e07dfd30dcc27fc13f9bc3d7cce10a"
+ },
+ {
+  "finding_id": "finding-17b25ea1add990057d3e07b8",
+  "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제5.1호, 제13호 - 데이터 완전성 관리하는 조직, 점검 사항, 점검 범위, 점검 절차를 개선할 것 - 모든 문서(서식 포함)의 승인, 배포, 회수 또는 폐기 등 이력 관리를 포함한 사항을 개선할 것 - 자율점검 시, 데이터 완전성 점검 사항 포함하여 실시할 것",
+  "finding_text_ko": "[품질경영·기타] [별표 1] 제1의2호, 제5.1호, 제13호 - 데이터 완전성(data integrity)을 관리하는 조직, 점검 사항, 점검 범위, 점검 절차를 개선할 것. - 모든 문서(서식 포함)의 승인·배포·회수·폐기 등 이력 관리를 포함한 사항을 개선할 것. - 자율점검(self-inspection) 시 데이터 완전성 점검 사항을 포함하여 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0483ed7b035fa98da826cba952dc27b4"
+ },
+ {
+  "finding_id": "finding-18911c60a127892bfa364883",
+  "finding_text": "리코리스주: 성상 변화(침전물) 우려에 따른 영업자 회수",
+  "finding_text_ko": "리코리스주에 대해 성상 변화(침전물) 우려에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b82342b71d0edc7a4843fc6cb79d8734"
+ },
+ {
+  "finding_id": "finding-195556005478f5939a9a1e0a",
+  "finding_text": "엑소시움정40밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "엑소시움정40밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4b91542e19213dcff9606858c571cd4d"
+ },
+ {
+  "finding_id": "finding-1b5ccdfee2c2e1ff0fc1d7c2",
+  "finding_text": "티비에프정125밀리그램(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "티비에프정125밀리그램(테르비나핀염산염): 시판 후 안정성시험에서 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "79c20b18825255cbf625881010413cf5"
+ },
+ {
+  "finding_id": "finding-1ba0f83620d75199eae737de",
+  "finding_text": "리옥틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)초과검출에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "리옥틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e983d55b84593c41513fb033adae6b69"
+ },
+ {
+  "finding_id": "finding-1bfb1294f07f8ec413b341ee",
+  "finding_text": "푸로핀캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "푸로핀캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "71656c71255789056b374a890bf8ddae"
+ },
+ {
+  "finding_id": "finding-1cd67c8e7104954c0eb38196",
+  "finding_text": "모모시딜정(미녹시딜): ‘생동시험 결과(비동등)에 대한 조치’에 따라 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "모모시딜정(미녹시딜)은 ‘생동시험 결과(비동등)에 대한 조치’에 따라 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "06fa26b1b27eda30e46ea441986a434a"
+ },
+ {
+  "finding_id": "finding-1d30526609a5cb3a45d62262",
+  "finding_text": "경동판테놀연고(덱스판테놀): 성상변화(변색)에 따른 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "경동판테놀연고(덱스판테놀)에서 성상변화(변색)가 발생하여 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3598434c76d8beb65fd4e72d361e0f09"
+ },
+ {
+  "finding_id": "finding-1d57fb0133b4aed4400cf950",
+  "finding_text": "클로드정75밀리그램(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "클로드정75밀리그램(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "21a6d5b5cdf17499b7933009cf99510c"
+ },
+ {
+  "finding_id": "finding-1d91a8b9a93670788110d524",
+  "finding_text": "프레벨액0.25%(프레드니카르베이트): 직접용기의 불량(누설)에 따른 영업자 회수",
+  "finding_text_ko": "프레벨액0.25%(프레드니카르베이트): 직접용기의 불량(누설)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "968002c4258e364a15e0178148f4ad2f"
+ },
+ {
+  "finding_id": "finding-1e0d93c2ff0878203d12e3bb",
+  "finding_text": "타나민정240밀리그램(은행엽건조엑스): 표시기재 일부누락(바코드)에 따른 영업자 회수",
+  "finding_text_ko": "타나민정240밀리그램(은행엽건조엑스): 표시기재 일부 누락(바코드)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "37a2810eda3190ce978aa775ecae62f7"
+ },
+ {
+  "finding_id": "finding-1f3181057d13df8b127f79a9",
+  "finding_text": "시설장비 기타 [별표 1] 제2.1호 - 용출기 적격성평가 시 용량검증을 포함하여 진행할 것 - 수동세척 설비의 세척 효율성을 확인할 것",
+  "finding_text_ko": "분야: 시설장비 · 구분: 기타 · 근거: [별표 1] 제2.1호\n- 용출기 적격성평가(qualification) 시 용량검증을 포함하여 진행할 것\n- 수동세척 설비의 세척 효율성을 확인할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "75db0030e8b4054cfd5ff4fe44daea97"
+ },
+ {
+  "finding_id": "finding-203179f3dde9decf03b93f14",
+  "finding_text": "테르졸정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "테르졸정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "806bffdb962d2dd6c359e6a0ce3dcd9c"
+ },
+ {
+  "finding_id": "finding-204041253d1756f49da97cc6",
+  "finding_text": "엑스페인정: 니트로사민류 불순물(N-nitroso-desmethyl-tramadol)의 일일 섭취허용량을 초과한 특정 제조단위에 대한 영업자회수",
+  "finding_text_ko": "엑스페인정: 니트로사민류 불순물(N-nitroso-desmethyl-tramadol)이 일일 섭취허용량을 초과한 특정 제조단위에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "31e16ef168b8b10ac86066e7df354dc1"
+ },
+ {
+  "finding_id": "finding-206b87efad3516130710b8b8",
+  "finding_text": "베노플러스겔(수출명:베노포르테겔,트롬보실겔): 직접 용기 불량으로 누액 발생에 따른 영업자회수",
+  "finding_text_ko": "베노플러스겔(수출명:베노포르테겔,트롬보실겔)에서 직접 용기 불량으로 누액이 발생하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "be1abc1ab2b413376bcf61ceea852ad6"
+ },
+ {
+  "finding_id": "finding-20fbfea3bc143586ab936f51",
+  "finding_text": "시험실 기타 [별표 1] 6.1 고압증기멸균기 적격성평가의 최악조건 선정 근거를 마련할 것",
+  "finding_text_ko": "[시험실·기타] [별표 1] 6.1 고압증기멸균기(autoclave) 적격성평가(qualification)의 최악조건(worst case) 선정 근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3cb8ba0872b2a044e30fb49e78e64a32"
+ },
+ {
+  "finding_id": "finding-21c92e7297dfa2e6196b4121",
+  "finding_text": "제조 기타 [별표 1] 6.4 세척 밸리데이션 검체 채취방법에 대한 효과성을 검증할 것",
+  "finding_text_ko": "[제조·기타] [별표 1] 6.4 세척 밸리데이션(cleaning validation) 검체 채취방법의 효과성을 검증할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bbbf04b590b0296e7432c2e8c3abf131"
+ },
+ {
+  "finding_id": "finding-220c142e826f9b0ef8689890",
+  "finding_text": "에스오피엠정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에스오피엠정20밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fdcb69b58df2c84c6ea5f8f7a8f1c514"
+ },
+ {
+  "finding_id": "finding-224b96366f5c0efd0b59b9e7",
+  "finding_text": "제조 기타 [별표 18] 6.2 공정밸리데 이션 제조소 총람 중 공정밸리데이션에 대한 내용을 확인할 수 없었음.",
+  "finding_text_ko": "[제조/기타] [별표 18] 6.2 '공정밸리데이션' 항목과 관련하여, 제조소 총람에서 공정밸리데이션(process validation)에 대한 내용을 확인할 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "68b8e62af7d155459fb091a7f138eff1"
+ },
+ {
+  "finding_id": "finding-2289e27f34649921e1de0927",
+  "finding_text": "크레메진속붕정(구형흡착탄): 품질부적합(잔류용매(에탄올)) 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "크레메진속붕정(구형흡착탄): 품질부적합(잔류용매(에탄올)) 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "deabdb88b4c20089b996c8047bb5c784"
+ },
+ {
+  "finding_id": "finding-2410ab5fac9e6109819e65cd",
+  "finding_text": "시설장비 기타 [별표 1] 2.2 데이터 백업 및 복구테스트를 실시할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 2.2 데이터 백업 및 복구 테스트(restore test)를 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "529dddbb771a94b6f40864281637dd1e"
+ },
+ {
+  "finding_id": "finding-247ad6f6199df58a5257831a",
+  "finding_text": "에소펠정40밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에소펠정40밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c2db4f2fbaee0a74c2c922885f1bfe77"
+ },
+ {
+  "finding_id": "finding-252e2335c203353d9fdab73a",
+  "finding_text": "진셀몬큐텐정: 장기 안정성 시험에서 함량(레티놀아세테이트) 부적합에 따른 영업자 회수",
+  "finding_text_ko": "진셀몬큐텐정: 장기 안정성시험에서 함량(레티놀아세테이트) 부적합이 확인되어 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9a67c2dc95a9ca1147576772a6f65b0c"
+ },
+ {
+  "finding_id": "finding-254aaecae6c8c2b8f29929b9",
+  "finding_text": "터빈정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "터빈정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f68a952c873a39559a868d692cf256bd"
+ },
+ {
+  "finding_id": "finding-25d1ae8809ed6d49a9c88f2e",
+  "finding_text": "품질경영 기타 [별표1] 3.3 일탈에 대한 조사 및 예방조치를 실시하 고, 제품 품질에 미치는 영향 자료를 제출 할 것",
+  "finding_text_ko": "[품질경영·기타] [별표1] 3.3 일탈(deviation)에 대한 조사 및 예방조치를 실시하고, 제품 품질에 미치는 영향 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ac56d49a8b31edabd97d4eeadcd9ce33"
+ },
+ {
+  "finding_id": "finding-25e554d3abfec3af9bc05300",
+  "finding_text": "엘피도그렐정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "엘피도그렐정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a0a095872c0147d61e4be2221bc79542"
+ },
+ {
+  "finding_id": "finding-2630b26fc84940ac5c4daea7",
+  "finding_text": "품질 기타 [별표 1] 제1의2호 - 시간동기화에 대한 세부 절차를 마련할 것",
+  "finding_text_ko": "[품질·기타] [별표 1] 제1의2호 - 시간동기화(time synchronization)에 대한 세부 절차를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "eb5ab502dfc42d8cb2705624483ab16c"
+ },
+ {
+  "finding_id": "finding-26bf276b0fd365b72ba4a06d",
+  "finding_text": "건일클로피도그렐정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "건일클로피도그렐정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fbd940605ddc69a6e916871b90c987f8"
+ },
+ {
+  "finding_id": "finding-26c5ec29937acf1a8731efe7",
+  "finding_text": "디카엠정: 불순물(N-nitroso-N-desmethyl-diphenhydramine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "디카엠정: 불순물(N-nitroso-N-desmethyl-diphenhydramine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c6e4baabb829468f6400001b6c4450da"
+ },
+ {
+  "finding_id": "finding-27d36fca5040c74ebf84d4a1",
+  "finding_text": "품질경영 기타 [별표 1] 제1의2호 데이터 완전성 보증 절차의 추가설명자료를 제출할 것",
+  "finding_text_ko": "품질경영 분야 기타 지적사항으로, [별표 1] 제1의2호에 따른 데이터 완전성(data integrity) 보증 절차에 대하여 추가설명자료를 제출할 것을 요구했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "36756d796a76b44f8e41a8da9449144b"
+ },
+ {
+  "finding_id": "finding-285caf67fa623ad952638b73",
+  "finding_text": "메비드정(글리메피리드): 시판 후 안시판 후 안정성 시험에서 유연물질 기준 초과 우려에 따른 사전예방적 조치에 의한 영업자 회수",
+  "finding_text_ko": "메비드정(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과할 우려가 있어 사전예방적 조치로 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a19b006c01df42924f7ff34634240d3"
+ },
+ {
+  "finding_id": "finding-29f6feabd6ec84714f11bf98",
+  "finding_text": "품질 경영 기타 [별표 1] 제1의2호 데이터 완전성 관리에 관한 추가 설명 자료를 제출할 것.",
+  "finding_text_ko": "품질경영 분야 기타 사항으로 [별표 1] 제1의2호에 따라 데이터 완전성(data integrity) 관리에 관한 추가 설명 자료를 제출할 것을 요구하였다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9fe0aab52859f9da8b35d34795e90155"
+ },
+ {
+  "finding_id": "finding-2a2cac839d8281b640212b10",
+  "finding_text": "파워맥스비정: 시판 후 안정성시험 결과 주성분(콜레칼시페롤)의 함량기준 미달에 따른 영업자 회수",
+  "finding_text_ko": "파워맥스비정: 시판 후 안정성시험 결과 주성분(콜레칼시페롤)의 함량이 기준에 미달함에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e184b2e2a1a7e4fe625de3570d4f04cf"
+ },
+ {
+  "finding_id": "finding-2a301710a09e1ea5f959b239",
+  "finding_text": "칼세파라정25mg(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)초과검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "칼세파라정25mg(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4aa2d2ed16d5549edfa96d0b70ab4a4b"
+ },
+ {
+  "finding_id": "finding-2a32ac370e1776afde68ede8",
+  "finding_text": "환인아토목세틴캡슐10밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐10밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 기준을 초과하여 검출된 데 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9f74ae9bbfe8875d35f9ecf7b1e586e9"
+ },
+ {
+  "finding_id": "finding-2a406cedb4c111ba42d4ff2f",
+  "finding_text": "올본음양곽: 정량법(이카리인)",
+  "finding_text_ko": "올본음양곽: 정량법(이카리인)(Assay)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f42f1dcd669f5846cb93237f7beb6542"
+ },
+ {
+  "finding_id": "finding-2acaada6ff2ab97d45f6f0b1",
+  "finding_text": "리나탑듀오정2.5/1000밀리그램(리나글립틴,메트포르민염산염): 안정성 시험결과 NDMA 기준 초과에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "리나탑듀오정2.5/1000밀리그램(리나글립틴,메트포르민염산염): 안정성 시험결과 NDMA 기준을 초과해, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e1f872e49defed5ca640d94dbdf4f1f5"
+ },
+ {
+  "finding_id": "finding-2b19ffcb3eb3ad8937391380",
+  "finding_text": "시험실 중요 [별표 1] 7.2 매년 품목별로 시판 후 안정성 시험을 실시할 것",
+  "finding_text_ko": "[시험실·중요] [별표 1] 7.2 매년 품목별로 시판 후 안정성시험(on-going stability)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "77c61794d65fd32a53b1f1ced8b2c6de"
+ },
+ {
+  "finding_id": "finding-2ca16df0d8b2c755bc5c3977",
+  "finding_text": "제조 기타 [별표 1] 6.2 공정밸리데이션 시 검증항목을 타당하게 마련할 것",
+  "finding_text_ko": "[제조 / 기타] [별표 1] 6.2 — 공정밸리데이션(process validation) 시 검증항목을 타당하게 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f26e9d23a2056daf36777eb2c3428bae"
+ },
+ {
+  "finding_id": "finding-2cf748ada37ba12652199781",
+  "finding_text": "에소펠정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에소펠정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8da95ecc779dff62c645d885540cf537"
+ },
+ {
+  "finding_id": "finding-2dedad3839b0966662f5f67e",
+  "finding_text": "제조 기타 [별표1의2] 5 제조설비 적격성평가 시 검증항목 및 기준에 대한 적절한 근거를 마련할 것",
+  "finding_text_ko": "[제조·기타] [별표1의2] 5 제조설비 적격성평가(qualification) 시 검증항목 및 기준에 대한 적절한 근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b43f91c3c7f88b5bffbdf25e95718962"
+ },
+ {
+  "finding_id": "finding-2f6c5411c97688e2831203e7",
+  "finding_text": "플루옥캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "플루옥캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 초과 검출되어 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e3055eccd9999d84184cb7c7d04a92f7"
+ },
+ {
+  "finding_id": "finding-3012f0e35264c696adf19727",
+  "finding_text": "케이릴정2밀리그램(글리메피리드): 시판후 안정성 시험에서 유연물질 초과에 따른 영업자 회수",
+  "finding_text_ko": "케이릴정2밀리그램(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "74aec1719b2302cdf3841164a98981ae"
+ },
+ {
+  "finding_id": "finding-3025bc8c892f0f1f41992c77",
+  "finding_text": "품질 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제11호 시험기록 관련 데이터 완전성 위험 평가를 적절하게 수행할 것",
+  "finding_text_ko": "품질 관리(기타): 의약품 등의 안전에 관한 규칙 [별표 1의2] 제11호에 따라 시험기록 관련 데이터 완전성(data integrity) 위험 평가를 적절하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8f3dcb63408af23a3c39bc0f897073b1"
+ },
+ {
+  "finding_id": "finding-3035025f059108675ec8cfde",
+  "finding_text": "품질경영 기타 [별표 1] 1의2 데이터완전성 전담 조직을 구성하고 자율점검 및 교육을 실시할 것",
+  "finding_text_ko": "[품질경영·기타] [별표 1] 1의2 데이터완전성(data integrity) 전담 조직을 구성하고 자율점검(self-inspection) 및 교육을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c4911ec8271667486135a2f3ad6774d5"
+ },
+ {
+  "finding_id": "finding-304a851e277b488a7259f51c",
+  "finding_text": "에트라빌25밀리그램정(아미트리프틸린염산염): 불순물(N-nitroso-nortriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "에트라빌25밀리그램정(아미트리프틸린염산염): 불순물 N-nitroso-nortriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "01381830bf5246e93e13c64bb933666c"
+ },
+ {
+  "finding_id": "finding-31699d478501d701877dcdf9",
+  "finding_text": "파로자트정10밀리그램(파록세틴염산염수화물): 불순물(N-nitroso-paroxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "파로자트정10밀리그램(파록세틴염산염수화물): 불순물(N-nitroso-paroxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시함.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7ad8dd27bb6efe48814c605093eaac6a"
+ },
+ {
+  "finding_id": "finding-33155c6805c5b47ebffe623e",
+  "finding_text": "제조 기타 [별표 1] 제6.4호 세척 밸리데이션에 관한 적절성 설명 자료를 제출할 것.",
+  "finding_text_ko": "제조 분야 기타 사항으로 [별표 1] 제6.4호에 따라 세척 밸리데이션(cleaning validation)의 적절성에 관한 설명 자료를 제출할 것을 요구하였다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "51e034fd505bf11c35de678a7dbdcebc"
+ },
+ {
+  "finding_id": "finding-347d0d1844adee989641f2e4",
+  "finding_text": "클로빅스정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "클로빅스정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fc6410cb22dea0df2a4e4aca56888b98"
+ },
+ {
+  "finding_id": "finding-36a50f7f1032bc857427eab6",
+  "finding_text": "카모딕스현탁정156.25밀리그람(아목시실린·클라불란산칼륨(4:1)): 자진회수",
+  "finding_text_ko": "카모딕스현탁정156.25밀리그람(아목시실린·클라불란산칼륨(4:1)): 업체가 자진회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a9d5b498a4578e5aaa26839f4307a7b0"
+ },
+ {
+  "finding_id": "finding-371e4486b44d58fa356ba26b",
+  "finding_text": "평위천프라임액: 카톤 포장 오류로 인한 영업자회수",
+  "finding_text_ko": "평위천프라임액: 카톤 포장 오류에 따른 영업자회수(recall).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aed96003d9a90ea0b105454b96e29874"
+ },
+ {
+  "finding_id": "finding-37ee3738f0e71762e537f558",
+  "finding_text": "품질경영 기타 [별표 1] 제6.1호 공정밸리데이션을 적절하게 실시할 것",
+  "finding_text_ko": "품질경영 기타: [별표 1] 제6.1호 공정밸리데이션(process validation)을 적절하게 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8cc86f77867f09343d2a969a9df7e6d6"
+ },
+ {
+  "finding_id": "finding-3832681c75aecbc382421794",
+  "finding_text": "에이다파시타듀오정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "에이다파시타듀오정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품을 영업자가 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd2cb803ffd336928d9290a6ae264aab"
+ },
+ {
+  "finding_id": "finding-39d628c59c2ef6299a1a1ccf",
+  "finding_text": "노르작캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "노르작캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "42852bf7608b9904940d4aa98fec0755"
+ },
+ {
+  "finding_id": "finding-3c232919db89fb68d3d3975d",
+  "finding_text": "이연클로피도그렐황산수소염정: 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "이연클로피도그렐황산수소염정: 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1b8db795a7af31131a3cea816ba81e73"
+ },
+ {
+  "finding_id": "finding-3c4e8a9e78debccef4436107",
+  "finding_text": "시험실 기타 [별표 1] 7.1 제조용수 TOC 분석 시 시스템적합성시험을 주기적으로 실시할 것",
+  "finding_text_ko": "[시험실·기타] [별표 1] 7.1 제조용수 TOC 분석 시 시스템적합성시험(system suitability)을 주기적으로 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "189870ac1ae7a1a447a05a59630af155"
+ },
+ {
+  "finding_id": "finding-3d3517efc4267157197520b1",
+  "finding_text": "로세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "로세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f3d0eac970249f275e19d34975490fae"
+ },
+ {
+  "finding_id": "finding-3dd59fa5da0d63dcb52dd6d1",
+  "finding_text": "레파트진정25mg(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "레파트진정25mg(시나칼세트염산염)에서 불순물(N-nitroso-cinacalcet)이 초과 검출될 우려가 있어, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "74f7d8c735d75fc916a0a318e31c9ec1"
+ },
+ {
+  "finding_id": "finding-3ded76981e6a0134f885efdb",
+  "finding_text": "명문아스피린장용정100mg: ‘명문아스피린장용정100mg’ 용기에 타사 제품 일부 오포장에 따른 영업자 회수* 타사 제품(아스텍션장용정100밀리그램(아스피린))은 자사 ‘명문아스피린장용정100mg’과 주성분 및 함량이 동일한 제품임",
+  "finding_text_ko": "명문아스피린장용정100mg: ‘명문아스피린장용정100mg’ 용기에 타사 제품이 일부 오포장되어 영업자 회수(recall)가 실시됐다. 해당 타사 제품(아스텍션장용정100밀리그램(아스피린))은 자사 ‘명문아스피린장용정100mg’과 주성분 및 함량이 동일한 제품이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cfcc2e6b0a0cb97c049f26b863c1298b"
+ },
+ {
+  "finding_id": "finding-3ea829bd14db6dccc2170846",
+  "finding_text": "제조 기타 [별표 1] 8.1 실제 작업 내용을 제조기록서에 반영하여 관리할 것",
+  "finding_text_ko": "[분야: 제조 / 등급: 기타] [별표 1] 8.1 실제 작업 내용을 제조기록서(batch record)에 반영하여 관리할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f9f6dec939e1a36c01f75e4f04156cc3"
+ },
+ {
+  "finding_id": "finding-3f673ee18914d7e049d117f6",
+  "finding_text": "제조 기타 [별표1] 2.1 제조설비 적격성평가 시 검증항목 및 기준에 대한 근거를 마련할 것",
+  "finding_text_ko": "[제조·기타] [별표1] 2.1 제조설비 적격성평가(qualification) 시 검증항목 및 기준에 대한 근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1cb9df1aa14ca21444a3b2eaa5471eaa"
+ },
+ {
+  "finding_id": "finding-3fe85bb68cfe474461deb45a",
+  "finding_text": "파나덤크림: 시판 후 안정성시험에서 일부항목 기준일탈 및 유통제품 품질부적합 우려에 따른 영업자 회수",
+  "finding_text_ko": "파나덤크림: 시판 후 안정성시험에서 일부 항목이 기준일탈(OOS)했고 유통제품의 품질부적합이 우려되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "26a3188822ffd887269b0c4c440dbc5d"
+ },
+ {
+  "finding_id": "finding-4000accb1a39ddda520a6111",
+  "finding_text": "제조 기타 [별표 1의2] 제5호 아목 고압증기멸균기 적격성평가 관련 추가자료를 제출할 것",
+  "finding_text_ko": "제조 분야 기타 지적사항으로, [별표 1의2] 제5호 아목에 따른 고압증기멸균기 적격성평가(qualification)와 관련한 추가자료를 제출할 것을 요구했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "68d6a1e1bbcaaf0f8c493901a2cc1bbd"
+ },
+ {
+  "finding_id": "finding-402e5569c8b75c12f879fcf7",
+  "finding_text": "제조 기타 [별표 1] 2.1 적격성 평가 시 사용범위를 고려하여 검증범위를 설정할 것",
+  "finding_text_ko": "[분야: 제조 / 등급: 기타] [별표 1] 2.1 적격성평가(qualification) 시 사용범위를 고려하여 검증범위를 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5d07d80b9156777f0979bbf75e3e268f"
+ },
+ {
+  "finding_id": "finding-41ece331af728580cfb6f207",
+  "finding_text": "시험실 기타 [별표 1의2] 5 적격성평가 시 평가 항목을 적절히 설정하고 설정 근거를 마련할 것",
+  "finding_text_ko": "[시험실·기타] [별표 1의2] 5 적격성평가(qualification) 시 평가 항목을 적절히 설정하고 그 설정 근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "10926f4a54452437ca71f3c002120143"
+ },
+ {
+  "finding_id": "finding-422f87561aa678f85c4f2eb7",
+  "finding_text": "칼레그나정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 한시적 허용기준 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "칼레그나정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)이 한시적 허용기준을 초과하여 검출될 우려에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "13dbe88d9572d38b1fa29ef87590beb1"
+ },
+ {
+  "finding_id": "finding-42771f0beacd347e8227a683",
+  "finding_text": "플라벨정(클로피도그렐황산수소염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "플라벨정(클로피도그렐황산수소염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dcaa28a9c93778d05c8e9e0c5b03226c"
+ },
+ {
+  "finding_id": "finding-42d85471e53cbcbaa6356217",
+  "finding_text": "제조 기타 [별표 1의2] 12.4 제품과 직접 접촉하는 기구에 대해 세척밸리데이션을 실시할 것",
+  "finding_text_ko": "[제조/기타] [별표 1의2] 12.4. 제품과 직접 접촉하는 기구에 대해 세척밸리데이션(cleaning validation)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2bbab67f932eb414b46b9fec079436ed"
+ },
+ {
+  "finding_id": "finding-42e37e32da2e4b504369748e",
+  "finding_text": "시험실 기타 [별표 1] 7.1 시험장비 시스템 적합성을 적절한 주기로 실시할 것",
+  "finding_text_ko": "[시험실·기타] [별표 1] 7.1 시험장비의 시스템적합성시험(system suitability)을 적절한 주기로 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b8d0a1a457719df3950afed543acf8f9"
+ },
+ {
+  "finding_id": "finding-434d592985e48e7f09324aa2",
+  "finding_text": "클로메디정(클로피도그렐황산수소염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "클로메디정(클로피도그렐황산수소염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "80bafa0c550f82351ef4364451981634"
+ },
+ {
+  "finding_id": "finding-44004aaddade957dc6b833c2",
+  "finding_text": "넥시엔정40밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "넥시엔정40밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aa22dd063a7f798fa35c8b5235428a9f"
+ },
+ {
+  "finding_id": "finding-451251880a92068cf2e5e111",
+  "finding_text": "카디론정(카르베딜롤): 허가사항과 다르게 제조한 원료 사용 완제의약품 영업자 회수",
+  "finding_text_ko": "카디론정(카르베딜롤)이 허가사항과 다르게 제조한 원료를 사용한 완제의약품으로 확인되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fc1edfd1e43156400cef76595ecd6ce9"
+ },
+ {
+  "finding_id": "finding-4536a30a26b17c797936cb06",
+  "finding_text": "이토정(이토프리드염산염): 허가(신고)사항과 다르게 제조한 원료 사용 완제의약품 영업자회수",
+  "finding_text_ko": "이토정(이토프리드염산염)이 허가(신고)사항과 다르게 제조한 원료를 사용한 완제의약품으로 확인되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "034578232eae879531cbdd734f2cd21e"
+ },
+ {
+  "finding_id": "finding-46cf9220627a8826c1dac13d",
+  "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 주성분의 확인시험, 순도시험, 잔류용매 시험에 대한 시험방법 밸리데이션을 적절하게 수행할 것",
+  "finding_text_ko": "[밸리데이션 / 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 — 주성분의 확인시험, 순도시험, 잔류용매 시험에 대한 시험방법 밸리데이션(validation)을 적절하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "14369aa8c63d9f68f5b97b8be66cb059"
+ },
+ {
+  "finding_id": "finding-48698c027d88e15d0eff8d1c",
+  "finding_text": "시험실 기타 [별표 1] 7.1 시험 결과의 기초자료는 작업과 동시에 품질시험기록서에 첨부 할 것",
+  "finding_text_ko": "[시험실·기타] [별표 1] 7.1 시험 결과의 기초자료(raw data)는 작업과 동시에 품질시험기록서에 첨부할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b272b76c760315ae25df79b8eb9f6ba5"
+ },
+ {
+  "finding_id": "finding-49fe02281edad84e666c0b02",
+  "finding_text": "국제레바미피드정: 타제품[아나록소정(록소프로펜나트륨수화물)] 혼입 우려에 따른 영업자회수",
+  "finding_text_ko": "국제레바미피드정: 타제품[아나록소정(록소프로펜나트륨수화물)] 혼입 우려에 따른 영업자 회수(recall).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7bfefaa96e12cff3ec195de5787a9a14"
+ },
+ {
+  "finding_id": "finding-4a24f9f8aae91a0811d8c7e5",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 시험에 사용되는 중요 기계·설비에 대하여 정기적으로 적격성평가를 실시할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 2.1 시험에 사용되는 중요 기계·설비에 대하여 정기적으로 적격성평가(qualification)를 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c15bb0008945dfbb8fea2382501b7d60"
+ },
+ {
+  "finding_id": "finding-4b0e23c00ba3f53a5bbf6ce2",
+  "finding_text": "트롬빅스정(클로피도그렐황산수소염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "트롬빅스정(클로피도그렐황산수소염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "72c55f90ea8f06a1a2b39803fd484e85"
+ },
+ {
+  "finding_id": "finding-4ba2dd270a927433bf8f75d1",
+  "finding_text": "스피롱액: 안정성 시험 부적합(성상, pH)에 따른 영업자 회수",
+  "finding_text_ko": "스피롱액: 안정성시험 부적합(성상, pH)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "deebfbcf24590b44e1194c669635d9b3"
+ },
+ {
+  "finding_id": "finding-4d07f6a57ca3b66f81820533",
+  "finding_text": "클로큐어정75밀리그램(클로피도그렐황산염): 자진회수",
+  "finding_text_ko": "클로큐어정75밀리그램(클로피도그렐황산염): 자진회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1e3b90254bfc00466a4e35bd470e8b54"
+ },
+ {
+  "finding_id": "finding-4df1a07492a811240b4a85af",
+  "finding_text": "몰시톤정4밀리그램(몰시도민): 안정성시험(장기)결과 NMOR(N-니트로소몰포린) 초과검출에 따라 사전 예방적 조치로 영업자 회수",
+  "finding_text_ko": "몰시톤정4밀리그램(몰시도민): 장기 안정성시험 결과 NMOR(N-니트로소몰포린)이 초과 검출되어 사전 예방적 조치로 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "334b3b5f9f6784c9e4c1f8b0097fe89b"
+ },
+ {
+  "finding_id": "finding-4e34a67f8b6fc9c13584a006",
+  "finding_text": "서울아스피린장용정: 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "서울아스피린장용정에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3b3236ed7a78ad885a5569fb91c7764d"
+ },
+ {
+  "finding_id": "finding-4e45be1d80dd4090a6b14c3d",
+  "finding_text": "시설장비 [별표 1] 2.1 무균 작업 중 실시하는 일부 활동이 의약품에 부정적인 영향을 미치지 않음을 검증할 것",
+  "finding_text_ko": "[시설장비] [별표 1] 2.1 무균공정(aseptic) 작업 중 실시하는 일부 활동이 의약품에 부정적인 영향을 미치지 않음을 검증할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "98ba9a7330cec499f4d242f58533008d"
+ },
+ {
+  "finding_id": "finding-4e80254cb7acba41572a94bd",
+  "finding_text": "데카신캡슐(배농산급탕): 성상 변화(변색)에 따른 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "데카신캡슐(배농산급탕): 성상 변화(변색)에 따라 시중 유통품에 대하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1de4de813fdb758f5a8c9f1f0e8b8a43"
+ },
+ {
+  "finding_id": "finding-4e849b2895d626a38cabae20",
+  "finding_text": "텔미암로정40/5mg: 자사 제품에 타사 제품* 오표기 된 병 발견에 따른 영업자 회수 *(주)메디카코리아 ‘텔미살탄정40밀리그램(텔미사르탄)’",
+  "finding_text_ko": "텔미암로정40/5mg: 자사 제품 병에 타사 제품이 오표기된 사례가 발견되어 영업자 회수(recall)를 실시했다. 오표기된 타사 제품은 (주)메디카코리아 ‘텔미살탄정40밀리그램(텔미사르탄)’이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6cc5076970525cf59305b76c048c9b9a"
+ },
+ {
+  "finding_id": "finding-4efc3380668346783a1b9032",
+  "finding_text": "에소펠정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에소펠정20밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dd20fc8ea64e9612bdd31f6a0221334f"
+ },
+ {
+  "finding_id": "finding-4f252d3b3875b9463e268c6b",
+  "finding_text": "마미렉틴장용정: 안정성시험(18개월) 중 일부 항목(개개유연물질) 부적합 결과에 따른 영업자 회수",
+  "finding_text_ko": "마미렉틴장용정: 안정성시험(18개월) 중 일부 항목(개개유연물질)이 부적합으로 나타나 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "001d51d3d558024b8c3a99065e802401"
+ },
+ {
+  "finding_id": "finding-51fb31b16d75a76b9a0f76d7",
+  "finding_text": "프로빅트정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "프로빅트정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b6dd0ef7acdbebd3f762be9726a54b13"
+ },
+ {
+  "finding_id": "finding-53790585875108c543586318",
+  "finding_text": "품질경영 기타 [별표 1] 7.3 제품품질평가는 완제품의 모든 제조단위별 제조기록서 및 시험 성적서를 조사한 후 평가할 것",
+  "finding_text_ko": "[품질경영·기타] [별표 1] 7.3 제품품질평가(APR)는 완제품의 모든 제조단위별 제조기록서(batch record) 및 시험성적서를 조사한 후 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "026f9c72ed43c46d4627da91d73b9514"
+ },
+ {
+  "finding_id": "finding-544e872f8063bc39367ced5e",
+  "finding_text": "원자재 [별표 1] 10.2 검체채취용 원료를 보관하는 장소에 대한 온도분포시험을 실시할 것",
+  "finding_text_ko": "[원자재] [별표 1] 10.2 검체채취용 원료를 보관하는 장소에 대하여 온도분포시험(temperature mapping)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "aa2600b253a68c55662d626b0247b7e3"
+ },
+ {
+  "finding_id": "finding-550bf0e831d032d877cf3370",
+  "finding_text": "리트라젠듀오정2.5/1000mg: 안정성 시험결과 NDMA 기준 초과에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "리트라젠듀오정2.5/1000mg: 안정성 시험결과 NDMA 기준을 초과해, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cf3d58c6401e3c66d02787bae1278e01"
+ },
+ {
+  "finding_id": "finding-55101e6f5b13b8f8e8f07fb6",
+  "finding_text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 공정밸리데이션 시 검증한 파라미터와 실제 가동조건에 대해 평가할 것 - 고속혼합기 세척밸리데이션 시 검증한 방법과 실제 세척방법에 대해 평가할 것 - 수동으로 세척하는 설비의 세척 효율성을 주기적으로 확인할 수 있도록 방안을 마련할 것 - 작업 전에 시설 및 기구의 청결상태를 확인하는 절차를 마련할 것 - 중요공정 설비의 부품에 대하여 관리할 수 있는 절차를 마련할 것 - 공정 중 폐기된 검체에 대하여 기록할 것 - 공정에서 사용되는 체에 대하여 점검할 수 있는 관리방안을 마련할 것 - 제조기록서에 각 공정변수값을 일관성있게 작성하도록 조치할 것 - 주성분 용해 시 공정변수를 제조기록서에 작성하도록 조치할 것",
+  "finding_text_ko": "제조 기타 - [별표 1] 제6.2호, 제6.4호, 제8.1호 관련 지적이다. ① 공정밸리데이션(validation) 시 검증한 파라미터와 실제 가동조건에 대해 평가할 것 ② 고속혼합기 세척밸리데이션 시 검증한 방법과 실제 세척방법에 대해 평가할 것 ③ 수동으로 세척하는 설비의 세척 효율성을 주기적으로 확인할 수 있도록 방안을 마련할 것 ④ 작업 전에 시설 및 기구의 청결상태를 확인하는 절차를 마련할 것 ⑤ 중요공정 설비의 부품에 대하여 관리할 수 있는 절차를 마련할 것 ⑥ 공정 중 폐기된 검체에 대하여 기록할 것 ⑦ 공정에서 사용되는 체에 대하여 점검할 수 있는 관리방안을 마련할 것 ⑧ 제조기록서(batch record)에 각 공정변수값을 일관성있게 작성하도록 조치할 것 ⑨ 주성분 용해 시 공정변수를 제조기록서에 작성하도록 조치할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e091e7855788502178e9a4f43361e4c1"
+ },
+ {
+  "finding_id": "finding-557003d5afcc7aeeee14364b",
+  "finding_text": "리나틴정(리나글립틴): 시판후 안정성 시험에서 일부 항목(주성분 함량) 기준 일탈에 따른 영업자 회수",
+  "finding_text_ko": "리나틴정(리나글립틴): 시판 후 안정성시험에서 일부 항목(주성분 함량)이 기준을 일탈하여 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "31b2d0b00f7b6a3cec867d1d1510c8e2"
+ },
+ {
+  "finding_id": "finding-565c913f60a66e20443029cc",
+  "finding_text": "아트라펜정: 불순물(N-nitroso-desmethyl-tramadol) 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "아트라펜정: 불순물(N-nitroso-desmethyl-tramadol)이 허용기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e892633da06ce616e1d69c0b533b79ab"
+ },
+ {
+  "finding_id": "finding-567d94b2a7492ab2f7ca6e13",
+  "finding_text": "카슈웰현탁액(폴리스티렌설폰산칼슘): 자사 제조 다른 제품(포 포장) 혼입에 따른 영업자회수",
+  "finding_text_ko": "카슈웰현탁액(폴리스티렌설폰산칼슘): 자사에서 제조한 다른 제품(포 포장)이 혼입되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b5444e15e76be053826cbd71c7e968b9"
+ },
+ {
+  "finding_id": "finding-5741f9b05cce34aa4e16b7ff",
+  "finding_text": "이트라펜정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "이트라펜정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수(recall).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9e3b3e06918a0dede3cad932b3304c04"
+ },
+ {
+  "finding_id": "finding-58b2c2d095fa5eaeb722606d",
+  "finding_text": "제조 기타 [별표 1의2] 5 제조 설비의 교정을 실시하고, 작동 절차와 기준을 문서화할 것",
+  "finding_text_ko": "[제조/기타] [별표 1의2] 5. 제조 설비의 교정(calibration)을 실시하고, 작동 절차와 기준을 문서화할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "10e9630005f1fcc337ac0578f1f0e8bb"
+ },
+ {
+  "finding_id": "finding-58beffc747e0a6c213940705",
+  "finding_text": "피도빅스정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "피도빅스정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e7497ac364dbc28d486376bb7f6ac4e1"
+ },
+ {
+  "finding_id": "finding-5919d2f60560c927dffa2bdf",
+  "finding_text": "칼세파라정25mg(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)초과검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "칼세파라정25mg(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d0d31b6d67840496b5fde0e64d57f878"
+ },
+ {
+  "finding_id": "finding-593d6e46cedfb55afa88fc92",
+  "finding_text": "에스오피라졸정40mg(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에스오피라졸정40mg(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c63e99722d30bb6266e206a37d38bc73"
+ },
+ {
+  "finding_id": "finding-596ebc9c8a46d6a119dbc004",
+  "finding_text": "오마코미니연질캡슐2그램(오메가-3-산에틸에스테르90): 시판후 12개월 안정성 시험에서 과산화물가 부적합에 따른 영업자 회수",
+  "finding_text_ko": "오마코미니연질캡슐2그램(오메가-3-산에틸에스테르90): 시판 후 12개월 안정성 시험에서 과산화물가가 부적합함에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "eaf548bab14857c72ee5eb12c02e7575"
+ },
+ {
+  "finding_id": "finding-5a5313e9cb236a82a18f1226",
+  "finding_text": "제조 기타 [별표 1] 6.4 제품과 접촉하는 설비에 대해 세척밸리데이션을 실시할 것",
+  "finding_text_ko": "제조 관련 기타 항목이다. [별표 1] 6.4와 관련하여, 제품과 접촉하는 설비에 대해 세척밸리데이션(cleaning validation)을 실시할 것이 지적되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "472d33e6738211d21a0ec41576214996"
+ },
+ {
+  "finding_id": "finding-5a894c4ea220a4122ad6f929",
+  "finding_text": "셀비나정(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "셀비나정(테르비나핀염산염): 시판 후 안정성시험에서 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cc1c36880387830ea529f0fbbfff3ae9"
+ },
+ {
+  "finding_id": "finding-5ae79ac797ac94b18a0e9944",
+  "finding_text": "제조 기타 [별표 1의2] 8.1 중간체 보관 기간을 준수하여 품질이 유지되도록 관리할 것",
+  "finding_text_ko": "[제조/기타] [별표 1의2] 8.1. 중간체(intermediate)의 보관 기간을 준수하여 품질이 유지되도록 관리할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "799f92e98b0df82bfc18b69128c6fced"
+ },
+ {
+  "finding_id": "finding-5b7d2b4960b8e1833f1ce8f1",
+  "finding_text": "품질경영 기타 [별표 1] 제3.3호 일탈 발생에 대한 원인조사 및 재발방지대책을 제출할 것",
+  "finding_text_ko": "품질경영 기타: [별표 1] 제3.3호 일탈(deviation) 발생에 대한 원인조사 및 재발방지대책을 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7231add19b7ecbb86f1350a4761436b5"
+ },
+ {
+  "finding_id": "finding-5b95fe8de9ce8eefba381b0e",
+  "finding_text": "시험실 기타 [별표 1] 7.1 경향일탈에 대한 판정기준을 마련하고, 최초시험 결과를 무효화하는 타당한 근거 및 절차를 마련할 것",
+  "finding_text_ko": "시험실 관련 기타 항목이다. [별표 1] 7.1과 관련하여, 경향일탈(trend deviation)에 대한 판정기준을 마련하고 최초시험 결과를 무효화하는 타당한 근거 및 절차를 마련할 것이 지적되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a4caef436e88e838a5ab56f3c3a918e0"
+ },
+ {
+  "finding_id": "finding-5c1d067a08a90986c9de3eda",
+  "finding_text": "틴자정150밀리그램(니자티딘): 안정성시험 결과 불순물(N-니트로소디메틸아민, NDMA) 초과 검출에 따른 사전예방적 조치로 영업자 회수",
+  "finding_text_ko": "틴자정150밀리그램(니자티딘): 안정성시험 결과 불순물(N-니트로소디메틸아민, NDMA)이 초과 검출되어 사전예방적 조치로 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "baeb651543e1af5883f13ac3e1200906"
+ },
+ {
+  "finding_id": "finding-5d86824fae3ba3b3bb6f4670",
+  "finding_text": "모록사신정400밀리그램(목시플록사신염산염): 불순물(N-nitroso-moxifloxacin) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "모록사신정400밀리그램(목시플록사신염산염): 불순물(N-nitroso-moxifloxacin)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cd2306b9c1c0436bfa9fc7cf7227b779"
+ },
+ {
+  "finding_id": "finding-5df6e6f372d1f3a84203840a",
+  "finding_text": "클로피드정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "클로피드정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9fb7c8df559a786e143480e472c04132"
+ },
+ {
+  "finding_id": "finding-5e18e6ffe27ce1b9decf6a66",
+  "finding_text": "환인아토목세틴캡슐60밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐60밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f9d0778572ca9db19bc70451772eb9ba"
+ },
+ {
+  "finding_id": "finding-5e3b1be60340f5ba3e884fd2",
+  "finding_text": "트라톨주(트라마돌염산염): 불순물(N-nitro-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "트라톨주(트라마돌염산염): 불순물(N-nitro-desmethyl-tramadol)이 초과 검출될 우려에 따라 사전예방적 조치로 시중 유통품에 대한 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d4cb0d69414833d55fd1f028e1669984"
+ },
+ {
+  "finding_id": "finding-5f54593bc36716afc5c72f62",
+  "finding_text": "마이티셋정(트라마돌염산염, 아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "마이티셋정(트라마돌염산염, 아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ef98f683558bcd0c11103cdea9eab528"
+ },
+ {
+  "finding_id": "finding-5fa563df5145fd3d64bf9926",
+  "finding_text": "젠시가에스정10/100밀리그램(다파글리플로진,시타글립틴): 안정성시험(장기, 가속)결과, 불순물(NTTP) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "젠시가에스정10/100밀리그램(다파글리플로진,시타글립틴)의 안정성시험(장기, 가속) 결과 불순물(NTTP)이 초과 검출되어, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5534512483fe3bb0664633fa51823787"
+ },
+ {
+  "finding_id": "finding-602eea816008e7dfaef70779",
+  "finding_text": "그리피드정(글리메피리드): 시판후 안정성 시험에서 유연물질 초과에 따른 영업자 회수",
+  "finding_text_ko": "그리피드정(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2c30b340a498679c76c50d3715637958"
+ },
+ {
+  "finding_id": "finding-60523c0a7475d977db500c4f",
+  "finding_text": "시험실 기타 [별표 1] 2.1 시험기기 적격성평가 시 검증항목을 적절히 설정할 것",
+  "finding_text_ko": "시험실 기타: [별표 1] 2.1 시험기기 적격성평가(qualification) 시 검증항목을 적절히 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fb74f91bb0b90a7a1a08750a9a2e2c8e"
+ },
+ {
+  "finding_id": "finding-60b1628cf143ef5ea12c016e",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 교정대상 계측기의 허용기준 및 사용 범위를 설정할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 2.1 교정(calibration) 대상 계측기의 허용기준 및 사용 범위를 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "62cc5a0fc726b1815658bcafa5c2132b"
+ },
+ {
+  "finding_id": "finding-61be20ca6c665d32a5cdd15c",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 냉동고 교정 및 적격성평가를 적절히 수행할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 2.1 냉동고의 교정(calibration) 및 적격성평가(qualification)를 적절히 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f93236034ddcf21f5fe9e23991759199"
+ },
+ {
+  "finding_id": "finding-61bf922dd22456ceea5b6b56",
+  "finding_text": "부광미다졸람주사: 2차 포장 표시 오기에 따른 영업자 회수",
+  "finding_text_ko": "부광미다졸람주사: 2차 포장 표시 오기에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e868024ba090cd2f700e567dd6da62e6"
+ },
+ {
+  "finding_id": "finding-6283a49a527a66c87c31cabe",
+  "finding_text": "트라마펜정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "트라마펜정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2df4413b1a4ed2e52aedfd75e100d919"
+ },
+ {
+  "finding_id": "finding-62deedcc9d7dfa5bcb3495db",
+  "finding_text": "경보클로피도그렐정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "경보클로피도그렐정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cda460009b675de6338bb02c226129f4"
+ },
+ {
+  "finding_id": "finding-66450d03ec61cca8f1e2dd7e",
+  "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제12호 제조장비(컬럼)에 대한 밸리데이션을 적절하게 수행할 것",
+  "finding_text_ko": "밸리데이션(기타) — 의약품 등의 안전에 관한 규칙 [별표 1의2] 제12호: 제조장비(컬럼)에 대한 밸리데이션(validation)을 적절하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b25f98c07ea136beb54ea7544e87d33d"
+ },
+ {
+  "finding_id": "finding-66c0f676461a209642255bee",
+  "finding_text": "품질경영 기타 [별표 1] 제3.2호 나목 제품 기준 및 시험방법, 시험일지 오기 건에 대한 일탈 처리 절차 미흡",
+  "finding_text_ko": "[분야: 품질경영 / 등급: 기타] [별표 1] 제3.2호 나목 — 제품 기준 및 시험방법, 시험일지 오기 건에 대한 일탈(deviation) 처리 절차가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "89333472b4b67db67858a7866991f4b7"
+ },
+ {
+  "finding_id": "finding-675ec917c0b58796cb3fe3ba",
+  "finding_text": "이연트롬빈동결건조분말5000단위: 동일 제품 중 라벨 제조번호 일부 오기재 함에 따른 영업자회수",
+  "finding_text_ko": "이연트롬빈동결건조분말5000단위: 동일 제품 중 라벨의 제조번호가 일부 오기재되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2714256bfcae72082a15428c1275dfd6"
+ },
+ {
+  "finding_id": "finding-6820073704fe0177957f83f5",
+  "finding_text": "본에이드정70밀리그램(알렌드론산나트륨수화물): 허가사항과 다르게 제조한 원료 사용 완제의약품 영업자 회수",
+  "finding_text_ko": "본에이드정70밀리그램(알렌드론산나트륨수화물)이 허가사항과 다르게 제조한 원료를 사용한 완제의약품으로 확인되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e6c15012ea59e68933fd70cc537d7198"
+ },
+ {
+  "finding_id": "finding-697cf0e998c398b4e79ae77e",
+  "finding_text": "유트렌세미정: 불순물(N-nitroso-N-desmethyl-tramadol)초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "유트렌세미정: 불순물(N-nitroso-N-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "367ee1c4d5e4018e8aee61ef281a87f0"
+ },
+ {
+  "finding_id": "finding-69f58c1d955b87f6b088bf19",
+  "finding_text": "제조 기타 [별표 1의 2] 12.4 제품과 접촉하는 설비에 대하여 세척 밸리데이션을 실시할 것",
+  "finding_text_ko": "[제조·기타] [별표 1의 2] 12.4 제품과 접촉하는 설비에 대하여 세척 밸리데이션(cleaning validation)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ee854333c91a63393d67bcd1f5653f12"
+ },
+ {
+  "finding_id": "finding-6a41ebd0fc045b2f8a9e1d93",
+  "finding_text": "터비클린정(테르비나핀염산염): 니트로사민류 불순물 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "터비클린정(테르비나핀염산염): 니트로사민류 불순물이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "24102e903d888d7fd25c6f0b7ccdbc80"
+ },
+ {
+  "finding_id": "finding-6b88955765b93b0eaac03592",
+  "finding_text": "현진백두구: 건조감량",
+  "finding_text_ko": "현진백두구: 건조감량(loss on drying) 항목 관련 지적사항이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8dc232ace37e077d8f1b09e4ccf44463"
+ },
+ {
+  "finding_id": "finding-6b89608e1733fa4b0de9b230",
+  "finding_text": "제조 기타 [별표 1] 2.1 제조 장비 적격성 평가 시 검증항목을 타당하게 수행할 것",
+  "finding_text_ko": "제조 기타: [별표 1] 2.1 제조 장비 적격성평가(qualification) 시 검증항목을 타당하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3a8ee222f2cb5173c25126a7ba4446bb"
+ },
+ {
+  "finding_id": "finding-6be15517bbd544d493247448",
+  "finding_text": "제조 기타 [별표1] 4.1 제품표준서 및 제조기록서 작성 시 원료약 품의 분량과 제조단위당 실 사용량이 기준 량과 다를 경우에는 타당한 산출근거를 마 련할 것",
+  "finding_text_ko": "[제조·기타] [별표1] 4.1 제품표준서 및 제조기록서(batch record) 작성 시 원료약품의 분량과 제조단위당 실사용량이 기준량과 다를 경우에는 타당한 산출근거를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "51ee88c0cc19c005b7fb297a3910a007"
+ },
+ {
+  "finding_id": "finding-6bf17110f4604c84214f7103",
+  "finding_text": "바소빅스정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "바소빅스정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c9fddd1d66fd886725e9f0933e272aa0"
+ },
+ {
+  "finding_id": "finding-6c2245427e72ca878d4e3440",
+  "finding_text": "레그칼정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 한시적 허용기준 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "레그칼정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)이 한시적 허용기준을 초과하여 검출될 우려에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "59a02340be6115853c61103c8d1a71fd"
+ },
+ {
+  "finding_id": "finding-6c28f982772570ccf6063efb",
+  "finding_text": "환인아토목세틴캡슐40밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐40밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e656ca264acdef8893a9016ec00b5219"
+ },
+ {
+  "finding_id": "finding-6ce1ac4e351f3aa80a3ae8e1",
+  "finding_text": "엠터나핀정(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "엠터나핀정(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6a492965a6b63eeb0d611ae248d64feb"
+ },
+ {
+  "finding_id": "finding-6d12376394525cbee51f78d9",
+  "finding_text": "클로본스정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "클로본스정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8db376f1c9497768b8a6cf9804a1e907"
+ },
+ {
+  "finding_id": "finding-6e045322148d67aa71159ea8",
+  "finding_text": "제조 기타 [별표 1] 6.4 세척 밸리데이션 시 검체채취 위치를 적절히 선정할 것",
+  "finding_text_ko": "[제조/기타] [별표 1] 6.4. 세척 밸리데이션(cleaning validation) 시 검체채취 위치를 적절히 선정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "20b9f99104ad237dc3e7231897fd2924"
+ },
+ {
+  "finding_id": "finding-6e754cfb6bc22a24efa6e642",
+  "finding_text": "시험실 기타 [별표 1] 제6.3호, 제7.1호 - 완제품 시험에 대한 시험방법 밸리데이션 자료를 제출할 것 - 조제시액, 용량분석용 표준액 등의 사용기한 설정 근거를 제출하거나 타당하게 재설정할 것 - 보관검체 사용대장을 작성할 것 - 이동상 및 시액 등의 조제방법 및 기록을 확인할 수 있도록 조치할 것 - 기초자료가 없는 일부 시험항목에 대하여 중간검토자가 시험의 실제 수행여부를 판단할 수 있는 방안을 마련할 것",
+  "finding_text_ko": "시험실 기타 - [별표 1] 제6.3호, 제7.1호 관련 지적이다. ① 완제품 시험에 대한 시험방법 밸리데이션(validation) 자료를 제출할 것 ② 조제시액, 용량분석용 표준액 등의 사용기한 설정 근거를 제출하거나 타당하게 재설정할 것 ③ 보관검체 사용대장을 작성할 것 ④ 이동상 및 시액 등의 조제방법 및 기록을 확인할 수 있도록 조치할 것 ⑤ 기초자료가 없는 일부 시험항목에 대하여 중간검토자가 시험의 실제 수행여부를 판단할 수 있는 방안을 마련할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cab7e204528847f65ec6847f8a23d6ba"
+ },
+ {
+  "finding_id": "finding-6f575f79b0d5499ab7a9cc7a",
+  "finding_text": "품질 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 배지성능시험 및 배지 보관 관리를 적절히 할 것",
+  "finding_text_ko": "[품질관리 / 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 — 배지(media)성능시험 및 배지 보관 관리를 적절히 할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "53d40aa63145e1f2b2a6488a388a3d05"
+ },
+ {
+  "finding_id": "finding-6fa96acbbe751c31f6239b17",
+  "finding_text": "품질경영 기타 [별표 1] 12 진행중인 변경 건에 누락되지 않도록 관리하는 절차를 마련할 것",
+  "finding_text_ko": "[품질경영·기타] [별표 1] 12 진행 중인 변경관리(change control) 건이 누락되지 않도록 관리하는 절차를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1b1888a558e783b4099efcffb34c97b9"
+ },
+ {
+  "finding_id": "finding-72dc80988b832e9c193a3515",
+  "finding_text": "시나세트정(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "시나세트정(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "fd8edb6c7a86672e932a922297f37668"
+ },
+ {
+  "finding_id": "finding-744e145176a73222b9cfce62",
+  "finding_text": "뉴클로파인정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "뉴클로파인정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "57f29d801b7de9af58b4e77e1baaf0c6"
+ },
+ {
+  "finding_id": "finding-75471aab1afa149486eabe07",
+  "finding_text": "시설장비 기타 [별표 1] 2.2 시스템 관리자 권한을 직접적인 이해관계자가 아닌자에게 부여할 것",
+  "finding_text_ko": "[시설장비·기타] [별표 1] 2.2 시스템 관리자(administrator) 권한은 직접적인 이해관계자가 아닌 자에게 부여할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "52c72d7f9d82ca8ea0ad8c3a8bb2f2da"
+ },
+ {
+  "finding_id": "finding-76587062f4d7713a319ae46f",
+  "finding_text": "타포신주(테이코플라닌): 시판후 안정성 시험 결과 수분 부적합에 따른 영업자회수",
+  "finding_text_ko": "타포신주(테이코플라닌): 시판 후 안정성시험 결과 수분 항목이 부적합해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bc8ab174331d318b9c560d4ed54350d2"
+ },
+ {
+  "finding_id": "finding-77ffdcb9993127730133fdca",
+  "finding_text": "아트라펜세미정: 불순물(N-nitroso-desmethyl-tramadol) 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "아트라펜세미정: 불순물(N-nitroso-desmethyl-tramadol)이 허용기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bdfd8c58f6113e0df5989ac9b53324d2"
+ },
+ {
+  "finding_id": "finding-78b408f4cc4a03faa64d028c",
+  "finding_text": "도라셋정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 에 따른 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "도라셋정: 불순물(N-nitroso-desmethyl-tramadol)이 초과 검출됨에 따라 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "55414638ff1036cb8bc2f85894a14a9d"
+ },
+ {
+  "finding_id": "finding-798c701056b91e6fa6722ce2",
+  "finding_text": "뉴빅스정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "뉴빅스정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b2e3576ebabedcd707784f16b5e04737"
+ },
+ {
+  "finding_id": "finding-7a0dbd1028caeea24a1e5902",
+  "finding_text": "벨록사액상주5mg/mL(옥살리플라틴): 안정성시험 중 일부 항목(특이성 불순물) 부적합(우려)에 따른 영업자회수",
+  "finding_text_ko": "벨록사액상주5mg/mL(옥살리플라틴): 안정성시험 중 일부 항목(특이성 불순물)의 부적합 우려에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9683454a8bc2b3919c83a1fc840a233c"
+ },
+ {
+  "finding_id": "finding-7ab72029003fdefef466524c",
+  "finding_text": "유니미녹시딜정: ‘생동시험 결과(비동등)에 대한 조치’에 따라 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "유니미녹시딜정은 ‘생동시험 결과(비동등)에 대한 조치’에 따라 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dfa21142aac7ac557a7ec252e4110c10"
+ },
+ {
+  "finding_id": "finding-7cc7fc9d91dc5484c4354084",
+  "finding_text": "리그노스판스탠다드: 표시기재 일부 누락(사용상의 주의사항)에 따른 영업자 회수",
+  "finding_text_ko": "리그노스판스탠다드: 표시기재 일부 누락(사용상의 주의사항)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ce3cbdcb24bbb1c4b26032d2fcd7d5c9"
+ },
+ {
+  "finding_id": "finding-7d02b5aa2e96a983786ba97c",
+  "finding_text": "품질 기타 [별표 1] 4.3 장비 적격성평가 시 적절한 평가항목을 설정할 것",
+  "finding_text_ko": "[품질·기타] [별표 1] 4.3 장비 적격성평가(qualification) 시 적절한 평가항목을 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b8935b86d709e37025238ac1361c6fe8"
+ },
+ {
+  "finding_id": "finding-7d62bdb8ca999c9955cc2f17",
+  "finding_text": "엘도스시럽(에르도스테인): 타제품 성분(아지트로마이신) 혼입 우려로 영업자 회수",
+  "finding_text_ko": "엘도스시럽(에르도스테인)에서 타제품 성분(아지트로마이신) 혼입 우려가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "13e7cd6daa7022459adff64a2460d5d2"
+ },
+ {
+  "finding_id": "finding-7db0eaabab5f2d63f758e526",
+  "finding_text": "품질 기타 [별표 1] 제1의2호 일탈 등 조사 시 근본 원인을 파악하기 위한 조사 및 적정한 시정·예방조치를 실시할 것",
+  "finding_text_ko": "품질 부문의 기타 지적사항이다. [별표 1] 제1의2호에 따라, 일탈(deviation) 등을 조사할 때 근본 원인을 파악하기 위한 조사를 실시하고 적정한 시정·예방조치를 시행할 것을 요구받았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4c4cdf0f19423994b9fdc2b4656c7fb2"
+ },
+ {
+  "finding_id": "finding-7db326c79865049183afaf8e",
+  "finding_text": "제조 기타 [별표 1] 제2.3호, 제6.2호, 제8.1호, 제9.3호 - 무균작업소(앰플충전실) 갱의실의 오염예방 방안을 마련할 것 - 무균구역 동적상태의 공기흐름을 평가할 것 - 공정 밸리데이션 주기에 따라 수행하지 못한 품목에 대하여 조치하고 주기를 타당하게 설정할 것 - 현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것 - 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것 - 주성분 제조원 추가 시 공정 밸리데이션 미실시에 대하여 타당한 근거를 마련할 것 - 외·내용액제 및 연고제 반제품 보관기간 설정 평가시 제형별 최악품목을 선정한 타당한 근거를 마련할 것 - 연고제 제조설비 세척시 규정된 방법으로 세척할 것",
+  "finding_text_ko": "분야: 제조 · 구분: 기타 · 근거: [별표 1] 제2.3호, 제6.2호, 제8.1호, 제9.3호\n- 무균작업소(앰플충전실) 갱의실의 오염예방 방안을 마련할 것\n- 무균구역 동적상태의 공기흐름을 평가할 것\n- 공정 밸리데이션(validation) 주기에 따라 수행하지 못한 품목에 대하여 조치하고 주기를 타당하게 설정할 것\n- 현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것\n- 주성분 제조원 추가 시 공정 밸리데이션 미실시에 대하여 타당한 근거를 마련할 것\n- 외·내용액제 및 연고제 반제품 보관기간 설정 평가시 제형별 최악품목을 선정한 타당한 근거를 마련할 것\n- 연고제 제조설비 세척시 규정된 방법으로 세척할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "23845daaf0787532161070b2db6a208c"
+ },
+ {
+  "finding_id": "finding-7dbf1615f1b0a3764acca7d6",
+  "finding_text": "오메플정20mg(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "오메플정20mg(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ae841750e9b269920f874cdd19c198ec"
+ },
+ {
+  "finding_id": "finding-7dd68331f085e24818eac4a3",
+  "finding_text": "엑소시움정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "엑소시움정20밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0df263988f35c46044dbabaea5aa0627"
+ },
+ {
+  "finding_id": "finding-7f104ca3877fe42cb875d215",
+  "finding_text": "노펜피록시캄겔(피록시캄): 1차 포장용기 표시기재 사항 소거 가능성에 따른 영업자 회수",
+  "finding_text_ko": "노펜피록시캄겔(피록시캄): 1차 포장용기의 표시기재 사항이 지워질 가능성에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8adfe26b7aa7334a4ccd49747cabc2fe"
+ },
+ {
+  "finding_id": "finding-7f70bade5da9b9bed86078dd",
+  "finding_text": "아젤란정(아젤라스틴염산염): 아젤란정(아젤라스틴염산염) 직접 포장용기에 아페낙정(아세클로페낙)으로 표시기재 사항이 일부 오부착 됨에 따른 영업자 회수",
+  "finding_text_ko": "아젤란정(아젤라스틴염산염): 아젤란정(아젤라스틴염산염) 직접 포장용기에 아페낙정(아세클로페낙)으로 표시기재 사항이 일부 잘못 부착되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9b7e7bc2e44ceb9505e4604d07ce9b1a"
+ },
+ {
+  "finding_id": "finding-80165f4835a0f45a1f551feb",
+  "finding_text": "제조 기타 [별표 1] 6.2 배지충전 밸리데이션 수행 시 배지충전시험 용기에 대한 유효성을 평가할 것",
+  "finding_text_ko": "[제조·기타] [별표 1] 6.2 배지충전(media fill) 밸리데이션 수행 시 배지충전시험 용기에 대한 유효성을 평가할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e355d2f65c4b4dce416916416624053b"
+ },
+ {
+  "finding_id": "finding-810267765db79d49b3e0016a",
+  "finding_text": "코빅스정75밀리그램(클로피도그렐황산수소염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "코빅스정75밀리그램(클로피도그렐황산수소염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8ae4de95c39413f2044a8e25e14b6c92"
+ },
+ {
+  "finding_id": "finding-81405d1dc18034a1bb3fd195",
+  "finding_text": "시험실 [별표 1] 7.1 개봉된 표준품의 사용기한을 타당한 근거에 기반하여 설정할 것",
+  "finding_text_ko": "[시험실] [별표 1] 7.1 개봉된 표준품(reference standard)의 사용기한을 타당한 근거에 기반하여 설정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ee36756b8c83f7643c11ca9193932425"
+ },
+ {
+  "finding_id": "finding-81775eef605601b1971ca36d",
+  "finding_text": "제조 기타 [별표 1] 8.1 제조기록서는 공정별 작업 내용을 관리할 것",
+  "finding_text_ko": "[제조·기타] [별표 1] 8.1 제조기록서(batch record)는 공정별 작업 내용을 관리할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dfef6897f54dfc533b2a0913e179f6f9"
+ },
+ {
+  "finding_id": "finding-81812360791ebba0569d15fc",
+  "finding_text": "시설 장비 기타 [별표1] 9.2 무균작업실 훈증 후 최악 위치의 소독제 잔류량을 검증할 것",
+  "finding_text_ko": "[시설장비·기타] [별표1] 9.2 무균작업실 훈증(fumigation) 후 최악 위치의 소독제 잔류량을 검증할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "61cb011d2d1a6fbbfc8d18b24206971e"
+ },
+ {
+  "finding_id": "finding-825a56934a78e9b483a2f414",
+  "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 위험도 평가 결과에 따라 세척 밸리데이션을 적절하게 수행 할 것",
+  "finding_text_ko": "밸리데이션 분야 기타 지적사항(의약품 등의 안전에 관한 규칙 [별표 1] 제6호): 위험도 평가 결과에 따라 세척 밸리데이션(cleaning validation)을 적절하게 수행 할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b525376f0460fa5a664a8f87f47e0dd6"
+ },
+ {
+  "finding_id": "finding-8293c5cb8ede09c90f1bd3d4",
+  "finding_text": "품질경영 기타 [별표 1] 제13호 완제의약품 자율점검의 추가자료를 제출할 것",
+  "finding_text_ko": "품질경영 분야 기타 지적사항으로, [별표 1] 제13호에 따른 완제의약품 자율점검(self-inspection)에 대하여 추가자료를 제출할 것을 요구했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2251073bbdf5afc4e2cdfb4e38d7c8bc"
+ },
+ {
+  "finding_id": "finding-82a96371420916de9bd62b44",
+  "finding_text": "큐세틴캡슐(플루옥세틴염산염): NDMA 등 불순물 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "큐세틴캡슐(플루옥세틴염산염): NDMA 등 불순물 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a75ace7a7a8cc3cd0126bae0331863ef"
+ },
+ {
+  "finding_id": "finding-82f3827c5765bf2e94b36a42",
+  "finding_text": "제조 기타 [별표 1의2] 제5호, 제8.1호 - 날짜 및 시간이 변경 가능한 제조소 내 저울에 대해 데이터 완전성 관리방안을 마련할 것 - 제조소에서 이동하여 사용하고 있는 저울에 대해 관리방안을 마련할 것 - 중요 공정에 사용하는 제조장비에 대해 정기적인 적격성 평가 관리방안을 마련할 것 - GMP동 세척실을 타당하게 운영할 수 있도록 관리방안을 마련할 것",
+  "finding_text_ko": "[제조] 구분: 기타 · 근거: [별표 1의2] 제5호, 제8.1호 — ① 날짜 및 시간이 변경 가능한 제조소 내 저울에 대해 데이터 완전성 관리방안을 마련할 것, ② 제조소에서 이동하여 사용하고 있는 저울에 대해 관리방안을 마련할 것, ③ 중요 공정에 사용하는 제조장비에 대해 정기적인 적격성평가(qualification) 관리방안을 마련할 것, ④ GMP동 세척실을 타당하게 운영할 수 있도록 관리방안을 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1ea53675b468106a048a6a7be6b0966b"
+ },
+ {
+  "finding_id": "finding-8326cfefc1cadb23efb3d00d",
+  "finding_text": "시설장비 [별표 1] 2.1 보관소 온도분포시험을 타당하게 검증할 것",
+  "finding_text_ko": "시설·장비 분야 [별표 1] 2.1 항 관련 지적사항이다. 보관소의 온도분포시험(temperature mapping)을 타당하게 검증할 것이 요구되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b880ea16cbe80b645965f6f8c6efbadb"
+ },
+ {
+  "finding_id": "finding-841073b4c1ef50ca0a3c7ea0",
+  "finding_text": "환인아토목세틴캡슐10밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐10밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b76face6f1da2df6d70edc8b73da6489"
+ },
+ {
+  "finding_id": "finding-84153371ca832089de6c3605",
+  "finding_text": "펜타비타주(덱스판테놀): 시판후 안정성 시험결과(함량)에 따라 사전 예방적 조치로 영업자 회수",
+  "finding_text_ko": "펜타비타주(덱스판테놀): 시판 후 안정성 시험결과(함량)에 따라 사전예방적 조치로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0b41b10062d257964439dfd2c3eb4578"
+ },
+ {
+  "finding_id": "finding-84941252f87b405e280f5142",
+  "finding_text": "제조 기타 [별표 1] 제6.2호 무균공정 밸리데이션 관련 추가 자료를 제출할 것.",
+  "finding_text_ko": "제조 분야 기타: [별표 1] 제6.2호 무균공정(aseptic) 밸리데이션(validation)과 관련한 추가 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e5a4b8b4769559bc9d542cd62b77ea74"
+ },
+ {
+  "finding_id": "finding-8563fa1683cb926878220f4a",
+  "finding_text": "유시다파정10/100밀리그램(다파글리플로진,시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "유시다파정10/100밀리그램(다파글리플로진,시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품을 영업자가 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "768939f2caa904673ff71698422895a1"
+ },
+ {
+  "finding_id": "finding-874f3a43b69b1fbe996731a6",
+  "finding_text": "에스포린점안액0.05%(사이클로스포린)(1회용): 외부포장과 실제 내용물이 상이한 제품 발견에 따른 영업자 회수[외부포장: 에스포린점안액, 내용물:라타스트점안액]",
+  "finding_text_ko": "에스포린점안액0.05%(사이클로스포린)(1회용): 외부포장과 실제 내용물이 상이한 제품이 발견되어 영업자 회수(recall)가 이루어졌다[외부포장: 에스포린점안액, 내용물: 라타스트점안액].",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d76aeaa5d0b1162edaf76ec3bdc6a4a2"
+ },
+ {
+  "finding_id": "finding-87617a932e0a99be8ab1979a",
+  "finding_text": "로세틴캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "로세틴캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ba0a068efc5eb9ed507555c5a4ab0d8"
+ },
+ {
+  "finding_id": "finding-89896fda1195464a738e0941",
+  "finding_text": "테비실정(테르비나핀염산염): 안정성시험 결과 불순물(N-nitroso-desmethylterbinafine)의 허용기준 초과에 의한 영업자 회수",
+  "finding_text_ko": "테비실정(테르비나핀염산염): 안정성시험 결과 불순물(N-nitroso-desmethylterbinafine)이 허용기준을 초과하여 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b533ebedd8777d028bd09d0bbc96deb2"
+ },
+ {
+  "finding_id": "finding-8a0682cd2e9a5190d3cae9e5",
+  "finding_text": "품질경영 기타 [별표 1] 1의2 데이터 완전성 관련 지침을 마련하여 운영할 것",
+  "finding_text_ko": "품질경영 기타: [별표 1] 1의2 데이터 완전성(data integrity) 관련 지침을 마련하여 운영할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6fc5ec3b17457baf1b06c3ffcb3eed8a"
+ },
+ {
+  "finding_id": "finding-8a228c12e15505798a10ca80",
+  "finding_text": "시험실 중요 [별표 1] 6.2 품질에 큰 영향을 미치는 변경에 대해 공정 밸리데이션을 실시할 것",
+  "finding_text_ko": "[시험실·중요] [별표 1] 6.2 품질에 큰 영향을 미치는 변경에 대하여 공정 밸리데이션(process validation)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "09f801b0807c49ea885b959f0e675c85"
+ },
+ {
+  "finding_id": "finding-8b135196f897c98c2119dacd",
+  "finding_text": "환인아토목세틴캡슐25밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐25밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f586ae0ddbe7b0683093688bddd1bdfb"
+ },
+ {
+  "finding_id": "finding-8b304f58124b0e97e156dcce",
+  "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호 - 제조 및 품질관리에 사용되는 장비에 대하여 데이터 완전성 관리 방안을 보완할 것 - 자동 백업이 되는 품질관리 기기에 대해 복구 테스트를 실시하는 절차를 개선할 것 - 일탈 발생 시, CAPA 진행 여부에 대한 기준을 마련할 것",
+  "finding_text_ko": "[품질경영·기타] [별표 1] 제1의2호, 제3.3호 - 제조 및 품질관리에 사용되는 장비에 대하여 데이터 완전성(data integrity) 관리 방안을 보완할 것. - 자동 백업이 되는 품질관리 기기에 대해 복구 테스트를 실시하는 절차를 개선할 것. - 일탈(deviation) 발생 시 CAPA 진행 여부에 대한 기준을 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c00eaaf3838f595177570f5e9f43474e"
+ },
+ {
+  "finding_id": "finding-8c0aca15fa1c9bfa0dca73e0",
+  "finding_text": "셀비나정(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "셀비나정(테르비나핀염산염): 시판 후 안정성시험에서 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출됨에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "07078efce139a1834fd2ef00750f4fb1"
+ },
+ {
+  "finding_id": "finding-8c9a8c88bf00aba8255c6e02",
+  "finding_text": "제조 기타 [별표 1] 제4.1호, 제4.3호, 제6.2호, 제6.4호, 제6.6호, 제8.1호 [별표 1의2] 제6.2호, 제8.1호 - ‘피라맥스정’ 반제품의 관리방안을 현행화할 것 - 원료의약품 출발물질의 칭량절차를 보완할 것 - 페니실린제제 주사제 무균공정 밸리데이션과 관련하여 비활성기체의 호기성 미생물의 생장 방해 여부, 배지충전에 사용된 용기 개수와 배양 용기 개수의 평가 등을 반영하여 보완할 것 - 주사제 충전부스 글러브의 세척 절차 효과를 확인할 것 - ‘BMS 관리 규정’의 데이터 백업 주기를 현행화할 것 - 건물관리시스템(Building Management System, BMS)에 연결된 오토콜 시스템에 대해 영향평가 실시할 것 - 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것 - 제조관리시스템(Manufacturing Execution System, MES)에 저장된 중요공정을 수행한 작업원의 성명, 작업시간 등을 제조기록서에서 확인할 수 있도록 보완할 것",
+  "finding_text_ko": "[제조] 구분: 기타 · 근거: [별표 1] 제4.1호, 제4.3호, 제6.2호, 제6.4호, 제6.6호, 제8.1호 및 [별표 1의2] 제6.2호, 제8.1호 — ① ‘피라맥스정’ 반제품의 관리방안을 현행화할 것, ② 원료의약품 출발물질의 칭량절차를 보완할 것, ③ 페니실린제제 주사제 무균공정(aseptic) 밸리데이션과 관련하여 비활성기체의 호기성 미생물 생장 방해 여부, 배지충전(media fill)에 사용된 용기 개수와 배양 용기 개수의 평가 등을 반영하여 보완할 것, ④ 주사제 충전부스 글러브의 세척 절차 효과를 확인할 것, ⑤ ‘BMS 관리 규정’의 데이터 백업 주기를 현행화할 것, ⑥ 건물관리시스템(Building Management System, BMS)에 연결된 오토콜 시스템에 대해 영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것, ⑧ 제조관리시스템(Manufacturing Execution System, MES)에 저장된 중요공정을 수행한 작업원의 성명, 작업시간 등을 제조기록서에서 확인할 수 있도록 보완할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7d58b8ca6d3a498ea2ffa7559ca62487"
+ },
+ {
+  "finding_id": "finding-8d7901d3e3de4855682002a8",
+  "finding_text": "글리메디정(글리메피리드): 시판후 안정성 시험에서 유연물질 초과에 따른 영업자 회수",
+  "finding_text_ko": "글리메디정(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "84bb9617d293cf8ce01faee34335f95d"
+ },
+ {
+  "finding_id": "finding-900a23ab478aab072d5d07c1",
+  "finding_text": "오메스정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "오메스정20밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e3cfba4ec7e2ac3f3c3aefd844ebe5cd"
+ },
+ {
+  "finding_id": "finding-93e405a6ab23e650d2eaccc3",
+  "finding_text": "품질경영 중요 [별표 1] 제11호 라목 회수 관리에 대한 추가 설명 자료를 제출할 것",
+  "finding_text_ko": "품질경영(중요) [별표 1] 제11호 라목 — 회수(recall) 관리에 대한 추가 설명 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "497ea7c57794425b03c839b3d1bc86b1"
+ },
+ {
+  "finding_id": "finding-9497237344ad284f773b5cd3",
+  "finding_text": "레그파라정75밀리그램(시나칼세트염산염): 안정성시험 결과 불순물(N-니트로소시나칼셋) 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "레그파라정75밀리그램(시나칼세트염산염): 안정성시험 결과 불순물(N-니트로소시나칼셋)이 초과 검출되어 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f535d7d7f400a508b8488d4147d8e42e"
+ },
+ {
+  "finding_id": "finding-94fab90476695868517a89eb",
+  "finding_text": "원자재 [별표 1] 3.3 공급업체 감사를 위한 연간 계획표를 작성할 것",
+  "finding_text_ko": "원자재 분야 [별표 1] 3.3 항 관련 지적사항이다. 공급업체 감사(supplier audit)를 위한 연간 계획표를 작성할 것이 요구되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "16126d21d7b81be2ccc52b52f18c4558"
+ },
+ {
+  "finding_id": "finding-951a07fe4fc51faeec489e06",
+  "finding_text": "시험실 기타 [별표 1] 제2.1호 시험장비에 대해 적절한 교정 및 적격성평가를 실시할 것",
+  "finding_text_ko": "시험실 기타: [별표 1] 제2.1호 시험장비에 대해 적절한 교정 및 적격성평가(qualification)를 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "008127b2b616480535c5757bf861acc2"
+ },
+ {
+  "finding_id": "finding-959ac23ad9fe139a37783a51",
+  "finding_text": "시설장비 기타 [별표 1의2] 제5호 - 제조설비의 적격성 평가 작동절차와 기준을 보완할 것 - 설비를 수동으로 세척하는 경우, 타당한 주기로 효율성을 재검증하도록 개선할 것",
+  "finding_text_ko": "[시설·장비 / 기타] [별표 1의2] 제5호 — 제조설비의 적격성평가(qualification) 작동절차와 기준을 보완할 것. 설비를 수동으로 세척하는 경우, 타당한 주기로 효율성을 재검증하도록 개선할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "412d28e1181c052bebf830ffb25cf196"
+ },
+ {
+  "finding_id": "finding-963162e0750e66a2198b0750",
+  "finding_text": "우리빅스정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "우리빅스정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3852c0dafd6865703a9e408a51f29748"
+ },
+ {
+  "finding_id": "finding-97e7d38aaac23b3fed0be722",
+  "finding_text": "제조 기타 [별표 1] 6.2 일탈 시 확인된 공정변수의 중요 여부에 대한 근거를 문서화하고 제조공정을 검증할 것",
+  "finding_text_ko": "제조 관련 기타 항목이다. [별표 1] 6.2와 관련하여, 일탈(deviation) 발생 시 확인된 공정변수의 중요 여부에 대한 근거를 문서화하고 제조공정을 검증할 것이 지적되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "93969bee0e3812e0a4fb0c16678f153d"
+ },
+ {
+  "finding_id": "finding-97ea6f847dc0e394f60fcbd3",
+  "finding_text": "글로아스피린장용정100mg(아스피린): 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "글로아스피린장용정100mg(아스피린)에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4e422d8e6df4ead862c4c74ce0660f7d"
+ },
+ {
+  "finding_id": "finding-97f906b991ae4386f56cbcc8",
+  "finding_text": "큐세틴캡슐10밀리그램(플루옥세틴염산염): NDMA 등 불순물 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "큐세틴캡슐10밀리그램(플루옥세틴염산염): NDMA 등 불순물 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "46bc4ebdafae357fe05e35bcb2590bac"
+ },
+ {
+  "finding_id": "finding-98494b21f283d0961383a5bd",
+  "finding_text": "에트라빌10밀리그램정(아미트리프틸린염산염): 불순물(N-nitroso-nortriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "에트라빌10밀리그램정(아미트리프틸린염산염): 불순물 N-nitroso-nortriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "18634cc1a258967f12cfee4f44e6d23b"
+ },
+ {
+  "finding_id": "finding-9b82e05d5adfac92830a2ba8",
+  "finding_text": "시험실 [별표 1] 7.3 제품품질평가 결과에 따른 편향을 조사하고 필요시 후속조치를 수행할 것",
+  "finding_text_ko": "시험실 분야 [별표 1] 7.3 항 관련 지적사항이다. 제품품질평가(product quality review) 결과에 따른 편향을 조사하고, 필요시 후속조치를 수행할 것이 요구되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "57158af3324a165b737a0771adf9b593"
+ },
+ {
+  "finding_id": "finding-9ce37d8c3fec82acf9f0a606",
+  "finding_text": "타나민정(은행엽건조엑스)<수출명:디멘탈정(은행엽건조엑스)>: 표시기재 일부 누락(바코드)에 따른 영업자 회수",
+  "finding_text_ko": "타나민정(은행엽건조엑스)<수출명:디멘탈정(은행엽건조엑스)>: 표시기재 일부 누락(바코드)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8be280ca95f25bee772dae0804c62a2d"
+ },
+ {
+  "finding_id": "finding-9dae42e2b88620d01687a935",
+  "finding_text": "몰시톤정4밀리그램(몰시도민): 안정성시험(장기)결과 NMOR(N-니트로소몰포린) 초과검출에 따라 사전 예방적 조치로 영업자 회수",
+  "finding_text_ko": "몰시톤정4밀리그램(몰시도민)은 안정성시험(장기) 결과 NMOR(N-니트로소몰포린)이 초과 검출되어 사전 예방적 조치로 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f28cbaeb0ce1b27cbf0c04577a270cef"
+ },
+ {
+  "finding_id": "finding-9f989f495c00f41bdb9f0a38",
+  "finding_text": "센시발정25밀리그램(염산노르트립틸린): 불순물(N-nitroso-notriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "센시발정25밀리그램(염산노르트립틸린): 불순물 N-nitroso-notriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cbc28c86e6ad28a8bab2660933d44e1f"
+ },
+ {
+  "finding_id": "finding-9fa0d3ae5fc398c33acc9266",
+  "finding_text": "엘록테이트주[에프모록토코그알파(혈액응고인자VIII-Fc융합단백, 유전자재조합)]: 자진회수",
+  "finding_text_ko": "엘록테이트주[에프모록토코그알파(혈액응고인자VIII-Fc융합단백, 유전자재조합)]에 대해 자진회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "33ec558d7fb22b67815a852c9bb961c4"
+ },
+ {
+  "finding_id": "finding-a09c7bcd55103123be41f19c",
+  "finding_text": "틴자정150밀리그램(니자티딘): 안정성시험 결과 불순물(N-니트로소디메틸아민, NDMA) 초과 검출에 의한 영업자 회수",
+  "finding_text_ko": "틴자정150밀리그램(니자티딘): 안정성시험 결과 불순물(N-니트로소디메틸아민, NDMA)이 기준을 초과하여 검출됨에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "05a7c9bf9927cd6808753abb7701082d"
+ },
+ {
+  "finding_id": "finding-a0f50b81d76bfcf4ef0d7485",
+  "finding_text": "타나민정80밀리그램(은행엽건조엑스): 표시기재 일부 누락(바코드)에 따른 영업자 회수",
+  "finding_text_ko": "타나민정80밀리그램(은행엽건조엑스): 표시기재 일부 누락(바코드)에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dd5c00ba326ec916582fc4fdc283a922"
+ },
+ {
+  "finding_id": "finding-a12ab366f8b9165db15373eb",
+  "finding_text": "제조 기타 [별표 1의2] 제8.1호 - 사용한 표시재료의 시험번호 또는 관리번호와 견본을 제조기록서에 포함하도록 개선할 것",
+  "finding_text_ko": "[제조 / 기타] [별표 1의2] 제8.1호 — 사용한 표시재료의 시험번호 또는 관리번호와 견본을 제조기록서(batch record)에 포함하도록 개선할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "855e13af52d7b909c3e30974e40d8323"
+ },
+ {
+  "finding_id": "finding-a1d0589cead4ada4d278058a",
+  "finding_text": "아스텍션장용정100밀리그램(아스피린): 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "아스텍션장용정100밀리그램(아스피린)에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "37db42c81afdf7e1ca77ea1eb283a3a6"
+ },
+ {
+  "finding_id": "finding-a301db5735b1605f5986027a",
+  "finding_text": "환인아토목세틴캡슐18밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine) 한시적 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "환인아토목세틴캡슐18밀리그램(아토목세틴염산염): 불순물(N-nitroso-Atomoxetine)이 한시적 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "490c0b181fc82db3a00848c0f1881852"
+ },
+ {
+  "finding_id": "finding-a5198726ba0518ef3fb85e12",
+  "finding_text": "유그렐정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "유그렐정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e64b3156e23fee1c74668cbe12dd1771"
+ },
+ {
+  "finding_id": "finding-a58819b645776d494cdfea93",
+  "finding_text": "큐오렐정(클로피도그렐황산수소염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "큐오렐정(클로피도그렐황산수소염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9a1364dd534fc644c2617232dfa6718d"
+ },
+ {
+  "finding_id": "finding-a6d2a457e24d79d0d58f492c",
+  "finding_text": "알피클로피아정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "알피클로피아정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2e4c396a94debc164c7b80cde27d958c"
+ },
+ {
+  "finding_id": "finding-a747f0bf6109c02ca22b7b1c",
+  "finding_text": "시설장비 기타 [별표 1] 1의2 데이터 완전성을 보증할 수 없는 구형 시스템은 위형평가를 통한 관리방안을 마련할 것",
+  "finding_text_ko": "[시설장비/기타] [별표 1] 1의2. 데이터 완전성(data integrity)을 보증할 수 없는 구형 시스템은 위험평가를 통해 관리방안을 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "745752b728899a3e591530ea707a0332"
+ },
+ {
+  "finding_id": "finding-a90c945261b5b7cf0ba15183",
+  "finding_text": "품질 경영 기타 [별표 1] 제1의2호 데이터 완전성 관리(복구 검증 등)에 대한 추가 설명 자료를 제출할 것.",
+  "finding_text_ko": "품질경영 기타: [별표 1] 제1의2호 데이터 완전성(data integrity) 관리(복구 검증 등)에 대한 추가 설명 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5ecc5091db3e00dac92e167c3c5673c6"
+ },
+ {
+  "finding_id": "finding-a9aab2f7d917c9696cfa1663",
+  "finding_text": "에나폰정10밀리그램(아미트리프틸린염산염): 불순물(N-nitroso-nortriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "에나폰정10밀리그램(아미트리프틸린염산염): 불순물 N-nitroso-nortriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0fd1317ac6d0e3b45a80e25a27204122"
+ },
+ {
+  "finding_id": "finding-ab1f5ce9cbce7dff8ad8439e",
+  "finding_text": "에이프로젠클로피도그렐정(클로피도그렐황산염): 시판후 안정성 시험 중 기타 유연물질 기준 초과에 따른 영업자 회수",
+  "finding_text_ko": "에이프로젠클로피도그렐정(클로피도그렐황산염): 시판 후 안정성시험 중 기타 유연물질이 기준을 초과하여 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "956218ee08a2aaeb6b16f62ccf873ee8"
+ },
+ {
+  "finding_id": "finding-abc0837f2c9979034bb40985",
+  "finding_text": "오메스정40밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "오메스정40밀리그램(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8fcd010b0e6a54b7bc4b0f631de9a087"
+ },
+ {
+  "finding_id": "finding-acfda1dc7cc5e28499e591ba",
+  "finding_text": "로세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "로세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 초과 검출되어 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "04d4609a381280cbf2348d81b5d32602"
+ },
+ {
+  "finding_id": "finding-ada3591603299a92250bd294",
+  "finding_text": "클로필정(클로피도그렐황산염): 자진회수",
+  "finding_text_ko": "클로필정(클로피도그렐황산염): 자진회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "94196d057ff525b74ad94dd9f92a1927"
+ },
+ {
+  "finding_id": "finding-ae71de9310ef6d2be87a5e76",
+  "finding_text": "부설칸주(부설판): 유연물질 기준 초과 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "부설칸주(부설판): 유연물질 기준 초과 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3a0713238f1b89e2452e251f83370e7b"
+ },
+ {
+  "finding_id": "finding-af1a933b7cb2b2abe093e5ae",
+  "finding_text": "시설장비 기타 [별표 1] 2.1 타정기 적격성 평가 항목을 타당하게 반영할 것",
+  "finding_text_ko": "시설장비 분야 기타 지적: [별표 1] 2.1에 따라 타정기 적격성평가(qualification) 항목을 타당하게 반영할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0cb42a6cdc44a690c5e1edf657717bf5"
+ },
+ {
+  "finding_id": "finding-af722731c3d72769be36792c",
+  "finding_text": "메디카미녹시딜정(미녹시딜): 의약품 동등성 재평가 결과(생물학적동등성 미입증)에 따라 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "메디카미녹시딜정(미녹시딜)의 의약품 동등성 재평가 결과 생물학적동등성이 입증되지 않아, 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "560e13d6c80c81e1a177ed3e05958254"
+ },
+ {
+  "finding_id": "finding-b036279c6fed633252a98934",
+  "finding_text": "밸리 데이 션 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제5호 배양기의 재적격성평가를 적절하게 수행할 것",
+  "finding_text_ko": "밸리데이션(기타): 의약품 등의 안전에 관한 규칙 [별표 1의2] 제5호에 따라 배양기의 재적격성평가(requalification)를 적절하게 수행할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba8a066cbd5bac080eb4f67b5a39e999"
+ },
+ {
+  "finding_id": "finding-b03f6056114dea6cc19dea34",
+  "finding_text": "세코라시럽: 시판후 안정성 시험에서 함량 부적합(아세틸시스테인)에 따른 영업자 회수",
+  "finding_text_ko": "세코라시럽: 시판 후 안정성 시험에서 아세틸시스테인 함량이 부적합하여 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0a5f46f01082ec0e224402b5922a9b87"
+ },
+ {
+  "finding_id": "finding-b04e658b021636b5e022458b",
+  "finding_text": "리트라젠듀오정2.5/850mg: 안정성 시험결과 NDMA 기준 초과에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "리트라젠듀오정2.5/850mg: 안정성 시험결과 NDMA 기준을 초과해, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9832f7418c842e6ac5eaf58103c26f09"
+ },
+ {
+  "finding_id": "finding-b0fd2350693d4b4af22d205d",
+  "finding_text": "유니온아스피린장용정: 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수(포장단위 500정에 한함)",
+  "finding_text_ko": "유니온아스피린장용정에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다(포장단위 500정에 한함).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "18b702e61fbfb67479a215b6bee09f66"
+ },
+ {
+  "finding_id": "finding-b1ca4592437c6b4d3f4bc415",
+  "finding_text": "제조 기타 [별표 1] 8.1 제조기록서에 작업내용을 상세히 기록할 것",
+  "finding_text_ko": "제조 기타: [별표 1] 8.1 제조기록서(batch record)에 작업내용을 상세히 기록할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d61325f77764309ccd36f9155518f58a"
+ },
+ {
+  "finding_id": "finding-b2c5d37e5e444305e8aa56f1",
+  "finding_text": "로수탄젯정10/10밀리그램: 타 제품 일부 혼입에 따른 영업자회수",
+  "finding_text_ko": "로수탄젯정10/10밀리그램: 타 제품 일부가 혼입되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8cb66f7a5e46e1c89256169ef0e3d603"
+ },
+ {
+  "finding_id": "finding-b2d05d67691c57fe648e4b57",
+  "finding_text": "시험실 기타 [별표 1] 제7.1호 시험 판정에 대한 데이터 완전성 보완 대책 등을 마련할 것",
+  "finding_text_ko": "시험실 기타 [별표 1] 제7.1호 시험 판정에 대한 데이터 완전성(data integrity) 보완 대책 등을 마련할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e8cdf7a16de0846780e3db37849d1073"
+ },
+ {
+  "finding_id": "finding-b53863d821fdeff8cdd725c8",
+  "finding_text": "듀로셉톨캡슐30밀리그램(둘록세틴염산염): 불순물(N-nitroso-duloxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "듀로셉톨캡슐30밀리그램(둘록세틴염산염): 불순물(N-nitroso-duloxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ec384322d305343f63bc70dba463b8a5"
+ },
+ {
+  "finding_id": "finding-b5d1374e6f842b238f1ca8f7",
+  "finding_text": "카메드정: 불순물(N-nitroso-N-desmethyl-diphenhydramine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "카메드정: 불순물(N-nitroso-N-desmethyl-diphenhydramine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7a0be54a612d5e6e708893cb63d02f84"
+ },
+ {
+  "finding_id": "finding-b982f7659625685e6c9a7260",
+  "finding_text": "케타바실액(벤잘코늄염화물),맨솔액(벤잘코늄염화물),푸조메(벤잘코늄염화물): 자진회수",
+  "finding_text_ko": "케타바실액(벤잘코늄염화물), 맨솔액(벤잘코늄염화물), 푸조메(벤잘코늄염화물)에 대해 자진회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "63c4e7bc2801267d3b060637e75916d9"
+ },
+ {
+  "finding_id": "finding-b9ddd6204b595ce0531f3aa3",
+  "finding_text": "시설장비 기타 [별표 1] 2.2 데이터 완전성을 보증할 수 없는 구형 시스템은 위형평가를 통한 관리방안을 마련할 것",
+  "finding_text_ko": "[시설장비/기타] [별표 1] 2.2. 데이터 완전성(data integrity)을 보증할 수 없는 구형 시스템은 위험평가를 통해 관리방안을 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "bb8aebaef469c5bb38dc7697df7775d3"
+ },
+ {
+  "finding_id": "finding-ba5e1c95f4906a81662a0a3c",
+  "finding_text": "플루옥캡슐20밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "플루옥캡슐20밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 초과 검출되어 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "875fff2ee27b2f54782e2edd07d56ac6"
+ },
+ {
+  "finding_id": "finding-bc6b880051d70086b87d4029",
+  "finding_text": "오메스정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "오메스정20밀리그램(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6ac40d06ea60347bc71b98ffe17e42a5"
+ },
+ {
+  "finding_id": "finding-bcf53184b99f78c256848008",
+  "finding_text": "트라마펜세미정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "트라마펜세미정: 불순물(N-nitroso-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8af2b54c306faac93e678c5da2176077"
+ },
+ {
+  "finding_id": "finding-bd00abba07765b7becea145c",
+  "finding_text": "다콤시타정10/100밀리그램(다파글리플로진, 시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "다콤시타정10/100밀리그램(다파글리플로진, 시타글립틴): 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품을 영업자가 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9117475a9a45601068b13ccf17b7e9ba"
+ },
+ {
+  "finding_id": "finding-bda539a34c58563529cd3afa",
+  "finding_text": "자렐토정15밀리그램(리바록사반): 변경사항(사용상의 주의사항) 미반영에 의한 영업자 회수",
+  "finding_text_ko": "자렐토정15밀리그램(리바록사반): 변경사항(사용상의 주의사항)을 반영하지 않아 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "9c7631dc0b2b864db58dd0717898b010"
+ },
+ {
+  "finding_id": "finding-beb5aeb03a7a064a405d0f04",
+  "finding_text": "훼로맥스액(폴리말토오스수산화제이철착염): 이물 혼입 우려에 따른 영업자 회수",
+  "finding_text_ko": "훼로맥스액(폴리말토오스수산화제이철착염): 이물 혼입 우려에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "508c2c1dd9ab6c3a005f344f45df28ab"
+ },
+ {
+  "finding_id": "finding-bf38a4e355804e04d0dcc691",
+  "finding_text": "메가터빈정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "메가터빈정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d57dfdb27d2044743549536679de825a"
+ },
+ {
+  "finding_id": "finding-c08654997c629a2853a3560b",
+  "finding_text": "뉴글리필드정2밀리그램(글리메피리드): 시판후 안정성 시험에서 유연물질 초과에 따른 영업자 회수",
+  "finding_text_ko": "뉴글리필드정2밀리그램(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2ccfe84beb343860e4bfc1c292d6f6fe"
+ },
+ {
+  "finding_id": "finding-c226007ba7bd93f5dd80acf4",
+  "finding_text": "클피도정(클로피도그렐황산염): 갱신 만료에 따른 영업자회수",
+  "finding_text_ko": "클피도정(클로피도그렐황산염): 갱신 만료에 따라 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5b1ad1c1ad3eeccab6d334954454df1a"
+ },
+ {
+  "finding_id": "finding-c26474c58d868be9b6081e07",
+  "finding_text": "시설관리 기타 [별표 1] 제2.1호 의약품 시험에 사용되는 중요 기계·설비에 대하여 적격성평가 추가 자료를 제출할 것.",
+  "finding_text_ko": "시설관리 분야 기타: [별표 1] 제2.1호 의약품 시험에 사용되는 중요 기계·설비에 대한 적격성평가(qualification) 관련 추가 자료를 제출할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "54d80132624f6c1e3f0a162e215db9f0"
+ },
+ {
+  "finding_id": "finding-c51aada28fa9c2ebaa5051b2",
+  "finding_text": "칼레그나정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 한시적 허용기준 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "칼레그나정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)이 한시적 허용기준을 초과해 검출될 우려에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "26f56bdbbaf02e57283ef36f74cc1da4"
+ },
+ {
+  "finding_id": "finding-c61ca61dd079eaa8a961bd1e",
+  "finding_text": "나무졸정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "나무졸정(테르비나핀염산염): 불순물(N-nitroso-desmethyl terbinafine)이 허용기준을 초과해 검출되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2f8eb71cc6cab88c4a5a9814f6636681"
+ },
+ {
+  "finding_id": "finding-c63a96eb64001d9bf6c9d87f",
+  "finding_text": "유영아스피린장용정100mg: 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "유영아스피린장용정100mg에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dfb1385470b70378cf5f881d22dff708"
+ },
+ {
+  "finding_id": "finding-c6f01a5f03fc6191f9761467",
+  "finding_text": "가. <기준서 미준수> 나. <행정지시 사항 미이행> 다. <품질관리에 필요한 시험검사기구 미비> 라. <품질관리기록서 거짓작성 및 제조기록서 미작성>",
+  "finding_text_ko": "가. 기준서를 준수하지 않았다. 나. 행정지시 사항을 이행하지 않았다. 다. 품질관리에 필요한 시험검사기구를 갖추지 않았다. 라. 품질관리기록서를 거짓으로 작성하고 제조기록서(batch record)를 작성하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "cec12ca8f503f7cf89e6822c351648e0"
+ },
+ {
+  "finding_id": "finding-c70938d8e83c394082796b0a",
+  "finding_text": "포타겔현탁액(디옥타헤드랄스멕타이트): 품질부적합 우려(미생물한도)에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "포타겔현탁액(디옥타헤드랄스멕타이트)에 대해 품질부적합 우려(미생물한도)에 따라 사전예방적 조치로 시중 유통품에 대한 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5466d8ea4cad11d8cb7c62d02db0eeec"
+ },
+ {
+  "finding_id": "finding-c933a329861a295c2ddf59b5",
+  "finding_text": "리버만로라부스트액(L-아스파르트산-L-오르니틴): 안정성시험 일부항목(성상) 기준 일탈로 인한 영업자 회수",
+  "finding_text_ko": "리버만로라부스트액(L-아스파르트산-L-오르니틴): 안정성시험 일부 항목(성상)의 기준 일탈에 따른 영업자 회수(recall).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e65f66e2cc678bfd022c274f204ae1ac"
+ },
+ {
+  "finding_id": "finding-cb3fc47434464f3fe413b712",
+  "finding_text": "발트란정500mg(발라시클로비르염산염): 자사의 타 제품* 담긴 병 발견에 따른 영업자회수 * 뮤코다인캡슐200mg(아세틸시스테인)",
+  "finding_text_ko": "발트란정500mg(발라시클로비르염산염): 자사의 타 제품*이 담긴 병이 발견됨에 따라 영업자 회수(recall)를 실시했다. * 뮤코다인캡슐200mg(아세틸시스테인)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "98f2bd9a2da35ddbb065931d3325fd2c"
+ },
+ {
+  "finding_id": "finding-cb5f95ebadae3b81db0b948c",
+  "finding_text": "레그칼정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "레그칼정25밀리그램(시나칼세트염산염)에서 불순물(N-nitroso-cinacalcet)이 초과 검출될 우려가 있어, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "53b4f0d6cb1891100d13829d38218781"
+ },
+ {
+  "finding_id": "finding-cd2c34bddc6abe35c51aa04f",
+  "finding_text": "유트렌정: 불순물(N-nitroso-N-desmethyl-tramadol)초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "유트렌정: 불순물(N-nitroso-N-desmethyl-tramadol) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "86386f6f7dfd551a9e5cb390c975b19c"
+ },
+ {
+  "finding_id": "finding-cdb09debd733224e53f8def9",
+  "finding_text": "제이리브현탁액(L-류신,L-발린,L-이소류신): 의약품 동등성 재평가 결과(유용성 미인정)에 따른 영업자 회수",
+  "finding_text_ko": "제이리브현탁액(L-류신,L-발린,L-이소류신): 의약품 동등성 재평가 결과 유용성이 미인정되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1920d93ce0022eb971e35a2a16bf7b19"
+ },
+ {
+  "finding_id": "finding-cdcc780d908616171c520b1d",
+  "finding_text": "프로토픽연고0.1%(타크로리무스수화물): 2차 포장용기(카톤)의 표시기재 사항(효능효과) 오기에 따른 영업자 회수※ 0.03%의 효능효과로 표시함.",
+  "finding_text_ko": "프로토픽연고0.1%(타크로리무스수화물): 2차 포장용기(카톤)의 표시기재 사항(효능효과) 오기에 따라 영업자 회수(recall)를 실시했다. ※ 0.03%의 효능효과로 표시함.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d12759af7b3e780c5a0d1da26de05f46"
+ },
+ {
+  "finding_id": "finding-ce02290e8be1bb3cebed187e",
+  "finding_text": "펠라고시럽(펠라고니움시도이데스11%에탄올추출물(1→8~10)·글리세린혼합액(8:2)): 품질부적합 우려(성상, 미생물한도)에 따른 영업자 회수",
+  "finding_text_ko": "펠라고시럽(펠라고니움시도이데스11%에탄올추출물(1→8~10)·글리세린혼합액(8:2)): 품질부적합(성상, 미생물한도) 우려에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "378610e8e446da382ce6226bcb7c45fd"
+ },
+ {
+  "finding_id": "finding-ced20c800c77275e6874a28c",
+  "finding_text": "오마코연질캡슐(오메가-3-산에틸에스테르90): 시판후 안정성시험에서 과산화물가 결과 기준 초과로 인한 영업자회수",
+  "finding_text_ko": "오마코연질캡슐(오메가-3-산에틸에스테르90): 시판 후 안정성시험에서 과산화물가 결과가 기준을 초과해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "24fbfbe6d75d9227e7070dfde28d9678"
+ },
+ {
+  "finding_id": "finding-cf5f4b4055efa5cffd2c80e6",
+  "finding_text": "제조 기타 [별표 1의2] 8.1 제조기록서를 상세히 기록하고, 근거자료를 마련할 것",
+  "finding_text_ko": "[제조/기타] [별표 1의2] 8.1. 제조기록서(batch record)를 상세히 기록하고, 근거자료를 마련할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c25c86c1cb2ac32300681358874d41eb"
+ },
+ {
+  "finding_id": "finding-d15c0368fe8184c2d717e0b9",
+  "finding_text": "피엠에스플루옥세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 영업자 회수",
+  "finding_text_ko": "피엠에스플루옥세틴캡슐10밀리그램(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 초과 검출됨에 따라 사전예방적 조치로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8c86046a1d8ea363ba59f0b576be9b79"
+ },
+ {
+  "finding_id": "finding-d1782ef85b6d948274dc5ac6",
+  "finding_text": "모드나캡슐: 성상변화(변색)에 따른 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "모드나캡슐: 성상 변화(변색)에 따라 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "595dc2944c8d10d28dbe82c92f4bbe29"
+ },
+ {
+  "finding_id": "finding-d249927566c4f9a4ffad41f5",
+  "finding_text": "트라스펜정(트라마돌,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "트라스펜정(트라마돌,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "233d5bb41f6b583d224e3a0fc63a83b3"
+ },
+ {
+  "finding_id": "finding-d2ec3c315670dce40ddb9715",
+  "finding_text": "에스오피라졸정20mg(에스오메프라졸마그네슘삼수화물): 성상 부적합 우려(정제 깨짐)로 영업자 회수",
+  "finding_text_ko": "에스오피라졸정20mg(에스오메프라졸마그네슘삼수화물)에서 성상 부적합 우려(정제 깨짐)가 확인되어 영업자 회수(recall)했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a7bcab74fbda35f5468a21236e94f280"
+ },
+ {
+  "finding_id": "finding-d4428c37a8c2f0d1d8a579c9",
+  "finding_text": "레이헥솔주300(이오헥솔): 제품 라벨에 표시기재(표준코드) 오기재로 인한 영업자 회수",
+  "finding_text_ko": "레이헥솔주300(이오헥솔): 제품 라벨의 표시기재(표준코드) 오기재로 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "65211077b58380a277ac9b848eebdf7a"
+ },
+ {
+  "finding_id": "finding-d45c28a1ff445c81fefd37a6",
+  "finding_text": "아사프장용정100mg(아스피린): 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "아사프장용정100mg(아스피린)에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "186fcd57aab54057a70063ded3308bb0"
+ },
+ {
+  "finding_id": "finding-d5a984381d2d602750bd4415",
+  "finding_text": "크라틴정5밀리그램(로수바스타틴칼슘): 타제품 라벨 일부 혼입에 따른 영업자 회수",
+  "finding_text_ko": "크라틴정5밀리그램(로수바스타틴칼슘): 타 제품 라벨이 일부 혼입됨에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "30fe47fd2b4e24d008a8da1b7bbba97d"
+ },
+ {
+  "finding_id": "finding-d6595cd972d1f3ea372d4965",
+  "finding_text": "자니틴정150밀리그램(니자티딘): 안정성시험(장기보존)결과(NDMA초과검출)에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "자니틴정150밀리그램(니자티딘)은 안정성시험(장기보존) 결과 NDMA 초과검출에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4647f3abd3081fcf0ab16dea307e893c"
+ },
+ {
+  "finding_id": "finding-d6d6f95201c021b9eebbc078",
+  "finding_text": "제조 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제8호 2차 포장 관련 일탈사례를 적절하게 조치할 것",
+  "finding_text_ko": "제조 관리(기타): 의약품 등의 안전에 관한 규칙 [별표 1] 제8호에 따라 2차 포장 관련 일탈(deviation) 사례를 적절하게 조치할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "797a12153578d05eece96c66c8279986"
+ },
+ {
+  "finding_id": "finding-d73b3e7bb4b389d6ddb32376",
+  "finding_text": "베라핀정(테르비나핀염산염): 시판후 안정성 시험에서 불순물(N-nitroso-desmethylerbinafine) 허용기준 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "베라핀정(테르비나핀염산염): 시판 후 안정성시험에서 불순물(N-nitroso-desmethylerbinafine)이 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "31a38d3cc45c7f693acea89237c5e00b"
+ },
+ {
+  "finding_id": "finding-d7729d737f479dc110b2365e",
+  "finding_text": "신풍트라마돌염산염주(수출명: TRADOL-Injection): 불순물(N-nitro-desmethyl-tramadol) 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "신풍트라마돌염산염주(수출명: TRADOL-Injection): 불순물(N-nitro-desmethyl-tramadol)이 허용기준을 초과해 검출되어 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "7de60c3eab5e52e4c2c79bdf58e10790"
+ },
+ {
+  "finding_id": "finding-d94e05914efa8749dc7e583a",
+  "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호, 제7.3호, 제12호 - 데이터 완전성 관리 절차를 개선할 것 - 공급업체 평가 절차를 개선할 것 - 제품의 품질 또는 제조 공정에 영향을 미치는 변경 건에 대해 변경관리를 실시할 것",
+  "finding_text_ko": "품질경영 분야 기타 지적([별표 1] 제1의2호, 제3.3호, 제7.3호, 제12호). 데이터 완전성(data integrity) 관리 절차를 개선할 것. 공급업체 평가 절차를 개선할 것. 제품의 품질 또는 제조공정에 영향을 미치는 변경 건에 대해 변경관리를 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "dc2d317c2047fe6541fb0bd538866e93"
+ },
+ {
+  "finding_id": "finding-da3fe018cc199d8908c63af5",
+  "finding_text": "가스트로그라핀: 불순물(N-Nitroso-Meglumine) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "가스트로그라핀: 불순물(N-Nitroso-Meglumine)이 초과 검출될 우려에 따라 사전예방적 조치로 시중 유통품에 대한 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8567bc8ae6ea9ce0b1e53d7b166c659b"
+ },
+ {
+  "finding_id": "finding-daa91112482b89e06153f04f",
+  "finding_text": "제조 기타 [별표 1] 제8.1호 - 제조지시 및 기록서에 지시된 내용을 확인하는 절차를 마련할 것",
+  "finding_text_ko": "제조 기타 [별표 1] 제8.1호 - 제조지시 및 기록서(batch record)에 지시된 내용을 확인하는 절차를 마련할 것을 지적받았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b6c2d12af9c3f6c58e410083d5de2bb7"
+ },
+ {
+  "finding_id": "finding-dd43d2dbf13cb36b6fb723ef",
+  "finding_text": "티티베연고0.25%(프레드니카르베이트): 용기불량으로 인한 누설 우려에 따른 영업자 회수",
+  "finding_text_ko": "티티베연고0.25%(프레드니카르베이트): 용기 불량으로 인한 누설 우려에 따라 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4bbdba18a5c19db41351a98336bc9018"
+ },
+ {
+  "finding_id": "finding-dd77f48654bc273779d63987",
+  "finding_text": "제조 기타 [별표 1] 6.4 제품과 접촉하는 모든 기구 및 도구에 대하여 세척밸리데이션을 실시할 것",
+  "finding_text_ko": "제조 분야 기타 지적사항으로, [별표 1] 6.4에 따라 제품과 접촉하는 모든 기구 및 도구에 대하여 세척밸리데이션(cleaning validation)을 실시할 것을 요구했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "136aab105cc3ab1c7ebcb6ba7f299a66"
+ },
+ {
+  "finding_id": "finding-de272842af8cc7e512504a9d",
+  "finding_text": "품질경영 기타 [별표 1의2] 2.1 ‘의약품 제조업체 데이터완전성 평가지침’을 반영하여 데이터완전성에 대한 기준서를 개정할 것",
+  "finding_text_ko": "[품질경영/기타] [별표 1의2] 2.1. '의약품 제조업체 데이터완전성 평가지침'을 반영하여 데이터완전성(data integrity)에 관한 기준서를 개정할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "966a1efd2eb2f686e0010e7271ac6d90"
+ },
+ {
+  "finding_id": "finding-de4ee7608f26b7121bd3d96c",
+  "finding_text": "트라스펜세미정(트라마돌,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol) 기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "트라스펜세미정(트라마돌,아세트아미노펜): 불순물(N-nitroso-desmethyl-tramadol)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "3f4f73b98b90eca05a4f48c1ebde2c9a"
+ },
+ {
+  "finding_id": "finding-df19a158468ba49c18634500",
+  "finding_text": "나누당시가정10/100밀리그램: 불순물(NTTP) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "나누당시가정10/100밀리그램에서 불순물(NTTP)이 초과 검출될 우려가 있어, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4460ef4674767bc119f4f1ecfa2d0b7b"
+ },
+ {
+  "finding_id": "finding-df6c7a092d7cf46a6332d617",
+  "finding_text": "휴비스트아스피린장용정: 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)로 영업자 회수※ 포장단위 500정에 한함",
+  "finding_text_ko": "휴비스트아스피린장용정에서 성상 부적합 우려(낱알 표면 매끄럽지 못함, 낱알끼리 붙어 있는 현상)가 확인되어 영업자 회수(recall)했다. ※ 포장단위 500정에 한함",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "af228c647f16baf7ad551555ee078318"
+ },
+ {
+  "finding_id": "finding-e01a4ce712f568347ce9d38d",
+  "finding_text": "제조 기타 [별표 1] 제6.4호, 제8.1호 - 세척 밸리데이션의 검체채취 최악지점 선정절차, 의약품과 접촉하는 모든 설비(부속품 등)를 포함하여 검증하는 절차를 마련할 것 - 작업실의 도면(청정등급 포함) 관리 절차를 보완할 것 - 공정별로 수율을 관리할 수 있도록 보완할 것",
+  "finding_text_ko": "(제조) 기타 [별표 1] 제6.4호, 제8.1호 — 세척 밸리데이션(cleaning validation)의 검체채취 최악지점 선정절차와, 의약품과 접촉하는 모든 설비(부속품 등)를 포함하여 검증하는 절차를 마련할 것 / 작업실 도면(청정등급 포함) 관리 절차를 보완할 것 / 공정별로 수율을 관리할 수 있도록 보완할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1439ccfd6c100f3b37d42f263170426a"
+ },
+ {
+  "finding_id": "finding-e285489fbbf491fcc1e0a988",
+  "finding_text": "품질경영 기타 [별표 1의2] 6.2 공정검사 시험장비에 대한 감사추적 절차를 마련할 것",
+  "finding_text_ko": "품질경영 분야의 기타 사항으로, [별표 1의2] 6.2에 따라 공정검사 시험장비에 대한 감사추적(audit trail) 절차를 마련할 것을 지적받았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d682d1d190b002d204d651d1fdf0582c"
+ },
+ {
+  "finding_id": "finding-e32345e51d83d724144d1e7d",
+  "finding_text": "트로앤텍트로키(오렌지), 트로앤텍트로키(페퍼민트): 금속 이물 혼입에 따른 영업자회수",
+  "finding_text_ko": "트로앤텍트로키(오렌지) 및 트로앤텍트로키(페퍼민트)에 금속 이물이 혼입되어 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "28d7cd8fae40ed0bf39763bae61ad226"
+ },
+ {
+  "finding_id": "finding-e381c0a11068357c436401ce",
+  "finding_text": "케이그렐정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "케이그렐정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "c4673820427a6b6d85b2987f98832e57"
+ },
+ {
+  "finding_id": "finding-e4f7f7c6d880419eec17f158",
+  "finding_text": "시설장비 기타 [별표 1] 제2.3호 - 자동코팅기 적격성평가 시 검증한 파라미터와 실제 가동조건에 대해 평가할 것",
+  "finding_text_ko": "시설장비 기타 - [별표 1] 제2.3호 관련 지적이다. ① 자동코팅기 적격성평가(qualification) 시 검증한 파라미터와 실제 가동조건에 대해 평가할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1e8da10408575c43b31f8916c23065b3"
+ },
+ {
+  "finding_id": "finding-e52d9b776e11202427e9178e",
+  "finding_text": "제조 기타 [별표 1] 8.1 제조기록서에 실제 작업 내용을 작업 절차대로 상세히 작성할 것",
+  "finding_text_ko": "[제조/기타] [별표 1] 8.1. 제조기록서(batch record)에 실제 작업 내용을 작업 절차대로 상세히 작성할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "060bf3daf49c488e6164cd41100fa153"
+ },
+ {
+  "finding_id": "finding-e5401876c27a0bf60c579980",
+  "finding_text": "로글리코정(글리메피리드): 시판후 안정성 시험에서 유연물질 초과에 따른 영업자 회수",
+  "finding_text_ko": "로글리코정(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4475a8f09b1b6b161268b31b675f0b6a"
+ },
+ {
+  "finding_id": "finding-e557194ac3d2b79223ddd00a",
+  "finding_text": "센시발정10밀리그램(염산노르트립틸린): 불순물(N-nitroso-notriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "센시발정10밀리그램(염산노르트립틸린): 불순물 N-nitroso-notriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e69faafcfd31ca033a683bf230134c21"
+ },
+ {
+  "finding_id": "finding-e859afcaa0307488a7da0f63",
+  "finding_text": "듀로셉톨캡슐60밀리그램(둘록세틴염산염): 불순물(N-nitroso-duloxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "듀로셉톨캡슐60밀리그램(둘록세틴염산염): 불순물(N-nitroso-duloxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "5f9968c50715a7b36b971a78e71a71ac"
+ },
+ {
+  "finding_id": "finding-e96f75acc4fb892eeaef6f92",
+  "finding_text": "글리메피릴정2mg(글리메피리드): 시판 후 안정성 시험에서 유연물질 기준 초과 우려에 따른 사전예방적 조치에 의한 영업자 회수",
+  "finding_text_ko": "글리메피릴정2mg(글리메피리드): 시판 후 안정성 시험에서 유연물질이 기준을 초과할 우려가 있어 사전예방적 조치로 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "8a4bc79f6dc276077a013d968adc7967"
+ },
+ {
+  "finding_id": "finding-ea553e94431d2fa184f4ea79",
+  "finding_text": "콤탄정200밀리그램(엔타카폰): 시판후 안정성 시험에서 불순물(NDEA) 초과 검출에 따른 영업자회수",
+  "finding_text_ko": "콤탄정200밀리그램(엔타카폰): 시판 후 안정성 시험에서 불순물(NDEA)이 초과 검출되어 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "b17e5396dc6b407245188f08942a0c8f"
+ },
+ {
+  "finding_id": "finding-eac5e510ba1d2da05b5b5a33",
+  "finding_text": "시험실 기타 [별표 1의2] 5 시험 설비의 교정 및 적격성평가를 정기적으로 실시할 것",
+  "finding_text_ko": "[시험실/기타] [별표 1의2] 5. 시험 설비의 교정(calibration) 및 적격성평가(qualification)를 정기적으로 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d8656185687bc08b4f74d3aa5904314c"
+ },
+ {
+  "finding_id": "finding-eceff08a61e579d174c7cad3",
+  "finding_text": "소폐탕엑스과립(소청룡탕): 이물 혼입 우려에 따른 영업자회수",
+  "finding_text_ko": "소폐탕엑스과립(소청룡탕): 이물 혼입 우려에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "6e354b9bbdf6e04f5b6facb8ad164684"
+ },
+ {
+  "finding_id": "finding-ed165400edac0154807d1191",
+  "finding_text": "구미포비스왑스틱(포비돈요오드)(수출명:포비딕): 이물 혼입으로 인한 영업자회수",
+  "finding_text_ko": "구미포비스왑스틱(포비돈요오드)(수출명:포비딕): 이물 혼입에 따른 영업자회수(recall).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "87a24ba6a9cad22a00fdf509c5b3e950"
+ },
+ {
+  "finding_id": "finding-ef91195208492b4346920b2f",
+  "finding_text": "시설장비 기타 [별표 1] 제2.3호, 제6.4호, 제9.2호 - 연고제 칭량도구의 CHT 타당한 설정 근거를 마련할 것 - 수동세척의 정기적 검증 주기를 설정할 것 - 연속생산배치에 대하여 타당한 세척 밸리데이션을 수행할 것 - 내성균 발생여부 확인을 위한 모니터링 시스템을 마련할 것 - 재질별 소독제 효력평가를 수행할 것",
+  "finding_text_ko": "분야: 시설장비 · 구분: 기타 · 근거: [별표 1] 제2.3호, 제6.4호, 제9.2호\n- 연고제 칭량도구의 CHT 타당한 설정 근거를 마련할 것\n- 수동세척의 정기적 검증 주기를 설정할 것\n- 연속생산배치에 대하여 타당한 세척 밸리데이션(cleaning validation)을 수행할 것\n- 내성균 발생여부 확인을 위한 모니터링 시스템을 마련할 것\n- 재질별 소독제 효력평가를 수행할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a74b5e646d30aef48194afb55c46e4b7"
+ },
+ {
+  "finding_id": "finding-efc12bc09d080a04d345e082",
+  "finding_text": "엑스페인세미정: 니트로사민류 불순물(N-nitroso-desmethyl-tramadol)의 일일 섭취허용량을 초과한 특정 제조단위에 대한 영업자회수",
+  "finding_text_ko": "엑스페인세미정: 니트로사민류 불순물(N-nitroso-desmethyl-tramadol)이 일일 섭취허용량을 초과한 특정 제조단위에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4882f37303cab2add7a75c2bb7abb0e2"
+ },
+ {
+  "finding_id": "finding-efcac50fd59f7d38f359a239",
+  "finding_text": "노르작캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "노르작캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 기준을 초과해 검출됨에 따라 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "527871170b0a4aeed146e747e95b85e3"
+ },
+ {
+  "finding_id": "finding-f1c76ee530f8fd39ea0d81fd",
+  "finding_text": "아루텍정(세티리진염산염): 시판후 안정성 시험에서 함량(세티리진염산염) 부적합에 따른 영업자 회수",
+  "finding_text_ko": "아루텍정(세티리진염산염): 시판 후 안정성 시험에서 함량(세티리진염산염)이 부적합하여 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "808d39e8b9d953f82fe021f6fd5e9597"
+ },
+ {
+  "finding_id": "finding-f2c857df19b6d21935e82bd7",
+  "finding_text": "에나폰정5밀리그램(아미트리프틸린염산염): 불순물(N-nitroso-notriptyline, NNORT) 한시적 허용기준 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "에나폰정5밀리그램(아미트리프틸린염산염): 불순물 N-nitroso-notriptyline(NNORT)이 한시적 허용기준을 초과하여 검출됨에 따라, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "2993296171a4f03b9e0c4cd098b8d31f"
+ },
+ {
+  "finding_id": "finding-f3c6755b914a342bd65e54f4",
+  "finding_text": "레그파라정25밀리그램(시나칼세트염산염): 안정성시험 결과 불순물(N-니트로소시나칼셋) 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "레그파라정25밀리그램(시나칼세트염산염): 안정성시험 결과 불순물(N-니트로소시나칼셋)이 초과 검출되어 영업자 회수(recall)가 이루어졌다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "565cd38604e0eaae0cbc0675a217c6bb"
+ },
+ {
+  "finding_id": "finding-f5f652141d08402abb2c9c12",
+  "finding_text": "품질경영 기타 [별표 1] 제6.4호 세척밸리데이션을 적절하게 실시할 것",
+  "finding_text_ko": "품질경영 기타: [별표 1] 제6.4호 세척밸리데이션(cleaning validation)을 적절하게 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "e19bfff5845601f11c333f33c627168a"
+ },
+ {
+  "finding_id": "finding-f7526bdaacad858abd1238ae",
+  "finding_text": "패티오돌주사(아이오다이즈드오일): 안정성 시험 일부항목(흡광도 시험) 기준일탈로 인한 영업자 회수",
+  "finding_text_ko": "패티오돌주사(아이오다이즈드오일): 안정성 시험 일부 항목(흡광도 시험)의 기준일탈(OOS)로 인한 영업자 회수(recall)가 실시되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "4f6ce0226e7dae11441ac2bca069fda8"
+ },
+ {
+  "finding_id": "finding-fa281298d6a668a35e700a84",
+  "finding_text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호, 제13호 - 데이터완전성 조직의 적절성을 확인하고, 계정별 권한설정 등을 관리할 것 - 표준시계 관리방안을 마련할 것 - Audit Trail 점검이 불가한 설비에 대한 관리방안을 마련할 것 - 자율점검 시 제조 및 품질관리, 데이터 완전성을 포함하여 모든 분야가 점검될 수 있도록 할 것",
+  "finding_text_ko": "분야: 품질경영 · 구분: 기타 · 근거: [별표 1] 제1의2호, 제3.3호, 제13호\n- 데이터완전성 조직의 적절성을 확인하고, 계정별 권한설정 등을 관리할 것\n- 표준시계 관리방안을 마련할 것\n- Audit Trail 점검이 불가한 설비에 대한 관리방안을 마련할 것\n- 자율점검(self-inspection) 시 제조 및 품질관리, 데이터 완전성을 포함하여 모든 분야가 점검될 수 있도록 할 것",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "ba6cafe6632a81c03a6443e0c01f59a6"
+ },
+ {
+  "finding_id": "finding-fb576256548e33390c8a6ada",
+  "finding_text": "퍼슨시나칼셋정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet)초과검출 우려에 따른 사전예방적 조치로 시중 유통품에 대한 영업자회수",
+  "finding_text_ko": "퍼슨시나칼셋정25밀리그램(시나칼세트염산염): 불순물(N-nitroso-cinacalcet) 초과 검출 우려에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0048123ee8f03eb7d01a805d0a8c199a"
+ },
+ {
+  "finding_id": "finding-fb585f5d2dc2b685d23f2fe4",
+  "finding_text": "리나탑듀오정2.5/850밀리그램(리나글립틴,메트포르민염산염): 안정성 시험결과 NDMA 기준 초과에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "리나탑듀오정2.5/850밀리그램(리나글립틴,메트포르민염산염): 안정성 시험결과 NDMA 기준을 초과해, 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1892e4aa8ee503ae021cce1bb8dd3556"
+ },
+ {
+  "finding_id": "finding-fb96ce6e5df2f13622e87dbe",
+  "finding_text": "제조 기타 [별표 1의2] 12.4 제품과 접촉하는 설비 및 도구에 대해 세척밸리데이션을 실시할 것",
+  "finding_text_ko": "[분야: 제조 / 등급: 기타] [별표 1의2] 12.4 제품과 접촉하는 설비 및 도구에 대해 세척밸리데이션(cleaning validation)을 실시할 것.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "27100098098647faab4e1b345b14af34"
+ },
+ {
+  "finding_id": "finding-fd119b5f71c99cf2ae2b37a2",
+  "finding_text": "플루민캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine) 초과 검출에 따른 사전예방적 조치로 시중 유통품에 대해 영업자 회수",
+  "finding_text_ko": "플루민캡슐(플루옥세틴염산염): 불순물(N-nitroso-fluoxetine)이 초과 검출되어 사전예방적 조치로 시중 유통품에 대해 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1f5b1a0376fdc27fe79efeda9c8ded38"
+ },
+ {
+  "finding_id": "finding-fd501465f6f5deb4816739d0",
+  "finding_text": "인데놀정10mg(프로프라놀롤염산염): 불순물(N-nitroso -propranolol) 허용기준 초과 검출에 따른 영업자 회수",
+  "finding_text_ko": "인데놀정10mg(프로프라놀롤염산염): 불순물(N-nitroso -propranolol)이 허용기준을 초과하여 검출됨에 따라 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "a9701ba64cd5a8a58a86a4a2097af9d0"
+ },
+ {
+  "finding_id": "finding-fddffe8504da87f58ecdb6e0",
+  "finding_text": "클로아트정(클로피도그렐황산염): 시판후 안정성 시험에서 기타 유연물질 기준 초과 우려에 따른 영업자 회수",
+  "finding_text_ko": "클로아트정(클로피도그렐황산염): 시판 후 안정성시험에서 기타 유연물질의 기준 초과 우려가 확인되어 영업자 회수(recall)를 실시했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "f2e8d374b52dabdd08c9d45afb932634"
+ },
+ {
+  "finding_id": "finding-ff38ba57bd1845be20327e4c",
+  "finding_text": "디멘정: 불순물(N-nitroso-N-desmethyl-diphenhydramine)초과검출 우려에 따른 시중 유통품에 대한 영업자 회수",
+  "finding_text_ko": "디멘정: 불순물(N-nitroso-N-desmethyl-diphenhydramine)이 허용기준을 초과해 검출될 우려에 따라 시중 유통품에 대해 영업자 회수(recall)가 실시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "36c61df6b5b757e153ee04ed0980ad18"
+ }
+]

@@ -3,18 +3,18 @@
   "finding_id": "finding-4bf05d81885baab13dc9cedc",
   "kind": "restore",
   "finding_text_old_md5": "06c353c2262d1b6ac609072e2d795361",
-  "expected_ko_md5": "72a68ca9c7c82f9c5f4a0c614774ee86",
+  "expected_ko_md5": "566696084756abbb824f126470c51fc3",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications.",
-  "finding_text_ko": "설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-fcedb847378589081b01a6a7",
   "kind": "restore",
   "finding_text_old_md5": "06c353c2262d1b6ac609072e2d795361",
-  "expected_ko_md5": "3df2afbf549830624dcda56c65c96719",
+  "expected_ko_md5": "566696084756abbb824f126470c51fc3",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications.",
-  "finding_text_ko": "설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -39,18 +39,18 @@
   "finding_id": "finding-20a4ff341010a2164cc43106",
   "kind": "restore",
   "finding_text_old_md5": "0bdc42b269c7e34224dbc399a213a87f",
-  "expected_ko_md5": "3620aaae67b70bba9241c16418fa4e80",
+  "expected_ko_md5": "038d879200bc9274be8e33e6641f1653",
   "finding_text": "Facilities and equipment are not maintained to ensure the purity, quality, strength and identity of the API.",
-  "finding_text_ko": "시설과 설비를 API의 순도, 품질, 함량 및 동일성을 보장하도록 유지관리하지 않는다.",
+  "finding_text_ko": "시설과 설비가 원료의약품의 순도, 품질, 함량 및 동일성을 보장하도록 유지관리되지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-cccf9439a83431608b919ffb",
   "kind": "restore",
   "finding_text_old_md5": "c1ecae1280efd7117e8c3087bb63ce8c",
-  "expected_ko_md5": "85bace3c1d2d990c0d44d8e1d2282d10",
+  "expected_ko_md5": "a3412677ff9bc10d78ce00574b570e5e",
   "finding_text": "Equipment and [redacted] are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "설비와 [redacted]을(를) 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오염을 막도록 적절한 주기로 유지관리하지 않는다.",
+  "finding_text_ko": "설비와 [redacted]가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -66,9 +66,9 @@
   "finding_id": "finding-b3b89b8f1a1d9dd3d0882a5a",
   "kind": "restore",
   "finding_text_old_md5": "7da5111a2c77c71807e9ec9eb8f50ba5",
-  "expected_ko_md5": "b9c7afbb7d7acf0a3a549e018dfd4f20",
+  "expected_ko_md5": "8c05289c445a799012cbadca4a12071c",
   "finding_text": "Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity ofthe drug product.",
-  "finding_text_ko": "설비와 기구를 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오염을 막도록 적절한 주기로 세척하고 위생 처리하지 않는다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -102,9 +102,9 @@
   "finding_id": "finding-786e6323e4f7e47ea75defd7",
   "kind": "restore",
   "finding_text_old_md5": "371162f484e8173e9bca82c543ee47a6",
-  "expected_ko_md5": "ecc009c268646fa5da41bcee305d0c27",
+  "expected_ko_md5": "12c5dbc05fce9d1a71093f3bdb4e349e",
   "finding_text": "There is # failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {

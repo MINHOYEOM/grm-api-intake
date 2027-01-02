@@ -3,18 +3,18 @@
   "finding_id": "finding-4bf05d81885baab13dc9cedc",
   "kind": "restore",
   "finding_text_old_md5": "420c65f382d58d4c002fc447b6d24645",
-  "expected_ko_md5": "8cc53c26d785ba80081b3565c1501952",
+  "expected_ko_md5": "566696084756abbb824f126470c51fc3",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications Specifically, A.",
-  "finding_text_ko": "설명되지 않은 불일치 및 배치나 그 구성 성분이 규격을 충족하지 못한 경우를 철저히 검토하지 않았다. 구체적으로, A.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-fcedb847378589081b01a6a7",
   "kind": "restore",
   "finding_text_old_md5": "420c65f382d58d4c002fc447b6d24645",
-  "expected_ko_md5": "8cc53c26d785ba80081b3565c1501952",
+  "expected_ko_md5": "566696084756abbb824f126470c51fc3",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet to any of its specifications Specifically, A.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 구성품(원자재)이 규격을 충족하지 못한 사실을 철저히 검토하지 않았다. 구체적으로, A.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -39,18 +39,18 @@
   "finding_id": "finding-20a4ff341010a2164cc43106",
   "kind": "restore",
   "finding_text_old_md5": "ac97c3f750510960762aaa04ad010397",
-  "expected_ko_md5": "3b60d307055ba8f3bb4ac0ee26fe801f",
+  "expected_ko_md5": "038d879200bc9274be8e33e6641f1653",
   "finding_text": "Facilities and equipment are not maintained to ensure the purity, quality, strength and identity of the API Specifically, we observed the following deficiencies: .",
-  "finding_text_ko": "API의 순도, 품질, 함량 및 확인을 보장하도록 시설과 장비가 유지되지 않는다. 구체적으로, 다음과 같은 결함을 관찰했다:",
+  "finding_text_ko": "시설과 설비가 원료의약품의 순도, 품질, 함량 및 동일성을 보장하도록 유지관리되지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
   "finding_id": "finding-cccf9439a83431608b919ffb",
   "kind": "restore",
   "finding_text_old_md5": "ee59ee8f85db68d12d6a3f6c36e65e8e",
-  "expected_ko_md5": "5240b8fe81c65cb67db8584c805cd6cb",
+  "expected_ko_md5": "9e653c9ae6613148306b77dcf0a2182e",
   "finding_text": "Equipment and) (b)(4) |are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오염을 방지하기에 적절한 주기로 설비와 [redacted]이(가) 관리되지 않고 있다.",
+  "finding_text_ko": "설비와 (b)(4)가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 유지관리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -66,9 +66,9 @@
   "finding_id": "finding-b3b89b8f1a1d9dd3d0882a5a",
   "kind": "restore",
   "finding_text_old_md5": "ae9a03a6292ab2c3dcfc221350827933",
-  "expected_ko_md5": "d692d4649d09167b30c0d8dc0c22aab4",
+  "expected_ko_md5": "8c05289c445a799012cbadca4a12071c",
   "finding_text": "II II Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity ofthe drug product: - I ;~;;;,;,:~:;,o:;::~~oo:;::~~;~,:::;;:;;::;:~.::\"~::,:::,~;,~,=,\",,,oo \"',~ (b) (4) \"-~ ., ,- C.",
-  "finding_text_ko": "설비와 기구가 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 적절한 주기로 세척 및 위생 처리되지 않는다. (판독 불가) [redacted]",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -102,9 +102,9 @@
   "finding_id": "finding-786e6323e4f7e47ea75defd7",
   "kind": "restore",
   "finding_text_old_md5": "9016aeec5de615ac47faaa7164fead7e",
-  "expected_ko_md5": "a4330d3663fac3dda7a2732ffccc0ea4",
+  "expected_ko_md5": "12c5dbc05fce9d1a71093f3bdb4e349e",
   "finding_text": "There is # failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been already distributed, A.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이, 설명되지 않은 모든 불일치(unexplained discrepancy) 및 배치 또는 그 구성 성분의 규격 부적합을 철저히 검토하지 않았다. A.",
+  "finding_text_ko": "배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {

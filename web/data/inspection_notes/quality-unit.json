@@ -46,7 +46,7 @@
       "quotes": [
         { "finding_id": "finding-f74f5fbe53a232ede25eb55d", "raw_signal_id": "rawsig-c626c9b07650802c9c8d73f2", "document_id": "68fdf481ca5a", "source": "FDA Warning Letter",
           "firm": "VeganicSKN Limited", "date": "2026-09-29",
-          "quote_ko": "조사가 진행 중이었음에도 귀사 품질부서(QU)는 검체를 재시험하여 적합 결과를 얻은 후 (b)(4)에 해당 배치를 출하했고, 이후 (b)(4)에 미국 시장으로 배치를 선적했다.",
+          "quote_ko": "귀사가 검체를 재시험해 적합 결과를 얻자 조사가 진행 중이었음에도 귀사의 품질부서는 (b)(4)에 해당 배치의 출하를 승인했고, 이후 (b)(4)에 해당 배치를 미국 시장으로 선적했다.",
           "quote_en": "Despite the ongoing investigation, your quality unit (QU) released the batch on (b)(4) , and subsequently shipped the batch for the U.S. market on (b)(4) , after your firm retested the sample and obtained passing results." },
         { "finding_id": "finding-a29495d7f2badc8465aae455", "raw_signal_id": "rawsig-7f11509f750dd625f058c337", "document_id": "fda483-195329", "source": "FDA 483",
           "firm": "VitaCare Labs Inc.", "date": "2026-10-23",
@@ -77,7 +77,7 @@
       "note_ko": "품질부서의 책임과 절차가 문서로 없고 지켜지지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Cited because the quality unit's responsibilities and procedures were not in writing and not followed." },
     { "key": "21 CFR 211.192", "finding_id": "finding-f74f5fbe53a232ede25eb55d", "firm": "VeganicSKN Limited", "date": "2026-09-29",
-      "quote_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았다",
+      "quote_ko": "귀사는 배치의 유통 여부와 관계없이 원인이 밝혀지지 않은 불일치나 배치 또는 그 원료가 규격 중 어느 하나라도 충족하지 못한 경우에 대해 철저히 조사하지 않았다",
       "quote_en": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed",
       "note_ko": "규격 외 결과의 조사가 끝나기 전에 품질부서가 배치를 출하한 점이 이 조항으로 지적됐습니다.",
       "note_en": "Cited because the quality unit released a batch before the out-of-specification investigation was finished." }

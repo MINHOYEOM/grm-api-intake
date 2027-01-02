@@ -37,7 +37,7 @@
           "quote_en": "Your complaint procedure is inadequate because not all quality related issues are investigated. You only investigate complaints related to adverse event, foreign matter, and incorrect product." },
         { "finding_id": "finding-0880b9f515ed4c6594284337", "raw_signal_id": "rawsig-9357d5b93b162ae928b17fc2", "document_id": "c0f3b8ff757d", "source": "FDA Warning Letter",
           "firm": "K.C. Pharmaceuticals, Inc.", "date": "2026-08-18",
-          "quote_ko": "예를 들어, 고객 불만 및 문의에 관한 귀사의 절차는 부적절하다. 중대성과 이상반응을 판단하는 귀사의 방식은 조사의 지연과 불완전으로 이어졌다.",
+          "quote_ko": "예를 들어, 고객 불만 및 문의에 관한 귀사의 절차는 미흡하다. 귀사가 불만의 심각도와 이상사례 해당 여부를 판단하는 방식 때문에 조사가 지연되고 불완전하게 이루어졌다.",
           "quote_en": "For example, your procedure for customer complaints and inquiries is inadequate. Your approach to determining severity and adverse events resulted in delayed and incomplete investigations." }
       ] },
     { "title_ko": "불만 기록에 조사 내용을 남기지 않았다", "title_en": "Complaint records did not document the investigation",

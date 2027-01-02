@@ -13,7 +13,7 @@
       "quotes": [
         { "finding_id": "finding-bf6f4d1180221604d7e2e752", "raw_signal_id": "rawsig-6acae14e0539115d9210e402", "document_id": "03dfb7e91f6b", "source": "FDA Warning Letter",
           "firm": "Woodbine Products Company Inc.", "date": "2026-08-04",
-          "quote_ko": "귀사는 또한 OTC 의약품 제조에 사용하는 비전용 설비의 세척 공정을 밸리데이션하지 않았다.",
+          "quote_ko": "귀사는 일반의약품 제조에 사용하는 비전용 설비의 세척 공정을 밸리데이션하지 않았다.",
           "quote_en": "Your firm also failed to validate your cleaning processes for non-dedicated equipment used to manufacture your OTC drug products." },
         { "finding_id": "finding-c24891dfe9e11456dacd1734", "raw_signal_id": "rawsig-16bad582f190444b0d378313", "document_id": "fda483-195384", "source": "FDA 483",
           "firm": "Paxeuticals LLC", "date": "2026-10-27",
@@ -46,7 +46,7 @@
       "quotes": [
         { "finding_id": "finding-004093dc2b71a9dab6cad3f9", "raw_signal_id": "rawsig-cd075575fb61eae910852b8d", "document_id": "8b9b6af44436", "source": "FDA Warning Letter",
           "firm": "Baxter International Inc.", "date": "2026-10-20",
-          "quote_ko": "귀사는 이 공유 시설에서 세팔로스포린 의약품과 (b)(4) 의약품을 완전하고 포괄적으로 분리하지 못했다.",
+          "quote_ko": "귀사는 이 공용 시설에서 세팔로스포린계 의약품과 (b)(4) 의약품을 모든 측면에서 완전히 분리하도록 보장하지 못했다.",
           "quote_en": "You failed to ensure complete and comprehensive separation of cephalosporin and (b)(4) drug products in this shared facility." },
         { "finding_id": "finding-9676794391aa147930901038", "raw_signal_id": "rawsig-2b177d01775f8f9b5a98a005", "document_id": "fda483-185430", "source": "FDA 483",
           "firm": "Pine Pharmaceuticals, LLC", "date": "2025-02-12",
@@ -57,7 +57,7 @@
       "quotes": [
         { "finding_id": "finding-9c1193ce25c4089f08ceffb6", "raw_signal_id": "rawsig-96ad67337ef1a395f23ddffa", "document_id": "0af7c14e5949", "source": "FDA Warning Letter",
           "firm": "Stream2Sea, LLC", "date": "2026-09-29",
-          "quote_ko": "또한 OTC 의약품과 화장품 제조에 공용으로 사용하는 설비에 대해 수행한 세척 유형이나 사용한 특정 세척제를 적절히 기록하지 않았다.",
+          "quote_ko": "귀사는 일반의약품(OTC)과 화장품 제조에 함께 사용하는 설비에 대해 어떤 유형의 세척을 실시했는지, 구체적으로 어떤 세척제를 사용했는지 충분히 기록하지 않았다.",
           "quote_en": "In addition, you failed to adequately document the type of cleaning performed or the specific cleaning agent used to clean your equipment that is shared to manufacture both your OTC drug products and cosmetics." },
         { "finding_id": "finding-e52f1239e6f9d6acc84adaf6", "raw_signal_id": "rawsig-845e36e304d8d1d211092a14", "document_id": "fda483-196144", "source": "FDA 483",
           "firm": "LeeSar Inc", "date": "2026-11-05",
@@ -67,7 +67,7 @@
   ],
   "clauses": [
     { "key": "21 CFR 211.67(b)", "finding_id": "finding-9c1193ce25c4089f08ceffb6", "firm": "Stream2Sea, LLC", "date": "2026-09-29",
-      "quote_ko": "귀사는 설비의 세척 및 유지관리를 위한 적절한 절차서를 수립하고 준수하지 않았다",
+      "quote_ko": "귀사는 설비 세척 및 유지관리에 관한 적절한 서면 절차를 수립하지도 준수하지도 않았다",
       "quote_en": "Your firm failed to establish and follow adequate written procedures for cleaning and maintenance of equipment",
       "note_ko": "공용 설비의 세척 유형과 세척제를 기록하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Failing to record the type of cleaning and the cleaning agent for shared equipment was cited under this clause." },
@@ -77,7 +77,7 @@
       "note_ko": "충전 라인의 제품 접촉 표면에 잔류물이 쌓여 있던 점이 이 조항으로 지적됐습니다.",
       "note_en": "Residue accumulating on product-contact surfaces of the filling line was cited under this clause." },
     { "key": "21 CFR 211.42(c)", "finding_id": "finding-004093dc2b71a9dab6cad3f9", "firm": "Baxter International Inc.", "date": "2026-10-20",
-      "quote_ko": "귀사는 오염 또는 혼동을 방지하는 데 필요한, 충분한 크기의 특정하게 정의된 구역 안에서 작업을 수행하지 않았고, 분리되었거나 정의된 구역 또는 그 밖의 관리 체계를 갖추지 않았다",
+      "quote_ko": "귀사는 충분한 크기로 명확히 지정된 구역에서 작업하지 않았으며, 오염이나 혼동을 방지하는 데 필요한 별도 구역이나 명확히 지정된 구역 또는 그 밖의 관리 시스템을 갖추지 않았다",
       "quote_en": "Your firm failed to perform operations within specifically defined areas of adequate size and to have separate or defined areas or such other control systems necessary to prevent contamination or mix-ups",
       "note_ko": "세팔로스포린과 다른 의약품을 한 시설에서 만들면서 분리하지 못한 점이 이 조항으로 지적됐습니다.",
       "note_en": "Failing to separate cephalosporin products from other drug products in a shared facility was cited under this clause." }

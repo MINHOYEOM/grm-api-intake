@@ -296,8 +296,7 @@
        "clause": "211.160(b)",
        "letter_date": "2026-09-29",
        "en": "Also include product-specific knowledge, process experience (e.g., thorough assessment of the spike of (b)(4) particulate matter defects in 2025), deviation investigation analysis, and recall/complaint data.",
-       "ko": "또한 제품별 지식, 공정 경험(예: 2025년 (b)(4) 미립자 결함 급증에 대한 철저한 평가), 일탈 조사 분석, 회수·불만 데이터를 포함할 것.",
-       "ko_view": "또한 제품별 지식, 공정 경험(예: 2025년 (b)(4) 입자상 물질 결함 급증에 대한 철저한 평가), 일탈 조사 분석, 회수·불만 데이터를 포함할 것."
+       "ko": "또한 제품별 지식, 공정 경험(2025년 (b)(4) 미립자 결함이 급증한 데 대한 철저한 평가 등), 일탈 조사 결과 분석 및 회수·불만 데이터를 포함하라."
       }
      ]
     },
@@ -567,7 +566,8 @@
        "clause": "211.166(a)",
        "letter_date": "2026-08-12",
        "en": "Your remediated program should include, but not be limited to: o Stability indicating methods.",
-       "ko": "개선된 프로그램에는 다음이 포함되어야 하며 이에 국한되지 않는다. 안정성지시 시험법."
+       "ko": "개선된 프로그램에는 다음 사항을 포함하되 이에 국한하지 마라.\n  o 안정성 지시 시험법을 포함하라.",
+       "ko_view": "개선된 프로그램에는 안정성 지시 시험법을 포함하되 이에 국한하지 마라."
       }
      ]
     },

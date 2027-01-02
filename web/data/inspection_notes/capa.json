@@ -89,7 +89,7 @@
           "source": "FDA Warning Letter",
           "firm": "Baxter International Inc.",
           "date": "2026-10-20",
-          "quote_ko": "귀사의 조사는 육안검사의 부적절성이 기여 원인이라고 결론지었으나, 육안검사 프로그램의 개선을 보장하기 위한 충분한 CAPA를 이행하지 않았다.",
+          "quote_ko": "귀사는 조사 결과 육안검사 미흡이 원인 중 하나라고 결론 내렸으나, 육안검사 프로그램의 개선을 보장할 만큼 충분한 CAPA를 이행하지 않았다.",
           "quote_en": "Your investigation concluded that inadequacies of visual inspection were a contributing cause, but you did not implement sufficient CAPA to ensure remediation of your visual inspection program."
         },
         {
@@ -183,7 +183,7 @@
       "finding_id": "finding-e553df0ffa3b889bde4c76f5",
       "firm": "Baxter International Inc.",
       "date": "2026-10-20",
-      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 적절한 동일성, 함량, 품질 및 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다",
+      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 동일성, 함량, 품질 및 순도에 관한 적절한 기준에 부합하도록 보장하기 위한 시험실 관리 체계를 수립하지 않았다. 이 체계에는 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차가 포함되어야 한다",
       "quote_en": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity",
       "note_ko": "육안검사 프로그램에 대한 CAPA 미흡이 이 조항 아래 적혔습니다.",
       "note_en": "Insufficient CAPA for the visual inspection program was cited under this section."

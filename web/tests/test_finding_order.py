@@ -212,7 +212,7 @@ class FindingOrderTest(unittest.TestCase):
         orders = fo.load()
         docs = json.loads(fo.DOCS_FILE.read_text(encoding="utf-8"))["documents"]
         self.assertLess(sum(fo.missing(d, orders) for d in docs), 40)
-        self.assertEqual(self._committed_page("fda483-82552"), [1, 2, 3, 5, 9, 10])
+        self.assertEqual(self._committed_page("fda483-82552"), [1, 2, 3, 4, 5, 7, 8, 9, 10])
         self.assertEqual(orders["fda483-82552"]["finding-94dc755c5b0989159e0afb93"], [1, 1])
         self.assertTrue(all(n is None for d in docs if d["source"] == "MFDS"
                             for _, n in orders.get(d["document_id"], {}).values()))

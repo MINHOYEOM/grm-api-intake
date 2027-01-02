@@ -21,7 +21,7 @@
       "quotes": [
         { "finding_id": "finding-fd609fd03948cb2ecdee0190", "raw_signal_id": "rawsig-74077157d34f0437ceda8abd", "document_id": "87beb6242ff0", "source": "FDA Warning Letter",
           "firm": "Bentley Laboratories LLC", "date": "2026-09-29",
-          "quote_ko": "예를 들어 귀사는 (b)(4)의 처방을 rephase하기 위해 제조공정을 변경하면서 재밸리데이션을 하지 않았고 변경관리 시스템도 거치지 않았다.",
+          "quote_ko": "예를 들어 귀사는 (b)(4) 처방의 상 구성을 변경하기 위해 제조공정을 변경하면서 재밸리데이션을 실시하지 않았으며 변경관리 시스템도 거치지 않았다.",
           "quote_en": "For example, you changed the manufacturing process for (b)(4) to rephase the formulation without revalidation and outside of your change management system." },
         { "finding_id": "finding-2d93361a3e33fce3b10f38b4", "raw_signal_id": "rawsig-14b4bf6270770688f8918bfa", "document_id": "f33dd20d4788", "source": "FDA Warning Letter",
           "firm": "Aruba Aloe Balm N.V.", "date": "2024-05-28",

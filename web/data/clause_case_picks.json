@@ -71,8 +71,8 @@
      "finding_id": "finding-52052afbbbcf24a9e1f57595",
      "quote": "기타 사항으로, 무균의약품의 직접자재는 엔도톡신시험(endotoxin test)을 실시할 것을 지적받았다.",
      "why": "조항은 필요한 경우 구성품 규격에 엔도톡신 한도를 넣으라고 하는데, 무균의약품 직접자재의 엔도톡신시험을 실시하라고 지적했다.",
-     "fp": "b59b6bf20085",
-     "fp_ko": "e89292df41ef"
+     "fp": "20c13514a574",
+     "fp_ko": "42d9293dcbca"
     }
    ]
   },
@@ -141,7 +141,7 @@
      "quote": "The samples taken for sterility testing were not representative of the whole batch.",
      "why": "조항은 무균시험 검체가 배치 전체를 대표하라고 하는데, 채취한 검체가 배치 전체를 대표하지 않았다.",
      "fp": "3e5abf3d2331",
-     "fp_ko": "b88b9e8a4b56"
+     "fp_ko": "157062891340"
     },
     {
      "finding_id": "finding-f64cb11a7729ddacbf41aa37",
@@ -191,7 +191,7 @@
      "quote": "The expiry date of the prepared culture media was not supported by the growth-promotion testing.",
      "why": "조항은 시험에 쓰는 배지를 사용 전에 품질시험하라고 하는데, 조제 배지의 유효기한이 성장촉진시험으로 뒷받침되지 않았다.",
      "fp": "c9b0fc21d3bc",
-     "fp_ko": "054667689ba2"
+     "fp_ko": "5eac7550165c"
     },
     {
      "finding_id": "finding-0f929e92f701cfaf434bebaf",
@@ -274,9 +274,9 @@
      "finding_id": "finding-c72d36eeb1a9bbf8e4c16536",
      "quote": "overreliance on passing sterility test results, and the quality unit approved the release of epinephrine injection",
      "why": "조항은 무균성을 완제품 시험에만 기대지 말라고 하는데, 지적은 무균시험 적합에 과도하게 의존해 위험을 낮게 평가하고 배치를 출하했다고 말한다.",
-     "quote_ko": "귀사는 무균시험 적합 결과에 지나치게 의존하여 오염 위험을 \"낮음\"으로 평가했고, 품질부서는 에피네프린 주사제 로트 EA038A5의 출하를 승인했다.",
+     "quote_ko": "귀사는 무균시험 적합 결과에 지나치게 의존해 오염 위험을 “낮음”으로 평가했다. 품질부서는 에피네프린 주사제 로트 EA038A5의 출하를 승인했다.",
      "fp": "593d94aef229",
-     "fp_ko": "a12038293360"
+     "fp_ko": "2aedbb259195"
     },
     {
      "finding_id": "finding-652576dc146dc5d359ae6f4c",
@@ -290,9 +290,9 @@
      "finding_id": "finding-687f577afe9c03737bee3069",
      "quote": "Reliance on passing environmental monitoring and sterility test results does not adequately address the significant risk",
      "why": "조항은 최종 시험에 무균성 확보를 맡기지 말라고 하는데, 지적은 환경모니터링·무균시험 적합에 기댄 것으로는 무균조작 위반의 위험이 해소되지 않는다고 말한다.",
-     "quote_ko": "적합한 환경모니터링 및 무균시험 결과에 의존하는 것은, 무균 의약품 생산 중 ISO 7 구역에서 ISO 5 후드로 반입되는 자재와 기구의 부적절한 소독을 포함하여 기본적인 무균 조작을 반복적으로 따르지 않아 발생한 중대한 위험을 적절히 다루지 못한다.",
+     "quote_ko": "환경모니터링과 무균시험 결과가 적합했다는 사실에 의존하는 것만으로는 이러한 위험에 충분히 대처할 수 없다.",
      "fp": "3fd64d6468bd",
-     "fp_ko": "91d06514f545"
+     "fp_ko": "1d1b9ad442f2"
     }
    ]
   },
@@ -338,9 +338,9 @@
      "finding_id": "finding-b9a60f9a3690a1bb204eb016",
      "quote": "including whether the mold was introduced during filling operations. You released the product without sufficient investigation.",
      "why": "조항은 환경모니터링 일탈을 출하 전에 충분히 조사하라고 하는데, 지적은 곰팡이 검출 배치를 충분한 조사 없이 출하했다고 말한다.",
-     "quote_ko": "귀사의 조사는 충전 작업 중에 곰팡이가 유입되었는지 여부를 포함하여 잠재적 근본 원인을 적절히 평가하지 않아 부적절했다.",
+     "quote_ko": "귀사의 조사는 미흡했다. 충전 작업 중 곰팡이가 유입되었는지를 비롯해 가능한 근본 원인을 충분히 평가하지 않았기 때문이다.",
      "fp": "045515676e49",
-     "fp_ko": "1f99be8f5415"
+     "fp_ko": "685e2654a78e"
     },
     {
      "finding_id": "finding-08acdbbec1e0dc7c1881bc63",
@@ -403,7 +403,7 @@
      "quote": "Your firm did not disinfect materials during transfer from the ISO 7 cleanroom into the ISO 5 hood.",
      "why": "조항은 핵심구역 반입에 오염 관리를 요구하는데, 지적은 ISO 7 에서 ISO 5 로 들이는 자재를 소독하지 않았다고 말한다.",
      "fp": "7a88bc8b63f4",
-     "fp_ko": "b64734b7ffca"
+     "fp_ko": "e262fbfd3bdf"
     }
    ]
   },
@@ -458,7 +458,7 @@
      "why": "조항은 갱의 에어록이 오염을 최소화해야 한다고 하는데, 지적은 앰플충전실 갱의실의 오염예방 방안을 마련하라고 말한다.",
      "quote_ko": "- 무균작업소(앰플충전실) 갱의실의 오염예방 방안을 마련할 것\n- 무균구역 동적상태의 공기흐름을 평가할 것",
      "fp": "6b41ba12431f",
-     "fp_ko": "8157f88b4a5a"
+     "fp_ko": "331de653ad2f"
     }
    ]
   },
@@ -468,8 +468,8 @@
      "finding_id": "finding-7855a27298cec40d36d30c7c",
      "quote": "비청정구역과 청정구역 사이에 인터락(interlock) 장치를 설치할 것.",
      "why": "조항은 에어록에 인터록을 두라고 하는데, 지적은 비청정구역과 청정구역 사이에 인터록을 설치하라고 말한다.",
-     "fp": "3e3854901072",
-     "fp_ko": "f79fc41ea63d"
+     "fp": "7d98333417c8",
+     "fp_ko": "6c2dc2ba24ca"
     },
     {
      "finding_id": "finding-193200f19fa09208d8954600",
@@ -477,7 +477,7 @@
      "why": "조항은 출입문이 동시에 열리지 않아야 한다고 하는데, 지적은 ISO 7 완충실과 비분류 구역 사이가 동시에 열려 있었다고 말한다.",
      "quote_ko": "ISO 7 위험물 완충실과 비분류 구역 사이의 (b)(4) 는 (b)(4) 였으며 (b)(4) 가 동시에 열려 있는 것이 관찰되었습니다",
      "fp": "265eefc868e1",
-     "fp_ko": "505bbdfe1e7e"
+     "fp_ko": "9e19912ec5f3"
     }
    ]
   },
@@ -524,7 +524,7 @@
      "quote": "The company did not adequately demonstrate that air-flow patterns did not pose a risk of contamination.",
      "why": "조항은 기류가 오염을 옮기지 않음을 가시화로 입증하라고 하는데, 지적은 기류 패턴이 오염 위험이 없음을 입증하지 못했다고 말한다.",
      "fp": "818988ca4bf0",
-     "fp_ko": "6176f04a5365"
+     "fp_ko": "329ffdf8603a"
     },
     {
      "finding_id": "finding-9edd5f7075e5a70c6a067170",
@@ -542,7 +542,7 @@
      "quote": "Warning systems did not alert personnel when air pressure fell below established limits.",
      "why": "조항은 차압 저하를 즉시 알리는 경보를 요구하는데, 지적은 차압이 기준 아래로 떨어져도 작업자에게 경보가 가지 않았다고 말한다.",
      "fp": "3b72dec88c2a",
-     "fp_ko": "dad78855efc1"
+     "fp_ko": "c0e901f92d35"
     },
     {
      "finding_id": "finding-2c763eec66ef16af44428370",
@@ -572,7 +572,7 @@
      "quote": "The process to transfer materials in and out of the isolator was inadequate.",
      "why": "조항은 작업 중 물품 반입·반출의 위해를 최소화하라고 하는데, 지적은 아이솔레이터의 자재 반입·반출 과정이 미흡했다고 말한다.",
      "fp": "141adb25f1bc",
-     "fp_ko": "0a4f7b22c090"
+     "fp_ko": "a4051e86ad75"
     },
     {
      "finding_id": "finding-2c763eec66ef16af44428370",
@@ -586,9 +586,9 @@
      "finding_id": "finding-ed239206c606d81641eb8167",
      "quote": "your equipment lacks fundamental design elements of a RABS",
      "why": "조항은 RABS 가 주변실과 분리해 A 등급을 보호하도록 설계하라고 하는데, 지적은 RABS 라 부른 라인에 기본 설계 요소가 없다고 말한다.",
-     "quote_ko": "그러나 귀사의 설비에는 (b)(4) 를 포함한 RABS의 기본 설계 요소가 없다.",
+     "quote_ko": "그러나 귀사의 설비에는 (b)(4)를 비롯한 RABS의 기본 설계 요소가 없다.",
      "fp": "d901c40f713f",
-     "fp_ko": "451f6aa3196b"
+     "fp_ko": "97e1645af7e1"
     }
    ]
   },
@@ -598,9 +598,9 @@
      "finding_id": "finding-616c2802d956e8769fe518ce",
      "quote": "was intended as a restricted access barrier system (RABS) but had significant design deficiencies",
      "why": "조항은 RABS 가 일방향 기류와 first air 로 A 등급을 보장해야 한다고 하는데, 지적은 RABS 로 의도한 라인의 설계 결함으로 ISO 5 전체에 일방향 기류가 없었다고 말한다.",
-     "quote_ko": "제한접근장벽시스템(RABS)으로 의도되었으나 설계상 중대한 결함이 있었다.",
+     "quote_ko": "접근제한장벽시스템(RABS)으로 사용하기 위한 것이었으나 설계상 중대한 미흡 사항이 있었다.",
      "fp": "1700b9791e02",
-     "fp_ko": "c8bda28d9ad4"
+     "fp_ko": "efcbf8c328e2"
     },
     {
      "finding_id": "finding-728b8c7477572d503188f4f7",
@@ -638,9 +638,9 @@
      "finding_id": "finding-47587db024c849ff17c63394",
      "quote": "enables the entrainment of lower-quality air from the surrounding lower-classified (Class 10,000/ISO 7) cleanroom",
      "why": "조항은 문 개방을 포함한 개입 중 주변 공기가 유입되지 않음을 기류시험으로 입증하라고 하는데, 지적은 장벽을 열면 주변 저등급 공기가 무균 라인으로 끌려든다고 말한다.",
-     "quote_ko": "주변의 낮은 등급(Class 10,000/ISO 7) 클린룸의 저품질 공기가 Class 100 (ISO 5) 무균공정 라인으로 유입될 수 있으며",
+     "quote_ko": "주변의 청정등급이 더 낮은 청정실(Class 10,000/ISO 7)에서 청정도가 낮은 공기가 Class 100(ISO 5) 무균공정 라인으로 빨려 들어올 수 있어",
      "fp": "8982952b957b",
-     "fp_ko": "103b085bf816"
+     "fp_ko": "d3b761d052b3"
     }
    ]
   },
@@ -651,7 +651,7 @@
      "quote": "The testing of the isolator and the glove or sleeve system for leaks was inadequate.",
      "why": "조항은 장갑 시스템의 누출시험을 요구하는데, 지적은 아이솔레이터와 장갑·슬리브 시스템의 누출시험이 미흡했다고 말한다.",
      "fp": "85510c7f1a91",
-     "fp_ko": "5a297b8019ff"
+     "fp_ko": "aced6c0ac57e"
     },
     {
      "finding_id": "finding-2c763eec66ef16af44428370",
@@ -740,14 +740,14 @@
      "quote": "The portable particle counters were inadequate to classify the airborne particulates in aseptic or clean areas.",
      "why": "조항은 총입자 농도 측정으로 청정실 등급을 분류하라고 하는데, 지적은 휴대용 입자계수기가 부유입자 등급 분류에 부적합했다고 말한다.",
      "fp": "91019aaa1198",
-     "fp_ko": "f05d2eb4334d"
+     "fp_ko": "a036fbcd0818"
     },
     {
      "finding_id": "finding-fc593871cc39d1f1e5f3ee85",
      "quote": "The process was inadequate for the environmental classification of aseptic or clean areas.",
      "why": "조항은 정해진 규격에 대한 청정도 등급 분류를 요구하는데, 지적은 무균·청정구역의 환경 등급 분류 절차가 미흡했다고 말한다.",
      "fp": "ca3ab7140799",
-     "fp_ko": "2d7123e54c15"
+     "fp_ko": "de8c61f35c3c"
     }
    ]
   },
@@ -758,7 +758,7 @@
      "quote": "The portable particle counters were inadequate to classify the airborne particulates in aseptic or clean areas.",
      "why": "조항은 등급 분류 때 0.5·5 µm 입자를 측정하라고 하는데, 청정구역 부유입자를 등급 분류하기에 휴대용 입자계수기가 부적절했다.",
      "fp": "91019aaa1198",
-     "fp_ko": "879f16e30ff3"
+     "fp_ko": "a036fbcd0818"
     },
     {
      "finding_id": "finding-34acd4fe21e02eeaed10638b",
@@ -783,8 +783,8 @@
      "finding_id": "finding-17c48244a8f0b1f032292a3a",
      "quote": "[별표 1] 제2.3호 관련, 청정등급 정기점검을 위한 샘플링 위치의 명확화가 필요했다",
      "why": "조항은 등급 분류의 채취 위치 수와 배치를 정하라고 하는데, 지적은 청정등급 정기점검의 샘플링 위치를 명확히 할 필요가 있다고 말한다.",
-     "fp": "0abbeacb5569",
-     "fp_ko": "fc3de6e7e053"
+     "fp": "268d46bb1f8c",
+     "fp_ko": "202430a1c38b"
     }
    ]
   },
@@ -909,15 +909,15 @@
      "finding_id": "finding-34fd0bdbb02a0c76a9c1c04b",
      "quote": "제9.2호 가목 청정구역 내 살포자제 사용에 대한 절차가 없었다",
      "why": "조항은 소독에 살포자제의 주기적 사용을 포함하라고 하는데, 지적은 청정구역 살포자제 사용 절차가 없었다고 말한다.",
-     "fp": "388d039ffc7d",
-     "fp_ko": "c39bcb6df80e"
+     "fp": "fbf7505bbdf0",
+     "fp_ko": "9bcd1590bcb8"
     },
     {
      "finding_id": "finding-4c71d975dca1c07c047f34f8",
      "quote": "The written sanitation program for clean areas was inadequate.",
      "why": "조항은 서면 프로그램에 따른 청소·소독을 요구하는데, 지적은 청정구역의 서면 위생관리 프로그램이 미흡했다고 말한다.",
      "fp": "c456589ecdfc",
-     "fp_ko": "1f8c4331703b"
+     "fp_ko": "53230c7e0eb3"
     }
    ]
   },
@@ -933,18 +933,18 @@
     },
     {
      "finding_id": "finding-9d0dd0aa891b10f1c6345022",
-     "quote": "소독액이 접촉하는 모든 재질에 대한 소독 효과 확인이 이루어지지 않았다(별표 1 제9.2호)",
+     "quote": "소독액이 접촉하는 모든 재질에 대하여 소독액 효과를 확인할 것.",
      "why": "조항은 사용하는 표면 재질에서 소독 효과를 입증하라고 하는데, 지적은 접촉하는 모든 재질의 소독 효과 확인이 없었다고 말한다.",
-     "fp": "3f4890fa84c8",
-     "fp_ko": "4d90ed70fdf3"
+     "fp": "7eb3662b04ee",
+     "fp_ko": "8088d6eb6b61"
     },
     {
      "finding_id": "finding-ef371973ea3a89eb6099c0cf",
      "quote": "You failed to adequately evaluate your environmental isolates for inclusion in your disinfectant efficacy studies.",
      "why": "조항은 실제 사용 방식에 맞는 적합성·효과 입증을 요구하는데, 지적은 환경 분리균이 효력시험에 적절히 반영되지 않았다고 말한다.",
-     "quote_ko": "귀사는 소독제 효력시험에 포함할 환경 분리균을 적절히 평가하지 못하였다.",
+     "quote_ko": "귀사는 소독제 효력시험에 포함할 환경 분리균을 충분히 평가하지 않았다.",
      "fp": "e72c51e28cbb",
-     "fp_ko": "9e5deb8dba9f"
+     "fp_ko": "7ca8cc73edc5"
     }
    ]
   },
@@ -963,7 +963,7 @@
      "quote": "Sterile disinfectants were not used in Grade A and B areas.",
      "why": "조항은 A/B 구역에 멸균 소독제를 요구하는데, 지적은 A·B 등급에서 멸균 소독제를 쓰지 않았다고 말한다.",
      "fp": "8ec615d2e97e",
-     "fp_ko": "9a4eecc74a1b"
+     "fp_ko": "576d04576a65"
     },
     {
      "finding_id": "finding-7db41c88af911c15c1862357",
@@ -1001,9 +1001,9 @@
      "finding_id": "finding-c881b33dafca591661580358",
      "quote": "conveyor system physically blocked continuous ISO 5 unidirectional airflow from reaching open sterile bottles",
      "why": "조항은 A 등급 전 구역의 일방향 기류를 요구하는데, 지적은 컨베이어가 열린 무균 병으로 가는 ISO 5 기류를 물리적으로 막았다고 말한다.",
-     "quote_ko": "(b)(4) 충전 라인의 (b)(4) 컨베이어 시스템이 이송 중 개방된 무균 병에 ISO 5 일방향 기류가 연속적으로 도달하는 것을 물리적으로 막았다.",
+     "quote_ko": "(b)(4) 충전 라인의 (b)(4) 컨베이어 시스템이 개방된 멸균 병을 충전 위치로 이송하는 동안 ISO 5 일방향 기류가 병에 지속적으로 도달하는 것을 물리적으로 차단했다.",
      "fp": "356615503f58",
-     "fp_ko": "316c938afefe"
+     "fp_ko": "f7081234dcbd"
     },
     {
      "finding_id": "finding-7f5352c02932dc392f1dac59",
@@ -1104,7 +1104,7 @@
      "quote": "혼합탱크실 천장의 스테인리스 강관 연결 부분의 구멍에 대한 원인조사, 조치결과 및 재발방지대책을 제출할 것",
      "why": "조항은 천장 밀봉을 요구하는데, 지적은 혼합탱크실 천장 배관 연결부의 구멍을 조사·조치하라고 말한다.",
      "fp": "efc9102d0889",
-     "fp_ko": "8d4aa66c8238"
+     "fp_ko": "c11b008be3c9"
     }
    ]
   },
@@ -1172,9 +1172,9 @@
      "finding_id": "finding-7baf1315b9ddc1ef527a5821",
      "quote": "Alarms occurred at multiple timepoints from 2024 to 2026 without documented evidence of a systematic or appropriate response.",
      "why": "조항은 경보를 확인·평가하라고 하는데, 지적은 경보 대응 절차가 없고 여러 해의 경보에 대응 기록이 없었다고 말한다.",
-     "quote_ko": "2024년부터 2026년까지 여러 시점에 경보가 발생했으나 체계적이거나 적절한 대응에 대한 문서화된 증거가 없었다.",
+     "quote_ko": "2024년부터 2026년까지 여러 차례 경보가 발생했으나 체계적으로 또는 적절히 대응했음을 입증하는 문서가 없었다.",
      "fp": "4e64b69d2ec4",
-     "fp_ko": "79b6f6adfdaf"
+     "fp_ko": "c4e7a4585c10"
     },
     {
      "finding_id": "finding-92432bbe7c8286dbdb038155",
@@ -1192,7 +1192,7 @@
      "quote": "After equipment maintenance, the company did not adequately clean, disinfect, or sterilize the clean area.",
      "why": "조항은 청정실 안 정비 뒤 추가 청소·소독을 검토하라고 하는데, 지적은 설비 정비 후 청정구역을 적절히 청소·소독·멸균하지 않았다고 말한다.",
      "fp": "c03be93b6ad2",
-     "fp_ko": "2191f5c22dce"
+     "fp_ko": "987c3dddb61b"
     },
     {
      "finding_id": "finding-a5cee657927ed78164767540",
@@ -1230,9 +1230,9 @@
      "finding_id": "finding-bc114ba5be3e670fe4c107a5",
      "quote": "Instead, you wipe these surfaces with sporicidal disinfectants.",
      "why": "조항은 직접·간접 제품접촉 부품을 멸균하라고 하는데, 지적은 보울·트랙 등 용기마개 접촉면을 멸균하지 않고 살포자제로 닦았다고 말한다.",
-     "quote_ko": "대신 귀사는 이 표면을 살포자 사멸(sporicidal) 소독제로 닦아낸다.",
+     "quote_ko": "대신 귀사는 이러한 표면을 살포자 소독제로 닦는다.",
      "fp": "dda027e1a47f",
-     "fp_ko": "4932b5c425ac"
+     "fp_ko": "df4357efbb0d"
     },
     {
      "finding_id": "finding-16df33d17ffec304c1971c17",
@@ -1275,7 +1275,7 @@
      "quote": "고압멸균기의 적격성 평가를 타당하게 재수행할 것",
      "why": "조항은 멸균기의 적격성평가를 요구하는데, 지적은 고압멸균기 적격성평가를 타당하게 다시 수행하라고 말한다.",
      "fp": "ca92888f3e15",
-     "fp_ko": "80227ace347e"
+     "fp_ko": "db4c969f6c4d"
     }
    ]
   },
@@ -1332,7 +1332,7 @@
      "quote": "The \"Water for Injection\" was not produced, stored or distributed to prevent microbial growth.",
      "why": "조항은 주사용수를 미생물 증식 위험이 최소가 되게 제조·저장·분배하라고 함 ↔ 주사용수가 미생물 증식을 막도록 제조·저장·분배되지 않음.",
      "fp": "cae8fd824ab5",
-     "fp_ko": "7df7961f36f5"
+     "fp_ko": "0411495bd277"
     }
    ]
   },
@@ -1379,18 +1379,18 @@
    "picks": [
     {
      "finding_id": "finding-9515ef72259ea10dba778304",
-     "quote": "제조용수 및 환경 모니터링의 경고수준·조치수준 설정 근거가 마련되어 있지 않았다",
+     "quote": "제조용수 및 환경 모니터링 경고 및 조치수준 근거를 마련할 것.",
      "why": "조항은 적격성평가 자료를 근거로 용수의 경고 수준을 정하라고 함 ↔ 제조용수의 경고·조치 수준 설정 근거가 없었음.",
-     "fp": "0ebdfc623086",
-     "fp_ko": "040696157af3"
+     "fp": "3d386209480e",
+     "fp_ko": "585a92314115"
     },
     {
      "finding_id": "finding-86114a47faa34d632f1254b0",
      "quote": "your firm failed to adequately trend microbiological data, investigate the root cause of the recurring contamination",
      "why": "조항은 모니터링 자료를 검토해 불리한 경향을 확인하라고 함 ↔ 용수에서 균이 반복 검출되고 조치 한도를 넘었는데 추세 분석을 하지 않음.",
-     "quote_ko": "귀사는 미생물 데이터를 적절히 추세 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며",
+     "quote_ko": "귀사는 미생물 데이터의 경향을 적절히 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며",
      "fp": "efa24cf602c3",
-     "fp_ko": "23dcccfd73bf"
+     "fp_ko": "52409ceb7996"
     },
     {
      "finding_id": "finding-a398227b913cceb33d1df4d3",
@@ -1452,8 +1452,8 @@
      "finding_id": "finding-7a8e73495121fd9b1cfef690",
      "quote": "압축공기 및 질소가스 시험(사용점, 주기, 항목 등)에 대한 추가 설명 자료를 제출해야 한다.",
      "why": "조항은 가스의 관련 항목을 모두 규정하라고 함 ↔ 압축공기·질소 시험의 사용점·주기·항목에 대한 추가 설명을 요구받음.",
-     "fp": "b9e8353a88f4",
-     "fp_ko": "07e5dcf4ffe7"
+     "fp": "592ed6c3e8fa",
+     "fp_ko": "0d1179d6fce9"
     },
     {
      "finding_id": "finding-2c56df4205e66d6754ad87ad",
@@ -1475,17 +1475,17 @@
     },
     {
      "finding_id": "finding-8bab685618cec66fff912dec",
-     "quote": "질소 필터의 사용 전후 보관 절차와 완전성(integrity) 확인 방법에 대한 검토 및 관리가 미흡했다",
+     "quote": "사용 전후 질소 필터 보관 절차 및 완전성 방법을 검토하고 관리할 것.",
      "why": "조항은 가스 제균 필터의 완전성 시험을 요구함 ↔ 질소 필터의 완전성 확인 방법과 사용 전후 관리가 미흡함.",
-     "fp": "7b765c7f807e",
-     "fp_ko": "e394589ea05a"
+     "fp": "447227ca3beb",
+     "fp_ko": "105a5b141888"
     },
     {
      "finding_id": "finding-e0b212f5132370660934e551",
-     "quote": "압축공기 사용점에 대한 정기 모니터링이 실시되지 않았다(별표 1 제2.1호, 기타).",
+     "quote": "압축공기 사용점 모니터링을 정기적으로 실시할 것.",
      "why": "조항은 사용점에서 가스를 주기적으로 모니터링하라고 함 ↔ 압축공기 사용점의 정기 모니터링을 하지 않음.",
-     "fp": "2af4618f791b",
-     "fp_ko": "2442d4dadfac"
+     "fp": "409c494ef09c",
+     "fp_ko": "6601930613f4"
     }
    ]
   },
@@ -1523,7 +1523,7 @@
      "quote": "The qualification and/or verification of utilities and/or support systems was inadequate.",
      "why": "조항은 유틸리티의 적격성평가를 요구함 ↔ 유틸리티·지원 시스템의 적격성평가/검증이 미흡함.",
      "fp": "c2f7728189d1",
-     "fp_ko": "8ddc90abc819"
+     "fp_ko": "118545aa52be"
     }
    ]
   },
@@ -1541,8 +1541,8 @@
      "finding_id": "finding-00899539641b5c3ec44edd99",
      "quote": "2.1에 따라 제조용수 및 환경모니터링 연간 보고서에 경향분석을 적절히 수행할 것.",
      "why": "조항은 고위험 유틸리티 결과의 경향분석을 요구함 ↔ 제조용수 연간 보고서의 경향분석을 적절히 하라고 지적함.",
-     "fp": "46b0d8574b93",
-     "fp_ko": "6108bbde39a6"
+     "fp": "24d84d6a147e",
+     "fp_ko": "ab120400848e"
     },
     {
      "finding_id": "finding-1aec8e1e7e6da9314c276e6e",
@@ -1584,14 +1584,14 @@
      "quote": "정제수 시스템에 데드렉이 없도록 적절하게 관리할 것",
      "why": "조항은 배관 데드레그를 피해 미생물 오염을 막으라고 함 ↔ 정제수 시스템에 데드레그가 없도록 관리하라고 지적함.",
      "fp": "abf46cf48c4e",
-     "fp_ko": "a8b938ea9c78"
+     "fp_ko": "23179ff03eea"
     },
     {
      "finding_id": "finding-1288defd333a964028306484",
      "quote": "Water treatment plants and distribution systems were not designed, constructed, or maintained to ensure a reliable and adequate source of water.",
      "why": "조항은 용수 처리·분배 시스템을 설계·시공·유지해 적절한 품질의 용수를 확보하라고 함 ↔ 그렇게 설계·시공·유지되지 않음.",
      "fp": "7c5429c860e4",
-     "fp_ko": "9f5f1a01e892"
+     "fp_ko": "ce510838652c"
     },
     {
      "finding_id": "finding-a92e14fd03c42e7ce0e3f0c1",
@@ -1764,7 +1764,7 @@
      "why": "조항은 갱의실에서 작업복 청결이 유지되게 하라고 함 ↔ 무균작업소 갱의실의 오염예방 방안을 마련하라고 지적함.",
      "quote_ko": "무균작업소(앰플충전실) 갱의실의 오염예방 방안을 마련할 것\n- 무균구역 동적상태의 공기흐름을 평가할 것",
      "fp": "6b41ba12431f",
-     "fp_ko": "8157f88b4a5a"
+     "fp_ko": "331de653ad2f"
     }
    ]
   },
@@ -1837,7 +1837,7 @@
      "quote": "칭량부스 오염관리 방안이 미흡했고 작업복 세탁을 위한 동선 및 공간이 부적절했다.",
      "why": "조항은 세탁 시설을 생산 작업과 적절히 분리하라고 함 ↔ 작업복 세탁 동선과 공간이 부적절함.",
      "fp": "2a5de4d7560a",
-     "fp_ko": "d98ed5767817"
+     "fp_ko": "4433a4216ca9"
     },
     {
      "finding_id": "finding-fc5b25530c7d82c37a45fa76",
@@ -1855,16 +1855,16 @@
      "finding_id": "finding-d7b7c94b5ed8308da374c114",
      "quote": "Moved quickly in a critical area or in an area immediately adjacent to a critical area such that unidirectional airflow is likely to be disrupted.",
      "why": "조항은 청정구역 인접 움직임을 느리고 통제되게 하라고 함 ↔ 조제자가 청정구역 근처에서 빠르게 움직여 일방향 기류를 교란할 수 있었음.",
-     "quote_ko": "중요 구역 내 또는 중요 구역에 바로 인접한 구역에서 일방향 기류(unidirectional airflow)가 교란될 가능성이 있을 정도로 빠르게 움직였다.",
+     "quote_ko": "중요 구역 안이나 바로 인접한 구역에서 일방향 기류가 교란될 가능성이 클 정도로 빠르게 움직였다.",
      "fp": "b6e34c831d5b",
-     "fp_ko": "1350b2b74cfb"
+     "fp_ko": "f56cdef28c7e"
     },
     {
      "finding_id": "finding-4bd125bea97e67e8aaa762b2",
      "quote": "There was excessive movement of personnel in the clean areas especially during aseptic operations.",
      "why": "조항은 무균작업 중 과도한 움직임을 피하라고 함 ↔ 무균작업 중 청정구역 내 작업자의 이동이 과도함.",
      "fp": "8e8bda0b2ca3",
-     "fp_ko": "c2edc4983901"
+     "fp_ko": "c488d4f1b82d"
     },
     {
      "finding_id": "finding-39098a81c0b83d3b8ddd1fca",
@@ -1909,8 +1909,8 @@
      "finding_id": "finding-0358a15fc7b9a1ca5e4b3edb",
      "quote": "무균작업자 및 이물검사자의 교육 및 적격성평가에 관한 사항을 자사 기준서에 상세히 반영할 필요가 있다.",
      "why": "조항은 무균 관련 작업자의 교육과 평가를 요구함 ↔ 무균작업자의 교육·적격성평가 사항을 기준서에 상세히 반영해야 한다고 지적함.",
-     "fp": "6f065cffb953",
-     "fp_ko": "12c3d1b2b1c4"
+     "fp": "8f746c8a6348",
+     "fp_ko": "ed70f539d83f"
     }
    ]
   },
@@ -1929,14 +1929,14 @@
      "quote": "9.1 무균구역 작업업자는 갱의 적격성평가를 할 것",
      "why": "조항은 A·B 구역 출입자의 무균 갱의 평가를 요구함 ↔ 무균구역 작업자의 갱의 적격성평가를 실시하라고 지적함.",
      "fp": "3cee9873da63",
-     "fp_ko": "3f5dc946fbf7"
+     "fp_ko": "34d5d5694ac9"
     },
     {
      "finding_id": "finding-f9fc9f6f08b588dbb3cb3f8f",
      "quote": "Personnel without appropriate training, qualifications, or successful participation in a process simulation study, performed aseptic processing.",
      "why": "조항은 갱의 평가와 공정모사시험을 통과한 적격자만 단독 작업하게 함 ↔ 교육·적격성 또는 공정모사시험 참여 없이 무균작업을 함.",
      "fp": "954c657b99cc",
-     "fp_ko": "77ea9f1dc649"
+     "fp_ko": "97005f8a1daa"
     }
    ]
   },
@@ -1953,7 +1953,7 @@
      "quote": "The health requirements for personnel were not captured in a written procedure.",
      "why": "조항은 건강 상태와 조치를 절차서에 기술하라고 함 ↔ 작업원의 건강 요건이 서면 절차에 없었음.",
      "fp": "0468d7fce5c0",
-     "fp_ko": "69849dde4ca6"
+     "fp_ko": "766581c41f52"
     }
    ]
   },
@@ -2088,17 +2088,17 @@
      "finding_id": "finding-c881b33dafca591661580358",
      "quote": "Critical areas used for aseptic connections, sterile component unwrapping, and material transfers were insufficient to assure maintenance of ISO 5 conditions.",
      "why": "멸균 구성품 포장 개봉은 A 등급에서 수행 ↔ 포장 개봉·무균 연결 구역이 ISO 5 조건을 유지하기에 부족했다.",
-     "quote_ko": "ISO 5 조건을 유지하는 것을 보장하기에 불충분했다.",
+     "quote_ko": "무균 연결, 멸균 원료의 포장 개봉 및 자재 이송에 사용하는 중요 구역은 ISO 5 조건의 유지를 보장하기에 미흡했다.",
      "fp": "356615503f58",
-     "fp_ko": "316c938afefe"
+     "fp_ko": "f7081234dcbd"
     },
     {
      "finding_id": "finding-47587db024c849ff17c63394",
      "quote": "We observed poor aseptic practices during set-up and filling operations",
      "why": "충전라인 셋업과 충전을 무균작업으로 수행 ↔ 셋업·충전 중 무균 조작이 부적절했다.",
-     "quote_ko": "FDA는 셋업 및 충전 작업 중 다음을 포함하되 이에 국한되지 않는 부적절한 무균 조작 관행을 관찰했다",
+     "quote_ko": "FDA는 준비 및 충전 작업 중 다음과 같은 미흡한 무균 작업 관행을 관찰했으며, 관찰한 사항은 이에 국한되지 않는다.",
      "fp": "8982952b957b",
-     "fp_ko": "103b085bf816"
+     "fp_ko": "d3b761d052b3"
     },
     {
      "finding_id": "finding-e95b4772590f1d56e63999bf",
@@ -2121,7 +2121,7 @@
      "why": "조항은 충전부터 동결건조 완료까지 오염 방지를 요구하는데, 주사제를 동결건조기에 적재할 때의 오염 방지 방안이 필요하다고 지적했다.",
      "quote_ko": "주사제의 동결건조기 적재 시 오염되지 않도록 방안을 마련할 것. 동결건조 앞 크린부스의 환경모니터링을 보완할 것.",
      "fp": "9d4140b8900e",
-     "fp_ko": "76f9357fff65"
+     "fp_ko": "8631367270f3"
     }
    ]
   },
@@ -2176,7 +2176,7 @@
      "why": "조항은 오염을 막는 동결건조기 적재 설계를 요구하는데, 주사제 적재 시 오염 방지 방안이 필요하다고 지적했다.",
      "quote_ko": "주사제의 동결건조기 적재 시 오염되지 않도록 방안을 마련할 것. 동결건조 앞 크린부스의 환경모니터링을 보완할 것.",
      "fp": "9d4140b8900e",
-     "fp_ko": "76f9357fff65"
+     "fp_ko": "8631367270f3"
     }
    ]
   },
@@ -2347,7 +2347,7 @@
      "quote": "do not support frequent high 4 risk interventions to aseptic processing (HRIAP) in the vial fill line.",
      "why": "개입은 공정·제품 위험이 최소가 되도록 설계 ↔ 공정과 절차가 충전라인의 잦은 고위험 개입을 뒷받침하지 못했다.",
      "fp": "c3b33df80a66",
-     "fp_ko": "ce7453b16b11"
+     "fp_ko": "90a4de6774b4"
     }
    ]
   },
@@ -2357,9 +2357,9 @@
      "finding_id": "finding-ef371973ea3a89eb6099c0cf",
      "quote": "Our investigators observed multiple batch records in which operators failed to document most aseptic interventions.",
      "why": "개입은 배치기록에 남김 ↔ 작업자가 무균 개입 대부분을 배치기록에 적지 않았다.",
-     "quote_ko": "실사관들은 작업자가 대부분의 무균 개입을 문서화하지 않은 다수의 배치기록을 관찰하였다.",
+     "quote_ko": "FDA 실사관은 작업자가 무균 개입의 대부분을 기록하지 않은 배치 기록서를 여러 건 확인했다.",
      "fp": "e72c51e28cbb",
-     "fp_ko": "9e5deb8dba9f"
+     "fp_ko": "7ca8cc73edc5"
     },
     {
      "finding_id": "finding-7b589f6eb53890a5986ade86",
@@ -2386,14 +2386,14 @@
      "quote": "The company did not justify the hold time for sterilized components, containers, or equipment.",
      "why": "멸균한 설비·구성품의 사용 전 보관시간 설정 ↔ 멸균된 부품·용기·설비의 보관시간을 정당화하지 않았다.",
      "fp": "83bab76f3b4e",
-     "fp_ko": "eaa3700298a5"
+     "fp_ko": "8bbb40850fc4"
     },
     {
      "finding_id": "finding-d64db838de209a0613f612e1",
      "quote": "[별표 1] 6.2 — 무균작업(aseptic) 중 조제부터 여과까지의 시간을 설정할 것.",
      "why": "조제부터 여과까지 최대 시간 설정 ↔ 무균작업의 조제~여과 시간을 정하지 않았다.",
-     "fp": "e43925169573",
-     "fp_ko": "03bbeb6230e2"
+     "fp": "4e5b71820996",
+     "fp_ko": "e2277c38dde1"
     },
     {
      "finding_id": "finding-cf6b69939fb242a40b78d28e",
@@ -2411,9 +2411,9 @@
      "finding_id": "finding-093ba1a4baca3e14af4a3ef8",
      "quote": "These and other inspectional findings indicated a lack of adequate supervisory oversight of your aseptic processing operations.",
      "why": "전문가가 무균작업을 정기적으로 관찰하고 부적절한 행동을 바로잡음 ↔ 무균공정 작업에 대한 관리감독이 부족했다.",
-     "quote_ko": "이러한 조사 결과 등은 귀사 무균공정 작업에 대한 적절한 감독자 관리가 부족함을 나타냈다.",
+     "quote_ko": "이러한 사항을 비롯한 실사 지적 사항은 귀사의 무균공정 작업에 대한 감독자의 관리·감독이 미흡했음을 보여준다.",
      "fp": "90fee61e0a1b",
-     "fp_ko": "175a47b32982"
+     "fp_ko": "55a61479d0f8"
     }
    ]
   },
@@ -2440,7 +2440,7 @@
      "why": "용기 구성품의 발열성물질 관리 공정 ↔ 주사제용 고무마개의 발열성물질 제거를 평가하지 않았다.",
      "quote_ko": "⑥ 건물관리시스템(Building Management System, BMS)에 연결된 오토콜 시스템에 대해 영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것",
      "fp": "c98f68fc71c0",
-     "fp_ko": "3d235df791c6"
+     "fp_ko": "d00f14bf1bd0"
     }
    ]
   },
@@ -2450,9 +2450,9 @@
      "finding_id": "finding-c881b33dafca591661580358",
      "quote": "conveyor system physically blocked continuous ISO 5 unidirectional airflow from reaching open sterile bottles during transport to the filling station.",
      "why": "개방된 1차 용기는 A 등급 유지 ↔ 컨베이어 구조가 개방된 무균 병으로 가는 ISO 5 일방향 기류를 막았다.",
-     "quote_ko": "(b)(4) 컨베이어 시스템이 이송 중 개방된 무균 병에 ISO 5 일방향 기류가 연속적으로 도달하는 것을 물리적으로 막았다.",
+     "quote_ko": "(b)(4) 컨베이어 시스템이 개방된 멸균 병을 충전 위치로 이송하는 동안 ISO 5 일방향 기류가 병에 지속적으로 도달하는 것을 물리적으로 차단했다.",
      "fp": "356615503f58",
-     "fp_ko": "316c938afefe"
+     "fp_ko": "f7081234dcbd"
     },
     {
      "finding_id": "finding-b2382dfc41e27dffacc97b0d",
@@ -2571,9 +2571,9 @@
      "finding_id": "finding-e0537fd7c3082ce09fbfdc52",
      "quote": "Your firm failed to adequately investigate out-of-limit 100% visual inspection findings for two batches of sterile ophthalmic drug products",
      "why": "통상 수준을 벗어난 결함 배치는 조사 ↔ 불량 한도를 넘긴 두 배치의 전수검사 결과를 제대로 조사하지 않았다.",
-     "quote_ko": "귀사는 무균 점안제 2개 배치에서 100% 육안검사 결과가 총 부적합 한도 (b)(4) %를 초과한 허용한도 이탈에 대해 적절히 조사하지 않았다.",
+     "quote_ko": "귀사는 무균 안과용 의약품 2개 배치에 대한 100% 육안검사에서 총 불합격률이 한도인 (b)(4) %를 초과한 사실을 충분히 조사하지 않았다.",
      "fp": "f416e17d961d",
-     "fp_ko": "f65474211be2"
+     "fp_ko": "0a120c18c540"
     }
    ]
   },
@@ -2583,9 +2583,9 @@
      "finding_id": "finding-e553df0ffa3b889bde4c76f5",
      "quote": "Operators’ rate of inspection was excessively fast",
      "why": "검사 속도 관리와 검사원 적격성 ↔ 검사원이 적격하지 않았고 검사 속도가 지나치게 빨랐다.",
-     "quote_ko": "작업자의 검사 속도가 지나치게 빨랐으며",
+     "quote_ko": "작업자의 검사 속도는 지나치게 빨랐으며",
      "fp": "a8a150a219fe",
-     "fp_ko": "df5389f2786b"
+     "fp_ko": "8e8c9f130522"
     },
     {
      "finding_id": "finding-817444c3a4d9b1dc1e4a0133",
@@ -2599,8 +2599,8 @@
      "finding_id": "finding-bfb850ef567fecb9097f0aba",
      "quote": "기타 [별표 1] 제14호 나목 이물검사자의 적격성평가 합격 기준이 타당하지 않았다.",
      "why": "검사원 적격성평가 ↔ 이물검사자 적격성평가 합격 기준이 타당하지 않았다.",
-     "fp": "99f80758c148",
-     "fp_ko": "47dc87e7a364"
+     "fp": "4e31751cdbc2",
+     "fp_ko": "46ab3add5400"
     }
    ]
   },
@@ -2653,14 +2653,14 @@
      "quote": "The company's monitoring and documentation of heat sterilization cycles was inadequate.",
      "why": "중요 파라미터를 관리·모니터링·기록 ↔ 열멸균 사이클의 모니터링과 문서화가 부족했다.",
      "fp": "ae1e01a4e907",
-     "fp_ko": "bb3c765791ce"
+     "fp_ko": "8cea4c4f4b27"
     },
     {
      "finding_id": "finding-132feb850b8ddd8caf6a0281",
      "quote": "The company's monitoring and documentation of moist heat sterilization cycles was inadequate.",
      "why": "멸균 파라미터 모니터링·기록 ↔ 습열멸균 사이클의 모니터링과 문서화가 부족했다.",
      "fp": "c5dbe9f2816d",
-     "fp_ko": "e55fa74b62ca"
+     "fp_ko": "012ee0956a17"
     },
     {
      "finding_id": "finding-f9299afced7e2bb0c3113c85",
@@ -2684,17 +2684,17 @@
     },
     {
      "finding_id": "finding-a568c565005850bf1d8fec65",
-     "quote": "멸균기 내부 온도의 균일성에 대한 검증이 이루어지지 않았다(별표 1 제2.1호, 기타).",
+     "quote": "멸균기 내부 온도의 균일성을 검증할 것.",
      "why": "적재물 모든 부위에서 멸균 조건 달성을 검증 ↔ 멸균기 내부 온도 균일성을 검증하지 않았다.",
-     "fp": "7480acc9655b",
-     "fp_ko": "d92e5de0dc31"
+     "fp": "66d45a6a9355",
+     "fp_ko": "7d440438cf8e"
     },
     {
      "finding_id": "finding-f715d16d8836aaf15ff7f961",
      "quote": "The company's validation of moist heat sterilization was inadequate.",
      "why": "모든 멸균공정 밸리데이션 ↔ 습열멸균 밸리데이션이 부족했다.",
      "fp": "56a85e363d44",
-     "fp_ko": "556955ac235e"
+     "fp_ko": "ef75648cb0f5"
     }
    ]
   },
@@ -2708,7 +2708,7 @@
      "quote": "The company did not adequately validate how the sterilizer was loaded.",
      "why": "적재 패턴을 밸리데이션해 설정 ↔ 멸균기 적재 방식을 충분히 밸리데이션하지 않았다.",
      "fp": "3a57b5077ec1",
-     "fp_ko": "f120a030a066"
+     "fp_ko": "e4b254ffe10d"
     },
     {
      "finding_id": "finding-9d49cf43d39e6e215182c53a",
@@ -2734,14 +2734,14 @@
      "quote": "The company did not verify the sterilization process at scheduled intervals or after significant modifications.",
      "why": "정해진 주기로 멸균공정 재검증 ↔ 정해진 주기나 중요한 변경 뒤에 멸균공정을 검증하지 않았다.",
      "fp": "24a60307f5e2",
-     "fp_ko": "4a4cd908e0d7"
+     "fp_ko": "49430c656775"
     },
     {
      "finding_id": "finding-8fbe2665c81c419c115f81e6",
      "quote": "The company did not verify the sterilization process at scheduled intervals or after significant modifications.",
      "why": "정해진 주기로 멸균공정 유효성 확인 ↔ 정해진 주기나 중요한 변경 뒤에 멸균공정을 검증하지 않았다.",
      "fp": "7521134f7e37",
-     "fp_ko": "7840e52c8912"
+     "fp_ko": "cf7b6cd9a5f3"
     }
    ]
   },
@@ -2766,9 +2766,9 @@
      "finding_id": "finding-0410c3dccb7ee14795b9b1e3",
      "quote": "your acceptance criteria were inappropriate in that they allowed routine recovery of multiple BI survivors per re-qualification",
      "why": "밸리데이션 조건에 맞지 않는 멸균 사이클을 가려내고 조사 ↔ 재적격성 사이클 뒤 BI 생존이 반복됐는데 허용기준이 이를 받아들였다.",
-     "quote_ko": "특히 귀사의 허용기준은 재적격성평가 1회당 여러 BI 생존체의 일상적인 회수를 허용하여 부적절했다.",
+     "quote_ko": "특히 귀사의 허용기준은 재적격성평가를 실시할 때마다 여러 BI에서 생존균이 반복적으로 회수되는 것을 허용한다는 점에서 부적절했다.",
      "fp": "07b3c1477141",
-     "fp_ko": "a4a99594e052"
+     "fp_ko": "bdc9bb7f2953"
     }
    ]
   },
@@ -2825,14 +2825,14 @@
      "quote": "The procedures to prevent mix-ups between irradiated and non-irradiated materials were inadequate.",
      "why": "조항은 멸균을 거친 것과 거치지 않은 것의 구분을 요구하는데, 조사·미조사 자재의 혼입 방지 절차가 부적절했다.",
      "fp": "e655778bcff5",
-     "fp_ko": "1ef5c7c15b20"
+     "fp_ko": "7f544a8834f1"
     },
     {
      "finding_id": "finding-c4f0eb94e57283c4615f3822",
      "quote": "The procedures to prevent mix-ups between irradiated and non-irradiated materials were inadequate.",
      "why": "조항은 멸균을 거친 것과 거치지 않은 것의 구분을 요구하는데, 조사·미조사 자재의 혼입 방지 절차가 부적절했다.",
      "fp": "dc238219f0c2",
-     "fp_ko": "e59248f6e488"
+     "fp_ko": "229cffca8398"
     }
    ]
   },
@@ -2877,14 +2877,14 @@
      "quote": "The company did not adequately protect sterilized material to prevent re-contamination after sterilization.",
      "why": "조항은 멸균 후 재오염을 막는 보호를 요구하는데, 멸균품의 재오염 방지가 부적절했다.",
      "fp": "e0c00dff910d",
-     "fp_ko": "bf1bf8dbcea1"
+     "fp_ko": "2b1b876a0288"
     },
     {
      "finding_id": "finding-12500a95963d549bf0bac48e",
      "quote": "The company did not justify the hold time for sterilized components, containers, or equipment.",
      "why": "조항은 멸균품의 최대 보관시간 설정을 요구하는데, 멸균한 부품·용기·설비의 보관시간 근거가 없었다.",
      "fp": "83bab76f3b4e",
-     "fp_ko": "e7bb38708854"
+     "fp_ko": "8bbb40850fc4"
     }
    ]
   },
@@ -2931,14 +2931,14 @@
      "quote": "The company's monitoring and documentation of moist heat sterilization cycles was inadequate.",
      "why": "조항은 열멸균 회차의 기록을 요구하는데, 습열멸균 회차의 모니터링과 문서화가 부적절했다.",
      "fp": "7144b0b8e611",
-     "fp_ko": "baf41dada373"
+     "fp_ko": "38b09cfbde57"
     },
     {
      "finding_id": "finding-d9e6e08765743f875b6e382c",
      "quote": "The company's monitoring and documentation of moist heat sterilization cycles was inadequate.",
      "why": "조항은 열멸균 회차의 기록을 요구하는데, 습열멸균 회차의 모니터링과 문서화가 부적절했다.",
      "fp": "c5dbe9f2816d",
-     "fp_ko": "8f91f6d0ba2f"
+     "fp_ko": "012ee0956a17"
     }
    ]
   },
@@ -2973,7 +2973,7 @@
      "quote": "The company did not adequately validate how the sterilizer was loaded. The company's validation of moist heat sterilization was inadequate.",
      "why": "조항은 다공성·액체 주기의 밸리데이션을 요구하는데, 습열멸균 밸리데이션과 멸균기 적재 검증이 부적절했다.",
      "fp": "3a57b5077ec1",
-     "fp_ko": "f120a030a066"
+     "fp_ko": "e4b254ffe10d"
     },
     {
      "finding_id": "finding-d7cf362fd77be8d729475683",
@@ -2988,7 +2988,7 @@
      "quote": "The company's validation of moist heat sterilization was inadequate.",
      "why": "조항은 습열멸균 주기의 밸리데이션 항목을 정하는데, 습열멸균 밸리데이션이 부적절했다.",
      "fp": "9790cfd35a8b",
-     "fp_ko": "6a4b0252a7e0"
+     "fp_ko": "a9d91761c9dd"
     }
    ]
   },
@@ -3057,7 +3057,7 @@
      "why": "조항은 부품의 탈파이로 효과를 밸리데이션으로 입증하라고 하는데, 주사제 고무마개의 발열성물질 제거 평가를 요구했다.",
      "quote_ko": "⑥ 건물관리시스템(Building Management System, BMS)에 연결된 오토콜 시스템에 대해 영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것",
      "fp": "c98f68fc71c0",
-     "fp_ko": "3d235df791c6"
+     "fp_ko": "d00f14bf1bd0"
     }
    ]
   },
@@ -3104,7 +3104,7 @@
      "quote": "The company's validation of sterilization with ethylene oxide was inadequate.",
      "why": "조항은 EO 멸균의 밸리데이션과 일상 모니터링 매개변수를 정하는데, EO 멸균 밸리데이션이 부적절했다.",
      "fp": "24a60307f5e2",
-     "fp_ko": "4a4cd908e0d7"
+     "fp_ko": "49430c656775"
     }
    ]
   },
@@ -3125,7 +3125,7 @@
      "quote": "제균필터에 대한 적격성평가를 실시할 것",
      "why": "조항은 적절히 밸리데이션된 제균필터 사용을 요구하는데, 제균필터 적격성평가를 실시하라고 지적했다.",
      "fp": "7d1b623f78ed",
-     "fp_ko": "e525304ef8f0"
+     "fp_ko": "b32b1ea13c58"
     }
    ]
   },
@@ -3187,8 +3187,8 @@
      "finding_id": "finding-36232a85ff559e60db42ceac",
      "quote": "[별표 1] 6.2 — 제균필터 밸리데이션에 대한 제품별 영향 평가를 실시할 것",
      "why": "조항은 최악 조건으로 여과를 밸리데이션하고 묶음 근거를 남기라고 하는데, 제균필터 밸리데이션의 제품별 영향 평가를 요구했다.",
-     "fp": "daf079d11786",
-     "fp_ko": "c136a2cd0417"
+     "fp": "e527879e9cf5",
+     "fp_ko": "a49b3997f127"
     },
     {
      "finding_id": "finding-6dd4c5931490b4ac0abff79f",
@@ -3216,10 +3216,10 @@
    "picks": [
     {
      "finding_id": "finding-d64db838de209a0613f612e1",
-     "quote": "[기타] [별표 1] 6.2 — 무균작업(aseptic) 중 조제부터 여과까지의 시간을 설정할 것.",
+     "quote": "무균작업(aseptic) 중 조제부터 여과까지의 시간을 설정할 것.",
      "why": "조항은 여과 전 용액의 보관 시간과 바이오버든 영향을 여과 조건으로 정하라고 하는데, 조제부터 여과까지의 시간을 설정하지 않았다고 지적했다.",
-     "fp": "e43925169573",
-     "fp_ko": "03bbeb6230e2"
+     "fp": "4e5b71820996",
+     "fp_ko": "e2277c38dde1"
     }
    ]
   },
@@ -3257,10 +3257,10 @@
    "picks": [
     {
      "finding_id": "finding-8bab685618cec66fff912dec",
-     "quote": "질소 필터의 사용 전후 보관 절차와 완전성(integrity) 확인 방법에 대한 검토 및 관리가 미흡했다",
+     "quote": "사용 전후 질소 필터 보관 절차 및 완전성 방법을 검토하고 관리할 것.",
      "why": "조항은 중요 가스 필터의 사용 후 완전성 확인을 요구하는데, 질소 필터의 완전성 확인 방법 관리가 미흡했다고 지적했다.",
-     "fp": "7b765c7f807e",
-     "fp_ko": "e394589ea05a"
+     "fp": "447227ca3beb",
+     "fp_ko": "105a5b141888"
     },
     {
      "finding_id": "finding-3abf8a4035514e156e6a4f20",
@@ -3296,9 +3296,9 @@
      "finding_id": "finding-ed239206c606d81641eb8167",
      "quote": "Your firm refers to your aseptic processing lines as restricted access barrier systems (RABS). However, your equipment lacks fundamental design elements of a RABS",
      "why": "개입을 줄이는 차단 설비 사용 ↔ RABS 라 부르는 무균 라인에 RABS 의 기본 설계 요소가 없었다.",
-     "quote_ko": "귀사는 무균공정 라인을 접근제한 장벽 시스템(restricted access barrier systems, RABS)이라고 부른다. 그러나 귀사의 설비에는 (b)(4) 를 포함한 RABS의 기본 설계 요소가 없다.",
+     "quote_ko": "귀사는 무균공정 라인을 접근제한 장벽 시스템(RABS)이라고 부른다. 그러나 귀사의 설비에는 (b)(4)를 비롯한 RABS의 기본 설계 요소가 없다.",
      "fp": "d901c40f713f",
-     "fp_ko": "451f6aa3196b"
+     "fp_ko": "97e1645af7e1"
     }
    ]
   },
@@ -3371,9 +3371,9 @@
      "finding_id": "finding-b9a60f9a3690a1bb204eb016",
      "quote": "trends of fungal recoveries within your suites (b)(4) , and supporting cleanrooms, have significantly increased since 2023.",
      "why": "일탈 증가와 균종 변화를 경향 분석하라는 요구 ↔ 곰팡이 검출 경향이 크게 늘었는데 충실한 CAPA 없이 조사를 종결했다는 지적",
-     "quote_ko": "지원하는 청정실에서의 진균 회수 추세는 2023년 이후 크게 증가했다.",
+     "quote_ko": "전반적으로 귀사의 작업실군 (b)(4)와 이를 지원하는 청정실에서는 2023년 이후 진균 검출이 크게 증가하는 경향을 보였다.",
      "fp": "045515676e49",
-     "fp_ko": "1f99be8f5415"
+     "fp_ko": "685e2654a78e"
     },
     {
      "finding_id": "finding-8554d7ca779fb65df1b600f4",
@@ -3386,8 +3386,8 @@
      "finding_id": "finding-00899539641b5c3ec44edd99",
      "quote": "환경모니터링 연간 보고서에 경향분석을 적절히 수행할 것",
      "why": "모니터링 경향 분석 방법을 정하고 수행하라는 요구 ↔ 환경모니터링 연간 보고서의 경향분석이 적절하지 않다는 지적",
-     "fp": "46b0d8574b93",
-     "fp_ko": "6108bbde39a6"
+     "fp": "24d84d6a147e",
+     "fp_ko": "ab120400848e"
     }
    ]
   },
@@ -3429,7 +3429,7 @@
      "quote": "The airborne particle monitoring system was inadequate.",
      "why": "총입자 모니터링 프로그램을 세우라는 요구 ↔ 부유 입자 모니터링 체계가 미흡하다는 지적",
      "fp": "3fcf3550e80b",
-     "fp_ko": "7a054cd73a34"
+     "fp_ko": "4cc320aed227"
     },
     {
      "finding_id": "finding-c2041ad7c97babaf39ca4d96",
@@ -3696,9 +3696,9 @@
      "finding_id": "finding-b9a60f9a3690a1bb204eb016",
      "quote": "You failed to adequately investigate a sterility test failure as well as recurring mold recoveries in the ISO 5 (Grade A) filling area.",
      "why": "조항은 A등급 균 검출 시 조사를 요구하는데, ISO 5(A등급) 충전 구역에서 반복된 곰팡이 검출을 제대로 조사하지 않았다.",
-     "quote_ko": "귀사는 무균시험 부적합과, ISO 5(Grade A) 충전 구역에서 반복적으로 회수된 곰팡이를 적절히 조사하지 않았다.",
+     "quote_ko": "귀사는 무균시험 부적합과 ISO 5(A등급) 충전 구역에서 곰팡이가 반복적으로 검출된 사례를 충분히 조사하지 않았다.",
      "fp": "045515676e49",
-     "fp_ko": "1f99be8f5415"
+     "fp_ko": "685e2654a78e"
     },
     {
      "finding_id": "finding-08acdbbec1e0dc7c1881bc63",
@@ -3737,7 +3737,7 @@
      "quote": "The company did not perform an aseptic process simulation study to demonstrate the validity of the aseptic filling operations.",
      "why": "조항은 영양배지를 쓴 APS로 무균공정 관리의 유효성을 주기적으로 확인하라고 하는데, 무균 충전 작업의 타당성을 보이는 APS를 하지 않았다.",
      "fp": "d806e8ea941d",
-     "fp_ko": "05bfc2200ada"
+     "fp_ko": "9a232922c652"
     },
     {
      "finding_id": "finding-62148dea62802012b600fe3f",
@@ -3798,16 +3798,16 @@
      "finding_id": "finding-5b5ce59151ab305368f0d6ab",
      "quote": "your media fill simulations did not adequately represent your maximum aseptic intervention counts",
      "why": "조항은 일상 생산의 개입을 비슷한 빈도로 APS에 반영하라고 하는데, 표본 방식으로 개입 수를 정해 최대 무균 개입 횟수를 대표하지 못했다.",
-     "quote_ko": "검토 결과 귀사의 배지충전 모의시험은 최대 무균 개입 횟수(예: (b)(4)/트랙의 마개 제거, (b)(4) 적용, (b)(4) 조정, (b)(4)에서 바이알 제거)를 적절히 대표하지 못했다.",
+     "quote_ko": "검토 결과, 귀사의 배지충전 모의시험은 무균 작업 중 각 개입의 최대 횟수를 충분히 반영하지 못했다.",
      "fp": "c689a4688f19",
-     "fp_ko": "095bc6fc068d"
+     "fp_ko": "4ffcec5b709d"
     },
     {
      "finding_id": "finding-97e87af46feb144274b315ea",
      "quote": "The aseptic process simulation study was not long enough to cover all routine manipulations, normal interventions, and worst case situations.",
      "why": "조항은 APS가 정상 개입과 최악 상황을 반영하라고 하는데, 모의시험이 일상 조작·정상 개입·최악 상황을 모두 담을 만큼 길지 않았다.",
      "fp": "1d23277e0875",
-     "fp_ko": "b4b73fd979a1"
+     "fp_ko": "1d28176a6a40"
     }
    ]
   },
@@ -3817,9 +3817,9 @@
      "finding_id": "finding-5b5ce59151ab305368f0d6ab",
      "quote": "Notably, media fills cannot justify unsuitable manufacturing lines and processing conditions.",
      "why": "조항은 APS를 불필요한 오염 위험이 있는 작업 방식의 정당화에 쓰지 말라고 하는데, 배지충전으로 부적합한 제조 라인과 공정 조건을 정당화할 수 없다고 지적했다.",
-     "quote_ko": "특히 배지충전은 부적합한 제조 라인과 공정 조건을 정당화할 수 없다.",
+     "quote_ko": "특히 배지충전으로 부적합한 제조 라인과 공정 조건을 정당화할 수는 없다.",
      "fp": "c689a4688f19",
-     "fp_ko": "095bc6fc068d"
+     "fp_ko": "4ffcec5b709d"
     }
    ]
   },
@@ -3897,7 +3897,7 @@
      "quote": "Personnel without appropriate training, qualifications, or successful participation in a process simulation study, performed aseptic processing.",
      "why": "조항은 수작업의 각 작업자가 APS에 참여해 초기 적격성평가를 받으라고 하는데, 공정 모의시험에 성공한 적 없는 인원이 무균 작업을 했다.",
      "fp": "954c657b99cc",
-     "fp_ko": "77ea9f1dc649"
+     "fp_ko": "97005f8a1daa"
     },
     {
      "finding_id": "finding-16bf42afcce91a9901e48afb",
@@ -3930,7 +3930,7 @@
      "quote": "There is no scientific justification for the selections and frequencies of the environmental monitoring sampling locations",
      "why": "위험평가로 채취 위치와 빈도를 정하라는 요구 ↔ ISO 5·7·8 구역 채취 위치와 빈도의 과학적 근거가 없다는 지적",
      "fp": "ad4be70b83cf",
-     "fp_ko": "a15c1c028d91"
+     "fp_ko": "f688d783cbb7"
     }
    ]
   },
@@ -3955,9 +3955,9 @@
      "finding_id": "finding-5b5ce59151ab305368f0d6ab",
      "quote": "data indicated that the number of units in your media fills was insufficient",
      "why": "조항은 APS 충전 수가 충분해야 한다고 하는데, 데이터상 배지충전의 단위 수가 부족했다.",
-     "quote_ko": "아울러 데이터는 귀사 배지충전의 단위 수가 불충분했음을 나타냈다.",
+     "quote_ko": "그러나 귀사는 배지충전 배치 규모를 충분히 확보해야 할 필요성을 다루지 않았으며",
      "fp": "c689a4688f19",
-     "fp_ko": "095bc6fc068d"
+     "fp_ko": "4ffcec5b709d"
     }
    ]
   },
@@ -4041,9 +4041,9 @@
      "finding_id": "finding-d56949738ea16b089159bc84",
      "quote": "Your firm continued to manufacture and release sterile drug products manufactured by aseptic processing following media fill failures",
      "why": "조항은 APS 실패 때 원인 조사와 재적격 전까지의 조치를 하라고 하는데, 배지충전 실패 뒤에도 무균 의약품을 계속 제조·출하하고 조사가 늦고 부실했다.",
-     "quote_ko": "귀사는 2024년 6월 21일, 2024년 9월 4일, 2024년 11월 4일의 배지충전(media fill) 부적합과, 결론에 이르지 못한 배지충전 결과 및 그 밖의 중대한 품질 사건이 있었음에도 무균공정으로 제조한 무균 의약품을 계속 제조하고 출하했다.",
+     "quote_ko": "귀사는 2024년 6월 21일, 2024년 9월 4일, 2024년 11월 4일에 배지충전 결과가 부적합으로 판정되고, 그 밖에도 배지충전 결과만으로 결론을 내릴 수 없는 사례와 중대한 품질 관련 사건이 발생한 후에도 무균공정으로 무균 의약품을 계속 제조하고 출하 승인했다.",
      "fp": "563573ecdfb4",
-     "fp_ko": "6a7bd0b98d44"
+     "fp_ko": "c4056d426b2b"
     },
     {
      "finding_id": "finding-1c1313fa4c60c85e5020b88e",
@@ -4176,7 +4176,7 @@
      "quote": "부유균 측정장비에 의해 2차 오염원이 되지 않도록 관리할 것",
      "why": "채취 방법이 제조 작업에 오염 위험이 되지 않아야 한다는 요구 ↔ 부유균 측정장비가 2차 오염원이 되지 않게 관리하라는 지적",
      "fp": "1be081209bb9",
-     "fp_ko": "63fd01806d92"
+     "fp_ko": "2c1f6c7b6fec"
     }
    ]
   },
@@ -4187,14 +4187,14 @@
      "quote": "The company did not set appropriate alert and action limits for the results of particulate and microbiological monitoring.",
      "why": "입자·미생물의 경고·조치 기준을 정하라는 요구 ↔ 적절한 경고·조치 기준을 정하지 않았다는 지적",
      "fp": "b6c7f0038183",
-     "fp_ko": "f55b2b3fd74c"
+     "fp_ko": "ae37aaac1271"
     },
     {
      "finding_id": "finding-9515ef72259ea10dba778304",
-     "quote": "환경 모니터링의 경고수준·조치수준 설정 근거가 마련되어 있지 않았다",
+     "quote": "제조용수 및 환경 모니터링 경고 및 조치수준 근거를 마련할 것.",
      "why": "적격성평가에 근거해 경고 기준을 정하라는 요구 ↔ 환경모니터링 경고·조치수준 설정 근거가 없다는 지적",
-     "fp": "0ebdfc623086",
-     "fp_ko": "040696157af3"
+     "fp": "3d386209480e",
+     "fp_ko": "585a92314115"
     },
     {
      "finding_id": "finding-525cca014dd227a95245c692",
@@ -4232,9 +4232,9 @@
      "finding_id": "finding-80bc50309f6c08971dc60790",
      "quote": "the sharing of usernames and passwords that are used to gain access to your electronic computerized system for GMP analysis",
      "why": "접근을 허가된 사람으로 제한할 것 ↔ 시험 전산 시스템의 사용자명·비밀번호를 여럿이 함께 썼다.",
-     "quote_ko": "GMP 분석을 위한 전자 컴퓨터화 시스템 접근에 사용되는 사용자명과 비밀번호를 공유하는 것과 관련된 중대한 데이터 완전성(data integrity) 위반을 귀사 시설에서 관찰했다.",
+     "quote_ko": "FDA 실사관은 귀사 시설에서 GMP 분석용 전자 컴퓨터화 시스템에 접근할 때 사용하는 사용자명과 비밀번호를 공유하는 중대한 데이터 완전성 위반 사항을 확인했다.",
      "fp": "59fbf665614c",
-     "fp_ko": "e965e9f055fb"
+     "fp_ko": "0f4aee38aa63"
     },
     {
      "finding_id": "finding-4b4a0311cfc9a4964370aea8",
@@ -4259,15 +4259,15 @@
      "finding_id": "finding-4b0608fad7e26d28654c3fdf",
      "quote": "컴퓨터시스템에 사용자별로 유효한 전자서명(electronic signature)을 남길 것.",
      "why": "전자서명은 자필서명과 같은 효력을 갖고 기록에 연결돼야 함 ↔ 사용자별로 유효한 전자서명을 남기라고 지적",
-     "fp": "bb94add2c8cc",
-     "fp_ko": "eefc1da3c27e"
+     "fp": "73674f5ef4a8",
+     "fp_ko": "769ea8ec3122"
     },
     {
      "finding_id": "finding-86a4448bdcd2ae51ad101daa",
      "quote": "The controls put in place for electronic signatures were inadequate.",
      "why": "전자서명에 대한 요건 ↔ 전자서명에 둔 통제가 부적절하다고 지적",
      "fp": "5b173e8782a0",
-     "fp_ko": "334341c0e86d"
+     "fp_ko": "6077d34c8442"
     },
     {
      "finding_id": "finding-75c9003ddc7856a6a0669943",
@@ -4348,10 +4348,10 @@
     },
     {
      "finding_id": "finding-5aaae8ecc902802b78fb492b",
-     "quote": "[기타] [별표1의2] 5 점검기록(Audit trail)이 생성되는 자동화장치의 목록을 관리하고, 점검기록(Audit trail)에 대한 검토를 주기적으로 실시할 것.",
+     "quote": "점검기록(Audit trail)이 생성되는 자동화장치의 목록을 관리하고, 점검기록(Audit trail)에 대한 검토를 주기적으로 실시할 것.",
      "why": "감사추적은 정기적으로 검토할 것 ↔ 감사추적 대상 목록을 관리하고 주기적으로 검토하라고 지적했다.",
-     "fp": "5acd5d6af819",
-     "fp_ko": "538caf0ba79c"
+     "fp": "6a4753a874b4",
+     "fp_ko": "8161ebbfd656"
     }
    ]
   },
@@ -4373,14 +4373,14 @@
      "quote": "The calibration, inspection, and/or qualification of the equipment, including computerized systems, was inadequate. The electronic system was not validated for its intended use.",
      "why": "적용 프로그램은 밸리데이션하고 IT 기반은 적격성평가할 것 ↔ 전산 시스템을 용도에 맞게 밸리데이션하지 않았다.",
      "fp": "9f166ac661c7",
-     "fp_ko": "79427463495a"
+     "fp_ko": "2ca0f52d9b57"
     },
     {
      "finding_id": "finding-8e40a58f0c19f7406cabe487",
      "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고, GC장비 응용프로그램이 컴퓨터시스템 밸리데이션 대상으로 설정되지 않았다.",
      "why": "적용 프로그램은 밸리데이션하고 IT 기반은 적격성평가할 것 ↔ GC 응용프로그램이 컴퓨터시스템 밸리데이션 대상에 없었다.",
-     "fp": "a90a61571aca",
-     "fp_ko": "5153d18363fb"
+     "fp": "5c53acc1ded9",
+     "fp_ko": "880e8d6fd72e"
     }
    ]
   },
@@ -4422,8 +4422,8 @@
      "finding_id": "finding-8e40a58f0c19f7406cabe487",
      "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고",
      "why": "적격성평가·밸리데이션 프로그램의 핵심 요소를 VMP에 명확히 규정 ↔ VMP에 적격성평가 대상·주기와 CSV 대상이 빠짐.",
-     "fp": "a90a61571aca",
-     "fp_ko": "5153d18363fb"
+     "fp": "5c53acc1ded9",
+     "fp_ko": "880e8d6fd72e"
     }
    ]
   },
@@ -4433,8 +4433,8 @@
      "finding_id": "finding-8e40a58f0c19f7406cabe487",
      "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고, GC장비 응용프로그램이 컴퓨터시스템 밸리데이션 대상으로 설정되지 않았다.",
      "why": "VMP에 설비·시스템 현황과 (재)적격성평가 전략을 포함 ↔ VMP에 적격성평가 대상·주기와 CSV 대상이 설정되지 않음.",
-     "fp": "a90a61571aca",
-     "fp_ko": "5153d18363fb"
+     "fp": "5c53acc1ded9",
+     "fp_ko": "880e8d6fd72e"
     }
    ]
   },
@@ -4472,7 +4472,7 @@
      "quote": "Cleaning validation has not been conducted for indirect product contact parts",
      "why": "모든 제품 접촉 설비의 세척 밸리데이션 ↔ 충전에 쓰는 간접 접촉 부품의 세척 밸리데이션이 없었다.",
      "fp": "fe02cf093d0b",
-     "fp_ko": "4b8f4456a70f"
+     "fp_ko": "d68c4957ec7c"
     }
    ]
   },
@@ -4499,7 +4499,7 @@
      "quote": "6.4 세척 밸리데이션에서 최악품목 또는 대표장비 선정 시 과학적 근거를 제시할 것",
      "why": "최악 제품 선정 근거와 신규 제품의 영향 평가 ↔ 최악품목·대표장비 선정의 과학적 근거를 제시하라고 지적했다.",
      "fp": "5ca6cb13b27c",
-     "fp_ko": "50530abb7792"
+     "fp_ko": "a1aec4d9cc60"
     }
    ]
   },
@@ -4557,17 +4557,17 @@
    "picks": [
     {
      "finding_id": "finding-bb2fd0cf88a2fe8222abd4fd",
-     "quote": "수동 세척 시 타당한 주기에 따른 세척 효율성 확인이 이루어지지 않았다(별표 1의2 제12.4호, 기타).",
+     "quote": "수동 세척 시 타당한 주기로 효율성을 확인할 것.",
      "why": "수동 세척의 효과는 타당한 주기로 확인할 것 ↔ 타당한 주기의 세척 효율성 확인이 없었다.",
-     "fp": "5515dd9a05b1",
-     "fp_ko": "73c5ea82a881"
+     "fp": "cad0d0654a6d",
+     "fp_ko": "8c49b66d066c"
     },
     {
      "finding_id": "finding-6f7252cc5b4909a81ff8f71b",
      "quote": "the manual cleaning processes for the( D) (4} Itweezers and gaskets that are used in the filling(D) (4) which come into indirect contact with sterile components before filling have not been validated.",
      "why": "수동 세척의 효과는 타당한 주기로 확인할 것 ↔ 핀셋·개스킷 수동 세척 공정을 밸리데이션하지 않았다.",
      "fp": "fe02cf093d0b",
-     "fp_ko": "4b8f4456a70f"
+     "fp_ko": "d68c4957ec7c"
     },
     {
      "finding_id": "finding-18d557dbe967a5005f913c95",
@@ -4584,9 +4584,9 @@
      "finding_id": "finding-36d0c9bd90da9447e357d567",
      "quote": "your cleaning validation program for the non-dedicated Unit (b)(4) Line (b)(4) relied exclusively on the visual inspection of (b)(4) to determine adequate cleaning.",
      "why": "육안 검사만으로 합격 판정하지 말 것 ↔ 공용 라인의 세척 적절성을 육안 검사에만 의존했다.",
-     "quote_ko": "비전용 Unit (b)(4) Line (b)(4)에 대한 세척 밸리데이션 프로그램은 세척의 적절성 판단을 전적으로 (b)(4)의 육안 검사에 의존했다.",
+     "quote_ko": "비전용 설비인 (b)(4) 유닛의 (b)(4) 라인에 대한 세척 밸리데이션 프로그램에서는 세척이 적절히 이루어졌는지를 전적으로 (b)(4)의 육안검사에 의존해 판단했다.",
      "fp": "44f29fff2a1b",
-     "fp_ko": "343e25222aea"
+     "fp_ko": "a8373841429d"
     },
     {
      "finding_id": "finding-96454a9f124dda7feaf7735c",
@@ -4648,7 +4648,7 @@
      "quote": "세척제 잔류량 검증을 포함하여 세척 밸리데이션을 적절하게 수행할 것",
      "why": "잔류 한도는 독성 평가에 근거해 정하고 문서화하며 세척제 한도도 둘 것 ↔ 세척제 잔류량 검증을 포함해 세척 밸리데이션을 하라고 지적했다.",
      "fp": "d65b28037a19",
-     "fp_ko": "99984b287ebc"
+     "fp_ko": "99c9a5bbcb8b"
     }
    ]
   },
@@ -4666,15 +4666,15 @@
      "finding_id": "finding-0c69307473a73ed60134f98f",
      "quote": "기타 지적: [별표1의2]12.4에 따라 진동선별기의 세척 전 유지시간(Dirty Hold Time) 설정 근거를 마련할 것.",
      "why": "제조~세척, 세척~사용 사이 시간(DHT·CHT)을 고려해 정할 것 ↔ 세척 전 유지시간의 설정 근거가 없었다.",
-     "fp": "0f035d0b4282",
-     "fp_ko": "05177dc4ceac"
+     "fp": "b6265bb98665",
+     "fp_ko": "cb58c0d7f746"
     },
     {
      "finding_id": "finding-3a85583c6bdd75226a67de12",
      "quote": "Clean Hold Time (CHT) and Dirty Hold Time Study (DHT) for the following shared equipment (non-dedicated) that is used to manufacture : which was not based on the worst-case molecules.",
      "why": "제조~세척, 세척~사용 사이 시간(DHT·CHT)을 고려해 정할 것 ↔ CHT·DHT 시험이 최악 물질에 근거하지 않았다.",
      "fp": "3e4b31afea6e",
-     "fp_ko": "7c50e7828bc7"
+     "fp_ko": "42287af5fcd6"
     }
    ]
   },
@@ -4682,10 +4682,10 @@
    "picks": [
     {
      "finding_id": "finding-ea4263fd0d207480799fe0e2",
-     "quote": "캠페인 생산 시 종료 시점의 영향을 고려하여 최대 캠페인 생산기간을 근거로 한 세척밸리데이션이 실시되지 않았다(별표 1 제6.4호, 기타).",
+     "quote": "캠페인 생산 시 종료 시점의 영향을 고려하여 최대 캠페인 생산 기간을 근거로 세척밸리데이션을 실시할 것.",
      "why": "캠페인 생산의 최대 기간·배치 수를 세척 밸리데이션의 근거로 할 것 ↔ 최대 캠페인 기간에 근거한 세척 밸리데이션이 없었다.",
-     "fp": "2c019441e7ff",
-     "fp_ko": "00ad86dbe1de"
+     "fp": "d2b2431590ee",
+     "fp_ko": "1d12ebef6b34"
     },
     {
      "finding_id": "finding-9d29ecac28cb25f325509700",
@@ -4731,7 +4731,7 @@
      "quote": "The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
      "why": "변경은 품질시스템에 따라 책임자가 승인해야 함 ↔ 변경관리 시스템이 문서화·평가·승인을 보장하지 못함",
      "fp": "fdb30490f3e1",
-     "fp_ko": "7bed2acf3eae"
+     "fp_ko": "4c0eaccede65"
     },
     {
      "finding_id": "finding-3113a22fcf5a12435c850a77",
@@ -4763,8 +4763,8 @@
      "finding_id": "finding-9276a134646390203aecfb9c",
      "quote": "일부 적격성평가 보고서에 품질(보증)부서책임자의 서명이 누락된 것으로 확인되었다.",
      "why": "적격성평가·밸리데이션 문서는 정해진 책임자가 승인 ↔ 일부 적격성평가 보고서에 품질부서책임자 서명이 없음.",
-     "fp": "ab456c08671d",
-     "fp_ko": "d3ea851fed1b"
+     "fp": "639d13605118",
+     "fp_ko": "62edd0d246c5"
     },
     {
      "finding_id": "finding-d03592374ac3eede15bf398d",
@@ -4788,17 +4788,17 @@
      "finding_id": "finding-f93f7881c4ed91d163ba5af6",
      "quote": "Your process validation report was approved despite the confirmed OOS (b)(4) failure which your report stated could not be adequately investigated",
      "why": "허용기준 미달 결과는 일탈로 기록해 충분히 조사 ↔ PPQ 배치의 OOS를 충분히 조사하지 못한 채 밸리데이션 보고서를 승인함.",
-     "quote_ko": "귀사의 공정 밸리데이션 보고서는 확인된 기준 일탈(OOS) (b)(4) 부적합이 있었음에도 승인되었으며, 귀사의 보고서는 남은 (b)(4)이 정제 제조에 소모되어 이를 적절히 조사할 수 없었다고 기재했다.",
+     "quote_ko": "(b)(4) 기준일탈(OOS)이 확인되었음에도 귀사의 공정 밸리데이션 보고서는 승인되었다. 보고서에는 남아 있던 (b)(4)를 정제 제조에 모두 사용해 이 부적합을 적절히 조사할 수 없었다고 기재되어 있었다.",
      "fp": "2a5785e28485",
-     "fp_ko": "d46ea1314b8a"
+     "fp_ko": "049ffcd994dd"
     },
     {
      "finding_id": "finding-00f55ec3c08f42813aaf46b8",
      "quote": "For the two validation batches where cleaning validation swab samples were collected, OOS results for residual of active pharmaceutical ingredients were not adequately investigated.",
      "why": "허용기준 미달은 충분히 조사 ↔ 세척 밸리데이션 배치에서 나온 잔류 OOS를 충분히 조사하지 않음.",
-     "quote_ko": "세척 밸리데이션 스왑 검체를 채취한 두 밸리데이션 배치에서, 원료의약품(API) 잔류량에 대한 기준일탈(OOS)이 적절히 조사되지 않았다.",
+     "quote_ko": "세척 밸리데이션용 스왑 검체를 채취한 2개 밸리데이션 배치에서 원료의약품 잔류량에 대한 기준일탈(OOS) 결과가 나왔으나 귀사는 이를 충분히 조사하지 않았다.",
      "fp": "2f80698709c0",
-     "fp_ko": "a8af3c144359"
+     "fp_ko": "90e6356176cd"
     },
     {
      "finding_id": "finding-a92e14fd03c42e7ce0e3f0c1",
@@ -4857,14 +4857,14 @@
      "quote": "[별표 1] 2.1에 따라 적격성평가(qualification) 수행 시 작동 범위를 포함하여 실시할 것을 요구했다.",
      "why": "적격성 시험은 의도한 공정의 운전 범위를 포함 ↔ 작동 범위를 포함해 적격성평가를 하라는 지적.",
      "fp": "0d1ada6bce1e",
-     "fp_ko": "86bec3695fd6"
+     "fp_ko": "73185b9c32e5"
     },
     {
      "finding_id": "finding-7c4da6ba80acc9f9d20bef0b",
      "quote": "장비의 가동범위를 모두 포함하여 적격성평가(qualification)를 실시해야 한다.",
      "why": "적격성 시험은 운전 범위를 포함 ↔ 장비의 가동범위를 모두 포함해 적격성평가를 하지 않음.",
-     "fp": "408a851baf26",
-     "fp_ko": "aaf44d85f999"
+     "fp": "2e4e353da096",
+     "fp_ko": "7792f7eef7c5"
     },
     {
      "finding_id": "finding-d54ea83d7d38c69c0f41b68a",
@@ -4888,7 +4888,7 @@
      "quote": "2.1 제조설비 재적격성평가 실시 주기의 근거자료 마련할 것",
      "why": "재적격성평가 주기는 근거가 있어야 함 ↔ 제조설비 재적격성평가 주기의 근거자료가 없음.",
      "fp": "5c976d9ac750",
-     "fp_ko": "685e71ea848a"
+     "fp_ko": "e46da4437f82"
     },
     {
      "finding_id": "finding-8bace3b4209b33c43fa7ced9",
@@ -4902,7 +4902,7 @@
      "quote": "제조설비 적격성평가 절차 및 주기를 타당하게 설정할 것",
      "why": "재적격성평가 주기를 근거 있게 정함 ↔ 제조설비 적격성평가 절차·주기가 타당하게 설정되지 않음.",
      "fp": "9fd843a77679",
-     "fp_ko": "e4c6d85b9711"
+     "fp_ko": "b754780d4b3c"
     }
    ]
   },
@@ -4948,17 +4948,17 @@
      "finding_id": "finding-f93f7881c4ed91d163ba5af6",
      "quote": "Your process validation report was approved despite the confirmed OOS (b)(4) failure",
      "why": "조항은 일상 조건의 연속 3배치 이상으로 공정 밸리데이션을 구성하라고 하는데, 3배치 합격을 요구한 프로토콜에서 부적합이 확인됐는데도 보고서를 승인했다.",
-     "quote_ko": "귀사의 공정 밸리데이션 보고서는 확인된 기준 일탈(OOS) (b)(4) 부적합이 있었음에도 승인되었으며",
+     "quote_ko": "(b)(4) 기준일탈(OOS)이 확인되었음에도 귀사의 공정 밸리데이션 보고서는 승인되었다.",
      "fp": "2a5785e28485",
-     "fp_ko": "d46ea1314b8a"
+     "fp_ko": "049ffcd994dd"
     },
     {
      "finding_id": "finding-00f55ec3c08f42813aaf46b8",
      "quote": "your process validation execution deviated from your Validation Master Plan (VMP) which requires validating your manufacturing processes with three batches",
      "why": "조항은 통상 연속 3배치 이상으로 공정을 밸리데이션하라고 하는데, 3배치를 요구하는 밸리데이션 마스터 플랜에서 벗어나 실행했다.",
-     "quote_ko": "또한 (b)(4)의 경우, 귀사의 공정 밸리데이션 실행은 제조공정을 3개 배치로 밸리데이션하도록 요구하는 귀사의 밸리데이션 마스터 플랜(VMP)에서 벗어났다.",
+     "quote_ko": "또한 귀사는 (b)(4)의 공정 밸리데이션을 실시하면서 3개 배치로 제조공정을 밸리데이션하도록 규정한 귀사의 밸리데이션 종합계획서(VMP)를 준수하지 않았다.",
      "fp": "2f80698709c0",
-     "fp_ko": "a8af3c144359"
+     "fp_ko": "90e6356176cd"
     }
    ]
   },
@@ -4977,7 +4977,7 @@
      "quote": "공정밸리데이션에 중요품질속성(CQA)에 관한 사항을 포함하여 관리할 것.",
      "why": "밸리데이션 프로토콜에 CQA를 정의 ↔ 공정밸리데이션에 중요품질속성이 반영되지 않음.",
      "fp": "bb72cc4addf5",
-     "fp_ko": "614ff5c27182"
+     "fp_ko": "4ee0415daf5b"
     },
     {
      "finding_id": "finding-cd2df719c73f1be14cffb412",
@@ -5013,7 +5013,7 @@
      "why": "프로토콜·보고서에 정해진 항목을 담아야 함 ↔ 공정 밸리데이션 계획서·보고서가 상세하지 않음.",
      "quote_ko": "현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것",
      "fp": "6b41ba12431f",
-     "fp_ko": "8157f88b4a5a"
+     "fp_ko": "331de653ad2f"
     }
    ]
   },
@@ -5045,8 +5045,8 @@
      "finding_id": "finding-f93bcf9b46d90bdb17f81ddf",
      "quote": "공정밸리데이션(process validation) 실시시기에 따른 분류에 회고적 밸리데이션(retrospective validation)을 규정하고 있는 것으로 확인되었다.",
      "why": "회고적 밸리데이션은 더 이상 인정하지 않음 ↔ 사내 규정의 밸리데이션 분류에 회고적 밸리데이션이 남아 있음.",
-     "fp": "1310344053b5",
-     "fp_ko": "e3b49ff9cf7a"
+     "fp": "fdca0878151c",
+     "fp_ko": "417f352538ec"
     }
    ]
   },
@@ -5080,7 +5080,7 @@
      "quote": "6.2 공정 밸리데이션에서 기존 밸리 데이션 결과를 준용하는 경우 타당한 근거를 마련할 것",
      "why": "기존 지식·밸리데이션을 근거로 배치 수를 줄이려면 타당성 필요 ↔ 기존 밸리데이션 결과를 준용하면서 근거가 부족함.",
      "fp": "7e6f05935097",
-     "fp_ko": "c6bdd7f1cff0"
+     "fp_ko": "34aaced6dff0"
     },
     {
      "finding_id": "finding-a0e035a8485b53b92cd5b138",
@@ -5181,17 +5181,16 @@
      "finding_id": "finding-7acd66ec23893eb7d955e6b0",
      "quote": "Labeling equipment is not qualified in preparation for commercialization ofdrug product.",
      "why": "2차 포장 설비의 적격성평가 ↔ 라벨링 설비의 적격성평가를 하지 않음.",
-     "quote_ko": "의약품 상업화 준비를 위한 표시 장비의 적격성평가(qualification)가 수행되지 않았다.",
+     "quote_ko": "의약품 상업화 준비를 위한 표시 설비의 적격성평가가 수행되지 않았다.",
      "fp": "2a2c7a0fd831",
-     "fp_ko": "e53f95ef091b",
-     "quote_ko_next": "의약품 상업화 준비를 위한 표시 설비의 적격성평가가 수행되지 않았다."
+     "fp_ko": "6cf01920dbfe"
     },
     {
      "finding_id": "finding-040d476452fb6adf4a65db4b",
      "quote": "2.1 연고충전기 적격성 평가를 재실시할 것",
      "why": "1차 포장(충전) 설비의 적격성평가 ↔ 연고충전기 적격성평가를 다시 하라는 지적.",
      "fp": "1eba1202fb6b",
-     "fp_ko": "3698e46e94a8"
+     "fp_ko": "4cb2777d3396"
     }
    ]
   },
@@ -5201,10 +5200,9 @@
      "finding_id": "finding-bc56ec1266be16b4084600a2",
      "quote": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성 평가를 실시할 것",
      "why": "1차 포장 설비는 중요 공정변수의 운전 범위에서 적격성평가 ↔ 포장장비의 중요 공정변수를 반영한 적격성평가를 하지 않음.",
-     "quote_ko": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가(qualification)를 실시할 것",
+     "quote_ko": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가를 실시할 것",
      "fp": "6b4a57724576",
-     "fp_ko": "c28495a71f24",
-     "quote_ko_next": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가를 실시할 것"
+     "fp_ko": "cabb21d166a7"
     }
    ]
   },
@@ -5239,10 +5237,10 @@
     },
     {
      "finding_id": "finding-43aaec2f9b6d72102c300d1e",
-     "quote": "[기타] [별표1의2] 12.4 진동선별기 세척 밸리데이션(cleaning validation) 시 사용한 검체 채취 방법의 회수율 및 주성분 잔류량 검증에 사용한 시험방법을 검증할 것.",
+     "quote": "진동선별기 세척 밸리데이션(cleaning validation) 시 사용한 검체 채취 방법의 회수율 및 주성분 잔류량 검증에 사용한 시험방법을 검증할 것.",
      "why": "세척 밸리데이션 분석법의 밸리데이션 ↔ 검체 채취 회수율과 잔류량 시험방법을 검증하라고 지적했다.",
-     "fp": "8de48b4e5ea5",
-     "fp_ko": "31223cb53e36"
+     "fp": "48e0795d23eb",
+     "fp_ko": "788e485e544c"
     },
     {
      "finding_id": "finding-43e0d51b542795890e6fadbf",
@@ -5260,9 +5258,9 @@
      "finding_id": "finding-406039ebd4a29d5ac618a7c9",
      "quote": "you lacked method suitability studies for microbiological tests used on finished drug products",
      "why": "제품 미생물시험법은 제품이 미생물 회수에 영향을 주지 않음을 확인할 것 ↔ 완제품 미생물시험의 시험법 적합성 시험이 없었다.",
-     "quote_ko": "귀사에는 완제의약품에 사용하는 미생물 시험의 시험법 적합성 시험이 없었고",
+     "quote_ko": "구체적으로, 귀사는 완제의약품에 사용하는 미생물 시험법의 적합성 연구를 실시하지 않았으며",
      "fp": "ac71c2ca1374",
-     "fp_ko": "5b376107bf15"
+     "fp_ko": "fdd291f8bcd9"
     },
     {
      "finding_id": "finding-e2309c2cd51716bce483dee0",
@@ -5318,10 +5316,10 @@
     },
     {
      "finding_id": "finding-baa25eabe3e2589102b2e886",
-     "quote": "제품 품질평가 시 공정관리에 대한 평가 및 시정조치에 대한 기록이 포함되지 않았다",
+     "quote": "제품 품질평가는 공정관리에 대한 평가를 수행하고, 시정조치에 대한 기록을 포함하여 작성할 것.",
      "why": "조항은 공정관리 결과 검토와 시정조치 효과 검토를 요구하는데, 제품품질평가에 그 평가와 기록이 빠져 있었다.",
-     "fp": "5d78f5ccdbea",
-     "fp_ko": "c6f080d4c923"
+     "fp": "b6e35fca887d",
+     "fp_ko": "6ba5b1a1446c"
     },
     {
      "finding_id": "finding-f8e0f8dcecbe00c705277205",
@@ -5339,14 +5337,14 @@
      "quote": "The quality control department did not evaluate the results of the annual product quality review.",
      "why": "조항은 검토 결과를 평가해 시정·예방조치 필요 여부를 판단하라고 하는데, 품질관리부서가 연간 제품품질평가 결과를 평가하지 않았다.",
      "fp": "a6cb76066a6e",
-     "fp_ko": "1d0b9dda2baa"
+     "fp_ko": "a6052c929b4c"
     },
     {
      "finding_id": "finding-ccbe4d8f7d00aa6fc9037d38",
-     "quote": "제품품질평가 결과 편향(공정능력지수 등)이 확인되었으나 이에 대한 조사 및 필요한 조치가 이루어지지 않았다",
+     "quote": "제품품질평가 결과에 따라 편향(공정능력 지수 등)에 대해서 조사 수행 후 필요한 조치를 마련할 것.",
      "why": "조항은 평가 결과에 따라 조치 필요 여부를 판단하라고 하는데, 품질평가에서 확인된 편향을 조사하거나 조치하지 않았다.",
-     "fp": "234227dd04e2",
-     "fp_ko": "7d518d4d4b4a"
+     "fp": "c1f1c07c8d25",
+     "fp_ko": "e8ffae0f3385"
     },
     {
      "finding_id": "finding-1f1101814afc54ca8d1002ec",
@@ -5391,7 +5389,7 @@
      "quote": "Dust was inadequately contained during fabrication, packaging, and/or labelling.",
      "why": "분진이 생기는 작업에는 교차오염 방지와 세척을 위한 조치를 할 것 ↔ 제조·포장 중 분진을 제대로 가두지 못했다.",
      "fp": "942ba2da01bf",
-     "fp_ko": "5ced8fdc50b1"
+     "fp_ko": "ee198302719f"
     },
     {
      "finding_id": "finding-1f1101814afc54ca8d1002ec",
@@ -5425,7 +5423,7 @@
      "quote": "The control of quarantine areas was inadequate. Separate rooms were not provided",
      "why": "조항은 격리 구역의 관리를 요구하는데, 격리 구역 관리가 부적절했고 분리된 실이 제공되지 않았다.",
      "fp": "3a0eb6e8f27b",
-     "fp_ko": "3265524849c9"
+     "fp_ko": "22b99e10ec7c"
     },
     {
      "finding_id": "finding-1f8991b5800d4679a254132a",
@@ -5459,7 +5457,7 @@
      "quote": "The design, construction, operation, and/or location of the equipment was inadequate for preventing contamination of the drug.",
      "why": "조항은 설비 설치로 오염 위험이 생기지 않아야 한다고 하는데, 설비의 설계·위치가 의약품 오염을 막기에 부적절했다.",
      "fp": "f22b1defa1c1",
-     "fp_ko": "98653b438cd4"
+     "fp_ko": "7f50243a5c13"
     }
    ]
   },
@@ -5477,7 +5475,7 @@
      "quote": "Measuring devices were not regularly checked for accuracy and precision.",
      "why": "조항은 측정 장비를 정해진 주기로 점검하라고 하는데, 측정 기기의 정확도·정밀도를 정기적으로 확인하지 않았다.",
      "fp": "23015b0b4e0f",
-     "fp_ko": "42af9182b042"
+     "fp_ko": "7d242f6d0a66"
     },
     {
      "finding_id": "finding-9270bfd960ba9ade67eecd4e",
@@ -5523,14 +5521,14 @@
      "quote": "premises that were not designed, constructed, and/or maintained to allow for effective cleaning, sanitary conditions, and/or the prevention of drug contamination.",
      "why": "시설은 세척이 쉽고 교차오염을 막도록 설계·유지할 것 ↔ 그렇게 설계·유지되지 않았다.",
      "fp": "647d9e984ea2",
-     "fp_ko": "f699c77275c4"
+     "fp_ko": "d6e4f19bdd65"
     },
     {
      "finding_id": "finding-ff3ecf8e4046e6ccccb6269f",
      "quote": "The premises were not constructed and/or maintained to allow cleaning and/or prevent the accumulation of foreign material.",
      "why": "시설의 배치·설계·유지관리 ↔ 청소할 수 있고 이물이 쌓이지 않게 건축·유지되지 않았다.",
      "fp": "be730a7644c7",
-     "fp_ko": "003b00db8e0a"
+     "fp_ko": "777319da6fe1"
     }
    ]
   },
@@ -5606,7 +5604,7 @@
      "quote": "Packaging orders did not include the required information. After packaging operations were completed",
      "why": "조항은 정해진 항목을 담은 승인된 포장지시서를 요구하는데, 포장지시서에 필요한 정보가 빠져 있었다.",
      "fp": "b3e9aad1fdd0",
-     "fp_ko": "5bdc6b2a9ceb"
+     "fp_ko": "7f6214b372f0"
     },
     {
      "finding_id": "finding-32aef5b240ff66569fa49355",
@@ -5625,7 +5623,7 @@
      "quote": "As the manufacturing steps were completed, the information was not recorded in the manufacturing batch record.",
      "why": "조항은 배치 제조기록에 작업 시각·작업자·결과를 남기라고 하는데, 제조 단계가 끝날 때 그 정보를 제조기록서에 적지 않았다.",
      "fp": "6de78ef26a78",
-     "fp_ko": "1f76f9dc6e32"
+     "fp_ko": "94436a5f971c"
     },
     {
      "finding_id": "finding-32aef5b240ff66569fa49355",
@@ -5652,7 +5650,7 @@
      "quote": "Samples of the printed packaging materials were not attached to the packaging orders.",
      "why": "조항 f)는 사용한 인쇄 포장자재 견본을 포장기록에 넣으라고 하는데, 견본을 포장지시서에 첨부하지 않았다.",
      "fp": "cc701cf285ca",
-     "fp_ko": "b43877f9d96e"
+     "fp_ko": "348f537c3ab5"
     }
    ]
   },
@@ -5663,7 +5661,7 @@
      "quote": "The persons double-checking the cleaning and maintenance are not dating, signing, or initialing the equipment cleaning and use log.",
      "why": "조항은 설비 일지에 작업한 사람의 신원과 날짜를 남기라고 하는데, 세척·유지관리 확인자가 설비 세척·사용 일지에 날짜·서명을 하지 않았다.",
      "fp": "addaa660ea5b",
-     "fp_ko": "909409b94a1e"
+     "fp_ko": "a9b8363c603e"
     },
     {
      "finding_id": "finding-1f1101814afc54ca8d1002ec",
@@ -5704,9 +5702,9 @@
      "finding_id": "finding-e9144af55532f94a797faa23",
      "quote": "the logbook for the FTIR equipment contained multiple cross-outs for data runs without any explanation",
      "why": "조항은 고친 이유를 필요할 때 적으라고 하는데, 장비 로그북에 설명 없이 줄 그어 지운 곳이 여러 군데 있었다.",
-     "quote_ko": "FTIR 기기의 로그북에는 설명 없이 여러 차례 줄을 그어 지운 데이터 분석(run) 기록이 있어 해당 기록이 불완전했다.",
+     "quote_ko": "구체적으로, FTIR 기기 기록부에는 아무런 설명 없이 측정 기록에 취소선을 그은 곳이 여러 군데 있어 해당 기록이 불완전했다.",
      "fp": "647cd2e42274",
-     "fp_ko": "d5570d512acf"
+     "fp_ko": "727cd2e30aa4"
     }
    ]
   },
@@ -5720,7 +5718,7 @@
      "quote": "I observed multiple 0) tanks and transfer tanks without proper status labels.",
      "why": "조항은 용기·설비에 명확한 라벨과 상태 표시를 하라고 하는데, 여러 탱크와 이송 탱크에 상태 표시 라벨이 없었다.",
      "fp": "a960059f0abe",
-     "fp_ko": "be0e01a9e448"
+     "fp_ko": "b44e9e4e6e3e"
     },
     {
      "finding_id": "finding-0695f0d2382df563f5eb095e",
@@ -5788,7 +5786,7 @@
      "quote": "The premises were not laid out and/or designed for an optimal flow of personnel and/or materials to prevent cross-contamination and/or mix-ups between products.",
      "why": "설계·공정·효과 있는 세척으로 교차오염을 막을 것 ↔ 작업소 동선이 교차오염을 막도록 설계되지 않았다.",
      "fp": "fb0f21746036",
-     "fp_ko": "7271375b9670"
+     "fp_ko": "6c84218b7fd2"
     }
    ]
   },
@@ -5806,7 +5804,7 @@
      "quote": "The standard operating procedures or records for shipping and receiving raw materials were inadequate.",
      "why": "조항은 입고 등 원료 취급을 서면 절차에 따라 하라고 하는데, 원료 출하·입고의 표준작업지침서나 기록이 미흡했다.",
      "fp": "f290f2fdef8b",
-     "fp_ko": "af5341e4a5c2"
+     "fp_ko": "b3b63f370c0f"
     },
     {
      "finding_id": "finding-4d37387e441da02dcd4e9045",
@@ -5888,7 +5886,7 @@
      "quote": "An audit report was not available or was inadequate under the raw material vendor certification program.",
      "why": "조항은 공급업체·원료 승인의 근거를 보관하라고 하는데, 원료 공급업체 인증 프로그램의 감사 보고서가 없거나 미흡했다.",
      "fp": "459659fc8e9f",
-     "fp_ko": "643a9fa22ff2"
+     "fp_ko": "d957bb0caa17"
     }
    ]
   },
@@ -5914,8 +5912,8 @@
      "finding_id": "finding-d1bc29fef6f3e609f0555bb2",
      "quote": "주성분 공급망의 추적성(traceability)을 제품품질평가서에 포함할 것을 지적받았다",
      "why": "조항은 원료의약품 공급망 추적성을 확립하라고 하는데, 주성분 공급망 추적성을 제품품질평가서에 넣으라는 지적을 받았다.",
-     "fp": "225cd628a0ae",
-     "fp_ko": "f3a8f3e1b1af"
+     "fp": "8796fae826d4",
+     "fp_ko": "bb92bf779628"
     }
    ]
   },
@@ -5934,14 +5932,14 @@
      "quote": "Specific identity testing was not conducted on all lots of raw materials received on the premises.",
      "why": "조항은 원료 배치마다 최소한 확인시험을 하라고 하는데, 입고된 모든 로트에 확인시험을 하지 않았다.",
      "fp": "0978265010df",
-     "fp_ko": "18b8ec00172d"
+     "fp_ko": "3779e554495a"
     },
     {
      "finding_id": "finding-bb09ad7b42b88e521d06c327",
      "quote": "You did not conduct identity testing on each lot of component that yields an active ingredient and inactive ingredient in a PET drug product",
      "why": "조항은 배치별 확인시험을 요구하는데, 완제품 시험을 하지 않는 PET 의약품의 원료 로트마다 확인시험을 하지 않았다.",
      "fp": "4c127c25c8e7",
-     "fp_ko": "3dec2376dc2d"
+     "fp_ko": "8504f1e31df3"
     }
    ]
   },
@@ -5952,15 +5950,15 @@
      "quote": "A reduced retesting program for raw materials was in place without the raw material vendor certification.",
      "why": "조항은 공급업체 시험 결과를 활용해 자체 시험을 줄이려면 공급업체 평가 등 요건을 갖추라고 하는데, 공급업체 인증 없이 원료 재시험을 축소했다.",
      "fp": "31fc61fa7199",
-     "fp_ko": "141daadc547c"
+     "fp_ko": "1667871c8324"
     },
     {
      "finding_id": "finding-076492c8430ed95477ee467a",
      "quote": "Your firm also failed to validate and establish the reliability of your component supplier’s test analyses at appropriate intervals",
      "why": "조항은 주기적 전 항목 시험으로 공급업체 성적서의 신뢰성을 확인하라고 하는데, 확인 없이 성적서를 그대로 받아들였다. (근거 문장을 회신 평가가 아닌 지적 문장으로 바꿈)",
-     "quote_ko": "또한 적절한 주기로 원료 공급업체 시험분석의 신뢰성을 검증·확립하지 않았다",
+     "quote_ko": "또한 적절한 주기로 원료 공급업체의 시험·분석 결과에 대한 신뢰성을 밸리데이션하지도 확립하지도 않았다",
      "fp": "754d4a069b96",
-     "fp_ko": "e77c6744dcf9"
+     "fp_ko": "8966e2c0bae4"
     },
     {
      "finding_id": "finding-c5d72ff38b1d3fe61adedc88",
@@ -5979,7 +5977,7 @@
      "quote": "The quality control department did not record, report, and/or investigate damage to the containers or any other problems that might adversely affect the quality of materials.",
      "why": "용기 손상 등 품질에 영향을 줄 문제는 조사·기록·보고해야 함 ↔ 용기 손상 등을 기록·보고·조사하지 않음",
      "fp": "c997bae5514f",
-     "fp_ko": "4493f5106d62"
+     "fp_ko": "3c3653d21ed5"
     }
    ]
   },
@@ -5998,7 +5996,7 @@
      "quote": "Line clearance was not performed before starting new processing operations.",
      "why": "조항은 작업 전에 작업장과 설비의 잔류물을 없애라고 하는데, 새 작업 전에 라인 클리어런스를 하지 않았다.",
      "fp": "862ebf28c97c",
-     "fp_ko": "2f856ed07e45"
+     "fp_ko": "70dd44fa3301"
     },
     {
      "finding_id": "finding-fb3273208760f76a38ce6905",
@@ -6014,17 +6012,17 @@
    "picks": [
     {
      "finding_id": "finding-ddb3d92757a0ce04bc3bd8fc",
-     "quote": "반제품 보관장소에 대한 온습도 관리가 실시되지 않았다(별표 1 제8.1호, 기타).",
+     "quote": "반제품 보관하는 장소에 대하여 온습도 관리를 실시할 것.",
      "why": "조항은 반제품·벌크를 적절한 조건에서 보관하라고 하는데, 반제품 보관장소의 온습도를 관리하지 않았다.",
-     "fp": "6a4e8540d4d7",
-     "fp_ko": "648ed02d60e5"
+     "fp": "b413a5196156",
+     "fp_ko": "b45859cc7708"
     },
     {
      "finding_id": "finding-bdc818d3c24fe0a568806a2c",
-     "quote": "공정물(반제품)의 보관조건이 과학적으로 타당한 근거에 기반하여 설정되지 않았다",
+     "quote": "과학적으로 타당한 근거에 기반하여 공정물의 보관조건을 설정할 것.",
      "why": "조항은 적절한 보관조건을 요구하는데, 반제품의 보관조건이 과학적 근거 없이 설정되었다.",
-     "fp": "66911a32f0e5",
-     "fp_ko": "1b4ac7a792d2"
+     "fp": "8459e0704741",
+     "fp_ko": "b48f854d4726"
     },
     {
      "finding_id": "finding-dda04f8963ce6ab5065e7507",
@@ -6050,14 +6048,14 @@
      "quote": "Labels already cut, cartons, and other loose printed materials were not stored and transported in separate closed containers.",
      "why": "조항은 절단 라벨 등 낱장 인쇄물을 분리된 밀폐 용기에 보관·운반하라고 하는데, 그렇게 하지 않았다.",
      "fp": "72a82a14a6d2",
-     "fp_ko": "25d775aae73f"
+     "fp_ko": "fd51be015ec8"
     },
     {
      "finding_id": "finding-f2a84cfd1399874fd75306b6",
      "quote": "Printed packaging materials were not stored in an area with restricted access.",
      "why": "조항은 인쇄 자재를 접근이 통제되는 곳에 보관하라고 하는데, 인쇄 포장재를 출입 제한 구역에 두지 않았다.",
      "fp": "8e3934e9b229",
-     "fp_ko": "d78b26ef8867"
+     "fp_ko": "1c15a1e1955a"
     }
    ]
   },
@@ -6071,7 +6069,7 @@
      "quote": "The deviation investigations to reconcile bulk product or printed packaging materials were inadequate.",
      "why": "벌크·인쇄 포장자재 수량 대조의 불일치는 출하 전에 조사해야 함 ↔ 벌크제품·인쇄 포장자재 대조를 위한 일탈 조사가 부적절",
      "fp": "b8e40ac1723a",
-     "fp_ko": "5a100d9b4853"
+     "fp_ko": "e1a9aa8ad277"
     },
     {
      "finding_id": "finding-4f93ef11d3a0f18310633b76",
@@ -6097,14 +6095,14 @@
      "quote": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the holding of rejected components, drug product containers",
      "why": "조항은 부적합 자재를 분리 보관하라고 하는데, 처분 결정 전 부적합 구성품을 보관할 분리·지정 구역이 미흡했다.",
      "fp": "9dfbbea0b75a",
-     "fp_ko": "f8206866aa54"
+     "fp_ko": "ee63c1f0aa92"
     },
     {
      "finding_id": "finding-e3a8a303f11908092f44aac5",
      "quote": "The identification, quarantine, and/or disposal of rejected materials was inadequate.",
      "why": "조항은 부적합품의 표시·분리 보관·처리를 요구하는데, 부적합 자재의 식별·격리·폐기가 미흡했다.",
      "fp": "dccccd3db272",
-     "fp_ko": "5e7870156e77"
+     "fp_ko": "0cc938a539b7"
     }
    ]
   },
@@ -6122,14 +6120,14 @@
      "quote": "The quality control department did not appropriately approve, assess, and/or document the reprocessing",
      "why": "조항은 위험 평가 뒤 승인된 절차로 재가공하라고 하는데, 품질관리부서가 재가공·재작업을 적절히 승인·평가·문서화하지 않았다.",
      "fp": "b0b645275cdc",
-     "fp_ko": "b1bf2216ec51"
+     "fp_ko": "69ef6adb91ba"
     },
     {
      "finding_id": "finding-53fe83e1f312282e80cda8af",
      "quote": "No records were available for reprocessed and/or reworked lots.",
      "why": "조항은 재가공 기록을 남기라고 하는데, 재가공·재작업한 로트의 기록이 없었다.",
      "fp": "2e726e95ea8e",
-     "fp_ko": "d89cd9a62a4c"
+     "fp_ko": "6d2c142d703b"
     }
    ]
   },
@@ -6147,7 +6145,7 @@
      "quote": "The samples taken for sterility testing were not representative of the whole batch.",
      "why": "조항은 검체가 채취 대상 배치를 대표하라고 하는데, 무균시험 검체가 배치 전체를 대표하지 않았다.",
      "fp": "be4fb5ffe836",
-     "fp_ko": "84e03d406b19"
+     "fp_ko": "b91f46bb0244"
     }
    ]
   },
@@ -6195,7 +6193,7 @@
      "quote": "The stability program for a drug did not include a minimum of one batch",
      "why": "조항은 함량별로 연간 최소 1배치를 포함하라고 하는데, 제조한 해마다 함량별 최소 1배치가 안정성 프로그램에 없었다.",
      "fp": "138cc40dd516",
-     "fp_ko": "f806a7a1f058"
+     "fp_ko": "ca81c4eacbba"
     },
     {
      "finding_id": "finding-fb3cd3fd2b1f9ff52be1e20e",
@@ -6213,7 +6211,7 @@
      "quote": "Reworked or reprocessed drug lots were not included in the ongoing stability program.",
      "why": "재작업·재처리 배치는 진행 중 안정성시험 포함을 검토해야 함 ↔ 재작업·재처리 로트를 안정성시험에 넣지 않음",
      "fp": "11a211b5f44a",
-     "fp_ko": "919a4bdbf83b"
+     "fp_ko": "b995ee657b7d"
     },
     {
      "finding_id": "finding-96ee4ac757a08fd9fb1bb34f",
@@ -6240,7 +6238,7 @@
      "quote": "The company did not assess the results and/or take corrective actions for stability testing results that were out-of-specification, borderline, or out-of-trend",
      "why": "안정성 시험의 기준일탈·이상 경향은 조사해야 함 ↔ 안정성 OOS·OOT 결과를 평가하거나 시정조치를 하지 않음",
      "fp": "a7751fde2c31",
-     "fp_ko": "35ea1fc3fec5"
+     "fp_ko": "1b0626d4e84e"
     },
     {
      "finding_id": "finding-e66e28adffd84cc6edbdc959",
@@ -6264,23 +6262,23 @@
      "finding_id": "finding-00899539641b5c3ec44edd99",
      "quote": "[별표 1] 2.1에 따라 제조용수 및 환경모니터링 연간 보고서에 경향분석을 적절히 수행할 것.",
      "why": "시험 결과·환경관리 자료는 경향 평가가 가능해야 함 ↔ 용수·환경모니터링 연간 보고서의 경향분석이 부적절",
-     "fp": "46b0d8574b93",
-     "fp_ko": "6108bbde39a6"
+     "fp": "24d84d6a147e",
+     "fp_ko": "ab120400848e"
     },
     {
      "finding_id": "finding-7f69d48acabb8671113f986d",
      "quote": "The analysis of trends for batches of drugs that differed from the norm was inadequate.",
      "why": "경향 이탈·기준일탈 자료는 처리하고 조사해야 함 ↔ 통상과 다른 배치의 경향분석이 부적절",
      "fp": "0e9b63cee152",
-     "fp_ko": "481243da6c57"
+     "fp_ko": "c27971a23fc0"
     },
     {
      "finding_id": "finding-86114a47faa34d632f1254b0",
      "quote": "your firm failed to adequately trend microbiological data, investigate the root cause of the recurring contamination",
      "why": "경향 평가가 가능하게 기록하고 이탈은 조사해야 함 ↔ 미생물 자료의 경향을 분석하지 않고 반복 오염의 원인을 조사하지 않음",
-     "quote_ko": "귀사는 미생물 데이터를 적절히 추세 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며",
+     "quote_ko": "귀사는 미생물 데이터의 경향을 적절히 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며",
      "fp": "efa24cf602c3",
-     "fp_ko": "23dcccfd73bf"
+     "fp_ko": "52409ceb7996"
     }
    ]
   },
@@ -6298,14 +6296,14 @@
      "quote": "The availability, content and/or maintenance of the quality agreements between the supplier, fabricator, tester, packager, labeller, distributor, importer, and/or wholesaler was inadequate.",
      "why": "위탁 활동·제품을 다루는 서면 계약이 필요 ↔ 업체 간 품질계약의 구비·내용·유지가 부적절",
      "fp": "e72a1e583fa7",
-     "fp_ko": "1e5556d04039"
+     "fp_ko": "367a36b6d779"
     },
     {
      "finding_id": "finding-dac5c83fcc77c0c8c909472b",
      "quote": "The quality agreement outlining the responsibilities for fabricating, packaging or labelling, and/or testing was inadequate.",
      "why": "위탁 업무와 기술 약정을 계약에 담아야 함 ↔ 제조·포장·시험 책임을 정한 품질계약이 부적절",
      "fp": "174773db5885",
-     "fp_ko": "14dd37aa37f7"
+     "fp_ko": "82bc0deab5ca"
     }
    ]
   },
@@ -6325,7 +6323,7 @@
      "quote": "The written agreement for outsourcing fabrication, packaging or labelling, and/or testing activities was inadequate.",
      "why": "위탁자와 수탁자의 책임을 정한 계약을 두도록 한 요구 ↔ 위탁 업무에 관한 서면 계약이 미흡했다.",
      "fp": "c5c67a8c771f",
-     "fp_ko": "4e9bb7cf12bd"
+     "fp_ko": "823e6d91deb1"
     },
     {
      "finding_id": "finding-817444c3a4d9b1dc1e4a0133",
@@ -6351,7 +6349,7 @@
      "quote": "The quality agreement outlining the responsibilities for fabricating, packaging or labelling, and/or testing was inadequate.",
      "why": "계약에 위탁 업무의 각 단계를 누가 맡는지 명확히 적도록 한 요구 ↔ 제조·포장·시험 책임을 규정한 품질계약이 미흡했다.",
      "fp": "174773db5885",
-     "fp_ko": "14dd37aa37f7"
+     "fp_ko": "82bc0deab5ca"
     },
     {
      "finding_id": "finding-1f1101814afc54ca8d1002ec",
@@ -6384,7 +6382,7 @@
      "quote": "The contracted testing site did not have a valid establishment license.",
      "why": "위탁 약정은 현행 규정에 맞아야 함 ↔ 위탁 시험소에 유효한 업허가가 없음",
      "fp": "97cb70b3b0fd",
-     "fp_ko": "c79366a5b21a"
+     "fp_ko": "643c152860e3"
     }
    ]
   },
@@ -6395,7 +6393,7 @@
      "quote": "The company's oversight of the contracted party was inadequate.",
      "why": "위탁자의 품질시스템은 위탁 활동을 관리·검토해야 함 ↔ 수탁자 감독이 부적절",
      "fp": "0a47c98878ba",
-     "fp_ko": "5ddce6b4bca3"
+     "fp_ko": "b20103cc9f78"
     },
     {
      "finding_id": "finding-165571aa396a32935117262c",
@@ -6409,7 +6407,7 @@
      "quote": "The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
      "why": "위탁자는 위탁 활동의 관리를 책임져야 함 ↔ 수탁자 역량 평가가 부적절",
      "fp": "3426d9eaea65",
-     "fp_ko": "3e040cccfb2c"
+     "fp_ko": "e537f7d2c543"
     }
    ]
   },
@@ -6420,7 +6418,7 @@
      "quote": "The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
      "why": "위탁 전 수탁자의 역량을 평가하도록 한 요구 ↔ 수탁자 역량 평가가 미흡했다.",
      "fp": "3426d9eaea65",
-     "fp_ko": "3e040cccfb2c"
+     "fp_ko": "e537f7d2c543"
     },
     {
      "finding_id": "finding-165571aa396a32935117262c",
@@ -6458,14 +6456,14 @@
      "quote": "The company's oversight of the contracted party was inadequate.",
      "why": "위탁자가 수탁자의 수행을 감시·검토하도록 한 요구 ↔ 수탁자에 대한 감독이 부적절했다.",
      "fp": "0a47c98878ba",
-     "fp_ko": "5ddce6b4bca3"
+     "fp_ko": "b20103cc9f78"
     },
     {
      "finding_id": "finding-28100c091daedcb0db447b0a",
      "quote": "Measures to ensure the compliance of the contracted test laboratories were inadequate.",
      "why": "위탁자가 수탁자의 수행을 감시하도록 한 요구 ↔ 위탁 시험기관의 규정 준수를 보장하는 조치가 미흡했다.",
      "fp": "2267a2cb7464",
-     "fp_ko": "c67d52df339a"
+     "fp_ko": "ffaaf02b5961"
     },
     {
      "finding_id": "finding-d79826c0c15caff87cb94dd6",
@@ -6523,7 +6521,7 @@
      "quote": "The written agreement for outsourcing fabrication, packaging or labelling, and/or testing activities was inadequate.",
      "why": "위탁자와 수탁자 사이에 서면 계약이 있어야 함 ↔ 제조·포장·시험 위탁 서면 계약이 부적절",
      "fp": "c5c67a8c771f",
-     "fp_ko": "4e9bb7cf12bd"
+     "fp_ko": "823e6d91deb1"
     }
    ]
   },
@@ -6560,7 +6558,7 @@
      "quote": "11 불만처리 시 조사의 정도 및 범위를 명확하게 설정할 것",
      "why": "위험관리 원칙에 따른 평가로 조사 정도를 정해야 함 ↔ 불만 조사의 정도와 범위를 명확히 설정하라고 지적",
      "fp": "84b291135d93",
-     "fp_ko": "03eee4b6479a"
+     "fp_ko": "7aec98fde90b"
     }
    ]
   },
@@ -6587,7 +6585,7 @@
      "quote": "did not extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy.",
      "why": "다른 배치와 다른 제품의 영향 여부를 확인해야 함 ↔ 부적합 조사를 다른 배치·제품으로 확대하지 않음",
      "fp": "b1a95517b39f",
-     "fp_ko": "5e4bb56ca876"
+     "fp_ko": "d9d07fab733a"
     }
    ]
   },
@@ -6629,9 +6627,9 @@
      "finding_id": "finding-83e4c90002917590f77bf7c0",
      "quote": "the delay in initiating your investigation resulted in (b)(4) potentially impacted batches that remained on the market",
      "why": "조사 중에도 적절한 시점에 위험 감소 조치를 해야 함 ↔ 조사 착수가 늦어 영향 가능 배치가 유효기간 내내 시장에 남음",
-     "quote_ko": "조사 시작이 지연된 결과 영향을 받았을 수 있는 (b)(4)개 배치가 전체 (b)(4) 유효기간 동안 시장에 남아 있었다.",
+     "quote_ko": "그러나 조사 착수가 지연된 결과, 영향을 받았을 가능성이 있는 (b)(4)개 배치가 (b)(4)의 유효기간이 모두 지날 때까지 시장에 남아 있었다.",
      "fp": "8906118eb541",
-     "fp_ko": "2e41988bd15e"
+     "fp_ko": "79fc3917de16"
     }
    ]
   },
@@ -6657,9 +6655,9 @@
      "finding_id": "finding-8d28fbd8d5f95de5eafac5fc",
      "quote": "Your investigations consisted largely of email correspondence and lacked proper root cause determination",
      "why": "결함 조사에서 근본 원인 분석을 해야 함 ↔ 이메일 위주 불만 조사로 근본 원인 규명과 CAPA가 없음",
-     "quote_ko": "귀사의 조사는 대부분 이메일 교신으로 이루어졌고, 적절한 근본원인 규명",
+     "quote_ko": "귀사의 조사는 대부분 전자우편을 주고받는 데 그쳤으며, 근본 원인을 제대로 규명하지도",
      "fp": "3112b27de255",
-     "fp_ko": "b16e83ea2363"
+     "fp_ko": "58f2fa64b97b"
     }
    ]
   },
@@ -6684,14 +6682,14 @@
      "quote": "The written recall system did not include distribution records that allowed each drug to be traced.",
      "why": "회수를 신속히 개시할 수 있어야 함 ↔ 회수 체계에 각 의약품을 추적할 유통기록이 없음",
      "fp": "41a7719ca2f8",
-     "fp_ko": "ff3b8ae58c99"
+     "fp_ko": "9848698fc356"
     },
     {
      "finding_id": "finding-375115fd5941f77b9141dda3",
      "quote": "The written procedures for recalls were inadequate.",
      "why": "회수를 언제든 개시할 수 있어야 함 ↔ 서면 회수 절차가 부적절",
      "fp": "9de9112e3beb",
-     "fp_ko": "f85e668b8621"
+     "fp_ko": "6d7927a5fea6"
     }
    ]
   },
@@ -6718,9 +6716,9 @@
      "finding_id": "finding-d621b61418887335f16d2f26",
      "quote": "Your investigation into these adverse events and deaths did not comprehensively evaluate the associated batch failures.",
      "why": "이상사례를 뒷받침하는 배치 품질 조사가 필요 ↔ 이상사례·사망 조사에서 관련 배치의 부적합을 종합 평가하지 않음",
-     "quote_ko": "이러한 이상반응과 사망에 대한 귀사의 조사는 관련 배치의 실패를 포괄적으로 평가하지 않았다.",
+     "quote_ko": "귀사는 이러한 이상사례와 사망을 조사하면서 관련 배치의 부적합 사례를 종합적으로 평가하지 않았다.",
      "fp": "9250b301e653",
-     "fp_ko": "41fa2ab0548e"
+     "fp_ko": "9a1954c27cbb"
     },
     {
      "finding_id": "finding-6f469b740d7a8c3f6bbe8c84",
@@ -6738,9 +6736,9 @@
      "finding_id": "finding-0880b9f515ed4c6594284337",
      "quote": "your procedure for customer complaints and inquiries is inadequate. Your approach to determining severity and adverse events resulted in delayed and incomplete investigations.",
      "why": "품질결함 조사 절차는 위험 평가와 의사결정 방법을 담아야 함 ↔ 불만 절차가 부적절해 중대성 판단 방식 때문에 조사가 지연·불완전",
-     "quote_ko": "고객 불만 및 문의에 관한 귀사의 절차는 부적절하다. 중대성과 이상반응을 판단하는 귀사의 방식은 조사의 지연과 불완전으로 이어졌다.",
+     "quote_ko": "예를 들어, 고객 불만 및 문의에 관한 귀사의 절차는 미흡하다. 귀사가 불만의 심각도와 이상사례 해당 여부를 판단하는 방식 때문에 조사가 지연되고 불완전하게 이루어졌다.",
      "fp": "9bc863dfc7cc",
-     "fp_ko": "88f1a13b419e"
+     "fp_ko": "5ab29a9d06a2"
     },
     {
      "finding_id": "finding-f11699934d247f5fab6484d9",

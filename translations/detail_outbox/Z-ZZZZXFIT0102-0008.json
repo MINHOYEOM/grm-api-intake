@@ -1,0 +1,14 @@
+[
+ {
+  "finding_id": "finding-38136e03611df8ba7cd5fd91",
+  "finding_text_md5": "c4880335eaa3682eaa826576fa845937",
+  "detail_text": "The following conditions were observed: a. The firm does not test all finished product batches for sterility. There is no justification for only sending the last batch of the day for sterility testing. From 06/12 to 12/12 the firm manufactured approximately [redacted] batches and only [redacted] (20%) were tested for sterility. Furthermore, batches tested for sterility are released for patient use before the sterility test is completed (e.g. continuous renal replacement therapy (CRRT) batch 24-325144 was released for patient use before sterility failure results were obtained on 06/12). b. The firm does not test final units for the presence of bacterial endotoxin in finished sterile drug product lots after aseptic manual filling operations. c. The firm manufactures Ranitidine 5 mg, 10 mg, 15 mg, and 25 mg yet they have never tested any lots of Ranitidine for sterility.",
+  "detail_text_ko": "다음 상황이 관찰되었다. a. 귀사는 모든 완제품 배치에 무균시험을 하지는 않는다. 그날의 마지막 배치만 무균시험에 보내는 근거가 없다. 06/12부터 12/12까지 귀사는 약 [redacted]개 배치를 제조했고 [redacted]개(20%)만 무균시험을 했다. 또한 무균시험을 한 배치도 시험이 끝나기 전에 환자 사용을 위해 출하한다(예: 지속적 신대체요법(CRRT) 배치 24-325144는 06/12에 무균시험 부적합 결과가 나오기 전에 환자 사용을 위해 출하되었다). b. 귀사는 무균 수작업 충전 후 무균 완제의약품 로트의 최종 단위에 세균 엔도톡신이 있는지 시험하지 않는다. c. 귀사는 Ranitidine 5 mg, 10 mg, 15 mg, 25 mg을 제조하지만 Ranitidine 로트에 무균시험을 한 적이 한 번도 없다."
+ },
+ {
+  "finding_id": "finding-0cd4c910e18c57e77aa3df11",
+  "finding_text_md5": "b473497f7db494b73c98734ca5e63620",
+  "detail_text": "The following responsibilities of a functioning Quality Unit are not performed (this list is not comprehensive): - There is no stability program - There is no practice of retaining reserve samples - There are no Master Batch Records maintained - There is no control of drug product labeling - There is no practice of performing line clearance - There is no Quality Control Laboratory to determine the purity/potency of drug products - There is no examination and/or testing of Raw Material APIs - There is no cleaning validation program - There are no equipment cleaning procedures established - There is no equipment qualification program - There is no equipment maintenance program - There is no process validation program - There is no deviation investigation program - There is no OOS investigation program - There is no change control program - There is no complaints investigation procedure - There is no annual product review performed",
+  "detail_text_ko": "제대로 기능하는 품질부서가 맡아야 할 다음 업무가 수행되지 않는다(이 목록이 전부는 아니다). - 안정성 프로그램이 없다 - 보관용 검체를 보관하지 않는다 - 제조지시기록서 원본을 유지하지 않는다 - 의약품 라벨링을 관리하지 않는다 - 라인 클리어런스를 수행하지 않는다 - 의약품의 순도/역가를 판정할 품질관리 시험실이 없다 - 원료인 원료의약품(API)의 검사 및/또는 시험을 하지 않는다 - 세척 밸리데이션 프로그램이 없다 - 수립된 설비 세척 절차가 없다 - 설비 적격성평가 프로그램이 없다 - 설비 유지관리 프로그램이 없다 - 공정 밸리데이션 프로그램이 없다 - 일탈 조사 프로그램이 없다 - OOS 조사 프로그램이 없다 - 변경관리 프로그램이 없다 - 불만 조사 절차가 없다 - 연간 제품 검토를 하지 않는다"
+ }
+]

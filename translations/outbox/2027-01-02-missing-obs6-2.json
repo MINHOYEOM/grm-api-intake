@@ -1,0 +1,16 @@
+[
+ {
+  "finding_id": "finding-38136e03611df8ba7cd5fd91",
+  "finding_text": "The firm manufactures admixtures from commercially available finished products. The firm performs numerous manual aseptic manipulations in the filling of the sterile injectable drug products intended for patient use.",
+  "finding_text_ko": "귀사는 시판 완제품으로 혼합 제제를 제조한다. 귀사는 환자에게 사용할 무균 주사제를 충전하면서 수작업 무균 조작을 많이 수행한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0cd4c910e18c57e77aa3df11",
+  "finding_text": "There is no Quality Unit. Specifically, your firm has no Quality Unit.",
+  "finding_text_ko": "품질부서가 없다. 구체적으로, 귀사에는 품질부서가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

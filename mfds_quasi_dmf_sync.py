@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""식약처 의약외품 허가 품목·원료의약품 등록(DMF) 받기 → 252 저장층(mfds_quasi_item·mfds_dmf).
+"""식약처 의약외품 허가 품목·원료의약품 등록(DMF) 받기 → 253 저장층(mfds_quasi_item·mfds_dmf).
 
 원천(공공데이터포털, 두 번째 키):
   quasi  15095679 QdrgPrdtPrmsnInfoService03 / getQdrgPrdtPrmsnInfoInq03  (키 칸 ITEM_SEQ)
@@ -85,7 +85,7 @@ def _sha(obj: dict[str, Any]) -> str:
 
 
 def to_row(name: str, item: dict[str, Any]) -> dict[str, Any] | None:
-    """응답 한 줄 → 저장 한 줄(252 넣기 함수의 칸). 키가 없거나 꼴이 아니면 None."""
+    """응답 한 줄 → 저장 한 줄(253 넣기 함수의 칸). 키가 없거나 꼴이 아니면 None."""
     cfg = DATASETS[name]
     row = {k: _text(item.get(src)) for k, src in cfg["fields"].items()}
     for k in cfg["dates"]:
@@ -226,7 +226,7 @@ class Survey:
 
 
 class Store:
-    """PostgREST. 읽기(허가 품목 목록)와 252 함수 호출."""
+    """PostgREST. 읽기(허가 품목 목록)와 253 함수 호출."""
 
     def __init__(self, url: str, key: str) -> None:
         import requests

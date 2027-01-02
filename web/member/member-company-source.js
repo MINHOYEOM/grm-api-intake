@@ -172,7 +172,7 @@
     },
     getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
-    // 252 의약외품·DMF — 고르는 회사의 업체 키로. 252 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
+    // 253 의약외품·DMF — 고르는 회사의 업체 키로. 253 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
     // 의약품 목록처럼 끝까지 나눠 받는다. 다 받지 못하면 rows 가 total 보다 적고, 화면이 받은 수와 전체 수를 함께 보인다.
     listQuasi: function (c) {
       if (abroad(c.id)) return Promise.resolve(null);

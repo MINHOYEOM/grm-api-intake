@@ -1,5 +1,5 @@
 -- 별도 테스트 DB 에서만 실행한다. member_signal_own_unplaced.sql 을 끝낸 그 DB(248 까지 올린 자리)에 이어서 부른다 — 사슬을 다시 쌓지 않는다(작업 10분 상한).
--- 252 ⑤: 원료의약품 등록번호 정리 함수와, 248 의 원료 처분 판정이 그 함수를 쓰는지. 다른 줄은 한 글자도 바뀌지 않는다. 업체·문서는 지어낸 것이다.
+-- 253 ⑤: 원료의약품 등록번호 정리 함수와, 248 의 원료 처분 판정이 그 함수를 쓰는지. 다른 줄은 한 글자도 바뀌지 않는다. 업체·문서는 지어낸 것이다.
 \set ON_ERROR_STOP on
 select t.ok(position('own_unplaced as (' in pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure)) > 0, '248 까지 올린 자리');
 create temp table f8 as select unnest(array['홀로제약', '맡김제약', '이웃제약', '영국제약', '가상제약', '예시제조', '무균제약']) as f;
@@ -13,11 +13,11 @@ insert into public.findings (finding_id, raw_signal_id, document_id, finding_tex
   select 'f-' || id, id, 'admin-' || id, '원문', '사유', 'KO', 'ok', 'accepted', 'MFDS', kind, firm from d9;
 insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) select id, kind, firm, scopes, '{}', repeat('1', 64), 't' from d9;
 
-select t.ok(t.reach('u-api-hp') = '["unplaced"]', '252 앞: 영문 두 글자 번호는 원료 처분으로 보지 않는다 ' || t.reach('u-api-hp')::text);
+select t.ok(t.reach('u-api-hp') = '["unplaced"]', '253 앞: 영문 두 글자 번호는 원료 처분으로 보지 않는다 ' || t.reach('u-api-hp')::text);
 create temp table s9 as select f, public.member_signal_list_for(null, f) as list from f8;
 create temp table b9 as select pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure) as d;
 
-\ir ../../web/migrations/252_mfds_quasi_dmf.sql
+\ir ../../web/migrations/253_mfds_quasi_dmf.sql
 -- 번호 정리 — 12-31 운영 처분에 실제로 나온 둘레 표기(번호는 지어낸 것)
 select t.ok(public.mfds_api_reg_nos(x) = y::text[], '번호 ' || x || ' → ' || public.mfds_api_reg_nos(x)::text) from (values
   ('세파제돈나트륨(제20200825-210-J-723호)', '{20200825-210-J-723}'),
@@ -37,7 +37,7 @@ select t.ok(public.mfds_api_reg_nos(x) = y::text[], '번호 ' || x || ' → ' ||
 select t.ok(public.mfds_api_reg_nos(null) = '{}', '빈 글');
 
 select t.ok(position('mfds_api_reg_nos(r.title)' in pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure)) > 0, '판정이 함수를 쓴다');
-select t.ok(t.reach('u-api-hp') = '["unplaced", "api"]', '252 뒤: 원료 처분 ' || t.reach('u-api-hp')::text);
+select t.ok(t.reach('u-api-hp') = '["unplaced", "api"]', '253 뒤: 원료 처분 ' || t.reach('u-api-hp')::text);
 select t.ok(t.reach('u-api') = '["unplaced", "api"]' and t.reach('u-api2') = '["unlisted_item", "api"]' and t.reach('u-attach') = '["unplaced"]', '앞의 판정은 그대로');
 -- 바뀐 것은 u-api-hp 의 reach 하나뿐이다
 select t.ok((select jsonb_agg(i order by n) from jsonb_array_elements(public.member_signal_list_for(null, s9.f) -> 'items') with ordinality x(i, n)
@@ -47,12 +47,12 @@ select t.ok((select jsonb_agg(i order by n) from jsonb_array_elements(public.mem
 
 -- 두 번 올리기, 되돌리기(248 의 글자 그대로), 다시 올리기
 create temp table b10 as select pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure) as d;
-\ir ../../web/migrations/252_mfds_quasi_dmf.sql
+\ir ../../web/migrations/253_mfds_quasi_dmf.sql
 select t.ok(d = pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure), '두 번 올려도 같다') from b10;
-\ir ../../web/migrations/rollback/252_mfds_quasi_dmf_down.sql
+\ir ../../web/migrations/rollback/253_mfds_quasi_dmf_down.sql
 select t.ok(d = pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure), '되돌리면 248 의 본문') from b9;
 select t.ok(to_regprocedure('public.mfds_api_reg_nos(text)') is null and to_regclass('public.mfds_dmf') is null, '남는 것이 없다');
 select t.ok(t.reach('u-api-hp') = '["unplaced"]', '되돌리면 앞의 판정');
-\ir ../../web/migrations/252_mfds_quasi_dmf.sql
+\ir ../../web/migrations/253_mfds_quasi_dmf.sql
 select t.ok(d = pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure), '다시 올리면 같은 본문') from b10;
-\echo '252 ⑤ 확인 끝'
+\echo '253 ⑤ 확인 끝'

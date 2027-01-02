@@ -1,4 +1,4 @@
-"""252 의약외품·DMF 받기 도구 — 가짜 포털로. 저장 없는 survey, 키 중복, 다른 줄이면 넣기 전에 멈춤, 값이 결과에 남지 않음."""
+"""253 의약외품·DMF 받기 도구 — 가짜 포털로. 저장 없는 survey, 키 중복, 다른 줄이면 넣기 전에 멈춤, 값이 결과에 남지 않음."""
 import argparse
 import json
 import os
@@ -105,9 +105,9 @@ class QuasiDmfSync(unittest.TestCase):
         f = out["datasets"]["dmf"]["survey"]["firms"]
         self.assertEqual((f["applicant"]["same_key_as_drug_firm"], f["maker"]["same_key_as_drug_firm"]), (1, 0))
 
-    def test_quasi_rows_match_the_252_upsert_columns(self):
+    def test_quasi_rows_match_the_253_upsert_columns(self):
         r = q.to_row("quasi", quasi("300000009"))
-        mig = (Path(__file__).resolve().parent.parent / "web/migrations/252_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
+        mig = (Path(__file__).resolve().parent.parent / "web/migrations/253_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
         cols = mig.split("from jsonb_to_recordset(p_rows) x(", 1)[1].split(");", 1)[0]
         want = {c.strip().split()[0] for c in cols.split(",")}
         self.assertEqual(set(r), want)

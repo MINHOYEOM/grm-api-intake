@@ -146,7 +146,7 @@
     nav.textContent = "";
     nav.hidden = !full && !panels[on];
     TABS.forEach(function (t) {
-      if (t[0] === "products" && on !== t[0] && state && state.company === company && tabless()) return;   // 제품이 없는 제조사, 의약외품만 가진 회사(252)
+      if (t[0] === "products" && on !== t[0] && state && state.company === company && tabless()) return;   // 제품이 없는 제조사, 의약외품만 가진 회사(253)
       if (!full && t[0] === "products") return;
       var a = link("mc-tab", t[0], null, !full && t[0] === "signals" ? T("회사 등록", "Add a company") : t[1]);
       if (t[0] === on) a.setAttribute("aria-current", "page");
@@ -309,7 +309,7 @@
     if (c.country) return c.n_permits + c.n_other ? T((c.n_other ? "품목 " : "허가 품목 ") + N(c.n_permits + c.n_other) + "개", cnt(c.n_permits + c.n_other, c.n_other ? "product" : "licensed product")) : c.n_discontinued ? STATUS.discontinued + " " + N(c.n_discontinued) + T("개", "") : c.n_tentative ? STATUS.tentative + " " + N(c.n_tentative) + T("개", "") : "";
     var act = c.active == null ? c.total : c.active;   // 첫 화면과 같은 수(정상 허가). 모를 때만 전체 수
     if (act) return T("허가 품목 " + N(act) + "개", cnt(act, "licensed product"));
-    if (c.quasi_on && c.quasi) return T("의약외품 " + N(c.quasi) + "개", cnt(c.quasi, "quasi-drug"));   // 252
+    if (c.quasi_on && c.quasi) return T("의약외품 " + N(c.quasi) + "개", cnt(c.quasi, "quasi-drug"));   // 253
     var l = [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean);
     if (!l.length && c.certs) l = [T("GMP 적합판정서 " + N(c.certs) + "건", cnt(c.certs, "GMP certificate"))];
     if (!l.length && c.consigned) l = [T("국내 품목 " + N(c.consigned) + "개 수탁제조", "Makes " + cnt(c.consigned, "Korean product"))];
@@ -474,7 +474,7 @@
   var QBASE = T("품목은 완제의약품·의약외품 허가 기준. 한약제제·원료의약품 제외", "Products: finished drug product and quasi-drug licences. Herbal medicines and APIs excluded");
   var QPBASE = T("품목은 한국 완제의약품·의약외품 허가, 미국 FDA 허가·등록, EU 중앙허가 기준. 한약제제·원료의약품 제외", "Products: finished drug product and quasi-drug licences in Korea, FDA-approved and FDA-listed in the US, centrally authorised in the EU. Herbal medicines and APIs excluded");
   function base(text) { var q = state && state.quasi_on; return el("p", { "class": "mc-base" }, text === PBASE && q ? QPBASE : text || (q ? QBASE : BASE)); }
-  // 252 개수 — 의약외품 자료가 들어온 뒤에만 '의약품 N개 · 의약외품 M개'(0 은 빼고, 더한 수는 적지 않는다). 그 전에는 지금 문구
+  // 253 개수 — 의약외품 자료가 들어온 뒤에만 '의약품 N개 · 의약외품 M개'(0 은 빼고, 더한 수는 적지 않는다). 그 전에는 지금 문구
   // 둘 다 0(의약품이 모두 취하·만료이고 정상 의약외품도 없다)이면 숫자 없이 '허가 품목'
   function counts(drug, quasi, on) {
     var parts = D.countParts(drug, quasi, on);
@@ -711,7 +711,7 @@
     out.push(staleBox());
     drawMail(); out.push(lost);
     if (state.sites) out.push(plants());
-    if (tabless()) { if ((state.quasi || []).length) out.push(quasiPart(state.quasi)); out.push(dmfSec()); }   // 252
+    if (tabless()) { if ((state.quasi || []).length) out.push(quasiPart(state.quasi)); out.push(dmfSec()); }   // 253
     function part(k, title, list, draw, n) {
       if (!list.length) return;
       var few = open[k] ? list : list.slice(0, n), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
@@ -1095,7 +1095,7 @@
     function draw(at) {
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), found = state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return picked(p).length; }), rest = live2.filter(function (p) { return !picked(p).length; });
-      // 252 의약외품 — 있을 때만 묶음 제목 둘(의약품·의약외품). 찾은 수는 묶음마다 따로, 더한 수를 적지 않는다
+      // 253 의약외품 — 있을 때만 묶음 제목 둘(의약품·의약외품). 찾은 수는 묶음마다 따로, 더한 수를 적지 않는다
       var quasi = state.quasi || [], qfound = quasi.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       hot.sort(function (a, b) { return rankOf(picked(a)[0]) - rankOf(picked(b)[0]) || byName(a, b); });
       box.textContent = "";
@@ -1292,7 +1292,7 @@
           return l.length ? fold(e[0], e[1] + N(l.length) + T("개", ""), e[3], function () { return e[4] === "US" ? ftable("US", l) : ptable(l, l.some(function (p) { return recent(p).length; })); }) : null;
         }).filter(Boolean);
       if (ends.length) add(box, el("div", { "class": "mc-ends" }, ends));
-      var qf = !on("KR") ? [] : (state.quasi || []).filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);   // 252
+      var qf = !on("KR") ? [] : (state.quasi || []).filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);   // 253
       if (qf.length) add(box, quasiPart(qf, draw, words.length > 0));
       if (!words.length && on("KR")) add(box, dmfSec());
       if (!words.length && (!filter.land || filter.land === "US")) add(box, madeSec(12));
@@ -1301,7 +1301,7 @@
     put([head("products"), bar, find, box]);
     tabs(); draw();
   }
-  // 252 의약외품 — 품목 화면으로 잇지 않는다(상세 칸이 의약품과 다르다). 주성분 대신 허가 자료의 분류를 보인다.
+  // 253 의약외품 — 품목 화면으로 잇지 않는다(상세 칸이 의약품과 다르다). 주성분 대신 허가 자료의 분류를 보인다.
   function qtable(list) {
     return table([T("품목", "Product"), T("분류", "Category")], list.map(function (p) {
       var sub = p.status === "active" ? "" : pstatus(p) + (p.ended ? " " + p.ended : "");

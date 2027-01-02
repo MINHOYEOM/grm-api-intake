@@ -241,7 +241,7 @@ class SourceTextTest(unittest.TestCase):
     def test_address_carries_only_the_screen_kind(self):
         self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), [
             'history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);',
-            'history.replaceState(history.state, "", "#signals"); h = here(); tab = TAB_OF[h.v]; }',      # 숨긴 제품 탭 주소 → 첫 화면(252). 화면 종류만
+            'history.replaceState(history.state, "", "#signals"); h = here(); tab = TAB_OF[h.v]; }',      # 숨긴 제품 탭 주소 → 첫 화면(253). 화면 종류만
             'history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));'])
         self.assertIn('v = "signals" + (k ? "/" + k : "")', UI)      # 종류 이름만 붙는다
 
@@ -807,7 +807,7 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
         self.assertIn('ic("search")), base(state && lands().length ? PBASE : "")); }', UI)   # 품목 목록. 결과가 0건이어도 그대로 있다
         self.assertIn('T("검색", "Search"))), base(baseText()));', UI)    # 회사 찾기. 해외 회사를 찾는 방식이면 처음부터 그 범위를 적는다
         self.assertIn("function baseText() { return D.foreign() ? ", UI)
-        self.assertIn('text === PBASE && q ? QPBASE : text || (q ? QBASE : BASE)); }', UI)   # 품목 목록과 조회 범위는 품목 기준. 의약외품 판이 들어온 뒤(252)에만 의약외품을 넣는다
+        self.assertIn('text === PBASE && q ? QPBASE : text || (q ? QBASE : BASE)); }', UI)   # 품목 목록과 조회 범위는 품목 기준. 의약외품 판이 들어온 뒤(253)에만 의약외품을 넣는다
         for head in ("var QBASE =", "var QPBASE ="):
             for ko, en in one(head):
                 self.assertRegex(ko, "^품목은 .*완제의약품·의약외품 허가.*기준. 한약제제·원료의약품 제외$")
@@ -928,7 +928,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
-    def test_252_quasi_and_dmf_are_added_only_when_present(self):
+    def test_253_quasi_and_dmf_are_added_only_when_present(self):
         """의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 제품·개수·시그널이 지금과 같고, 있으면 따로 담긴다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -950,7 +950,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertIsNotNone(got, r.stderr[-800:])
         same = [["300000001", "300000002"], 2, 0]
         self.assertEqual(got[0], same + [[], [], False])              # 원천에 함수가 없다
-        self.assertEqual(got[1], same + [[], [], False])              # 252 을 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertEqual(got[1], same + [[], [], False])              # 253 을 올리기 전 — 실패해도 화면은 지금과 같다
         self.assertFalse(got[2][5])                                   # 줄은 왔어도 판을 끝까지 받은 때(synced)가 없으면 문구는 그대로
         self.assertEqual(got[2][:3], same)                            # 의약품 제품·개수는 의약외품으로 늘지 않는다
         self.assertEqual(got[2][3], [["900000001", "quasi", "active", "치약제"], ["900000002", "quasi", "withdrawn", ""]])   # 의약품과 겹친 코드는 빼다
@@ -959,7 +959,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         for s in ('if (quasi.length && found.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 "', 'T("의약외품 " + N(list.length) + "개"',
                   "Math.min(50, qlive.length - filter.qa)", 'ko("b", "mc-qn", p.name)', 'if (!l.length) return null;',
                   'qa: 50, land: "" }', "if (!words.length) add(box, dmfSec());", "if (!words.length && on(\"KR\")) add(box, dmfSec());",
-                  "if (tabless()) { if ((state.quasi || []).length) out.push(quasiPart(state.quasi)); out.push(dmfSec()); }   // 252"):
+                  "if (tabless()) { if ((state.quasi || []).length) out.push(quasiPart(state.quasi)); out.push(dmfSec()); }   // 253"):
             self.assertIn(s, UI)
         w = UI[UI.index("  function world()"):UI.index("  function farView(")]
         self.assertLess(w.index("quasiPart(qf, draw"), w.index("add(box, madeSec(12))"))
@@ -968,11 +968,11 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertIn("if (abroad(c.id)) return Promise.resolve(null);", src[src.index("listQuasi:"):src.index("listSignals:")])   # 해외 회사는 부르지 않는다
         for s in ('call("mfds_quasi_items_for_firm"', 'call("mfds_dmf_for_firm"'):
             self.assertIn(s, src)
-        mig = (WEB_DIR / "migrations/252_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
+        mig = (WEB_DIR / "migrations/253_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
         self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
         self.assertNotIn("bizrno", mig.lower())
 
-    def test_252_copy_changes_only_after_quasi_data_arrives(self):
+    def test_253_copy_changes_only_after_quasi_data_arrives(self):
         """의약외품 자료가 끝까지 들어오기 전에는 지금 문구 그대로, 들어온 뒤에는 '의약품 N개'(· 의약외품 M개)와 새 기준 줄."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -1000,7 +1000,7 @@ const q = synced => async () => ({total: 1, synced, rows: [{item_seq: '900000001
         self.assertIn("return { quasi: typeof x.quasi === \"number\" ? x.quasi : null, quasi_on: !!qon,", LIVE_JS)
         self.assertIn("firm(x, r.quasi_synced)", LIVE_JS)       # 지금 247 찾기 함수는 quasi_synced 를 주지 않는다 → 지금 문구
 
-    def test_252_quasi_and_dmf_are_read_to_the_end(self):
+    def test_253_quasi_and_dmf_are_read_to_the_end(self):
         """의약외품 500줄·DMF 200줄을 넘는 회사도 끝까지 나눠 받는다. 다 받지 못하면 받은 수를 전체처럼 적지 않는다."""
         r = subprocess.run([shutil.which("node"), "-"], input="""
 const N = {q: 1203, d: 731}, stop = {q: Infinity, d: Infinity}, calls = [];
@@ -1043,12 +1043,12 @@ D.load({id: 'z'}).then(s => console.log(JSON.stringify([s.quasi_total, s.quasi_a
                   'quasiPart(qfound, draw, words.length > 0)'):
             self.assertIn(s, UI)
 
-    def test_252_counts_never_draw_an_empty_link(self):
+    def test_253_counts_never_draw_an_empty_link(self):
         """의약품이 모두 취하·만료이고 정상 의약외품도 0이면 머리는 의약외품으로 세지 않고(qon 이 거짓) 지금처럼, 세는 함수도 빈 줄 대신 '허가 품목'."""
         self.assertIn('if (!parts.length) return T("허가 품목", "Licensed products");', UI)
         self.assertEqual(_pure("console.log(JSON.stringify(GRM_MEMBER_DATA.countParts(0, 0, true)));"), [])
 
-    def test_252_products_tab_only_with_drug_licences(self):
+    def test_253_products_tab_only_with_drug_licences(self):
         """그릴 품목이 없으면(의약외품만 가진 회사·247 제조사) 제품 탭을 그리지 않고, #products 로 들어오면 첫 화면. 판단은 한 곳(tabless)."""
         got = _pure("""const D = GRM_MEMBER_DATA, F = (p, rx) => ({products: p, made: {rx: rx, otc: []}});
 console.log(JSON.stringify([[null, {total: 0}, {total: 0, quasi: [1]}, {total: 3}, {total: 0, foreign: F([1], [])}, {total: 0, foreign: F([], [1])}, {total: 0, foreign: F([], [])}].map(D.productsTab),
@@ -1250,13 +1250,13 @@ class LiveSourceTest(unittest.TestCase):
         # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail", "foreign_counts_for_entp",
-                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 252 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
+                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 253 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
-        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227", "252") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
+        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227", "253") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
         for fn in known - {"foreign_counts_for_entp"}:
             self.assertIn(f"function public.{fn}(", sql)
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
@@ -1468,7 +1468,7 @@ class ForeignProductTest(unittest.TestCase):
           const EN = false, T = (k, e) => k, N = String, cnt = String, tx = (o, k) => o[k], stamp = String, D = { local: () => true }, company = { id: "k", name: "예시" }, cname = c => c.name;
           const KIND = { cases: "동일 성분 회수", fda: "FDA", regs: "고시" }, SORTS = [], FEW = 5, LAND = { KR: "한국", US: "미국", EU: "EU" }, STATUS = {}, on = "home", MADE = "", lost = null, bell = null, NOLIC = "";
           const sortName = k => k, ownT = () => "회수·처분", groups = () => ({ rest: [] }), sets = () => ({}), here = () => ({ f: "" }), staleBox = () => null, drawMail = () => {}, plain = () => null, base = () => null, madeSec = () => null, consigned = () => null, open = {}, hasMade = () => false, maker = () => false, byName = () => 0, ftable = () => null;
-          const farAll = () => state.foreign ? state.foreign.products : [], listed = k => farAll().filter(p => p.country === k && p.status === "active" && !p.unmarked), lands = () => ["US", "EU"].filter(k => farAll().some(p => p.country === k)), tabless = () => false;   // 252: 제품 탭이 있는 회사
+          const farAll = () => state.foreign ? state.foreign.products : [], listed = k => farAll().filter(p => p.country === k && p.status === "active" && !p.unmarked), lands = () => ["US", "EU"].filter(k => farAll().some(p => p.country === k)), tabless = () => false;   // 253: 제품 탭이 있는 회사
           let out, state; const put = l => { out = flat(l); }, view = null, document = null, live = {};
           """ + code + """
           const draw = (more, products) => { state = Object.assign({ company, products: products || [{ status: "active" }], total: 1, sources: [{ name: "식약처", ok_at: "2026" }], covered: { own: 1, inspection: 1, term: 1, regs: 1, cases: 1 }, lost: {}, changes: [], signals: [] }, more); home(); return out; };

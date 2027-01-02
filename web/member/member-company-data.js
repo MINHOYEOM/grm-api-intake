@@ -7,7 +7,7 @@
      searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
                                   permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
                                   사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
-                                  quasi 는 정상 의약외품 수(모르면 null), quasi_on 은 의약외품 판이 끝까지 들어왔는가(그 전에는 지금 문구) (252 뒤 찾기)
+                                  quasi 는 정상 의약외품 수(모르면 null), quasi_on 은 의약외품 판이 끝까지 들어왔는가(그 전에는 지금 문구) (253 뒤 찾기)
                                   former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
@@ -31,8 +31,8 @@
          recall_from = 회수를 모으기 시작한 날. 그 전의 회수는 없으므로 '0' 옆에 이 날짜를 적는다.
          signals.checked(250) = {fda_483, fda_warning_letter, fda_recall, fda_import_alert} 각각 {at 시각·날짜(수입경보)·null, late}. 250 을 적용하기 전에는 이 칸이 없다.
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listQuasi(company)           있으면: {total, synced(끝까지 받은 때, 없으면 null), rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (252). 없거나 실패하면 묶음 없이 지금 화면
-     listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(252)
+     listQuasi(company)           있으면: {total, synced(끝까지 받은 때, 없으면 null), rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (253). 없거나 실패하면 묶음 없이 지금 화면
+     listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(253)
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
                                   ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
@@ -657,7 +657,7 @@
       if (cache.id === company.id) { cache.list.then(told).catch(quiet); return cache.p.then(settle); }
       var S = root.GRM_MEMBER_SOURCE, abroad = !!company.country;
       var extra = S.extras ? guard(function () { return S.extras(company); }).catch(function () { return { missed: { foreign: true, sites: true } }; }) : Promise.resolve(null);
-      // 252: 의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 빈 목록 — 제품·시그널·개수는 의약품만으로 지금과 같다. 해외 회사는 부르지 않는다.
+      // 253: 의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 빈 목록 — 제품·시그널·개수는 의약품만으로 지금과 같다. 해외 회사는 부르지 않는다.
       var more1 = function (f) { return !abroad && S[f] ? Promise.resolve().then(function () { return S[f](company); }).catch(function () { return null; }) : Promise.resolve(null); };
       var more = Promise.all([more1("listQuasi"), more1("listDmf")]);
       var list = guard(function () { return S.listProducts(company); }).then(function (r) {
@@ -751,7 +751,7 @@
     byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
-  // 252 의약외품·DMF — 의약품 목록과 같은 줄 모양으로. 전체 수·정상 수는 서버가 센 것(다 받지 못해도 머리 개수가 틀리지 않는다)
+  // 253 의약외품·DMF — 의약품 목록과 같은 줄 모양으로. 전체 수·정상 수는 서버가 센 것(다 받지 못해도 머리 개수가 틀리지 않는다)
   function quasiDmf(state, m, seen) {
     var q = (m && m[0]) || {}, d = (m && m[1]) || {}, qs = {};
     state.quasi_on = !!q.synced;   // 자료가 실제로 들어온 뒤에만 문구를 바꾼다
@@ -792,7 +792,7 @@
     if (!on) return [["product", drug || 0]];
     return [["drug", drug || 0], ["quasi", quasi || 0]].filter(function (x) { return x[1] > 0; });
   }
-  // 제품 탭은 그릴 품목이 있을 때만 — 한국 의약품 허가, 해외 허가 품목, 라벨에 제조소로 적힌 미국 품목 중 하나라도. 의약외품만 가진 회사(252)는
+  // 제품 탭은 그릴 품목이 있을 때만 — 한국 의약품 허가, 해외 허가 품목, 라벨에 제조소로 적힌 미국 품목 중 하나라도. 의약외품만 가진 회사(253)는
   // 첫 화면에 같은 목록이 나오므로 탭을 그리지 않고, 그 주소(#products)로 들어오면 첫 화면을 보인다(화면의 tabless). 자료를 받기 전(null)에는 정하지 않는다.
   function productsTab(s) {
     var f = s && s.foreign;

@@ -3959,6 +3959,18 @@
        ]
       },
       {
+       "id": "finding-92c8be5e327318c88bb93cee",
+       "doc": "fda483-193642",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Berkshire Sterile Manufacturing",
+       "ctry": "USA",
+       "date": "2026-07-15",
+       "text": "Adequate contamination control during the manufacture of drug product is not used when appropriate.",
+       "url": "https://www.fda.gov/media/193642/download",
+       "cl": []
+      },
+      {
        "id": "finding-f448f47eba22d3aac4b6ed3a",
        "doc": "fda483-193549",
        "ag": "FDA",
@@ -7110,6 +7122,18 @@
        ]
       },
       {
+       "id": "finding-af0c5b6d9837fb9130dd96b1",
+       "doc": "fda483-195561",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Catalent Maryland, Inc",
+       "ctry": "USA",
+       "date": "2026-10-27",
+       "text": "Written procedures for sterility release testing of [redacted] drug product are deficient in that they do not specify a time frame for samples to be tested.",
+       "url": "https://www.fda.gov/media/195561/download",
+       "cl": []
+      },
+      {
        "id": "finding-caf8d3bbc086dfaed1a7298e",
        "doc": "8909d4bb39b5",
        "ag": "FDA",
@@ -8139,6 +8163,18 @@
        ]
       },
       {
+       "id": "finding-7e0ef0e727ff58956b1de384",
+       "doc": "fda483-196373",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Qilu Pharmaceutical Co., LTD.",
+       "ctry": "China",
+       "date": "2026-11-17",
+       "text": "Airflow visualization studies used to qualify the operation of the restricted access barrier system used to aseptically fill and seal canisters of [redacted] sterile drug substance on line [redacted] do not allow adequate visualization of the airflow patterns at critical areas at the filling and capping stations.",
+       "url": "https://www.fda.gov/media/196373/download",
+       "cl": []
+      },
+      {
        "id": "finding-7f0645259cae120cf3fe56be",
        "doc": "fda483-196372",
        "ag": "FDA",
@@ -8425,6 +8461,18 @@
        "cl": [
         "21 CFR 211.113"
        ]
+      },
+      {
+       "id": "finding-d05f7e130335b936db60c59e",
+       "doc": "fda483-196373",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Qilu Pharmaceutical Co., LTD.",
+       "ctry": "China",
+       "date": "2026-11-17",
+       "text": "The sterilized reusable microfiber cleaning cloths used to clean and disinfect the interior of [redacted] restricted access barrier system used to aseptically [redacted] and seal canisters of [redacted] sterile drug substance on line [redacted] have been shown to shed [redacted] during qualification study V-C-(R)-660102700008 and are stored in open bowls in the Grade B environment before being brought into the unit for cleaning.",
+       "url": "https://www.fda.gov/media/196373/download",
+       "cl": []
       },
       {
        "id": "finding-ddbd203cce79f6a50e8d3f64",

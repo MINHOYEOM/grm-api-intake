@@ -228,7 +228,7 @@
   "finding_text_md5": "e3ace8bdb6f2e1b8863646f7c6f3c7ef",
   "detail_text": "Specifi call y, During the production of prescription numbers r edacted [redacted] During the production of prescription numbers redacted [redacted] perf ormed on 2/6/17 as well as the production of ondansetron 2mg/ml batch number B:36222 performed on 2/7/17, the technician was observed leaving the IS05 hood to retrieve additional materials needed during compounding. However, the technician did not sanitize their hands again each time prior to performing work in the ISO 5 hoods.",
   "detail_text_ko": "구체적으로, 처방번호 redacted [redacted] 의 생산 중, 처방번호 redacted [redacted] 의 생산 중, 2/6/17에 수행된 생산과 2/7/17에 수행된 ondansetron 2mg/ml 배치 번호 B:36222 의 생산 중에, 기술자가 조제에 필요한 추가 자재를 가져오기 위해 IS05 후드를 벗어나는 것이 관찰되었다. 그러나 기술자는 ISO 5 후드에서 작업하기 전에 매번 손을 다시 소독하지 않았다.",
-  "expected_detail_ko_md5": "5a4f1000de72a305e6d43b57887f6415"
+  "expected_detail_ko_md5": "e44de610c8ff04727a21d984471e8dbd"
  },
  {
   "finding_id": "finding-3cfe8effc1fcba45f28dba84",

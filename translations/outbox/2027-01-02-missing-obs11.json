@@ -1,0 +1,140 @@
+[
+ {
+  "finding_id": "finding-b414f7bb1e44ce4deb5825b3",
+  "finding_text": "Failure to establish and maintain an effective Quality System to prevent Data Integrity breaches and to ensure the employees can report GMP-related concerns without fear of identification or retaliation.",
+  "finding_text_ko": "데이터 완전성(DI) 위반을 막고, 직원이 신원 노출이나 보복을 두려워하지 않고 GMP 관련 우려를 신고할 수 있도록 하는 효과적인 품질 시스템을 수립하고 유지하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-47031c675f3497bb17862132",
+  "finding_text": "Your firm failed to comply with the requirements ofsection 582(c) of the FD&C Act, as amended by the Drug Supply Chain Security Act (DSCSA).",
+  "finding_text_ko": "귀사는 의약품공급망보안법(DSCSA)으로 개정된 FD&C 법 섹션 582(c)의 요건을 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9499dd671bccaa5f38f39686",
+  "finding_text": "water used in the manufacturing steps of non-sterile APIs intended for use in further processing to producea sterile drug product is not monitored and controlled for objectionable organisms.",
+  "finding_text_ko": "추가 가공해 무균 의약품을 만드는 데 쓰이는 비무균 원료의약품(API)의 제조 단계에 사용되는 물은 유해 미생물에 대해 모니터링되거나 관리되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6398047bae60413f0b5e2396",
+  "finding_text": "Non-microbial contamination was observed in your production area.",
+  "finding_text_ko": "생산 구역에서 비미생물 오염이 관찰되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a01385e140323b51642b463a",
+  "finding_text": "There is no evidence that [redacted] testing is being perfonned for sterile products.",
+  "finding_text_ko": "무균 제품에 대해 [redacted] 시험을 수행한다는 근거가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dc204c154b81d0d6ff1d5d6a",
+  "finding_text": "The use of the sporicidal disinfectant, [redacted], in the ISO 5 areas is inadequate in that the contact time of [redacted] minutes has not been substantiated.",
+  "finding_text_ko": "ISO 5 구역에서 살포자 소독제 [redacted]를 사용하는 방식이 부적절하다. [redacted]분의 접촉 시간이 입증되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8b45efa0affc8312d82e70b4",
+  "finding_text": "Your outsourcing facility has not submitted a compounded drug product report to FDA upon initial registration as an outsourcing facility as required by section 503B(b)(2)(A).",
+  "finding_text_ko": "귀사의 아웃소싱 시설은 503B(b)(2)(A)가 요구하는 대로 아웃소싱 시설로 최초 등록할 때 조제 의약품 보고서를 FDA에 제출하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eaf12af6da921b24e1156a9f",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established and followed.",
+  "finding_text_ko": "무균이라고 표시한 의약품의 미생물 오염을 방지하기 위한 절차가 수립되지 않았고 준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-01a27c739b6a6e94cddf58fa",
+  "finding_text": "The Personnel behavior and practices in aseptic process area, document number AP-SMC-020, establish the responsibility of the In Process Quality Assurance (PQA) department, for example, “To verify the practices inasepticprocess aréa as.per checklist.”",
+  "finding_text_ko": "무균 공정 구역의 작업자 행동 및 관행 문서(문서 번호 AP-SMC-020)는 공정 중 품질보증 부서의 책임을 정하고 있으며, 그 예로 “점검표에 따라 무균 공정 구역의 관행을 확인한다”고 되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-83d44ddfcd15f0165f1ee393",
+  "finding_text": "To perform the requisite.aseptic set up operations ofthe aseptic fill line. Parenteral, the production. operator accesses the Restricted Access Barrier'System (\"2ABS) via the fill equipment access pane] [ex., that.is approximately”",
+  "finding_text_ko": "주사제 무균 충전 라인에 필요한 무균 설치 작업을 수행하기 위해 생산 작업자는 충전 설비 접근 패널(예: 약 (판독 불가))을 통해 제한 접근 배리어 시스템(RABS)에 접근한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "\"2ABS 는 RABS 의 깨진 글자라 국문에서 뺌, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-8eae167d2b3e117ec82ae4cd",
+  "finding_text": "Production operators wear protective eyewear (i.¢., goggles) during the aseptic processing of a finished drug product.",
+  "finding_text_ko": "생산 작업자는 완제의약품의 무균 공정 중에 보안경(즉, 고글)을 착용한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5a97aa53df4d975e7c74871e",
+  "finding_text": "we aseptic fil! lines in include the use of that assist to diffuse the HEPA filter air into the Grade-A of the RABS.",
+  "finding_text_ko": "(판독 불가) 무균 충전 라인은 HEPA 필터 공기를 RABS의 Grade-A로 확산시키는 것을 돕는 (판독 불가)를 사용한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a47c03b17f692eb700883d71",
+  "finding_text": "The.Handling ofMicrobial Isolates, document number, ACM-QCM-004, dated 15 Jun 2022, the:general procédure/requirément establish that the “Microbial identification shall becarried out for data trending.",
+  "finding_text_ko": "미생물 분리균의 취급 문서(문서 번호 ACM-QCM-004, 2022년 6월 15일자)의 일반 절차/요건은 “데이터 경향 분석을 위해 미생물 동정을 수행해야 한다”고 정하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-1894f76211fd913decc91645",
+  "finding_text": "TheEnvironment Monitoring Program i Aseptic Manufacturing Are” dated 21 Mar 2017 describes the intent “is.to evaluate thepotential risk prominent toaseptic areas” and “to capture.the potential viable contaminants in theaseptic.areas with respectto, Riskidentification and justification for environment monitoring location and frequency” and “To evaluate the:existing and. additional Jocation-to. identify the. worst and representative location”.",
+  "finding_text_ko": "2017년 3월 21일자 “무균 제조 구역 환경 모니터링 프로그램”은 그 의도를 “무균 구역에 두드러진 잠재 위험을 평가하는 것”, “위험 식별 및 환경 모니터링 위치와 빈도의 타당성과 관련하여 무균 구역의 잠재적 생균 오염원을 포착하는 것”, “기존 및 추가 위치를 평가하여 최악이면서 대표성 있는 위치를 식별하는 것”이라고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-2e82bd5e6365199e9329bec3",
+  "finding_text": "The. 18 Dec.2020 QualityRisk Management — document Environment Monitoring Locationat” of - describes an evaluation was performed “to determine current rationalized sample locationsforviable and non-viablé.monitoring during environmental monitoring programme is adequate.”",
+  "finding_text_ko": "2020년 12월 18일자 품질 위험 관리 문서인 (판독 불가)의 환경 모니터링 위치 문서는 “환경 모니터링 프로그램의 생균 및 비생균 모니터링을 위해 현재 타당화한 검체 채취 위치가 적절한지 판단하기 위한” 평가를 수행했다고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_added": "영문 날짜를 국문 날짜(월 숫자)로 옮김, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-349678d001eee46353bf9f25",
+  "finding_text": "The. Air Flow Visualization Study & Recovery Study, documentnumber AP-SM-MIS-05-04, describes the purpose for the air flow, for example",
+  "finding_text_ko": "기류 시각화 시험 및 회복 시험 문서(문서 번호 AP-SM-MIS-05-04)는 공기 흐름의 목적을 예를 들어 다음과 같이 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-98569573ee347e12e700fdaa",
+  "finding_text": "The firm has repeatedly refused to provide the requested documentation for review ofthe CBER regulated product, [redacted] [redacted] [redacted], and CDER regulated products, and",
+  "finding_text_ko": "귀사는 검토를 위해 요청한 문서, 즉 CBER 규제 제품 [redacted] [redacted] [redacted] 및 CDER 규제 제품과 관련한 문서를 제공하기를 반복해서 거부했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fbe4526a48945a72ef6f5c54",
+  "finding_text": "Aseptic process simulations were found inadequate in that:",
+  "finding_text_ko": "무균 공정 모의 시험이 다음과 같은 점에서 부적절한 것으로 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

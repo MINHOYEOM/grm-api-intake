@@ -9,7 +9,7 @@
  {
   "finding_id": "finding-20bee138b5925efab99663d9",
   "finding_text": "The shipping validation of the final excipient gel product from BSM to the contract labeling facility under the [redacted] temperature at -20 C has not been validated.",
-  "finding_text_ko": "최종 부형제 겔 제품을 [redacted] 온도 -20 C에서 BSM으로부터 계약 라벨링 시설까지 운송하는 것에 대한 밸리데이션이 수행되지 않았다.",
+  "finding_text_ko": "최종 부형제 겔 제품을 [redacted] 온도 -20 C에서 BSM으로부터 위탁 라벨링 시설까지 운송하는 것에 대한 밸리데이션이 수행되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

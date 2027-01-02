@@ -4,8 +4,8 @@ name: GRM FDA Citation Firms Snapshot Refresh
 # "이 조항으로 FDA 실사 지적을 받은 업체"의 정본 `web/data/fda_citation_firms.json` 을 다시 뽑는다
 # (fda_citation_firms_refresh.py -> 게이트 -> 변경 있을 때만 PR). 사람이 머지한다(자동 머지 없음).
 #
-# ★dispatch 전용 — 정기 실행(schedule)은 대표 승인 후에 붙인다(grm-import-alerts-refresh.yml 과 같다).
-#   원장 적재(grm-fda-citations.yml)가 끝난 뒤 수동으로 돌린다.
+# 시각: 매월 2일 16:13 UTC(= 3일 01:13 KST). 원장 적재(grm-fda-citations.yml, 1일 16:17 UTC)가 끝난 다음 날이다.
+#   [2027-01] 예약이 없어 11-09 뒤로 한 번도 돌지 않았다.
 # ★service-role 키를 쓴다 - fda_inspection_citations(133)는 RLS 로 닫혀 있다(anon 회수, 그대로 둔다).
 #   스냅샷에는 FDA Data Dashboard 가 공개하는 값만 제조소(FEI) 단위 집계로 싣는다(업체명·FEI·도시·
 #   주·국가·조항 표기·실사 수·실사일). 지적 본문·주소·우편번호·inspection_id 는 싣지 않는다.
@@ -14,10 +14,12 @@ name: GRM FDA Citation Firms Snapshot Refresh
 #   못박혀 있다. 키가 다른 잡을 한 워크플로에 섞지 않는다(grm-import-alerts-refresh.yml 과 같은 모양).
 # ★게이트: 0행·형식 위반·제조소 수 직전 대비 max_drop_pct 이상 감소면 PR 없이 실패.
 #   내용이 같으면(as_of 만 다름) PR 도 없다.
-# ★업체 페이지는 테스트 빌드에서 꺼지고(조항 페이지 블록도 같은 스위치) sitemap 에도 영향이 없어
-#   골든 재동결이 필요 없다.
+# ★/findings/citations/firms/ 의 sitemap lastmod 가 이 파일의 as_of 에서 나오므로 골든도 같이
+#   다시 얼린다(안 하면 갱신 PR 이 sitemap 골든 2장 때문에 빨개진다 — 3089).
 
 on:
+  schedule:
+    - cron: '13 16 2 * *'
   workflow_dispatch:
     inputs:
       max_drop_pct:
@@ -86,9 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           git switch -c "$BRANCH"
+          python web/tests/test_render.py --freeze
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH"
+          git add -- "$DATA_PATH" web/tests/golden
           git commit -m "chore: refresh FDA citation firms snapshot"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '"기준일 \(.as_of) · 제조소 \(.totals.firms) · 실사 \(.totals.inspections) · 21 CFR 표기 \(.totals.codes)"' "$DATA_PATH")
@@ -112,3 +115,12 @@ jobs:
       - name: Dispatch CI for the candidate
         if: steps.snap.outputs.changed == 'true'
         run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)"
+
+  failure-issue:
+    needs: refresh
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.refresh.result }}

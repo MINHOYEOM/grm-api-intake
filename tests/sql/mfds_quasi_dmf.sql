@@ -127,6 +127,11 @@ create temp table xd as select dmf_no, xmin::text as x from public.mfds_dmf;
 select t.ok((public.mfds_dmf_upsert(jsonb_build_array(t.d('DMF-1', '(주)가상생활', '가상성분가', '2024-05-01'), t.d('DMF-2', '가상생활 주식회사', '가상성분나', '2025-03-01'),
   t.d('DMF-3', '가상생활바이오(주)', '가상성분다', '2025-06-01'), t.d('DMF-4', '(주)대리상사 (가상생활 대리)', '가상성분라', '2025-07-01')), current_date + 2) ->> 'same')::int = 4
   and not exists (select 1 from public.mfds_dmf d join xd using (dmf_no) where d.xmin::text <> xd.x), 'DMF 같은 판은 쓰지 않는다');
+-- 받기 도구가 겹쳐서 뺀 번호(DMF-4)는 넣지 않지만, 이미 저장돼 판에 있으면 판 닫기의 키에 함께 넣는다 — 빠진 것으로 적지 않고 저장된 값 그대로
+select t.ok((public.mfds_dmf_upsert(jsonb_build_array(t.d('DMF-1', '(주)가상생활', '가상성분가', '2024-05-01'), t.d('DMF-2', '가상생활 주식회사', '가상성분나', '2025-03-01'),
+  t.d('DMF-3', '가상생활바이오(주)', '가상성분다', '2025-06-01')), current_date + 3) ->> 'same')::int = 3, '겹친 번호를 뺀 판');
+select t.ok(public.mfds_quasi_dmf_finish('dmf', current_date + 3, 5, 4, array['DMF-1', 'DMF-2', 'DMF-3', 'DMF-4']) @> '{"gone_now": 0, "gone": 0}'
+            and (select gone_on is null and ingr_name = '가상성분라' from public.mfds_dmf where dmf_no = 'DMF-4'), '겹쳐서 뺀 번호는 저장된 값 그대로');
 
 -- 권한: 표는 회원이 못 읽고, 넣기·닫기는 service_role 만. 화면 읽기는 로그인한 회원
 select t.ok(not has_table_privilege('anon', 'public.mfds_quasi_item', 'select') and not has_table_privilege('authenticated', 'public.mfds_dmf', 'select')

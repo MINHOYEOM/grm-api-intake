@@ -36,8 +36,13 @@ def portal(pages, total=None):
 
 
 class FakeStore:
-    def __init__(self):
+    def __init__(self, alive=()):
         self.calls = []
+        self._alive = set(alive)
+
+    def alive(self, table, col, keys):
+        self.calls.append(("alive", {"table": table, "col": col, "keys": list(keys)}))
+        return self._alive & set(keys)
 
     def permits(self):
         return {"200000001": (True, "가짜제약"), "200000002": (False, "다른제약")}
@@ -90,6 +95,65 @@ class QuasiDmfSync(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("넣기 전에 멈춤", out["datasets"]["quasi"]["error"])
         self.assertEqual(st.calls, [])
+
+    def pages_of(self, rows):
+        q.PAGE_SIZE = 500
+        return [rows[i:i + 500] for i in range(0, len(rows), 500)]
+
+    def test_dmf_holds_blank_and_conflicting_numbers_and_keeps_stored_ones(self):
+        good = [dmf(f"20200101-{i}-A-1") for i in range(600)]
+        bad = [dmf("", ingr="빈번호성분", app="신청인비밀", maker="제조소비밀"),
+               dmf("20190101-9-B-9", maker="제조소가"), dmf("20190101-9-B-9", maker="제조소나")]
+        st = FakeStore(alive=["20190101-9-B-9"])
+        code, out = self.go(self.pages_of(good + bad), store=st, mode="full", apply=True, dataset="dmf")
+        self.assertEqual(code, 0, out)
+        up = [b for f, b in st.calls if f == "mfds_dmf_upsert"]
+        sent = [r["dmf_no"] for b in up for r in b["p_rows"]]
+        self.assertEqual(len(sent), 600)
+        self.assertNotIn("20190101-9-B-9", sent)                     # 하나를 고르지 않는다
+        fin = st.calls[-1][1]
+        self.assertEqual((fin["p_total"], fin["p_distinct"]), (603, 601))
+        self.assertIn("20190101-9-B-9", fin["p_keys"])              # 이미 저장된 번호는 빠진 것으로 적지 않는다
+        self.assertEqual(len(fin["p_keys"]), 601)
+        h = out["datasets"]["dmf"]["held"]
+        self.assertEqual((h["rows"], h["no_key_rows"], h["keys"], h["kept_stored"]), (3, 1, 1, 1))
+        self.assertEqual(h["by_key"][0]["differs"], ["maker_name"])
+        self.assertEqual(h["by_key"][0]["rows"], 2)
+        self.assertEqual(h["no_key"], [{"dmf_no": None, "ingr_name": "빈번호성분", "reg_date": "2005-01-02", "maker_country": "인도"}])
+        text = json.dumps(out, ensure_ascii=False)
+        for v in ("신청인비밀", "제조소비밀", "제조소가", "제조소나", "가짜제약"):
+            self.assertNotIn(v, text)
+
+    def test_held_key_not_stored_is_not_sent_to_finish(self):
+        good = [dmf(f"20200101-{i}-A-1") for i in range(600)]
+        st = FakeStore(alive=[])
+        code, out = self.go(self.pages_of(good + [dmf("20190101-9-B-9", ingr="가"), dmf("20190101-9-B-9", ingr="나")]),
+                            store=st, mode="full", apply=True, dataset="dmf")
+        self.assertEqual(code, 0, out)
+        fin = st.calls[-1][1]
+        self.assertEqual((fin["p_total"], fin["p_distinct"]), (602, 600))
+        self.assertNotIn("20190101-9-B-9", fin["p_keys"])
+        self.assertEqual(out["datasets"]["dmf"]["held"]["by_key"][0]["differs"], ["ingr_name"])
+
+    def test_too_many_held_rows_stops_before_saving(self):
+        # 21줄 — 0.5% 안이어도 20줄을 넘는다
+        good = [dmf(f"20200101-{i}-A-1") for i in range(5000)]
+        st = FakeStore()
+        code, out = self.go(self.pages_of(good + [dmf("") for _ in range(21)]), store=st, mode="full", apply=True, dataset="dmf")
+        self.assertEqual(code, 2)
+        self.assertIn("넣기 전에 멈춤", out["datasets"]["dmf"]["error"])
+        self.assertEqual(st.calls, [])
+        # 3줄 — 20줄 안이어도 받은 수(103)의 0.5% 를 넘는다
+        st = FakeStore()
+        code, out = self.go(self.pages_of([dmf(f"20200101-{i}-A-1") for i in range(100)] + [dmf("") for _ in range(3)]),
+                            store=st, mode="full", apply=True, dataset="dmf")
+        self.assertEqual(code, 2)
+        self.assertEqual(st.calls, [])
+
+    def test_preview_reports_held_rows_without_saving(self):
+        code, out = self.go(self.pages_of([dmf("20200101-1-A-1"), dmf("")]), store=FakeStore(), mode="full", dataset="dmf")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["datasets"]["dmf"]["held"]["no_key_rows"], 1)
 
     def test_full_apply_saves_each_key_once_then_finishes(self):
         st = FakeStore()

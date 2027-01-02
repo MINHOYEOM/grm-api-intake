@@ -263,7 +263,7 @@
   "finding_text_md5": "7f2cdd0b04283bb3a624dd1fec302ca4",
   "detail_text": "Specifically, the firm does not always complete all required infonnation on its formula worksheets. For example, A.. ATrimix 40mg/2mg/40mcg/ml Injectable, made on 06/03/15 with BUD 11/30/15 a. Alp rostadil RED AC TED [redacted] -amount used not filled in b. RE D AC TED [redacted] amount used not filled in B. Chorionic Gonadotropin REDACTED [redacted] Solution Liquid, made on 06/15/15 with BUD 09/13/15 a. REDA CTE D [redacted] - amount used not filled in b. REDACTED [redacted] -amount used not filled in C. DMPS- Dimercapto-Propanesulfonic Na (Single Use Only) 50mg/ml Injectable, made on 06/01/15 with B UD 07/01/15 a. RE DA CTED [redacted] - amount used not filled in",
   "detail_text_ko": "구체적으로, 회사는 처방 작업지시서(formula worksheet)에 필요한 모든 정보를 항상 기재하지는 않는다. 예를 들면, A.. ATrimix 40mg/2mg/40mcg/ml Injectable, 06/03/15 제조, BUD 11/30/15 a. Alp rostadil RED AC TED [redacted] -사용량 미기재 b. RE D AC TED [redacted] 사용량 미기재 B. Chorionic Gonadotropin REDACTED [redacted] Solution Liquid, 06/15/15 제조, BUD 09/13/15 a. REDA CTE D [redacted] - 사용량 미기재 b. REDACTED [redacted] -사용량 미기재 C. DMPS- Dimercapto-Propanesulfonic Na (Single Use Only) 50mg/ml Injectable, 06/01/15 제조, B UD 07/01/15 a. RE DA CTED [redacted] - 사용량 미기재",
-  "expected_detail_ko_md5": "5f2b0dd6b68087dba97bd1abf7fc5470"
+  "expected_detail_ko_md5": "17f70bb0cf976c6f2d3652906ccf69c9"
  },
  {
   "finding_id": "finding-6baed7eec9c4432fd7aacf30",

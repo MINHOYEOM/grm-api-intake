@@ -159,13 +159,13 @@ class WorkflowStaticTest(unittest.TestCase):
             if m:
                 self.assertRegex(m.group(2), r"^[0-9a-f]{40}$", ln)
 
-    def test_yaml_parses(self):
-        try:
-            import yaml
-        except ImportError:  # pragma: no cover
-            self.skipTest("PyYAML 없음")
-        doc = yaml.safe_load(self.text)
-        self.assertIn("refresh", doc["jobs"])
+    def test_refresh_job_is_declared(self):
+        """CI 에는 PyYAML 이 없다 — jobs 아래 두 칸 들여 쓴 이름을 글자로 읽는다."""
+        self.assertEqual(len(re.findall(r"^jobs:", self.text, re.M)), 1)
+        jobs = re.split(r"^jobs:[ ]*(?:#.*)?$", self.text, flags=re.M)[1]
+        jobs = re.split(r"^\S", jobs, flags=re.M)[0]
+        self.assertIn("refresh", re.findall(r"^  ([\w-]+):[ ]*(?:#.*)?$", jobs, re.M))
+        self.assertNotRegex(self.text, r"(?m)^ *\t")   # 들여쓰기에 탭이 섞이면 GitHub 가 읽지 못한다
 
 
 if __name__ == "__main__":

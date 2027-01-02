@@ -1,0 +1,197 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-173114",
+   "cut": [],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "The Manufacturing Scientific Analytical Technology (MSAT) laboratory used in support of application submission testing data had inadequate controls over data integrity.",
+     "detail": "",
+     "finding_id": "finding-7cb661c9297128b994929b4b"
+    },
+    {
+     "number": "3",
+     "deficiency": "Control of aseptic manufacturing operations and process flow has not been adequately established.",
+     "detail": "",
+     "finding_id": "finding-d6f363d0b0945d2cd3b0993e"
+    },
+    {
+     "number": "5",
+     "deficiency": "The Quality Unit is inadequate to ensure it is capable of carrying out its roles and responsibilities.",
+     "detail": "",
+     "finding_id": "finding-abc7eeae2b0b47dbf272b4b9"
+    }
+   ]
+  },
+  {
+   "document_id": "fda483-78916",
+   "cut": [
+    {
+     "number": "7",
+     "deficiency_md5": "89153924d58d0e0e53a425d02bd88489",
+     "detail_before": "This is a dedicated piece of equipment for Ilh_.•,. b1,\" ' !into the\"'••f ' ' \" 104.8) sOP.......nll~.J_'....__!.i..iS not being followed in thatb., calibration specifications for calibrating mixers are not printed on the calibration work order. In addition, fixed speed mixers are'not being calibrated.",
+     "detail_after": "This is a dedicated piece of equipment for Ilh_.•,. b1,\" ' !into the\"'••f ' ' \""
+    }
+   ],
+   "add": [
+    {
+     "number": "6",
+     "deficiency": "Calibration of the ••• for weighing contents of the mixing tanks, are not consistent and written procedures are ~ .. not specific to calibrate the ••• for the range of use.",
+     "detail": "For example~J$r.II.Rhas a capacity of ,\";.and the tt, calibration record of 1/27/00 shows that this_was calibrated at....ll:ffid....'",
+     "finding_id": "finding-534ae5c71e4e5f2ad82ba63c"
+    },
+    {
+     "number": "8",
+     "deficiency": "SOP ••• is not being followed in that b., calibration specifications for calibrating mixers are not printed on the calibration work order.",
+     "detail": "In addition, fixed speed mixers are'not being calibrated.",
+     "finding_id": "finding-230e5251b614c42aa1a7d17d"
+    },
+    {
+     "number": "9",
+     "deficiency": "There is no audit trail documentation for when and who changed the Fluid Bed Dryers preventive maintenance procedures in the __.11_ System.",
+     "detail": "ThIS system momtors, schedules, and IDamtams all,maintenance ., records for manufacturing equipment.",
+     "finding_id": "finding-8aea155a0ff438d639d09e3e"
+    },
+    {
+     "number": "11",
+     "deficiency": "The melting point apparatus in the R&D lab, which is used to qualify standards for the QC lab such as \"Pseudoephedrine HCl;\" lot~is not adequate to determine accurate melting points.",
+     "detail": "The lab sets up a beaker with \"\" oil in it, on a stirring hot plate with a calibrated thermometer. No USPmelting point standardS are run and the heat is not adequately controlled. The USP states that a controlled heatsource be used to raise the heat by 1 to 2 degrees per minute when the temperature is near the melting point.",
+     "finding_id": "finding-23f529545eefb54b519776cd"
+    },
+    {
+     "number": "12",
+     "deficiency": "No wavelength calibration is being performed on the HPLCs in the R&D lab; ........ does not include wavelength calibration in it's yearly preventive maintenance check and McNeil only performs internal diagnostics, linearity and reproducibility, which is done at only one wavelength.",
+     "detail": "SOP.r•••IJldated_•• ,.. b1 does prescribe wavelength calibration. 'HPLCs are used for method development of almost every product including, .. Mo.~ Oral Suspension,Motrin Drops, Children's Motrin.Suspension, etc. •.",
+     "finding_id": "finding-16fdd5c6030049e0d1c3bc4d"
+    },
+    {
+     "number": "13",
+     "deficiency": "Calibration for the IR spectrophotometer is not being performed as specifications for the calibration of the Infrared Spectrophotometer in the ~ are too wide.",
+     "detail": "SaRI rs••f,7 dated . .,states that at tt'.lilf'l. the tolerance is ?llllrn'lJ at the tolerance is Ill'.; and at . the tolerance is·.I:. The accuracy for the entire range ofthese instruments is mrmr•• The IR is used fo(' identification test of new products and raw material standards.",
+     "finding_id": "finding-7b66d943d2f63eee57431200"
+    }
+   ]
+  },
+  {
+   "document_id": "fda483-70798",
+   "cut": [
+    {
+     "number": "7",
+     "deficiency_md5": "b3546d9ef36c3712f4c3abb6eac108fc",
+     "detail_before": "However, there is20 record to document the commonpractice.\n10.Review of theWbarch records submitted in theNDA revealed that a calculation sheet, used to determine batch quantities and lot size in the manufacture of VL1597, Olanzapine For Injection 10Mg.,was verified foraccuracy 0256199, onedaybefore the person made the calculations on 5/77/99 aswitnessed by their respective signatures and dates onthe yield calculation sheet — 11.Review ofthenib lots) submitted inNDA| oe that the batch record did not record the lot number ofthe active pharmace’ cal ingredient used in eachbatch. a, 4. _siy Handling System & Operations; 42.There are 8 number of concerns withthe aicflow patter (smoke) scudies that were performed forthe various manufacturing areas. The concerns are as follows: a. The smoke studies did not completely demonstrate that the air is Moving. away from the open product vials, work surfaces, OF during personnel manual jnterventions, and demonstrate that the air moving in the direction away fromthework surfaces within these aseptic filling areas. b. Similarly 25 above, the smoke studies did not completely demonstrate that the movement of the individual(s) who performed some of the manual operations duringthe filtrationprocess does notproduce air turbulances that canhave a negative impact onthe aseptic connections.; G. The smoke studies failed to include 2 complete evaluation of the; unidirectional flow of air during the mariual transfer operations of the. partially stoppered vials as the vials axetransferred into the mobile transfer carts, which are used to transfer the aseptically fled vials to the. lyophilizers..; a In addition, the smoke studies did not include simulations with transfer trays containingpartially stoppered vials duringthe transferring process into the Jyophilizer. rr SA SEREV ENS EMPLot Eels) SEAT weFE RUS.SR“np CSiene or TRS” orsaisPAGE y Ye bs anes fit[Bld FetteslAine yh athasset",
+     "detail_after": "However, there is20 record to document the commonpractice."
+    },
+    {
+     "number": "35",
+     "deficiency_md5": "3000507761c052eb2c2304c5a7cc634c",
+     "detail_before": "On 2/9/01 we observed an em loyee unloading lyophizer number A glass vialofrey.nereioent lotae dropped and lyoliphized powder was observed on two ifferent shelves. We observed “4 the employee dragging bis arms through the powder as he continued to unload the i lyophizer. When the employee left the lyo unloading area he walks through other, aseptic areas in order to return to the de-gowning area. Management stated employees are not restricted from entering the aseptic filling lines. 36. 001-001768 “Gowning Procedure for Entrance into Aseptic Manu Areas (GE, py describes the gowning procedure performed by personnel prior to entering the manufacturing areas. However, the procedure is silent with respect to the 4 current practices that are performed within the existing configuration of RoomMi ‘ ess the personnel flow from the",
+     "detail_after": "On 2/9/01 we observed an em loyee unloading lyophizer number A glass vialofrey.nereioent lotae dropped and lyoliphized powder was observed on two ifferent shelves. We observed “4 the employee dragging bis arms through the powder as he continued to unload the i lyophizer. When the employee left the lyo unloading area he walks through other, aseptic areas in order to return to the de-gowning area. Management stated employees are not restricted from entering the aseptic filling lines."
+    },
+    {
+     "number": "37",
+     "deficiency_md5": "c3102479bffa9fc17cfe7dcc9f690f52",
+     "detail_before": "However, the design and physical location ofthe gowning room does not provide adequate space in order to assure that the gowned personnel do not come into contact with personnel that have their street shoes and street cloths on. -... -38. As described by the management staff, when personnel are gowned with the requisite; blue color “scrub” suit, they are required to continue onward to the Bi floor pre- gowning room in order to change into the gowning attire that is used in the aseptic filling rooms. However, there is no assurance that the individuals do not come into contact with other employees while at the common entryway into manufacturing areas, the stairwell that is usedby all employees in the manufacturing area, or with employees, that are not required to have facial or hair covers. TT SS Mia 7a TRW ALOT Gatlay eaves Urey I OS SASS St Lana, (EURASCTS SGD TEE Sag ny a pm -. hag ds TAOS, AA) amse OF THISPAGE. pos Tay MAA 123/01",
+     "detail_after": "However, the design and physical location ofthe gowning room does not provide adequate space in order to assure that the gowned personnel do not come into contact with personnel that have their street shoes and street cloths on."
+    }
+   ],
+   "add": [
+    {
+     "number": "10",
+     "deficiency": "Review of the Wbarch records submitted in the NDA revealed that a calculation sheet, used to determine batch quantities and lot size in the manufacture of VL1597, Olanzapine For Injection 10Mg., was verified for accuracy 0256199, one day before the person made the calculations on 5/77/99 as witnessed by their respective signatures and dates on the yield calculation sheet",
+     "detail": "",
+     "finding_id": "finding-89b388612673ce6aebc4b248"
+    },
+    {
+     "number": "11",
+     "deficiency": "Review of the nib lots) submitted in NDA| oe that the batch record did not record the lot number of the active pharmace' cal ingredient used in each batch.",
+     "detail": "",
+     "finding_id": "finding-81e4f14594b6c97216b233fd"
+    },
+    {
+     "number": "12",
+     "deficiency": "There are a number of concerns with the airflow pattern (smoke) studies that were performed for the various manufacturing areas.",
+     "detail": "The concerns are as follows: a. The smoke studies did not completely demonstrate that the air is Moving away from the open product vials, work surfaces, OF during personnel manual jnterventions, and demonstrate that the air moving in the direction away fromthework surfaces within these aseptic filling areas. b. Similarly 25 above, the smoke studies did not completely demonstrate that the movement of the individual(s) who performed some of the manual operations duringthe filtrationprocess does notproduce air turbulances that canhave a negative impact onthe aseptic connections. G. The smoke studies failed to include 2 complete evaluation of the unidirectional flow of air during the mariual transfer operations of the partially stoppered vials as the vials axetransferred into the mobile transfer carts, which are used to transfer the aseptically fled vials to the lyophilizers. a In addition, the smoke studies did not include simulations with transfer trays containingpartially stoppered vials duringthe transferring process into the Jyophilizer. As noted in #9b above, the smoke studies. failed to include an evaluation near the area (1.€-, filtration and-tank stemming area) that does not have a - physical bartier (€-£. Plastic barrier/curtain) in order-to assure that the unidirectional flow ofair is not comprontised during dynamic operations. The preceding observations point out that the smoke studies do not adequately demonstrate that there is an appropriate flow of air and control conditions in order to assure that the opened or partially stoppered vials are not compromised during the aseptic filling process. as",
+     "finding_id": "finding-19b7d57352e41efee0a48396"
+    },
+    {
+     "number": "19",
+     "deficiency": "Procedures #YA133, YA138 and YA215, “In-Place Leak Test Inspection of In-Line HEPA Filters, In Place Leak Test of Sterilization / Depyrogenation Filters and Replacing HEPA Filters and In Place Leak Test Inspection of In-Line HEPA Filters”, respectively, establish a 5% maximum repair coverage of the HEPA filters.",
+     "detail": "However, there are 10 records to document the repair size ofthe HEPA filters in order to assure that the individual repair or cumulative repaizs do not exceed the specified 5% maximum.",
+     "finding_id": "finding-940d6479e3a5bcf74caf0e1f"
+    },
+    {
+     "number": "27",
+     "deficiency": "Viewing Aseptic Fill Line Bi com an observation window in a glass vial washroom we observed a HEPA filter metal grill that is in Aseptic Fill Line Bl",
+     "detail": "The metal grill appeared to have formations ofwhat appeared to be rust...»",
+     "finding_id": "finding-5330ca4b26f0986ac63e98ac"
+    },
+    {
+     "number": "36",
+     "deficiency": "001-001768 “Gowning Procedure for Entrance into Aseptic Manu Areas (GE , py describes the gowning procedure performed by personnel prior to entering the manufacturing areas.",
+     "detail": "However, the procedure is silent with respect to the 4 current practices that are performed within the existing configuration of RoomMi ess the personnel flow from the",
+     "finding_id": "finding-9e424c8f3fa7661b2fc46b30"
+    },
+    {
+     "number": "38",
+     "deficiency": "As described by the management staff, when personnel are gowned with the requisite blue color “scrub” suit, they are required to continue onward to the Bi floor pre-gowning room in order to change into the gowning attire that is used in the aseptic filling rooms.",
+     "detail": "However, there is no assurance that the individuals do not come into contact with other employees while at the common entryway into manufacturing areas, the stairwell that is usedby all employees in the manufacturing area, or with employees that are not required to have facial or hair covers.",
+     "finding_id": "finding-c0168a855e0c79e97f4e7f75"
+    },
+    {
+     "number": "39",
+     "deficiency": "The preceding SOP and SOP #001-0011685 “General Garment and Hygiene Require - PPO for Bldg| describe that “Beard/ mustache coverings must be wom ensuring that all facial hair is completely covered.”",
+     "detail": "However, Mndividuals walking in the corridor, which is adjacent to the manufacturing areas, andPB scividual were observed without the requisite beard cover",
+     "finding_id": "finding-fdac05cdd32ff0785bc24f4f"
+    }
+   ],
+   "dropped": [
+    "onthe yield calculation sheet 11 Review ofthenib lots submitted inNDA",
+    "eachbatch a 4 siy Handling System Operations 42 There are 8 number of concerns withthe aicflow patter smoke scudies that were performed forthe"
+   ]
+  },
+  {
+   "document_id": "fda483-78195",
+   "cut": [],
+   "add": [
+    {
+     "number": "11",
+     "deficiency": "The Thyrogen@ NDA 20-898 commits that the media filled vials for a minimum o~ followed b' P? pEpp for a minimum of contrary to'the~fill incubatio~ commitments the Allston H document #PR-093-44 1 establishes and provides specific instruction to \"Transfer storage cages to the appropriate Quarantine ) Areal/.",
+     "detail": "The storage cages contain the media filled vials and the performed prior to the requisite time and temperature incubation requirements submitted in the NDA. The NDA does not provide any provision for thellllllllllllll' of media filled vials prior to incub~tion, The..... , was pe~ 2008 and the April 1, 2009 media fill reF [redacted] cer 1ca 10ns. (Note: the objectionable condition is applicable for media fills used to support the aseptic filling process of the Cerezyme (NDA # 020367), Fabrazyme, (BLA #103979) and Myozyme (BLA # 125141) finished products manufactured at the Allston facility) .",
+     "finding_id": "finding-64e5dfe3ea28af259278b74e"
+    },
+    {
+     "number": "17",
+     "deficiency": "The \"Decontamination and Restart Plan related to AIR 1871-Rapid Cell Decline related in Cerezyme Bioreactor 5A (Lot #11808406) at the Allston Landing Facility\" dated 06/20/09 response to the Vesivirus 2117 contamination, describes that \"a more comprehensive and aggressive decontamination strategy needs to be implemented to provide assurance that this viral contaminant has been effectively elirninated. H",
+     "detail": "For example, • The scope of work by for Genzyme, Amendments dated 07/02/09 and 07/07/09 requires 1IIIIIIIstudies were conducted in on June 29, 2009 to identify any remediate any potential adverse airflows into or out of the H However, the Associate Director of Quality Control Microbiology, Senior Director of Bulk Manufacturing and the Contractor/Vendor confirm that there are no records to document the studies \"to [redacted] identify and rernediate any potential adverse airflows into or out of the area. H (Note: the air velocity and flow of air assists to convey the VHP to the hard to reach work surfaces and equipment.) [redacted] ~ 'IIIIIIIII will [redacted] calculate optimal injection duration and placement [redacted] units and of the VHP fans to achieve optimal VHP concentration and disbursement throughout the target 2one. H However, there is no record to document the calculations to support the optimal injection duration or a document that describes the rationale to support the placement and locations of the VHP units and fans.",
+     "finding_id": "finding-e182b53d00789cda4484ab39"
+    },
+    {
+     "number": "22",
+     "deficiency": "The uEvaluation of 2 and Maximum Hold Time to Control Microbial Populations on Hard Surfaces\", document #05TRNI02 dated 09/07/05 concludes that the was shown to be an partially effective disinfectant by significan e viability of most gram positive & gram negative vegetative bacteria, yeast mold spores.",
+     "detail": "However, it was unable to effectively inactivate the Staphylococcus aureus, Micrococcus luteus and Candida albicans or Bacillus [redacted] subtilus pores and significantly reduce Bacillus cereus spores.\" In addition, • The ~Sanitization of the Aseptic Area of the Fill/Finish Department at Allston\" document #MF-082-S0 establishes the frequency for sanitization, which includes a of the Fill/Finish aseptic areas {e.g\" FF2-09 & FF2-016} and ~ssociated airlocks with However, as previously described the is ~unable to effectively inactivate the Staphylococcus aureus, Micrococcus luteus and Candida albicans or Bacillus subtilus pores and significantly reduce Bacillus cereus spores.\"",
+     "finding_id": "finding-f9b7ff0c1dc05881c7ea2887"
+    },
+    {
+     "number": "37",
+     "deficiency": "The most recent vendor audits of the BI and CI manufachlfers did not include assistance from the microbiology depal1ments, which would provide a scientific evaluation of the vendor's microbiology methods of analysis in support of the BIs and CIs.",
+     "detail": "",
+     "finding_id": "finding-fd83d7b6729230a0555c0998"
+    },
+    {
+     "number": "38",
+     "deficiency": "The Isolator is checked for leaks and holes via a so-called _'.",
+     "detail": "However, there is no written procedure to describe the __ [redacted]",
+     "finding_id": "finding-234f16fc5948b5492362b2c5"
+    },
+    {
+     "number": "45",
+     "deficiency": "The \"Preliminary Manufactur' g Investig~ttlm Procedure in response to Out-of-Specification (OOS) or Unexpected results at Allston Landing\" document 100-32, dated 9/30109 establishes that a \"preliminary manufacturing investigation will be initiated upon receipt ofnotification ofODS or atypical non-failing value via the respective attachment in QC-019-05.\"",
+     "detail": "",
+     "finding_id": "finding-1bf9c8a7d41e707da0545595"
+    }
+   ]
+  }
+ ]
+}

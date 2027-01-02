@@ -1,0 +1,170 @@
+[
+ {
+  "finding_id": "finding-463b15f7f3bfc3bba15981ae",
+  "finding_text": "Your system for reprocessing of APIs and API intermediates is insufficient.",
+  "finding_text_ko": "귀사의 원료의약품(API) 및 원료의약품(API) 중간체 재가공 체계는 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4cbd3bb99c902433d55de81c",
+  "finding_text": "Your Quality Unit failed to ensure that all production and laboratory control operations follow the cGMP requirements.",
+  "finding_text_ko": "귀사의 품질부서는 모든 생산 및 시험실 관리 작업이 cGMP 요건을 따르도록 보장하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-faf8766beeafcdb17761bd07",
+  "finding_text": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed.",
+  "finding_text_ko": "귀사는 배치의 유통 여부와 관계없이, 설명되지 않은 불일치나 배치 또는 그 원료가 규격을 충족하지 못한 사항을 철저히 조사하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-aef655c954ecbd7ec4d7b855",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
+  "finding_text_ko": "의약품이 표방하거나 표시된 동일성, 함량, 품질, 순도를 갖추도록 보장하기 위한 생산 및 공정 관리에 관한 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5f79219a96b93edabae8a3a6",
+  "finding_text": "Laboratory records do not include complete records of the periodic calibration of laboratory instruments.",
+  "finding_text_ko": "시험실 기록에 시험실 기기의 주기적 교정에 관한 완전한 기록이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-87654d7f75b7bf258d8bab99",
+  "finding_text": "The reserve sample of active ingredient does not consist of at least twice the quantity necessary for all tests required to determine whether the active ingredient meets its established specifications.",
+  "finding_text_ko": "원료의약품(유효성분) 보관검체의 양이, 유효성분이 수립된 규격을 충족하는지 확인하는 데 필요한 모든 시험에 소요되는 양의 2배 이상이 되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-650c02af68092beab2c565e0",
+  "finding_text": "An appropriately identified reserve sample that is representative of each lot or batch of drug product shall be retained and stored under conditions consistent with product labeling.",
+  "finding_text_ko": "각 의약품 로트 또는 배치를 대표하는, 적절히 식별된 보관검체를 제품 표시와 일치하는 조건에서 보관해야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4141d01d8fd0fb3a616ec085",
+  "finding_text": "Reserve samples are not always handled appropriately and or provide assurance that proper annual visual inspection is performed.",
+  "finding_text_ko": "보관검체가 항상 적절히 취급되는 것은 아니며, 적절한 연간 육안 검사가 수행된다는 보장도 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-21fa6920cee5f2ec87c8ecee",
+  "finding_text": "Procedures for the cleaning and maintenance of equipment are deficient regarding sufficient detail of the methods, equipment, and materials used in the cleaning and maintenance operation, and the methods of disassembly and reassembling equipment as necessary to assure proper cleaning and maintenance.",
+  "finding_text_ko": "설비 세척·유지보수 절차는 세척·유지보수 작업에 사용하는 방법, 설비, 자재와 적절한 세척·유지보수를 보장하기 위해 필요한 설비 분해·재조립 방법에 관한 세부사항이 충분하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e68488ee7d8b968c78e5596e",
+  "finding_text": "Your firm failed to provide adequate assurance that your cleaning procedures are effective to prevent cross-contamination for shared product-contact process equipment in the [illegible] facility.",
+  "finding_text_ko": "귀사는 (판독 불가) 시설에서 제품과 접촉하는 공용 공정 설비의 교차오염을 방지하는 데 세척 절차가 효과적임을 적절히 보장하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f8c6ea958b82da6cd975b9a0",
+  "finding_text": "The suitability of all test methods used was not verified under actual conditions of use and documented.",
+  "finding_text_ko": "사용하는 모든 시험방법의 적합성이 실제 사용 조건에서 검증되고 기록되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-27e034b29a4a9a0169156d73",
+  "finding_text": "All specifications, sampling plans, and test procedures are not scientifically sound and appropriate to ensure that raw materials, intermediates, APIs, and labels and packaging materials conform to established standards of quality and/or purity.",
+  "finding_text_ko": "원료, 중간체, 원료의약품(API), 라벨과 포장 자재가 수립된 품질 및/또는 순도 기준에 적합함을 보장하기 위한 모든 규격, 검체 채취 계획, 시험 절차가 과학적으로 타당하고 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5fd9a94df3447f61258c70bf",
+  "finding_text": "The quality control unit lacks authority to fully investigate errors that have occurred.",
+  "finding_text_ko": "품질관리 부서에는 발생한 오류를 충분히 조사할 권한이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-19a785a51c6c81c8f90c4413",
+  "finding_text": "The responsibilities and procedures applicable to the quality control unit are not in writing.",
+  "finding_text_ko": "품질관리 부서에 적용되는 책임과 절차가 문서화되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f19c6033d1c7421dc1209672",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications and test procedures designed to assure that components and drug products conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에 원료와 의약품이 동일성, 함량, 품질, 순도의 적절한 기준에 적합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 규격과 시험 절차의 수립이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3bad4ab21b1d3b3d36d8e710",
+  "finding_text": "The accuracy, sensitivity, specificity and reproducibility of test methods have not been established and documented.",
+  "finding_text_ko": "시험방법의 정확성, 감도, 특이성, 재현성이 확립되지도 기록되지도 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3780d7dbb24976b4b6a02ee4",
+  "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
+  "finding_text_ko": "시험실 관리에 의약품이 동일성, 함량, 품질, 순도의 적절한 기준에 적합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-efd15ce5fdec7dfed9d63a77",
+  "finding_text": "Failure to establish appropriate microbial specifications for homeopathic product, in accordance with accepted standards and consistent with the manufacturing process.",
+  "finding_text_ko": "인정된 기준에 따르고 제조 공정에 부합하는 동종요법 제품의 적절한 미생물 규격을 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9327bb2538848d86fae9226a",
+  "finding_text": "There is a lack of adequate control data with regard to manufacturing of viral vector [illegible].",
+  "finding_text_ko": "바이러스 벡터 (판독 불가) 제조에 관한 적절한 관리 자료가 부족하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ff7b045cdb220afb0ba8cf34",
+  "finding_text": "Your firm failed to establish [redacted] [illegible] program and did not retain samples for drug products for [illegible].",
+  "finding_text_ko": "귀사는 [redacted] (판독 불가) 프로그램을 수립하지 않았으며 (판독 불가)에 대한 의약품 검체를 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fe788259675340feb1d1f1b2",
+  "finding_text": "Failure to follow standard operating procedures related to facility and GMP operations.",
+  "finding_text_ko": "시설 및 GMP 운영과 관련된 표준작업절차서를 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bb5941ccd102fe54c8be277a",
+  "finding_text": "[redacted] in the [redacted] lacks adequate qualification.",
+  "finding_text_ko": "[redacted] 안의 [redacted]는 적절한 적격성평가가 이루어지지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-61d035554d50bff3045b788a",
+  "finding_text": "The [illegible] B area containing the restricted access barrier system used to aseptically fill [illegible] canisters of [redacted] sterile drug substance on line [redacted] has a long, [illegible] sides [illegible] and [redacted] stand and [redacted] shelving with extra equipment not used in the current filling operation stored in the area just outside the restricted access barrier system.",
+  "finding_text_ko": "라인 [redacted]에서 [redacted] 멸균 원료의약품 (판독 불가) 캐니스터를 무균 충전하는 데 사용하는 RABS(restricted access barrier system)가 있는 (판독 불가) B 구역에는, 긴 (판독 불가) 옆면 (판독 불가) 및 [redacted] 스탠드와 [redacted] 선반에 현재 충전 작업에 사용하지 않는 여분의 설비가 RABS 바로 바깥 구역에 보관되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11af4cc4f0e03531227bd34d",
+  "finding_text": "There is a failure to justify defined intervals for conducting periodic full testing (verifying supplier’s Certificate of Analysis).",
+  "finding_text_ko": "주기적 전체 시험(공급업체 시험성적서의 검증)을 수행하는 주기를 정한 근거를 제시하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

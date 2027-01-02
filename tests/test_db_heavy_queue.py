@@ -32,6 +32,7 @@ HEAVY = {
     "grm-foreign-permit-sync.yml": "load",
     "grm-foreign-maker-sync.yml": "load",
     "grm-mfds-validity-sync.yml": "sync",
+    "grm-mfds-quasi-dmf-sync.yml": "sync",
     "grm-source-reconcile.yml": "reconcile",
     "grm-glossary-cases.yml": "refresh",
 }

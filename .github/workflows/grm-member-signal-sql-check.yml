@@ -64,6 +64,10 @@ on:
       - 'web/migrations/248_member_signal_own_unplaced.sql'
       - 'web/migrations/rollback/248_member_signal_own_unplaced_down.sql'
       - 'tests/sql/member_signal_own_unplaced.sql'
+      - 'web/migrations/253_mfds_quasi_dmf.sql'
+      - 'web/migrations/rollback/253_mfds_quasi_dmf_down.sql'
+      - 'tests/sql/mfds_quasi_dmf.sql'
+      - 'tests/sql/mfds_api_reg_nos.sql'
       - 'web/migrations/checks/member_signal_order.sql'
       - 'tests/sql/check_member_todos.py'
       - 'member_alert_service.py'
@@ -76,7 +80,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15   # 사슬 시험이 8분대 — 시험은 줄이지 않는다
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -130,14 +134,17 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_mhra_test -f tests/sql/member_signal_mhra.sql
           sudo -u postgres psql -X -At -d member_mhra_test -c 'select j from t.mail' > /tmp/mail_mhra.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_mhra.json --no-mhra
+          # 253 의약외품·DMF 저장층 — 222 위에 혼자 얹는다. 목록 함수가 없는 이 DB 에서 ⑤(248 원료 처분 판정 고치기)는 건너뛰고, ⑤ 는 아래 mfds_api_reg_nos 시험이 본다
+          sudo -u postgres createdb mfds_quasi_dmf_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_quasi_dmf_test -f tests/sql/mfds_quasi_dmf.sql
           # 244 적합판정서에 잇는 GMP 고시 — 243 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
           sudo -u postgres createdb member_gmp_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql
           sudo -u postgres psql -X -At -d member_gmp_test -c 'select j from t.mail' > /tmp/mail_gmp.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_gmp.json --no-gmp-notice
-          # 245 를 아직 올리지 않은 자리(244 까지): 245·247·248 줄만 '적용 대기', 나머지는 모두 '맞음' — 운영에 245 가 늦게 올라가도 확인문이 틀리지 않는다
+          # 245 를 아직 올리지 않은 자리(244 까지): 245·247·248·253 줄만 '적용 대기', 나머지는 모두 '맞음' — 운영에 245 가 늦게 올라가도 확인문이 틀리지 않는다
           sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_gmp_test -f web/migrations/checks/member_signal_order.sql > /tmp/order_pre245.txt; cat /tmp/order_pre245.txt
-          test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247|248) .* 적용 대기$' /tmp/order_pre245.txt)" = 3 && test "$(wc -l < /tmp/order_pre245.txt)" = 14
+          test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247|248|253) .* 적용 대기$' /tmp/order_pre245.txt)" = 4 && test "$(wc -l < /tmp/order_pre245.txt)" = 15
           # 245 품목허가 유효기간·갱신 신청 기한 — 244 까지 시험한 자리에 얹는다
           sudo -u postgres createdb member_validity_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity_252.sql   # 245 시험을 먼저 돌리고 252 를 얹는다
@@ -151,17 +158,22 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/member_signal_own_unplaced.sql
           sudo -u postgres psql -X -At -d member_unplaced_test -c 'select j from t.mail' > /tmp/mail_unplaced.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_unplaced.json --own-unplaced
+          # 253 ⑤ 원료의약품 등록번호 정리 — 248 을 시험한 그 DB 에 이어서(사슬을 다시 쌓지 않는다). 원료 처분 판정만 바뀌는지 본다
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/mfds_api_reg_nos.sql
           # 재적용 순서 확인문: 모두 올린 자리는 모두 '맞음', 239 만 다시 올리면 '겹침', 236 만 다시 올리면 '빠짐'
           order() { sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_makers_test -f web/migrations/checks/member_signal_order.sql; }
           again() { sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -f "$1"; }
           sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -c 'create table public.findings_supersessions (raw_signal_id text primary key, superseded_by jsonb not null)'
-          again web/migrations/248_member_signal_own_unplaced.sql
           order > /tmp/order.txt; cat /tmp/order.txt
-          test "$(grep -c ' 맞음$' /tmp/order.txt)" = 14 && test "$(wc -l < /tmp/order.txt)" = 14
+          test "$(grep -cx '253 member_signal_list_for 적용 대기' /tmp/order.txt)" = 1   # 253 을 올리기 전
+          again web/migrations/248_member_signal_own_unplaced.sql
+          again web/migrations/253_mfds_quasi_dmf.sql
+          order > /tmp/order.txt; cat /tmp/order.txt
+          test "$(grep -c ' 맞음$' /tmp/order.txt)" = 15 && test "$(wc -l < /tmp/order.txt)" = 15
           again web/migrations/239_member_signal_ema_nitrosamine.sql
           order > /tmp/order.txt; grep -qx '239 member_signal_list_for 겹침' /tmp/order.txt
           again web/migrations/236_member_signal_other_firm_cases.sql
-          order > /tmp/order.txt; cat /tmp/order.txt; test "$(grep -c ' 빠짐$' /tmp/order.txt)" = 11
+          order > /tmp/order.txt; cat /tmp/order.txt; test "$(grep -c ' 빠짐$' /tmp/order.txt)" = 12
           # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
           sudo -u postgres createdb member_pub_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql

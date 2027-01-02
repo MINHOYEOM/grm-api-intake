@@ -154,5 +154,13 @@ class FetchAndMainTest(unittest.TestCase):
                     os.environ[k] = v
 
 
+class WorkflowGoldenTest(unittest.TestCase):
+    def test_goldens_are_refrozen_and_staged_with_data(self):
+        wf = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows"
+              / "grm-fda-citation-firms-refresh.yml").read_text(encoding="utf-8")
+        self.assertLess(wf.index("--freeze"), wf.index('git commit -m "chore: refresh FDA citation firms'))
+        self.assertIn('git add -- "$DATA_PATH" web/tests/golden', wf)
+
+
 if __name__ == "__main__":
     unittest.main()

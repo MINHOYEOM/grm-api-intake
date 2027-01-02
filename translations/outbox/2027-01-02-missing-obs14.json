@@ -1,0 +1,264 @@
+[
+ {
+  "finding_id": "finding-1292df579a36e19624db160b",
+  "finding_text": "You did not maintain doeumeJ1tl\\tion that the 19 week old pullets in house 4 at the AIden facility were liSE monitored\" or were raised under \"SE monitored\" conditions, in.e1uding environmental testing rEcords for pullets.",
+  "finding_text_ko": "Alden 시설 4번 계사의 19주령 산란 예정계가 \"SE monitored(살모넬라 Enteritidis 모니터링)\" 대상이었거나 \"SE monitored\" 조건에서 사육되었다는 문서(산란 예정계의 환경 검사 기록 포함)를 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-665cd5f1a52d3063fa4ec665",
+  "finding_text": "You failed to take step~ to ensure that there is no introduct.ion or transfer ofSE into or among poultry houses.",
+  "finding_text_ko": "산란 계사로 살모넬라 Enteritidis(SE)가 유입되거나 계사 사이에 전파되지 않도록 하는 조치를 취하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2e9581dae7ac2637a981fbc3",
+  "finding_text": "Your written SE plan titled \"Hillaodale Iowa LLC Salmonella Enteritidis Prevention Plan\" and \"Hillandal¢ It LLP Salmonella £nteritidi~ Prevention Plan\" did not include the signature: ofyour plan a.dministrator.",
+  "finding_text_ko": "\"Hillandale Iowa LLC Salmonella Enteritidis Prevention Plan\" 및 \"Hillandale II LLP Salmonella Enteritidis Prevention Plan\"이라는 제목의 서면 SE 계획에 계획 관리자의 서명이 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-568d4aadbf51b744864865cf",
+  "finding_text": "Samples coUected during the course Oftll.iS inspection and tested by a FDA laboratory, revealed the foUowingpositive analytical test result~:",
+  "finding_text_ko": "이번 실사 중 채취하여 FDA 시험실에서 시험한 검체에서 다음의 양성 분석 시험 결과가 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d25eb6369c2933516ac100b4",
+  "finding_text": "Testing and release ofdrug product for distribution do not include appropriate laboratolY determination of satisfactory. confUnnance to the,tinar specifiCations priorto release.",
+  "finding_text_ko": "유통을 위한 의약품의 시험 및 출하에 최종 규격에 대한 만족스러운 적합성을 확인하는 적절한 시험실 판정이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-228a4e24c86d722c21cf643e",
+  "finding_text": "Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent contamination that would alter the safety,. identity, strength, quality or purity of the drug product.",
+  "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 바꿀 수 있는 오염을 막기 위해 설비와 기구를 적절한 간격으로 세척·위생처리하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-020ed74b45bddae8fea332e4",
+  "finding_text": "Effective measures are not being taken to exclude pests from the processing areas and protect against the contamination of food on the premises by pests.",
+  "finding_text_ko": "가공 구역에서 해충을 배제하고 해충에 의한 구내 식품 오염을 방지하는 효과적인 조치를 취하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bfc6c8e6b31be9d07bc620f0",
+  "finding_text": "The procedure used for cleaning anq sanitizing ofequipment and utensils has not been shown to provide adequate cleaning and sanitizing treatment.",
+  "finding_text_ko": "설비와 기구의 세척 및 위생처리에 사용하는 절차가 적절한 세척·위생처리를 제공한다는 것이 입증되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5c72488fb9ac0b03864b7aa0",
+  "finding_text": "The SOP #F-001 entitled \"Analytical Run Acceptance Criteria” is not objective in that it permits calibration standards to be deleted so that quality control (QC) values will fall within the acceptable limits.",
+  "finding_text_ko": "\"Analytical Run Acceptance Criteria\"라는 제목의 SOP #F-001은 품질관리(QC) 값이 허용 한계 안에 들도록 검량 표준품을 삭제할 수 있게 되어 있어 객관적이지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d7f4e0bbcea983b1ae2866fc",
+  "finding_text": "SOP #F-001 permits calculation of accuracy of QCs using the validated QC value as the true value, rather than using the theoretical value.",
+  "finding_text_ko": "SOP #F-001은 이론값을 사용하지 않고 밸리데이션한 QC 값을 참값으로 사용하여 QC의 정확도를 계산하는 것을 허용한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7d266581108bfaba1d23cf82",
+  "finding_text": "The acceptance criterion for validation on new QCs is not specific in that SOP #F- 006 (section 4:01) fails to identify the number of new QCs that should be acceptable.",
+  "finding_text_ko": "새 QC에 대한 밸리데이션 허용 기준이 구체적이지 않아, SOP #F-006(section 4:01)에 허용 가능해야 하는 새 QC의 수가 명시되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ec03e16a8bd721a6864fc40c",
+  "finding_text": "The firm’s SOPs that address reference standards (#D-001) do not provide clearly defined acceptance criteria for non-USP standards.",
+  "finding_text_ko": "표준품을 다루는 귀사의 SOP(#D-001)는 non-USP 표준품에 대해 명확히 정의된 허용 기준을 제시하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9b1d2f91a8353d1b07491ce6",
+  "finding_text": "Per SOP #D-001, the firm assigns a blankesigigal expiration date for all stock solutions and a saggguijigitiiexpiration date for all working and spiking solutions without supporting stability data.",
+  "finding_text_ko": "SOP #D-001에 따라 귀사는 뒷받침하는 안정성 자료 없이 모든 원액에 (판독 불가) 사용기한을, 모든 작업 용액과 첨가 용액에 (판독 불가) 사용기한을 부여한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c0ef56fd25cbc3801c5a9e17",
+  "finding_text": "Instances were noted where drug solutions were utilized beyond the expiry period allowed for in SOP #D-001 without required re-testing to assure stability of the analytes in solution.",
+  "finding_text_ko": "SOP #D-001에서 허용한 사용기한이 지난 뒤, 용액 중 분석 대상 물질의 안정성을 보장하기 위해 요구되는 재시험 없이 의약품 용액을 사용한 사례가 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-31bf10b7e7f06f94278b6152",
+  "finding_text": "The master batch records for manufacture of, Nitrog ycerin ER Capsules (2.5 mg, 6.5 mg, 9.0 mg) lacks adequate specificity in that:",
+  "finding_text_ko": "Nitroglycerin ER Capsules(2.5 mg, 6.5 mg, 9.0 mg) 제조용 마스터 배치 기록서는 다음과 같은 점에서 구체성이 충분하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8791bceea0ba394f5c882b88",
+  "finding_text": "The firm has not conducted any annual product reviews since 1994.",
+  "finding_text_ko": "귀사는 1994년 이후 연간 제품 검토를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0b8c7a8770c732e8bbf6f2c7",
+  "finding_text": "Review of the Mg[redacted]—}mill usage log showed an entry for the milling of Papaverine HCl stock pellets lot C043J on 3/30/98.",
+  "finding_text_ko": "Mg[redacted] 밀 사용 일지를 검토한 결과, 3/30/98에 Papaverine HCl 원료 펠릿 로트 C043J를 분쇄했다는 기재가 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-be3c02c58fd64bbeb336dd4e",
+  "finding_text": "coating processes la establishe a limits for ' oper ng parameters imeluding the quantitéés of in-process coattng materials to be’ applied.",
+  "finding_text_ko": "(판독 불가) 코팅 공정에는 도포할 공정 중 코팅 물질의 양을 포함한 운전 변수의 한계가 설정되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c928c5ec6b06e9253f3aca04",
+  "finding_text": "You are not following the process described in the “Change Being Effected 30-Day notice” submitted on October 4, 2000 and approved February 21, 2001 for K-Dur (Potassium Chloride) Extended Release Tablets.",
+  "finding_text_ko": "2000년 10월 4일에 제출하여 2001년 2월 21일에 승인된 K-Dur(Potassium Chloride) 서방정의 “Change Being Effected 30-Day notice”에 기술한 공정을 따르지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7d0288ab0ff99e21a2540854",
+  "finding_text": "The process for 200mg, 300mg and 450 mg theophyline tablets is not validated in that the observations cited on the FDA-483, Inspectional Observations, issued to your firm on February 16, 2001 have not been, corrected.",
+  "finding_text_ko": "200mg, 300mg 및 450 mg theophyline 정제의 공정은 2001년 2월 16일 귀사에 발행된 FDA-483 실사 관찰사항에 기재된 지적이 시정되지 않았다는 점에서 밸리데이션되지 않은 것이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3c400eecb07a943e4576a32a",
+  "finding_text": "The Rebeto! 200mg Capsules manufactured in rooms 258A and 258B is not validated because the validation lots manufactured did not meet the predetermined specifications listed in the protocol.",
+  "finding_text_ko": "258A 및 258B 실에서 제조하는 Rebetol 200mg 캡슐은 제조한 밸리데이션 로트가 프로토콜에 정한 규격을 충족하지 못했으므로 밸리데이션되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-541fe65ce7a7dadb4ee13586",
+  "finding_text": "The current process for Bulexin is different form the process that was originally validated in 1990, for example:",
+  "finding_text_ko": "현재의 Bulexin 공정은 1990년에 최초 밸리데이션한 공정과 다르다. 예를 들면 다음과 같다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-000bead86ceb2133ed75a6a1",
+  "finding_text": "The process for Nomi ffne tablets is not validated in that the observations cited on the FDA-483, Inspectional Observations, issued to your firm on February 16, 200) have not been corrected.",
+  "finding_text_ko": "(판독 불가) 정제의 공정은 (판독 불가)년 2월 16일 귀사에 발행된 FDA-483 실사 관찰사항에 기재된 지적이 시정되지 않았다는 점에서 밸리데이션되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 연도 200) 이 깨져 판독 불가로 표시, 원문과 대조"
+  }
+ },
+ {
+  "finding_id": "finding-bd7334afabb8f97d6f19d867",
+  "finding_text": "After obtaining an Out of Specification test result of 121.6% for blend uniformity during the performance qualificationa al and for the Claritin 10 mg tablet process, your firm re-analyzed the same sample preparation.",
+  "finding_text_ko": "Claritin 10 mg 정제 공정의 성능 적격성평가 중 혼합 균일성 시험에서 121.6%의 기준일탈 결과를 얻은 뒤, 귀사는 동일한 검체 조제액을 재분석했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-35b58500a98522e752892967",
+  "finding_text": "The design and construction of the filling suite (Rmsa.environmental monitoring, cleaning, and employee practices do not assure sterility of products filled in the suite, in that,",
+  "finding_text_ko": "충전실(판독 불가)의 설계와 시공, 환경 모니터링, 세척 및 직원의 작업 관행은 이 충전실에서 충전한 제품의 무균성을 보증하지 못한다. 즉,",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-21ce316934612a0200cf9a2e",
+  "finding_text": "Investigations are incomplete, inaccurate, or not conducted, For example:",
+  "finding_text_ko": "조사가 불완전하거나 부정확하거나 수행되지 않았다. 예를 들면 다음과 같다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4e4b334d47fa7116f240a36d",
+  "finding_text": "QA unit has not assured completeness, accuracy, of records, reports, and testing documents.",
+  "finding_text_ko": "QA 부서는 기록, 보고서 및 시험 문서의 완전성과 정확성을 보장하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-093649073d16fb2d9a2e6fe9",
+  "finding_text": "regarding adverse events:",
+  "finding_text_ko": "이상사례에 관하여:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-caa1fa25695bcd7c17a8726f",
+  "finding_text": "There is no assurance equipment is operating as designed:",
+  "finding_text_ko": "설비가 설계대로 작동한다는 보증이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f103bce64b8e05beb2de0b93",
+  "finding_text": "Change control system:",
+  "finding_text_ko": "변경관리 시스템:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-89449586a32c96243fabbd9b",
+  "finding_text": "The Out Of Specifications (OOS) SOP, #AL00-021-02, dated 11/18/99, allows two independent re-tests to be performed on a sample with initially OOS test results, even though the laboratory investigation did not find a cause for the initial OOS result.",
+  "finding_text_ko": "기준일탈(OOS) SOP #AL00-021-02(11/18/99자)는 시험실 조사에서 최초 OOS 결과의 원인을 찾지 못했더라도, 최초 시험 결과가 OOS인 검체에 대해 독립적인 재시험 2회를 수행할 수 있게 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-480e8929ad322c7d9f090761",
+  "finding_text": "There is no documentation of review and approval of major Quality decisions by Senior Quality Management.",
+  "finding_text_ko": "고위 품질 경영진이 주요 품질 결정을 검토하고 승인한 문서가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ebdf4532bebd07365c321eaa",
+  "finding_text": "SOP's are incomplete",
+  "finding_text_ko": "SOP가 불완전하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cc93d1614c2eb988b32575fc",
+  "finding_text": "Failure to follow CBER approved process for manufacture ofblood derivatives; failure to submit changes to CBER; failure to validate the new process:",
+  "finding_text_ko": "CBER가 승인한 혈액분획제제 제조 공정을 따르지 않았고, CBER에 변경 사항을 제출하지 않았으며, 새 공정을 밸리데이션하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4d35a3b5b6e08b1bc1e31b67",
+  "finding_text": "Validation and Requalification Documents are deficient, for example:",
+  "finding_text_ko": "밸리데이션 및 재적격성평가 문서가 미흡하다. 예를 들면 다음과 같다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6464593da6eca7fb4f62ca8d",
+  "finding_text": "There is a lack of reconciliation of vials that are returned to the firm from customers:",
+  "finding_text_ko": "고객으로부터 귀사로 반품된 바이알의 수량 대조가 이루어지지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-af171d73c6175a998582fa18",
+  "finding_text": "Regarding Sterility testing: A. There is no mirror located in the gowning area for sterility testing of.",
+  "finding_text_ko": "무균시험에 관하여: A. (판독 불가) 무균시험 갱의 구역에 거울이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

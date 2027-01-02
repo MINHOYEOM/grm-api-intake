@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-eeab26d531b46d5e9fb48159",
+  "kind": "restore",
+  "finding_text_old_md5": "8e9a9caa9f42c18eb59c49ec2cd5656c",
+  "expected_ko_md5": "021332d84829e12dec26cf21018b7e25",
+  "finding_text": "Your firm failed to establish and follow adequate control procedures to monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "귀사는 공정 중 물질과 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 산출물을 모니터링하고 성능을 밸리데이션하기 위한 적절한 관리 절차를 확립하고 준수하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3b70c20c8aedf00f36954387",
+  "kind": "restore",
+  "finding_text_old_md5": "dad602a939d49686a6af27f2d25e7dfb",
+  "expected_ko_md5": "47e93a88f04ff54d5ebc56b87bda097f",
+  "finding_text": "Employees are not given training in the particular operations they perform as part of their function.",
+  "finding_text_ko": "직원은 자신의 직무로 수행하는 특정 작업에 관한 교육을 받지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-524ed886d11d3c691422a9d8",
+  "kind": "restore",
+  "finding_text_old_md5": "265ad9007861aec3a78a4cc4aa405d56",
+  "expected_ko_md5": "6916143295252df69f660105f66b1775",
+  "finding_text": "Determinations of conformance to appropriate written specifications for acceptance are deficient in that they are not made for each lot within each shipment of components used in the manufacture, processing, packing or holding of drug products.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용하는 원자재의 각 입고분 내 로트마다 적절한 서면 인수 규격에 적합한지 확인하지 않아, 적합성 확인이 미흡하다.",
+  "translation_method": "llm_assisted"
+ }
+]

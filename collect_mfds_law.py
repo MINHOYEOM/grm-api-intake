@@ -286,14 +286,20 @@ def _fetch_body_excerpt(
     fields: dict[str, str],
     law_go_kr_oc: str,
 ) -> tuple[str, str, str]:
-    """Fetch law.go.kr full text when OC is configured.
+    """행정규칙(고시·훈령·예규) 본문 — OC 가 있을 때만. 실패해도 목록 수집은 그대로다.
 
-    For now this enriches MFDS administrative rules (고시/훈령/예규). The list
-    collector remains authoritative even when this optional fetch fails.
+    공개 화면을 먼저 읽고, 못 읽을 때만 본문 API 를 부른다(2027-01 확인: 행정규칙 본문 API 는 XML 대신
+    HTML 쪽을 돌려줘 매번 실패한다).
     """
     oc = (law_go_kr_oc or "").strip()
     if target != "admrul" or not oc or not _first(fields, *TARGET_META[target]["id_keys"]):
         return "", "", ""
+
+    seq = _first(fields, *TARGET_META[target]["id_keys"])
+    page = _page_body(f"{TARGET_META[target]['doc_prefix']}-{seq}")
+    if page:
+        import mfds_attachment as ma
+        return page, ma.law_page_url(SimpleNamespace(document_id=f"admrul-{seq}", official_url="")), ""
 
     url = _law_service_url(target, fields, oc)
     masked_url = _mask_oc(url)

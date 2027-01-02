@@ -65,10 +65,13 @@ class OutletTest(unittest.TestCase):
             raise RuntimeError(f"GET {url} 실패")
 
         law.http_get_xml = fail
+        page = law._page_body
+        law._page_body = lambda _doc: ""   # 공개 화면도 못 읽은 경우(통신 없음)
         try:
             item = law._to_item("admrul", fields, "q", law_go_kr_oc=OC)
         finally:
             law.http_get_xml = original
+            law._page_body = page
         self.assertEqual(item.official_url, ADMRUL_PUBLIC)
         self.assertIn(ADMRUL_PUBLIC, item.body)
         self.assertIn("law_go_kr_body_error", item.raw_payload)

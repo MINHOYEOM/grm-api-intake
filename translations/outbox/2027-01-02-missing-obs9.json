@@ -1,0 +1,16 @@
+[
+ {
+  "finding_id": "finding-28f78df9ee53d3a7ed44f730",
+  "finding_text": "Your Analytical Labo gtory Investigation SOP for Out of Specification Results is inadequate in that it fails to include that the DA be notified througha Field Alert Réport within 3 working daysof becoming aware of a: a. Uity outof specification result.",
+  "finding_text_ko": "귀사의 기준일탈 결과에 대한 분석 시험실 조사 SOP는 (판독 불가) 기준일탈 결과를 인지한 날부터 3 영업일 이내에 현장 경보 보고서(Field Alert Report)로 FDA에 통보해야 한다는 내용이 빠져 있어 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-042af8c44d6a1901f39842d6",
+  "finding_text": "The tracking system for investigations into OOS results is not adequatebecause not all investigations are included,",
+  "finding_text_ko": "기준일탈 결과에 대한 조사의 추적 시스템은 모든 조사가 포함되어 있지는 않아 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

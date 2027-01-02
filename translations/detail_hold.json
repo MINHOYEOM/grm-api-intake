@@ -290,5 +290,10 @@
   "finding_id": "finding-90124eb23d23e3012d8c4de6",
   "detail_text_md5": "494f98365dcbcf26e5950b97e5b36dc4",
   "reason": "상세가 통째로 다음 관찰의 글 — 새 글로 옮기고 비움"
+ },
+ {
+  "finding_id": "finding-8a61efd7b7f371604ed80626",
+  "detail_text_md5": "11582325cb76c2d35a8d5cee5c581a29",
+  "reason": "쪽 바닥 양식 글자뿐이고 지적 문장 없음"
  }
 ]

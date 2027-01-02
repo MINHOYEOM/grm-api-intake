@@ -1,0 +1,225 @@
+[
+ {
+  "finding_id": "finding-80df0d76dd99859f9ee22a4d",
+  "finding_text": "Appropriate design, construction, placement, and installation of manufacturing equipment have not been ensured.",
+  "finding_text_ko": "제조 설비의 적절한 설계, 구조, 배치 및 설치가 보장되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6e19cdb48b016e4cd4ce5adc",
+  "finding_text": "Maintenance activities, including the date and individuals performing those activities, have not been documented.",
+  "finding_text_ko": "유지관리 활동이 수행 날짜와 수행자를 포함하여 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e9c6b501589c0fb409495450",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-20471117e2fa051711de6813",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 공정 구역은 무균 조건을 관리하는 데 사용하는 모든 설비를 유지하는 시스템이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ba4b65674edef85bb7796fef",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-98062db353335c5a610a76b3",
+  "finding_text": "SOP #CPS-707 entitled, \"Microbiological and Environmental Testing\" (Effective date: 6/16/10) documents, in part, that a Microbiological Action Report will be issued for any microbial excursion in the Class 100 hood which exceeds the action limit of <Redaction (b)(4)>. Review of your \"ID Tracking Log\" for the Sugar Land site for 2010 revealed contamination in Hood #<Redaction (b)(4)> (Date 717/10, <Redaction (b)(4)>) which was 3 CFU. There was no documentation that a Microbiological Action report had been issued or that an appropriate investigation had been conducted.",
+  "finding_text_ko": "\"Microbiological and Environmental Testing\"이라는 제목의 SOP #CPS-707(시행일 2010년 6월 16일)에는 Class 100 후드에서 조치 한계 [redacted]를 초과하는 미생물 이탈이 발생하면 Microbiological Action Report를 발행한다는 내용이 있다. Sugar Land 제조소의 2010년 \"ID Tracking Log\"를 검토한 결과, 후드 #[redacted](날짜 (판독 불가), [redacted])에서 3 CFU의 오염이 확인되었다. Microbiological Action Report가 발행되었거나 적절한 조사가 수행되었다는 문서가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 날짜 717/10 은 깨진 표기라 (판독 불가)로 적음"
+  }
+ },
+ {
+  "finding_id": "finding-f3cef66968f6bed057454ed8",
+  "finding_text": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to aseptic processing of drug products.",
+  "finding_text_ko": "오염이나 혼동을 방지하기 위한 분리 구역 또는 지정 구역이 의약품 무균 공정 관련 작업에서 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0b5bb17f87e06e25ae830794",
+  "finding_text": "There are no written standards or specifications, methods of testing, methods of cleaning, methods of sterilization, and methods of processing to remove pyrogenic properties.",
+  "finding_text_ko": "발열성 물질을 제거하기 위한 서면 기준이나 규격, 시험 방법, 세척 방법, 멸균 방법, 처리 방법이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a519326983bc5c1b21a1b304",
+  "finding_text": "The accuracy, sensitivity, specificity and reproducibility of test methods have not been established and",
+  "finding_text_ko": "시험법의 정확성, 민감도, 특이성 및 재현성이 확립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d49789f0fc328a6b88bb362c",
+  "finding_text": "Laboratory records do not include a complete record of all calculations and graphs performed in connection with the test.",
+  "finding_text_ko": "시험실 기록에 시험과 관련해 수행한 모든 계산과 그래프의 완전한 기록이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7230aba6f6b230a53c3fac0a",
+  "finding_text": "Your firm produced drugs while construction was underway in an adjacent area without adequate control to prevent contamination of the production environment and product.",
+  "finding_text_ko": "귀사는 생산 환경과 제품의 오염을 방지하는 적절한 관리 없이 인접 구역에서 공사가 진행되는 동안 의약품을 생산했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2c273064349f958e0fdc764f",
+  "finding_text": "Current release and stability cell bank testing methods (PROT _QC_ 27 l l v I 15 Nov 2019) are insufficient to monitor quality and shelf-life of working cell bank.",
+  "finding_text_ko": "현재의 출하 시험 및 안정성 세포은행 시험 방법(PROT_QC_2711 v1, 2019년 11월 15일)은 제조용 세포은행의 품질과 유효기간을 모니터링하기에 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 27 l l 은 절차서 번호 PROT_QC_2711 의 OCR 분리",
+   "num_added": "2711·11 은 같은 번호와 날짜(11월)를 붙여 읽은 것"
+  }
+ },
+ {
+  "finding_id": "finding-391b16f56c45f0b8e8afe540",
+  "finding_text": "On February I 1 2022, we WS and JM) observed the simulated fill process (b) <4> ~imulation of thelbll 4 > 1drug substance into ~b iterE_\"> bottles, with the drug substance dispensed by(bf{4 fill ~b) < ) Yia (bll4) umo. There 1s no RPM specification for the pump nor is there documentation o t c PM setting, with mitigation oflbH4) during drug substance dispense to be avoided.",
+  "finding_text_ko": "2022년 2월 (판독 불가)일, 실사관들은 [redacted]에 의해 [redacted] 원료의약품을 [redacted] 병에 분주하는 [redacted] 모의 충전 공정을 관찰했다. 펌프에 대한 RPM 규격이 없고 PM 설정에 대한 문서도 없다. (판독 불가)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 (bf{4 는 가림 표시가 깨진 것"
+  }
+ },
+ {
+  "finding_id": "finding-59f82d9dc729d961df287b65",
+  "finding_text": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed.",
+  "finding_text_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나 배치 또는 그 원료가 규격을 충족하지 못한 사항을 철저히 조사하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-136591e511a7ac9474f2b46e",
+  "finding_text": "Written records of investigation of a drug complaint do not include the findings of the investigation and the follow-up.",
+  "finding_text_ko": "의약품 불만 조사에 관한 서면 기록에 조사 결과와 후속 조치가 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5dc484930d65f46220514fd5",
+  "finding_text": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet appropriate statistical quality control criteria as a condition for their approval and release.",
+  "finding_text_ko": "품질관리부서가 수행하는 검체 채취와 시험의 합격 판정 기준은, 의약품 배치가 승인과 출하의 조건인 적절한 통계적 품질관리 기준을 충족함을 보장하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-195aaf945a4ea3474d8ee68e",
+  "finding_text": "Routine checking of equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "설비의 일상 점검이 적절한 성능을 보장하도록 설계된 서면 프로그램에 따라 수행되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-00bed457ddcfcba9927605b2",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
+  "finding_text_ko": "멸균을 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차에 무균 공정의 적절한 밸리데이션이 포함되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-411b86133467bdd0a6597695",
+  "finding_text": "Records are not maintained so that data therein can be reviewed at least annually to evaluate the quality standards of each drug product to determine the need for changes in specifications or manufacturing or control procedures.",
+  "finding_text_ko": "각 의약품의 품질 기준을 평가해 규격 또는 제조·관리 절차의 변경 필요성을 판단할 수 있도록 그 데이터를 최소 연 1회 검토할 수 있게 기록이 유지되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2c743111302e25905fd2558b",
+  "finding_text": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity.",
+  "finding_text_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시 자재 및 의약품이 적절한 동일성, 역가, 품질, 순도 기준에 적합함을 보장하도록 설계한, 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3f31f0541debdd48badb830a",
+  "finding_text": "Failure to exercise sufficient controls over computerized systems to prevent unauthorized printing of drug substance labels",
+  "finding_text_ko": "귀사는 원료의약품 라벨의 무단 인쇄를 방지하기 위한 컴퓨터화시스템 관리를 충분히 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0968af14b7bbf256f3fc6374",
+  "finding_text": "Your firm failed to have systems and processes in place to ensure compliance with the requirements of section 582 (c)(4) of the Food, Drug and Cosmetic Act, as amended by the Drug Supply Chain Security Act (DSCSA).",
+  "finding_text_ko": "귀사는 의약품 공급망 보안법(DSCSA)으로 개정된 연방 식품·의약품·화장품법 582(c)(4)항의 요건 준수를 보장하는 시스템과 절차를 갖추지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f32a5c514f58ab7ab6a01ffb",
+  "finding_text": "Your firm failed to maintain transaction information.",
+  "finding_text_ko": "귀사는 거래 정보를 보존하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7b8c0b4fb5b46e58de025ea1",
+  "finding_text": "Your firm failed to respond to a notification of illegitimate product and keep records regarding suspect product investigations and disposition of illegitimate product.",
+  "finding_text_ko": "귀사는 부적법 제품 통지에 대응하지 않았고, 의심 제품의 조사와 부적법 제품의 처분에 관한 기록을 보관하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d91dd198546b6ee3e0f56cc3",
+  "finding_text": "Your firm failed to work with only Authorized Trading Partners as required by section 582(c)(3) of the FD&C Act, as amended by the DSCSA.",
+  "finding_text_ko": "귀사는 DSCSA로 개정된 FD&C Act 582(c)(3)항에서 요구하는, 인가된 거래 상대방하고만 거래해야 한다는 요건을 지키지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ec2e0da45d21d17e03ba8aea",
+  "finding_text": "Your firm failed to appropriately identify suspect product.",
+  "finding_text_ko": "귀사는 의심 제품을 적절히 확인하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2a254ac4f921643773cd6801",
+  "finding_text": "Routine calibration of mechanical and electronic equipment is not performed according to a written program designed to ensure proper performance and ensure that storage and handling conditions do not adversely affect drug product.",
+  "finding_text_ko": "기계 및 전자 설비의 정기 교정이, 설비가 제대로 작동하고 보관 및 취급 조건이 의약품에 악영향을 주지 않도록 보장하기 위해 마련한 서면 프로그램에 따라 수행되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7de4f4c8840e0006808da267",
+  "finding_text": "Retesting procedures (per SOP -000061 - Investigating Invalid and Out of Specification (00S), version 3.0) for lot release testing do not provide clear procedures to determine retesting criteria for DS and DP.",
+  "finding_text_ko": "출하 시험에 대한 재시험 절차(SOP-000061 - Investigating Invalid and Out of Specification(OOS), 버전 3.0에 따름)는 원료의약품(DS)과 완제의약품(DP)의 재시험 기준을 정하는 명확한 절차를 제공하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "원문 00S 는 OOS 의 OCR 오독"
+  }
+ },
+ {
+  "finding_id": "finding-649701a849a237d7327fbdc0",
+  "finding_text": "The following Serious Unexpected Adverse Events were submitted in excess of 50 Calendar Days, which is > 15 Calendar Day post marketing reporting requirement.",
+  "finding_text_ko": "다음의 중대하고 예상하지 못한 이상반응은 50 달력일을 넘겨 제출되었으며, 이는 시판 후 보고 요건인 15 달력일을 초과한 것이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d1199b0648cccf61538dd0bf",
+  "finding_text": "Records are not maintained so that data therein can be reviewed at least annually to evaluate the quality standards of each medical gas to determine the need for changes in specifications or manufacturing or control procedures.",
+  "finding_text_ko": "각 의료용 가스의 품질 기준을 평가해 규격 또는 제조·관리 절차의 변경 필요성을 판단할 수 있도록 그 데이터를 최소 연 1회 검토할 수 있게 기록이 유지되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "finding_id": "finding-2a4d0b5113cc37f29f560185",
+  "finding_text": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform.",
+  "finding_text_ko": "의약품 가공에 종사하는 직원의 복장이 수행하는 업무에 적합하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b00eb224d00b5634f399ee4b",
+  "finding_text": "The incoming [redacted] solvent used in the process is not tested for purity/potency.",
+  "finding_text_ko": "공정에 사용하는 입고 [redacted] 용매의 순도/역가를 시험하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-90ffdde8ae0fc37e838b0374",
+  "finding_text": "An entry in page [redacted] of the BPR for the [redacted] processing step documents that 9 of the aes were collected and measured.",
+  "finding_text_ko": "[redacted] 공정 단계에 대한 BPR [redacted]쪽의 기재 사항에는 (판독 불가) 중 9개를 채취하여 측정했다고 기록되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bbfbff131a552cf07c861b4b",
+  "finding_text": "A physical inspection of the [redacted] water system revealed the following:",
+  "finding_text_ko": "[redacted] 용수 시스템을 현장 점검한 결과 다음 사항이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5eb027b83898b4943e3ea40b",
+  "finding_text": "There were several undated loose pages of partially completed batch production records for processing stages ([redacted] steps) in a drawer of a desk in the office used by production operators and management.",
+  "finding_text_ko": "생산 작업자와 관리자가 사용하는 사무실의 책상 서랍에, 공정 단계([redacted] 단계)의 배치 생산 기록서 중 일부만 작성되고 날짜가 없는 낱장이 여러 장 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-60539373fe28a1f7ecfa1150",
+  "finding_text": "During the previous inspection on 1/25/2013, it was found that no study protocol had been generated for impurity profile characterization of [redacted]",
+  "finding_text_ko": "2013년 1월 25일(1/25/2013)의 이전 실사에서, [redacted]의 불순물 프로파일 특성 분석을 위한 연구 계획서가 작성되지 않은 것이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f349366da82c837828d23bfc",
+  "finding_text": "The firm explained that the [redacted] used during [redacted] step is replaced according to the manufacturer since the qualification of the none of the [redacted] replacement frequencies are specified in the maintenance schedule and it is unclear how the replacement will occur in the batch record instructions.",
+  "finding_text_ko": "귀사는 [redacted] 단계에서 사용하는 [redacted]를 제조업체(판독 불가)에 따라 교체한다고 설명했으나, (판독 불가)의 적격성평가 이후 [redacted] 교체 주기는 어느 것도 유지관리 일정표에 규정되어 있지 않고, 배치 기록서 지시에서 교체가 어떻게 이루어질지도 분명하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0f030fe4d1321fac34b46e75",
+  "finding_text": "On 4/20/16, during the walkthrough of the building [redacted] Workshop, we observe [redacted] stations situated on the exterior of the building which contained no [redacted]",
+  "finding_text_ko": "2016년 4월 20일(4/20/16)에 건물 [redacted] 작업장을 둘러보는 중, 건물 외부에 설치된 [redacted] 스테이션에 [redacted]가 없는 것을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

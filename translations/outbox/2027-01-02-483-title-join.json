@@ -222,6 +222,9 @@
   "expected_ko_md5": "8c84e7bcd2d4d45de93c1093f82b3481",
   "finding_text": "During the review of 2 Wariance Report No. 0511-24 for a Yield OOS investigation for Ribavirin (Rebetol 200 mg.) we olfserved that the Variance ReportMemo, dated 9/22/00 indicates that as of 9/22/00 the personnel i olved was stressed (trained) on proper documentation of all waste.",
   "finding_text_ko": "리바비린(Rebetol 200 mg)의 수율 기준일탈(OOS) 조사에 관한 일탈 보고서 번호 0511-24를 검토하는 중, 9/22/00자 일탈 보고서 메모에 9/22/00 현재 관련 직원이 모든 폐기물의 올바른 문서화에 대해 교육받았다고 적힌 것을 관찰했다.",
-  "translation_method": "llm_assisted"
+  "translation_method": "llm_assisted",
+  "ko_check_ok": {
+   "num_lost": "영문의 '2' 는 'Variance' 앞 판독 잡음. 국문과 대조함"
+  }
  }
 ]

@@ -1,4 +1,4 @@
--- 253: 허가 자료 전체 대조 때 바뀌지 않은 품목을 다시 쓰지 않는다.
+-- 254: 허가 자료 전체 대조 때 바뀌지 않은 품목을 다시 쓰지 않는다.
 -- 지금(230)은 지문이 같은 품목도 last_seen·fetched_at 을 고쳐 줄 전체(운영 1줄 약 1.6KB)를 새로 쓴다. last_seen 에 색인이 있어
 -- HOT 이 되지 않고 색인 8개(GIN 5개)에 새 항목이 들어간다 — 매달 전체 대조 한 번에 4만 2천여 줄.
 -- 바꾸는 것:
@@ -6,8 +6,8 @@
 --   · 이어 받기 셈(mfds_permit_seen_since)은 이 표를 센다. 넓은 표의 last_seen 색인은 읽는 곳이 없어져 지운다.
 --   · 넓은 표의 last_seen·fetched_at 은 이제 '마지막으로 내용이 바뀐 날·시각'이다(화면·메일은 두 칸을 읽지 않는다).
 -- 지우는 것은 없다: 목록에서 사라진 품목은 좁은 표의 날짜가 멈출 뿐 두 표 모두에 남는다(지금과 같다).
--- 다시 올려도 같다. 되돌리기는 rollback/253_mfds_permit_seen_down.sql(좁은 표의 날짜를 넓은 표로 옮긴 뒤 지운다).
--- 230 을 나중에 다시 올리면 넓은 표만 고치는 옛 본문이 돌아온다 — 그때 전체 대조는 '서로 다른 품목코드 < 전체' 로 빨갛게 끝난다(조용히 넘어가지 않는다). 253 를 이어서 올린다.
+-- 다시 올려도 같다. 되돌리기는 rollback/254_mfds_permit_seen_down.sql(좁은 표의 날짜를 넓은 표로 옮긴 뒤 지운다).
+-- 230 을 나중에 다시 올리면 넓은 표만 고치는 옛 본문이 돌아온다 — 그때 전체 대조는 '서로 다른 품목코드 < 전체' 로 빨갛게 끝난다(조용히 넘어가지 않는다). 254 를 이어서 올린다.
 
 create table if not exists public.mfds_permit_seen (
   item_seq  text primary key references public.mfds_permit_item (item_seq) on delete cascade,
@@ -64,7 +64,7 @@ begin
       old_sha := null;
       select t.content_sha into old_sha from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
       if old_sha is not null and old_sha = r->>'content_sha' then
-        -- 253: 바뀌지 않은 품목은 넓은 줄(색인 8개)을 다시 쓰지 않고 좁은 표의 날짜만 고친다
+        -- 254: 바뀌지 않은 품목은 넓은 줄(색인 8개)을 다시 쓰지 않고 좁은 표의 날짜만 고친다
         insert into public.mfds_permit_seen as s (item_seq, last_seen) values (r->>'item_seq', d)
         on conflict (item_seq) do update set last_seen = excluded.last_seen where s.last_seen < excluded.last_seen;
         n_same := n_same + 1;

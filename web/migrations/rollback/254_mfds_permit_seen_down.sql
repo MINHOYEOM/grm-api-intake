@@ -1,4 +1,4 @@
--- 253 되돌리기: 좁은 표의 날짜를 넓은 표로 옮기고, 230 의 쓰기 본문과 222 의 이어 받기 셈, last_seen 색인을 되살린 뒤 좁은 표를 지운다.
+-- 254 되돌리기: 좁은 표의 날짜를 넓은 표로 옮기고, 230 의 쓰기 본문과 222 의 이어 받기 셈, last_seen 색인을 되살린 뒤 좁은 표를 지운다.
 do $$ begin
   if to_regclass('public.mfds_permit_seen') is not null then
     update public.mfds_permit_item i set last_seen = s.last_seen

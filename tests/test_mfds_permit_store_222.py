@@ -517,11 +517,11 @@ class Migration(unittest.TestCase):
             self.assertIn(f"drop function if exists public.{m.group(1)}(", d)
 
 
-class Seen253(unittest.TestCase):
-    """253: 바뀌지 않은 품목은 좁은 표(mfds_permit_seen)만 고친다. 크기·시간·뜻은 tests/sql/mfds_permit_seen.sql(CI)."""
+class Seen254(unittest.TestCase):
+    """254: 바뀌지 않은 품목은 좁은 표(mfds_permit_seen)만 고친다. 크기·시간·뜻은 tests/sql/mfds_permit_seen.sql(CI)."""
 
-    UP = _norm((MIG / "253_mfds_permit_seen.sql").read_text(encoding="utf-8"))
-    DOWN = _norm((MIG / "rollback" / "253_mfds_permit_seen_down.sql").read_text(encoding="utf-8"))
+    UP = _norm((MIG / "254_mfds_permit_seen.sql").read_text(encoding="utf-8"))
+    DOWN = _norm((MIG / "rollback" / "254_mfds_permit_seen_down.sql").read_text(encoding="utf-8"))
     PREV = _norm((MIG / "230_member_signal_pub_cache.sql").read_text(encoding="utf-8"))
 
     @staticmethod

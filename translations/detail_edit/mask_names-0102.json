@@ -218,41 +218,5 @@
     61
    ]
   ]
- },
- {
-  "op": "mask_names",
-  "finding_id": "finding-d693ac4968a35882f10429b3",
-  "finding_text_md5": "9555c1ef9f07cd16543e821b5071f07d",
-  "old_detail_md5": "5b9faa62ca7257fa0ff80ae88b895c85",
-  "new_detail_md5": "0345aaf963ea5b5f0c01225965e8e5e3",
-  "spans": [
-   [
-    186,
-    198
-   ],
-   [
-    203,
-    215
-   ]
-  ],
-  "old_detail_ko_md5": "bcb5631f98cd55489d6233832e9c455a",
-  "new_detail_ko_md5": "bcb5631f98cd55489d6233832e9c455a",
-  "spans_ko": []
- },
- {
-  "op": "mask_names",
-  "finding_id": "finding-df30be755d9edf7e8501a24f",
-  "finding_text_md5": "5c4c14e5277eaae9f2deb9fb61e5dfca",
-  "old_detail_md5": "2cb18b4cc94712315b05c2cfb64df69a",
-  "new_detail_md5": "e9e5cdc22c39cfdc378c9a8538e89c30",
-  "spans": [
-   [
-    1261,
-    1276
-   ]
-  ],
-  "old_detail_ko_md5": "7358e0369e0ebafa9d7f70ae6db74ecc",
-  "new_detail_ko_md5": "7358e0369e0ebafa9d7f70ae6db74ecc",
-  "spans_ko": []
  }
 ]

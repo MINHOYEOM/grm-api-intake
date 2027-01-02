@@ -1,0 +1,173 @@
+[
+ {
+  "finding_id": "finding-7cb661c9297128b994929b4b",
+  "finding_text": "The Manufacturing Scientific Analytical Technology (MSAT) laboratory used in support of application submission testing data had inadequate controls over data integrity.",
+  "finding_text_ko": "신청 제출 시험 데이터를 지원하는 데 사용한 제조 과학 분석 기술(MSAT) 시험실은 데이터 완전성에 대한 관리가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d6f363d0b0945d2cd3b0993e",
+  "finding_text": "Control of aseptic manufacturing operations and process flow has not been adequately established.",
+  "finding_text_ko": "무균 제조 작업과 공정 흐름의 관리가 적절하게 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-abc7eeae2b0b47dbf272b4b9",
+  "finding_text": "The Quality Unit is inadequate to ensure it is capable of carrying out its roles and responsibilities.",
+  "finding_text_ko": "품질부서는 역할과 책임을 수행할 수 있도록 보장하기에 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-534ae5c71e4e5f2ad82ba63c",
+  "finding_text": "Calibration of the ••• for weighing contents of the mixing tanks, are not consistent and written procedures are ~ .. not specific to calibrate the ••• for the range of use.",
+  "finding_text_ko": "혼합 탱크 내용물을 칭량하는 (판독 불가)의 교정이 일관되지 않으며, 서면 절차는 사용 범위에 맞게 (판독 불가)를 교정하도록 구체적으로 규정하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-230e5251b614c42aa1a7d17d",
+  "finding_text": "SOP ••• is not being followed in that b., calibration specifications for calibrating mixers are not printed on the calibration work order.",
+  "finding_text_ko": "SOP (판독 불가)를 준수하지 않는다. 믹서 교정 규격이 교정 작업 지시서에 인쇄되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8aea155a0ff438d639d09e3e",
+  "finding_text": "There is no audit trail documentation for when and who changed the Fluid Bed Dryers preventive maintenance procedures in the __.11_ System.",
+  "finding_text_ko": "(판독 불가) 시스템에서 유동층 건조기 예방정비 절차를 언제 누가 변경했는지에 대한 감사 추적 문서가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "영문 \"__.11_\" 은 판독 깨짐 조각이라 (판독 불가)로 옮김"
+  }
+ },
+ {
+  "finding_id": "finding-23f529545eefb54b519776cd",
+  "finding_text": "The melting point apparatus in the R&D lab, which is used to qualify standards for the QC lab such as \"Pseudoephedrine HCl;\" lot~is not adequate to determine accurate melting points.",
+  "finding_text_ko": "QC 시험실의 표준품(\"Pseudoephedrine HCl;\" 로트 (판독 불가) 등)을 적격성 확인하는 데 사용하는 연구개발 시험실의 융점 측정 장치는 정확한 융점을 측정하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-16fdd5c6030049e0d1c3bc4d",
+  "finding_text": "No wavelength calibration is being performed on the HPLCs in the R&D lab; ........ does not include wavelength calibration in it's yearly preventive maintenance check and McNeil only performs internal diagnostics, linearity and reproducibility, which is done at only one wavelength.",
+  "finding_text_ko": "연구개발 시험실의 HPLC에 대해 파장 교정을 수행하지 않는다. (판독 불가)는 연간 예방정비 점검에 파장 교정을 포함하지 않으며, McNeil은 단 하나의 파장에서 수행하는 내부 진단, 직선성 및 재현성 확인만 실시한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7b66d943d2f63eee57431200",
+  "finding_text": "Calibration for the IR spectrophotometer is not being performed as specifications for the calibration of the Infrared Spectrophotometer in the ~ are too wide.",
+  "finding_text_ko": "(판독 불가)의 적외선 분광광도계 교정 규격이 지나치게 넓어, IR 분광광도계의 교정이 수행되지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-89b388612673ce6aebc4b248",
+  "finding_text": "Review of the Wbarch records submitted in the NDA revealed that a calculation sheet, used to determine batch quantities and lot size in the manufacture of VL1597, Olanzapine For Injection 10Mg., was verified for accuracy 0256199, one day before the person made the calculations on 5/77/99 as witnessed by their respective signatures and dates on the yield calculation sheet",
+  "finding_text_ko": "NDA에 제출된 배치 기록서를 검토한 결과, VL1597 Olanzapine For Injection 10Mg 제조에서 배치 수량과 로트 크기를 결정하는 데 사용한 계산 시트가, 수율 계산 시트의 각 서명과 날짜가 보여 주듯이, 작성자가 (판독 불가)에 계산하기 하루 전인 (판독 불가)에 정확성이 확인된 것으로 나타났다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "\"5/77/99\"·\"0256199\" 는 깨진 날짜라 (판독 불가)로 옮김"
+  }
+ },
+ {
+  "finding_id": "finding-81e4f14594b6c97216b233fd",
+  "finding_text": "Review of the nib lots) submitted in NDA| oe that the batch record did not record the lot number of the active pharmace' cal ingredient used in each batch.",
+  "finding_text_ko": "NDA(판독 불가)에 제출한 (판독 불가) 로트를 검토한 결과, 배치 기록서에는 각 배치에 사용한 원료의약품의 로트 번호가 기록되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-19b7d57352e41efee0a48396",
+  "finding_text": "There are a number of concerns with the airflow pattern (smoke) studies that were performed for the various manufacturing areas.",
+  "finding_text_ko": "여러 제조 구역에 대해 수행한 기류 패턴(연기) 시험에는 여러 문제가 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-940d6479e3a5bcf74caf0e1f",
+  "finding_text": "Procedures #YA133, YA138 and YA215, “In-Place Leak Test Inspection of In-Line HEPA Filters, In Place Leak Test of Sterilization / Depyrogenation Filters and Replacing HEPA Filters and In Place Leak Test Inspection of In-Line HEPA Filters”, respectively, establish a 5% maximum repair coverage of the HEPA filters.",
+  "finding_text_ko": "절차 #YA133, YA138 및 YA215 \"인라인 HEPA 필터의 현장 누설시험 점검, 멸균/탈파이로젠 필터의 현장 누설시험 및 HEPA 필터 교체와 인라인 HEPA 필터의 현장 누설시험 점검\"은 각각 HEPA 필터의 최대 보수 면적을 5%로 정하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5330ca4b26f0986ac63e98ac",
+  "finding_text": "Viewing Aseptic Fill Line Bi com an observation window in a glass vial washroom we observed a HEPA filter metal grill that is in Aseptic Fill Line Bl",
+  "finding_text_ko": "유리 바이알 세척실의 관찰창에서 무균 충전 라인 B(판독 불가)를 보던 중, 실사관은 무균 충전 라인 B(판독 불가)에 있는 HEPA 필터 금속 그릴을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9e424c8f3fa7661b2fc46b30",
+  "finding_text": "001-001768 “Gowning Procedure for Entrance into Aseptic Manu Areas (GE , py describes the gowning procedure performed by personnel prior to entering the manufacturing areas.",
+  "finding_text_ko": "001-001768 \"무균 제조 구역 출입을 위한 갱의 절차(GE(판독 불가))\"는 작업자가 제조 구역에 들어가기 전에 수행하는 갱의 절차를 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c0168a855e0c79e97f4e7f75",
+  "finding_text": "As described by the management staff, when personnel are gowned with the requisite blue color “scrub” suit, they are required to continue onward to the Bi floor pre-gowning room in order to change into the gowning attire that is used in the aseptic filling rooms.",
+  "finding_text_ko": "경영진의 설명에 따르면, 직원은 필수인 파란색 \"스크럽복\"을 착용한 후 무균 충전실용 복장으로 갈아입기 위해 B(판독 불가)층 사전 갱의실로 계속 이동해야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fdac05cdd32ff0785bc24f4f",
+  "finding_text": "The preceding SOP and SOP #001-0011685 “General Garment and Hygiene Require - PPO for Bldg| describe that “Beard/ mustache coverings must be wom ensuring that all facial hair is completely covered.”",
+  "finding_text_ko": "앞의 SOP 및 SOP #001-0011685 \"일반 의복 및 위생 요건(판독 불가)\"은 \"수염/콧수염 덮개를 착용하여 모든 얼굴 털이 완전히 덮이도록 해야 한다\"고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-64e5dfe3ea28af259278b74e",
+  "finding_text": "The Thyrogen@ NDA 20-898 commits that the media filled vials for a minimum o~ followed b' P? pEpp for a minimum of contrary to'the~fill incubatio~ commitments the Allston H document #PR-093-44 1 establishes and provides specific instruction to \"Transfer storage cages to the appropriate Quarantine ) Areal/.",
+  "finding_text_ko": "Thyrogen NDA 20-898은 배지 충전 바이알을 최소 (판독 불가) 동안, 이어서 (판독 불가) 최소 (판독 불가) 동안 하기로 약속했으나, 이러한 충전 배양 약속과 달리 Allston (판독 불가) 문서 #PR-093-44 1은 \"보관 케이지를 해당 격리 구역으로 이송하라\"는 구체적 지시를 정하여 제공한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e182b53d00789cda4484ab39",
+  "finding_text": "The \"Decontamination and Restart Plan related to AIR 1871-Rapid Cell Decline related in Cerezyme Bioreactor 5A (Lot #11808406) at the Allston Landing Facility\" dated 06/20/09 response to the Vesivirus 2117 contamination, describes that \"a more comprehensive and aggressive decontamination strategy needs to be implemented to provide assurance that this viral contaminant has been effectively elirninated. H",
+  "finding_text_ko": "\"Allston Landing 시설의 Cerezyme 바이오리액터 5A(로트 #11808406)에서 발생한 AIR 1871 급속 세포 감소와 관련한 오염 제거 및 재가동 계획\"(06/20/09)은 Vesivirus 2117 오염에 대한 대응으로, \"이 바이러스 오염원이 효과적으로 제거되었다는 보장을 제공하기 위해 더 포괄적이고 적극적인 오염 제거 전략을 이행해야 한다\"고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f9b7ff0c1dc05881c7ea2887",
+  "finding_text": "The uEvaluation of 2 and Maximum Hold Time to Control Microbial Populations on Hard Surfaces\", document #05TRNI02 dated 09/07/05 concludes that the was shown to be an partially effective disinfectant by significan e viability of most gram positive & gram negative vegetative bacteria, yeast mold spores.",
+  "finding_text_ko": "\"표면 미생물 개체군 관리를 위한 (판독 불가) 2 및 최대 유지 시간 평가\" 문서 #05TRNI02(09/07/05)는 (판독 불가)가 대부분의 그람 양성 및 그람 음성 영양세균, 효모, 곰팡이 포자의 생존력을 (판독 불가) 감소시켜 부분적으로 효과적인 소독제임이 나타났다고 결론지었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fd83d7b6729230a0555c0998",
+  "finding_text": "The most recent vendor audits of the BI and CI manufachlfers did not include assistance from the microbiology depal1ments, which would provide a scientific evaluation of the vendor's microbiology methods of analysis in support of the BIs and CIs.",
+  "finding_text_ko": "BI 및 CI 제조업체에 대한 가장 최근의 공급업체 감사에는 BI와 CI를 뒷받침하는 공급업체의 미생물 분석법을 과학적으로 평가할 미생물 부서의 지원이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-234f16fc5948b5492362b2c5",
+  "finding_text": "The Isolator is checked for leaks and holes via a so-called _'.",
+  "finding_text_ko": "아이솔레이터의 누설과 구멍은 이른바 (판독 불가)를 통해 점검한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1bf9c8a7d41e707da0545595",
+  "finding_text": "The \"Preliminary Manufactur' g Investig~ttlm Procedure in response to Out-of-Specification (OOS) or Unexpected results at Allston Landing\" document 100-32, dated 9/30109 establishes that a \"preliminary manufacturing investigation will be initiated upon receipt ofnotification ofODS or atypical non-failing value via the respective attachment in QC-019-05.\"",
+  "finding_text_ko": "\"Allston Landing의 기준일탈(OOS) 또는 예상 밖 결과에 대한 예비 제조 조사 절차\" 문서 #(판독 불가)100-32(9/30/09)는 \"QC-019-05의 해당 첨부 서식을 통해 OOS 또는 이례적이지만 부적합은 아닌 값의 통지를 받으면 예비 제조 조사를 개시한다\"고 정하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e",
+  "ko_check_ok": {
+   "num_lost": "\"9/30109\" 는 9/30/09 의 판독 오류, 원문과 대조",
+   "num_added": "\"9/30109\" 는 9/30/09 의 판독 오류, 원문과 대조"
+  }
+ }
+]

@@ -1,0 +1,121 @@
+[
+ {
+  "finding_id": "finding-ebbf4670288ca08b39543091",
+  "finding_text_md5": "0d9ab10386b61ba7dee3ce07b1cbb7e0",
+  "detail_text": "Specially [illegible] a. During the production suite tour of [redacted] building [redacted] on April 24, 2023, it was noted that the labels for [redacted] (ID: MFG-DCA-3002), [redacted] ID: MFG-DCA-3004), [redacted] ID: MFG-DCA-3003), an [redacted] (ID: MFG-DCA-3005) located at 2-8°C in room [redacted] showed that the maximum reuse times of the [redacted] are [redacted] use cycles; the labels for [redacted] (ID: MFG-DCA-4009) and [redacted] (ID: MFG-DCA-4014) located at room temperature in room [redacted] showed that the maximum reuse times of the [redacted] are [redacted] use cycles. However, the [redacted] Lifetime and Carryover Study Report (Document No: VD4474-PVR-03) concluded the maximum reuse cycle numbers for [redacted] are [redacted] and [redacted] use cycles, respectively. b. Two incomplete loading cycles were counted in the validated use cycles during the concurrent lifetime study for the [redacted]. Specifically, the [redacted] loading capacities for batch [redacted] and batch [redacted] were [redacted] respectively; both were not within the [redacted] normal operating range (NOR) and [redacted] proven acceptable range (PAR). Both cycles are partial cycles and should not be counted as validated use cycles.",
+  "detail_text_ko": "구체적으로 (판독 불가) a. 2023년 4월 24일 [redacted] [redacted]동의 생산 구역을 둘러볼 때, 2-8°C의 [redacted]실에 있는 [redacted](ID: MFG-DCA-3002), [redacted] ID: MFG-DCA-3004), [redacted] ID: MFG-DCA-3003), [redacted](ID: MFG-DCA-3005)의 라벨에는 [redacted]의 최대 재사용 횟수가 [redacted]회 사용 주기로 표시되어 있었다. [redacted]실의 실온에 있는 [redacted](ID: MFG-DCA-4009)와 [redacted](ID: MFG-DCA-4014)의 라벨에는 [redacted]의 최대 재사용 횟수가 [redacted]회 사용 주기로 표시되어 있었다. 그러나 [redacted] 수명 및 잔류(carryover) 연구 보고서(문서번호: VD4474-PVR-03)는 [redacted]의 최대 재사용 주기 횟수를 각각 [redacted]회와 [redacted]회 사용 주기로 결론지었다. b. [redacted]에 대한 동시적 수명 연구에서 불완전한 로딩 주기 2건이 밸리데이션된 사용 주기에 포함되었다. 구체적으로 배치 [redacted]와 배치 [redacted]의 [redacted] 로딩 용량은 각각 [redacted]였으며, 둘 다 [redacted] 정상 운전 범위(NOR)와 [redacted] 입증된 허용 범위(PAR)를 벗어났다. 두 주기는 모두 부분 주기이므로 밸리데이션된 사용 주기로 계산해서는 안 된다."
+ },
+ {
+  "finding_id": "finding-8f58f01d521a1aa8de95d5ce",
+  "finding_text_md5": "6454390b98653e44070d7d74e9631181",
+  "detail_text": "[redacted] is used to supply water for equipment cleaning and production to the majority of the active pharmaceutical ingredients produced on site, including [redacted].",
+  "detail_text_ko": "[redacted]는 [redacted]를 포함하여 현장에서 생산하는 원료의약품 대부분의 설비 세척 및 생산에 용수를 공급하는 데 사용된다."
+ },
+ {
+  "finding_id": "finding-d5a484717ac38ca222ebf84a",
+  "finding_text_md5": "3e336cb84118d0f1afe7d11b7fefdff2",
+  "detail_text": "Specifically, A. Your firm failed to perform an adequate assessment to determine whether microbial testing is required for the finished active pharmaceutical ingredient (API), [redacted]. This API is intended for use in the manufacture of [redacted] drug product and utilizes [redacted] water as an ingredient during [redacted] is intended for US market distribution, and since 2020, [redacted] batches (Batch [redacted]) have been distributed into the US market. Given that this API is intended for [redacted] use and [redacted] water is incorporated during [redacted] your firm should have conducted a [illegible] or any other evaluation to determine appropriate microbial testing requirements, to assure that the [redacted] API have the quality, and purity they purport or are represented to possess. B. Your firm failed to perform Burkholderia cepacia testing [illegible] USP [redacted] water used as an ingredient during [illegible] and API [redacted] API is intended [illegible] and since 2020 [redacted] batches (Batch [redacted]) have been distributed into the US market. [redacted] API is shipped to the firm's main facility in India to be used in [redacted] DP which are intended to be distributed into the US market.",
+  "detail_text_ko": "구체적으로, A. 귀사는 완제 원료의약품(API) [redacted]에 미생물 시험이 필요한지 판단하기 위한 적절한 평가를 수행하지 않았다. 이 원료의약품은 [redacted] 완제의약품 제조에 사용하기 위한 것이고 [redacted] 중에 [redacted] 용수를 원료로 사용하며, 미국 시장 유통용이고, 2020년 이후 [redacted]개 배치(배치 [redacted])가 미국 시장에 유통되었다. 이 원료의약품이 [redacted] 용도이고 [redacted] 중에 [redacted] 용수가 투입되는 점을 고려하면, 귀사는 [redacted] 원료의약품이 표방하거나 표시된 품질과 순도를 갖추도록 보장하기 위해 적절한 미생물 시험 요건을 정하는 (판독 불가) 또는 그 밖의 평가를 수행했어야 한다. B. 귀사는 (판독 불가) 중에 원료로 사용하는 USP [redacted] 용수(판독 불가)에 대해 Burkholderia cepacia 시험을 수행하지 않았다. 원료의약품(API) [redacted] 원료의약품(API)은 (판독 불가)용이며 2020년 이후 [redacted]개 배치(배치 [redacted])가 미국 시장에 유통되었다. [redacted] 원료의약품(API)은 미국 시장에 유통할 예정인 [redacted] DP에 사용하기 위해 인도에 있는 귀사 주 시설로 운송된다."
+ },
+ {
+  "finding_id": "finding-edefea46ba45db2e833f4103",
+  "finding_text_md5": "ad3218f5806e731f39bc0700002f3d58",
+  "detail_text": "Specifically, The quality unit failed to provide adequate complaint investigations. For example, a. The complaint investigation associated to the presence of black particles during the use of [redacted] API, batch [redacted] (code [redacted] for drug product manufacturing failed to evaluate the reserve/retention samples and failed to require the black particles to the complainant to find the root cause. Neither the root cause was identified nor corrective and preventive actions were established. API batch [redacted] was released for the U.S. market in [redacted] b. The complaint investigation associated to the presence of foreign matters during the use of [redacted] API, batch [redacted] (code [redacted] for drug product manufacturing failed to evaluate the reserve/retention samples and failed to require the foreign matters to the complainant to find the root cause, Neither the root cause was identified nor corrective and preventive actions were established. [redacted] API, batch [redacted] (code [redacted] was released for the U.S. market in [redacted]",
+  "detail_text_ko": "구체적으로, 품질부서는 적절한 불만 조사를 실시하지 않았다. 예를 들어, a. 완제의약품 제조를 위해 [redacted] 원료의약품(API), 배치 [redacted](코드 [redacted]를 사용하는 중에 검은 입자가 발견된 것과 관련한 불만 조사에서, 보관검체를 평가하지 않았고 근본 원인을 찾기 위해 불만 제기자에게 검은 입자를 요청하지 않았다. 근본 원인을 확인하지 못했고 시정 및 예방조치도 수립하지 않았다. 원료의약품(API) 배치 [redacted]는 [redacted]에 미국 시장용으로 출하되었다. b. 완제의약품 제조를 위해 [redacted] 원료의약품(API), 배치 [redacted](코드 [redacted]를 사용하는 중에 이물이 발견된 것과 관련한 불만 조사에서, 보관검체를 평가하지 않았고 근본 원인을 찾기 위해 불만 제기자에게 이물을 요청하지 않았다. 근본 원인을 확인하지 못했고 시정 및 예방조치도 수립하지 않았다. [redacted] 원료의약품(API), 배치 [redacted](코드 [redacted]는 [redacted]에 미국 시장용으로 출하되었다."
+ },
+ {
+  "finding_id": "finding-04c999df3a462880afe4886f",
+  "finding_text_md5": "13561ffe43339cd9d77ad921b2f81d6d",
+  "detail_text": "Due to the leakage observed during the [redacted] (Deviation M25/08/21/02), the [redacted] was harvested by [redacted] instead of the established process of [redacted]. However, there was no Process Performance Qualification data at Serum Institute to support using the [redacted] to harvest the [redacted] for the [redacted] process. The [redacted] harvest batch [redacted] was used to produce [redacted] batches, and subsequently these [redacted] batches were used to formulate [redacted] DP lots and [redacted] out of [redacted] DP lots were released. In addition, [redacted] of the [redacted] batches [redacted] was used to validate the [redacted] process with a [redacted] MOT of [redacted].",
+  "detail_text_ko": "[redacted] 중에 관찰된 누출(일탈 M25/08/21/02) 때문에 [redacted]를 확립된 [redacted] 공정 대신 [redacted]로 수확했다. 그러나 [redacted] 공정의 [redacted]를 수확하는 데 [redacted]를 사용하는 것을 뒷받침하는 공정 성능 적격성평가(PPQ) 데이터가 Serum Institute에는 없었다. [redacted] 수확 배치 [redacted]는 [redacted]개 배치의 생산에 사용되었고, 이후 이 [redacted] 배치들은 [redacted]개 DP 로트의 조제에 사용되었으며, [redacted]개 DP 로트 중 [redacted]개가 출하되었다. 또한 [redacted]개 배치 중 [redacted] [redacted]는 [redacted] MOT [redacted]의 [redacted] 공정을 밸리데이션하는 데 사용되었다."
+ },
+ {
+  "finding_id": "finding-af0c5b6d9837fb9130dd96b1",
+  "finding_text_md5": "c9176f3b5603163f14026424dbb769a5",
+  "detail_text": "Specifically, Document No. 03.0010 Revision No. 10 Effective date 04 Jan 2024 titled Shipment of QC samples does not specify a required time limit from sample collection to performing the tests.",
+  "detail_text_ko": "구체적으로, \"Shipment of QC samples\"라는 제목의 문서번호 03.0010, 개정번호 10(시행일 04 Jan 2024)은 검체 채취부터 시험 수행까지의 필수 시간 제한을 규정하지 않는다."
+ },
+ {
+  "finding_id": "finding-c0dfa1f7b1f02df844c09d5d",
+  "finding_text_md5": "19d8d06afd5954d0280e231789cb6a55",
+  "detail_text": "The donor donated a total of [redacted] during the lookback period and the [redacted] unit [illegible] had been [illegible] were recovered through the look back notification process. However, staff failed to quarantine [redacted] additional units that were still in storage at the center. These units were discovered in [redacted], likely because they were selected for shipment and were found to have unacceptable test results. It was unclear from the documentation of the firm’s investigation 1) why staff failed to quarantine and destroy all of the in house units within [redacted] of the donor's reactive [redacted] as required; 2) why the quality review failed to identify that the in-house units had not been quarantined and destroyed; and 3) why appropriate preventative and corrective action was not taken at the time to prevent this type of error from occurring again. The employees responsible for these errors no longer are employed by the firm; however, the firm has yet to determine if their SOPs are adequate to ensure that appropriate actions are taken to secure and destroy in-house units donated during a look back period.",
+  "detail_text_ko": "해당 헌혈자는 look back 기간에 총 [redacted]를 헌혈했고, [redacted] 단위(판독 불가)였던 (판독 불가)가 look back 통보 절차를 통해 회수되었다. 그러나 직원은 센터에 아직 보관 중이던 추가 단위 [redacted]개를 격리하지 않았다. 이 단위들은 [redacted]에 발견되었는데, 아마도 출하 대상으로 선정되었다가 부적합한 검사 결과가 확인되었기 때문일 것이다. 귀사의 조사 문서에서는 1) 직원이 요구 사항에 따라 헌혈자의 반응성 [redacted]로부터 [redacted] 이내에 원내 단위 전부를 격리·폐기하지 않은 이유, 2) 품질 검토에서 원내 단위가 격리·폐기되지 않았음을 확인하지 못한 이유, 3) 이러한 유형의 오류가 재발하지 않도록 당시에 적절한 예방 및 시정조치를 취하지 않은 이유가 분명하지 않았다. 이 오류에 책임이 있는 직원들은 더 이상 귀사에 근무하지 않는다. 그러나 귀사는 look back 기간 중에 헌혈된 원내 단위를 확보하여 폐기하는 적절한 조치가 이루어지도록 보장하기에 SOP가 충분한지 아직 판단하지 않았다."
+ },
+ {
+  "finding_id": "finding-df0dc6a533c3a35206494dad",
+  "finding_text_md5": "4decb4e7bb780f8aacc544eed97cf5a3",
+  "detail_text": "However, the donor was not deferred in the [redacted] system at the time and remained eligible to donate in the firm's [redacted] until this was discovered on [redacted], The NDDR check is performed on the donor's first donation and on any subsequent donation when the donor receives a physical. The Chief Operating Officer stated that this donor would have been unable to donate if [redacted] had presented again because another NDDR check would have needed to be performed.",
+  "detail_text_ko": "그러나 해당 헌혈자는 당시 [redacted] 시스템에서 헌혈 보류 처리되지 않았고, [redacted]에 이 사실이 발견될 때까지 귀사의 [redacted]에서 헌혈 적격 상태로 남아 있었다. NDDR 조회는 헌혈자의 첫 헌혈 시, 그리고 이후 헌혈자가 신체검사를 받는 헌혈 때마다 실시한다. 최고운영책임자는 이 헌혈자가 [redacted] 다시 방문했더라도 NDDR 조회를 다시 해야 했으므로 헌혈할 수 없었을 것이라고 말했다."
+ },
+ {
+  "finding_id": "finding-52962eeaec2b4f6e0077cfc0",
+  "finding_text_md5": "6684710d0cb213d20a3858eef37a1972",
+  "detail_text": "No investigation or experiment has been done to determine why the [redacted] from these apparatuses look different.",
+  "detail_text_ko": "이 기구들에서 나온 [redacted]가 다르게 보이는 이유를 밝히기 위한 조사나 실험을 수행하지 않았다."
+ },
+ {
+  "finding_id": "finding-bfac6c5c0af08b1d5beaf2c9",
+  "finding_text_md5": "7a901b6b5e9c610ad7a40fec08af066e",
+  "detail_text": "According to your firm’s response, these different [redacted] are within range and do not impact the product quality. According to our conversation, you have added another [redacted] but none of these [redacted] have been qualified to assure that its [redacted] is accurate, precise, linear, and robust.",
+  "detail_text_ko": "귀사의 회신에 따르면 이 서로 다른 [redacted]는 범위 이내이며 제품 품질에 영향을 주지 않는다. 실사관과의 대화에 따르면 귀사는 [redacted]를 하나 더 추가했으나, 이 [redacted] 중 어느 것도 [redacted]가 정확하고 정밀하며 직선성이 있고 견고함을 보장하도록 적격성평가를 하지 않았다."
+ },
+ {
+  "finding_id": "finding-f8c107067dcd123261e73575",
+  "finding_text_md5": "052b058d3476cf50bedeb5ab4fa78efb",
+  "detail_text": "The deficiencies are as follows: a. The [redacted] for the [redacted]s evaluated only up to [redacted] uses ([redacted] b. The critical quality attributes such as [redacted] and [redacted] were not evaluated as In-Process Controls for each batch after [redacted] was evaluated for each batch after [redacted] c. The [redacted] and [redacted] were not evaluated during the [redacted] of the [redacted].",
+  "detail_text_ko": "결함은 다음과 같다. a. [redacted]에 대한 [redacted]는 [redacted]회 사용까지만 평가되었다([redacted] b. [redacted]와 [redacted] 같은 중요 품질 특성은 [redacted] 이후 각 배치에 대한 공정 중 관리 항목으로 평가되지 않았고 [redacted] 이후 각 배치에 대해 평가되었다 c. [redacted]의 [redacted] 중에 [redacted]와 [redacted]를 평가하지 않았다."
+ },
+ {
+  "finding_id": "finding-17c75d5aa79f039d3fdd40f2",
+  "finding_text_md5": "61ccebf50d3c0846423c3889de05d52e",
+  "detail_text": "ARC’s procedures and policies indicate a donor is only considered “implicated” in a SPTEMBV (Suspect Post Transfusion Infection of Hepatitis B) if the donor had abnormal hepatitis test result(s) or was already in the donor deferral registry for hepatitis related reasons. ARC’s procedures only require review of actual testing records, associated quality control records, and re-contact of the donor for additional testing and verification of health history unless ARC considers the donor “implicated.”",
+  "detail_text_ko": "ARC의 절차와 정책에 따르면, 헌혈자의 간염 검사 결과가 비정상이거나 간염 관련 사유로 이미 헌혈 보류 등록부에 올라 있는 경우에만 해당 헌혈자를 SPTEMBV(수혈 후 B형간염 감염 의심)에 “연관된” 것으로 간주한다. ARC의 절차는 ARC가 헌혈자를 “연관된” 것으로 간주하지 않는 한 실제 검사 기록과 관련 품질관리 기록의 검토, 추가 검사와 병력 확인을 위한 헌혈자 재연락만 요구한다."
+ },
+ {
+  "finding_id": "finding-f44f87096964022381485f71",
+  "finding_text_md5": "632c49b3104eeeef7d15b741a5bc98e8",
+  "detail_text": "Several regions have reported the inability to identify the final disposition ofplasma products when ARC’s Plasma Operations has partially or completely diverted the shipment to another consignee.",
+  "detail_text_ko": "여러 지역이 ARC의 Plasma Operations가 출하분을 다른 수하인에게 일부 또는 전부 돌렸을 때 혈장 제품의 최종 처분을 파악할 수 없었다고 보고했다."
+ },
+ {
+  "finding_id": "finding-d06292a936468a415acfcee1",
+  "finding_text_md5": "0315fcb9841c1a17cae1add3ac0a253f",
+  "detail_text": "The health historian should not have allowed these donors to donate. In addition, blood products from these donors were distributed even after the donors’ BDRs had undergone a 200% review.",
+  "detail_text_ko": "병력 문진 담당자는 이 헌혈자들의 헌혈을 허용해서는 안 되었다. 또한 헌혈자의 BDR(헌혈 기록)이 200% 검토를 거친 후에도 이 헌혈자들의 혈액제제가 유통되었다."
+ },
+ {
+  "finding_id": "finding-687bf7b4afee46adae4e339b",
+  "finding_text_md5": "d0106ebb1c30f659f7c2033e8fb0eb35",
+  "detail_text": "American Red Cross Blood Services has not implemented an effective corrective action to prevent this deviation from occurring in their present operations. Specifically, a. in June of 2006 the firm implemented a corrective action in which the charge person would assign an individual to perform [illegible] review. The individual performing the review would not perform any other tasks on the Blood Donation Record (BDR). The corrective action failed the effectiveness check in August of 2006. b. in November of 2006 the firm implemented a corrective action in which the charge person would perform the review on all BDRs. The charge person would then assign another staff member to look over the Blood Donation Records (BDR) [illegible] the charge person's initials. The individual would then segregate the Blood Donation Records which contained the charge person's initials and another member of the staff (not involved in the review) would review those records. The corrective action failed the effectiveness check in January of 2007. c. in January of 2007 the firm implemented three corrective actions: Corrective Action # 1- The collections manager in Idaho, Utah and Montana will review policy record [redacted] with staff [redacted] and [redacted] respectively; Corrective Action # 2-Collections managers in Idaho, Utah and Montana will instruct collections staff that corrective actions that are approved by the Quality Assurance Department for implementation are not optional. All corrective action requirements must be adhered to strictly by all collections staff; and Corrective Action # 3- Collections charges/supervisors will have a staff member review all BDRs at the collection site to determine if the charge/supervisor is documented on the BDR. The staff member will then segregate the Blood Donation Records which have the charge/supervisor performing any function on that BDR by either applying flag stickers to the BDR, or placing them into separate piles. The charge will then distribute the BDR to another staff member who is not involved in the process to complete the review. The corrective actions failed the effectiveness checks in February of 2008. In March of 2008 the firm opened a 'new trend exception report [redacted] for the same BPD code.",
+  "detail_text_ko": "American Red Cross Blood Services는 현재 운영에서 이 일탈이 발생하지 않도록 하는 효과적인 시정조치를 이행하지 않았다. 구체적으로, a. 2006년 6월 귀사는 책임자가 (판독 불가) 검토를 수행할 사람을 지정하는 시정조치를 이행했다. 검토를 수행하는 사람은 헌혈 기록(BDR)에 대한 다른 업무를 맡지 않도록 했다. 이 시정조치는 2006년 8월 유효성 점검을 통과하지 못했다. b. 2006년 11월 귀사는 책임자가 모든 BDR을 검토하는 시정조치를 이행했다. 그 다음 책임자는 다른 직원을 지정해 책임자의 이니셜(판독 불가) 헌혈 기록(BDR)을 살펴보게 했다. 해당 직원은 책임자의 이니셜이 있는 헌혈 기록을 분리하고, 검토에 관여하지 않은 또 다른 직원이 그 기록을 검토하도록 했다. 이 시정조치는 2007년 1월 유효성 점검을 통과하지 못했다. c. 2007년 1월 귀사는 세 가지 시정조치를 이행했다. 시정조치 # 1- 아이다호, 유타 및 몬태나의 채혈 관리자는 각각 직원 [redacted] 및 [redacted]와 함께 방침 기록 [redacted]를 검토한다. 시정조치 # 2- 아이다호, 유타 및 몬태나의 채혈 관리자는 품질보증부서가 이행을 승인한 시정조치는 선택 사항이 아니라는 점을 채혈 직원에게 교육한다. 모든 채혈 직원은 모든 시정조치 요건을 엄격히 준수해야 한다. 시정조치 # 3- 채혈 책임자/감독자는 직원에게 채혈 현장의 모든 BDR을 검토하게 하여 책임자/감독자가 BDR에 기재되어 있는지 확인한다. 그런 다음 해당 직원은 책임자/감독자가 어떤 업무든 수행한 헌혈 기록에 표시 스티커를 붙이거나 따로 쌓아 분리한다. 책임자는 이후 그 BDR을 해당 과정에 관여하지 않은 다른 직원에게 배분하여 검토를 완료하게 한다. 이 시정조치들은 2008년 2월 유효성 점검을 통과하지 못했다. 2008년 3월 귀사는 동일한 BPD 코드에 대해 ‘새 추세 예외 보고서 [redacted]를 개설했다."
+ },
+ {
+  "finding_id": "finding-8ec1a40820ec2b3df765627a",
+  "finding_text_md5": "c13500ad620daf30235ca16a9c46965c",
+  "detail_text": "They failed to implement any preventative measures to reduce occurences of BPD code [redacted]",
+  "detail_text_ko": "BPD 코드 [redacted]의 발생을 줄이기 위한 어떤 예방조치도 이행하지 않았다."
+ },
+ {
+  "finding_id": "finding-3708bb0d658891f5c1a7a180",
+  "finding_text_md5": "632d9e7201a4541327d120124561a85d",
+  "detail_text": "Five out of the 89 [redacted] problems reviewed were not submitted to QA within 30 days [illegible] and [illegible]",
+  "detail_text_ko": "검토한 [redacted] 문제 89건 중 5건이 30일 이내에 QA에 제출되지 않았고(판독 불가) (판독 불가)"
+ },
+ {
+  "finding_id": "finding-e39bdee857a473c6002e87d6",
+  "finding_text_md5": "2016b04ece5f111a9b2cf75f9686d5d1",
+  "detail_text": "Reportedly, these suppliers do not have the capability of testing the crude product and the product is received untested. QKP tests the crude product. However, review of test records for the potency test performed found no data to allow traceability of lot numbers and expiration dates on reagents and solutions (i.¢., standard solution, water, and [redacted] used when the test is performed; for example, Crude supplicr’s lot #5,4 tested on 3/20/12.",
+  "detail_text_ko": "보고에 따르면 이 공급업체들은 조(crude) 제품을 시험할 능력이 없으며, 제품은 시험되지 않은 상태로 입고된다. QKP가 조 제품을 시험한다. 그러나 수행된 역가 시험의 시험 기록을 검토한 결과, 시험 수행 시 사용한 시약과 용액(즉, 표준액, 물, [redacted])의 로트 번호와 사용기한을 추적할 수 있는 데이터가 없었다. 예를 들어 조 제품 공급업체의 로트 #(판독 불가)는 2012년 3월 20일(3/20/12)에 시험되었다.",
+  "expected_detail_ko_md5": "793270612e21df7e6f4585e87a28696e",
+  "ocr_dropped": [
+   "5,4"
+  ]
+ },
+ {
+  "finding_id": "finding-8cd395cfb63dc46a0250a739",
+  "finding_text_md5": "d0e7f17534b063513065deb2a94d1fa8",
+  "detail_text": "/ 3 4The BSLs issued by BHQ that establish an UCL for the regions do not require the regions to investigate or take action to Ara prevent recurrence of lost products unless their individual monthly rate is equal to or greater than the established UCL, or 3/7’ hen a region has an upward trend for three consecutive months.",
+  "detail_text_ko": "/ 3 4BHQ가 발행한, 지역별 UCL을 설정하는 BSLs는 각 지역의 개별 월간 비율이 설정된 UCL 이상이거나, 3/7(판독 불가) 지역이 3개월 연속 상승 추세일 때가 아니면 해당 지역이 분실 제품의 재발을 방지하기 위해 (판독 불가) 조사하거나 조치할 것을 요구하지 않는다.",
+  "expected_detail_ko_md5": "c2b2c1147cad83dc7ef23e964bd0a63e"
+ }
+]

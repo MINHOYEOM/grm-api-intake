@@ -11,6 +11,9 @@
 
   {"documents": {문서 id: {finding_id: [자리 또는 null, 원문 번호 또는 null]}}}
 
+원문과 견줘 손으로 바로잡은 문서는 `data/finding_order_pins.json` 에 적는다. 읽을 때(`load`) 그 값이 이겨,
+갱신이 문서를 다시 계산해도 남는다.
+
 자리는 정렬에만 쓴다. 번호는 한 문서에서 되풀이될 수 있다(양식이 여럿인 483 · 절마다 1부터 다시 세는 경고서한).
 """
 from __future__ import annotations
@@ -28,6 +31,7 @@ if str(ROOT) not in sys.path:
 import grm_findings as gf  # noqa: E402
 
 ORDER_FILE = ROOT / "web" / "data" / "finding_order.json"
+PINS_FILE = ROOT / "web" / "data" / "finding_order_pins.json"
 DOCS_FILE = ROOT / "web" / "data" / "findings_docs.json"
 SCHEMA_VERSION = "grm-finding-order/v1"
 NUMBERED_SOURCES = frozenset({"FDA 483", "Health Canada Inspection"})
@@ -149,13 +153,23 @@ def fill(docs: list[dict[str, Any]], orders: Order, signals: dict[str, dict[str,
     return done
 
 
-def load(path: Path = ORDER_FILE) -> Order:
+def _read(path: Path, schema: str) -> Order:
     if not path.is_file():
         return {}
     obj = json.loads(path.read_text(encoding="utf-8"))
-    if obj.get("schema_version") != SCHEMA_VERSION:
+    if obj.get("schema_version") != schema:
         raise ValueError(f"{path.name} 스키마 불일치: {obj.get('schema_version')!r}")
     return obj["documents"]
+
+
+def load(path: Path = ORDER_FILE, pins: "Path | None" = None) -> Order:
+    """차례 자료에 손으로 정한 값(`pins`)을 덮어 돌려준다."""
+    orders = _read(path, SCHEMA_VERSION)
+    if pins is None and path.resolve() == ORDER_FILE.resolve():
+        pins = PINS_FILE
+    for did, rows in (_read(pins, "grm-finding-order-pins/v1") if pins else {}).items():
+        orders[did] = {**(orders.get(did) or {}), **rows}
+    return orders
 
 
 def write(path: Path, orders: Order, measured_on: str) -> int:
